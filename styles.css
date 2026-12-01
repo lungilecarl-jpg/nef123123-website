@@ -4855,21 +4855,33 @@ footer {
   padding: 0;
 }
 
-#news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-thumb,
-#news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) .ad-thumb {
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):last-child:nth-child(odd) .ad-thumb {
   flex: none;
   width: 100%;
-  height: 156px;
+  height: 154px;
   border: 0;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
-  padding: 6px;
-  background: #ffffff;
+  padding: 0;
+  background: var(--surface-sub);
+}
+
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
 }
 
 #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb {
-  padding: 0;
+  flex: none;
+  width: 100%;
   height: 166px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
   background: #0d1520;
 }
 
@@ -6184,7 +6196,9 @@ footer {
   #top-stories .hero-side-news-thumb,
   #latest-news .msn-feed-grid.bento-lead-left > .msn-card .msn-card-media,
   #africa .msn-feed-grid.bento-lead-right > .msn-card .msn-card-media,
-  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-thumb {
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-thumb,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):last-child:nth-child(odd) .ad-thumb {
     height: 168px;
   }
 }

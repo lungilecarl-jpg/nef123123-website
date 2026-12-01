@@ -282,69 +282,69 @@ const heroSlides = [
     ariaLabel: 'Shop the official FAO Schwarz storefront on Amazon',
   },
   {
-    href: 'https://link.amazon/B0hSwb4I2',
+    href: 'https://link.amazon/B02EcbnxA',
     external: true,
     img: amazonBfImg,
-    imgPosition: 'center top',
-    alt: 'Amazon Black Friday deals featuring electronics, home and lifestyle savings',
-    label: 'PARTNER DEALS',
-    category: 'SPONSORED · AMAZON BLACK FRIDAY DEALS',
-    title: 'Amazon Black Friday Deals & Early Brand Markdowns',
-    desc: 'Save on electronics, smart home gear, audio, and everyday essentials with live ZAR pricing on NEF123123.',
-    cta: 'Shop Black Friday Deals',
-    ariaLabel: 'Shop Amazon Black Friday Deals on Amazon',
+    imgPosition: 'center',
+    alt: 'Amazon Trending Now showcase featuring streetwear, seasonal apparel, holiday decor, and trending gifts',
+    label: 'TRENDING NOW',
+    category: 'SPONSORED · AMAZON TRENDING NOW',
+    title: 'Amazon Trending Now — Viral Styles, Outerwear & Gifts',
+    desc: 'Shop the latest trending picks on Amazon including streetwear trousers, oversized denim, festive decor, and popular gifts.',
+    cta: 'Explore Trending Now',
+    ariaLabel: 'Explore Amazon Trending Now picks on Amazon',
   },
   {
-    href: 'https://link.amazon/B0eqZyyRm',
+    href: 'https://www.amazon.com/dp/B0GLFLN11K?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
     external: true,
-    img: './src/assets/images/chefman-airfryer-b0eqzyyrm.jpg',
+    img: 'https://m.media-amazon.com/images/I/61Or9fvOdNL._AC_UL640_QL65_.jpg',
     imgPosition: 'center',
-    alt: 'Chefman 4 QT Compact Air Fryer promotional feature',
-    label: 'PARTNER DEAL',
-    category: 'SPONSORED · KITCHEN TECH',
-    title: 'Chefman 4 QT Compact Air Fryer — Featured Partner Deal',
-    desc: 'Compact 450°F air fryer with viewing window and dishwasher-safe basket, priced live in ZAR.',
-    cta: 'View Deal on Amazon',
-    ariaLabel: 'View Chefman 4 QT Compact Air Fryer deal on Amazon',
+    alt: 'Fisoew Women Wide Leg Baggy Drawstring Cotton Pants',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · AMAZON STREETWEAR',
+    title: 'Fisoew Wide-Leg Baggy Cotton Lounge Pants',
+    desc: 'Relaxed drawstring barrel cotton trousers with deep pockets — trending now in everyday streetwear and travel.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View Fisoew Wide-Leg Baggy Cotton Lounge Pants on Amazon',
   },
   {
-    href: 'https://link.amazon/B0fSHBMaI',
+    href: 'https://www.amazon.com/dp/B0H4GDT2WP?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
     external: true,
-    img: './src/assets/images/jbl-charge-6-b0fshbmai.jpg',
+    img: 'https://m.media-amazon.com/images/I/813kmndibVL._AC_UL640_QL65_.jpg',
     imgPosition: 'center',
-    alt: 'JBL Charge 6 Portable Waterproof Bluetooth Speaker',
-    label: 'PARTNER DEAL',
-    category: 'SPONSORED · AUDIO & TECH',
-    title: 'JBL Charge 6 Portable Waterproof Bluetooth Speaker',
-    desc: 'Powerful portable sound with 28-hour battery life and built-in powerbank — live ZAR deal on NEF123123.',
-    cta: 'View Deal on Amazon',
-    ariaLabel: 'View JBL Charge 6 Portable Bluetooth Speaker deal on Amazon',
+    alt: 'PRETTYGARDEN 2-Piece Sweater and Mini Skirt Outfit Set',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · SEASONAL STYLE',
+    title: 'PRETTYGARDEN 2-Piece Sweater & Mini Skirt Set',
+    desc: 'Long-sleeve crewneck knit pullover paired with a high-waist A-line skirt — featured on Amazon Trending Now.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View PRETTYGARDEN 2-Piece Sweater and Mini Skirt Set on Amazon',
   },
   {
-    href: 'https://link.amazon/B09K4dGYQ',
+    href: 'https://www.amazon.com/dp/B0GZPLF3K3?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
     external: true,
-    img: './src/assets/images/regenerated_image_1794856423304.avif',
+    img: 'https://m.media-amazon.com/images/I/81c1tnGK3jL._AC_UL640_QL65_.jpg',
     imgPosition: 'center',
-    alt: 'Shark AV2501AE AI Robot Vacuum with self-empty base',
-    label: 'PARTNER DEAL',
-    category: 'SPONSORED · SMART HOME',
-    title: 'Shark AV2501AE AI Robot Vacuum with Self-Empty HEPA Base',
-    desc: 'Precision LIDAR home mapping and 60-day dust storage — explore featured partner deals in ZAR.',
-    cta: 'View Deal on Amazon',
-    ariaLabel: 'View Shark AV2501AE AI Robot Vacuum deal on Amazon',
+    alt: 'Aelfric Eden Plaid Wide-Leg Baggy Cargo Trousers',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · Y2K CARGO',
+    title: 'Aelfric Eden Plaid Wide-Leg Cargo Trousers',
+    desc: 'Vintage Y2K baggy flannel barrel cargo trousers with utility pockets and detachable streetwear chain.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View Aelfric Eden Plaid Wide-Leg Cargo Trousers on Amazon',
   },
   {
-    href: 'https://link.amazon/B03xFr4DT',
+    href: 'https://www.amazon.com/dp/B0H9S464NJ?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
     external: true,
-    img: './src/assets/images/miady-powerbank-b03xfr4dt.jpg',
+    img: 'https://m.media-amazon.com/images/I/71qlba5VgnL._AC_UL640_QL65_.jpg',
     imgPosition: 'center',
-    alt: 'Miady 2-Pack 10000mAh Slim Portable Power Bank',
-    label: 'PARTNER DEAL',
-    category: 'SPONSORED · MOBILE POWER',
-    title: 'Miady 2-Pack 10000mAh Slim USB-C Power Bank',
-    desc: 'Reliable dual-pack backup power for travel and load-shedding — live ZAR pricing in the NEF123123 showcase.',
-    cta: 'View Deal on Amazon',
-    ariaLabel: 'View Miady 2-Pack 10000mAh Power Bank deal on Amazon',
+    alt: 'Tankaneo Oversized Boyfriend Denim Jacket',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · OUTERWEAR',
+    title: 'Tankaneo Oversized Denim Boyfriend Jacket',
+    desc: 'Loose-fit casual jean coat with stand collar and snap-zip front — trending outerwear pick on Amazon.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View Tankaneo Oversized Denim Boyfriend Jacket on Amazon',
   },
   {
     href: '#markets',
@@ -1963,9 +1963,19 @@ document.addEventListener('keydown', (event) => {
   loadRegionalSnapshot();
 })();
 
-// Live Sport Section (ESPN public scoreboards & news across SA, African, and global leagues)
+// Live Sport Section (ESPN public scoreboards & trending news across SA, African, and global leagues)
 (() => {
   const leagues = {
+    trending: {
+      title: 'Trending Sport & SA Soccer · Live Scores',
+      newsTitle: 'Latest Trending South African Soccer & Sport',
+    },
+    'sa-soccer': {
+      title: 'South African Soccer · Betway Premiership',
+      newsTitle: 'Latest Trending South African Soccer News',
+      scoreboard: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard',
+      news: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news',
+    },
     bafana: {
       title: 'Bafana Bafana · AFCON 2027 Qualifiers',
       newsTitle: 'Bafana Bafana & Mofokeng News',
@@ -2020,7 +2030,7 @@ document.addEventListener('keydown', (event) => {
 
   if (!matchesListEl || !newsListEl) return;
 
-  let activeLeagueKey = 'bafana';
+  let activeLeagueKey = 'trending';
 
   function formatSportAgo(dateStr) {
     if (!dateStr) return 'Latest';
@@ -2194,7 +2204,7 @@ document.addEventListener('keydown', (event) => {
 
       const thumb = document.createElement('div');
       thumb.className = 'sport-news-thumb';
-      const imgUrl = item.images?.[0]?.url;
+      const imgUrl = item.images?.[0]?.url || item.img || '';
       if (imgUrl) {
         const img = document.createElement('img');
         img.setAttribute('referrerpolicy', 'no-referrer');
@@ -2203,24 +2213,26 @@ document.addEventListener('keydown', (event) => {
         img.addEventListener('error', () => {
           const fb = document.createElement('div');
           fb.className = 'sport-news-thumb-fallback';
-          fb.textContent = 'SPORT';
+          fb.textContent = item.fallbackTag || 'SPORT';
           img.replaceWith(fb);
         });
         thumb.appendChild(img);
       } else {
         const fb = document.createElement('div');
         fb.className = 'sport-news-thumb-fallback';
-        fb.textContent = 'SPORT';
+        fb.textContent = item.fallbackTag || 'SPORT';
         thumb.appendChild(fb);
       }
 
       const copy = document.createElement('div');
       copy.className = 'sport-news-copy';
 
+      const cardLabel = item.sourceTag || leagueLabel;
+      const pubSource = item.sourceName || 'ESPN';
       const meta = document.createElement('span');
       meta.className = 'sport-news-meta';
       const pubStr = formatSportAgo(item.published);
-      meta.textContent = `${leagueLabel} · ${pubStr}`;
+      meta.textContent = `${cardLabel} · ${pubStr}`;
 
       const title = document.createElement('h4');
       title.textContent = item.headline || 'Sport Dispatch';
@@ -2235,14 +2247,14 @@ document.addEventListener('keydown', (event) => {
         openArticleReader(
           {
             dot: 'S',
-            category: `NEF123123 SPORT · ${leagueLabel.toUpperCase()}`,
+            category: `NEF123123 SPORT · ${cardLabel.toUpperCase()}`,
             title: item.headline || 'Sport Dispatch',
             img: imgUrl || null,
             alt: item.headline || 'Sport photo',
             imgPosition: 'center',
-            source: `Source: ESPN · ${pubStr}`,
-            externalUrl: item.links?.web?.href || '',
-            externalLabel: 'Read full coverage on ESPN →',
+            source: `Source: ${pubSource} · ${pubStr}`,
+            externalUrl: item.links?.web?.href || item.link || '',
+            externalLabel: `Read full coverage on ${pubSource} →`,
             paragraphs: [
               item.description || 'Live sport coverage via NEF123123 Sport Desk.',
               `Published: ${
@@ -2252,7 +2264,7 @@ document.addEventListener('keydown', (event) => {
                       timeStyle: 'short',
                     })
                   : 'Recent'
-              }. Follow live fixtures, scores, and regional dispatches in the NEF123123 Sport hub.`,
+              }. Follow live fixtures, scores, and South African soccer dispatches in the NEF123123 Sport hub.`,
             ],
           },
           btn
@@ -2424,12 +2436,450 @@ document.addEventListener('keydown', (event) => {
     });
   }
 
+  function upgradeSportThumbUrl(url) {
+    if (!url || !/^https:\/\//i.test(url)) return '';
+    return String(url)
+      .replace(/^https:\/\/farpost\.co\.za\/farpost\.co\.za\//i, 'https://farpost.co.za/')
+      .replace(/(ichef\.bbci\.co\.uk\/(?:ace\/standard|news)\/)\d+\//i, '$1800/');
+  }
+
+  function renderTrendingSpotlightAndMatches(leadStory, events) {
+    matchesListEl.textContent = '';
+
+    if (leadStory) {
+      const spotlightBtn = document.createElement('button');
+      spotlightBtn.type = 'button';
+      spotlightBtn.className = 'sport-bafana-spotlight';
+      spotlightBtn.setAttribute('aria-haspopup', 'dialog');
+      spotlightBtn.setAttribute('aria-controls', 'articleReaderModal');
+
+      const media = document.createElement('div');
+      media.className = 'sport-spotlight-media';
+      if (leadStory.img) {
+        const photo = document.createElement('img');
+        photo.setAttribute('referrerpolicy', 'no-referrer');
+        photo.src = leadStory.img;
+        photo.alt = leadStory.headline;
+        photo.addEventListener('error', () => {
+          const fb = document.createElement('div');
+          fb.className = 'sport-news-thumb-fallback';
+          fb.textContent = leadStory.sourceTag || 'SPORT';
+          photo.replaceWith(fb);
+        });
+        media.appendChild(photo);
+      } else {
+        const fb = document.createElement('div');
+        fb.className = 'sport-news-thumb-fallback';
+        fb.textContent = leadStory.sourceTag || 'SPORT';
+        media.appendChild(fb);
+      }
+
+      const copy = document.createElement('div');
+      copy.className = 'sport-spotlight-copy';
+
+      const tag = document.createElement('span');
+      tag.className = 'sport-spotlight-tag';
+      tag.textContent = `TRENDING NOW · ${leadStory.sourceName.toUpperCase()} · ${formatSportAgo(leadStory.published)}`;
+
+      const heading = document.createElement('h4');
+      heading.textContent = leadStory.headline;
+
+      const summary = document.createElement('p');
+      summary.textContent =
+        leadStory.description || 'Tap to read the top trending sport story in the NEF123123 Sport Desk.';
+
+      const cta = document.createElement('span');
+      cta.className = 'sport-spotlight-cta';
+      cta.textContent = 'Read trending report →';
+
+      copy.append(tag, heading, summary, cta);
+      spotlightBtn.append(media, copy);
+
+      spotlightBtn.addEventListener('click', () => {
+        openArticleReader(
+          {
+            dot: 'S',
+            category: `NEF123123 SPORT · ${leadStory.sourceName.toUpperCase()}`,
+            title: leadStory.headline,
+            img: leadStory.img || null,
+            alt: leadStory.headline,
+            imgPosition: 'center',
+            source: `Source: ${leadStory.sourceName} · ${formatSportAgo(leadStory.published)}`,
+            externalUrl: leadStory.link || '',
+            externalLabel: `Read full story on ${leadStory.sourceName} ↗`,
+            paragraphs: [
+              leadStory.description || 'Trending sport coverage via NEF123123 Sport Desk.',
+              `Published: ${
+                leadStory.published
+                  ? new Date(leadStory.published).toLocaleString('en-ZA', {
+                      dateStyle: 'medium',
+                      timeStyle: 'short',
+                    })
+                  : 'Recent'
+              }. Follow live scores and trending stories across South Africa and global sport.`,
+            ],
+          },
+          spotlightBtn
+        );
+      });
+
+      matchesListEl.appendChild(spotlightBtn);
+    }
+
+    if (Array.isArray(events) && events.length > 0) {
+      const fragmentWrap = document.createElement('div');
+      const prevEl = matchesListEl;
+      events.slice(0, 3).forEach((ev) => {
+        const comp = ev.competitions?.[0];
+        const statusType = ev.status?.type || {};
+        const state = statusType.state || 'pre';
+        const card = document.createElement('article');
+        card.className = 'sport-match-card';
+
+        const head = document.createElement('div');
+        head.className = 'sport-match-head';
+
+        const statusSpan = document.createElement('span');
+        statusSpan.className = `sport-match-status${
+          state === 'in' ? ' is-live' : state === 'post' ? ' is-final' : ''
+        }`;
+        if (state === 'in') {
+          statusSpan.textContent = `LIVE · ${ev.status?.displayClock || statusType.shortDetail || ''}`;
+        } else if (state === 'post') {
+          statusSpan.textContent = statusType.shortDetail || 'Full Time';
+        } else {
+          statusSpan.textContent = formatKickoff(ev.date);
+        }
+
+        const stageSpan = document.createElement('span');
+        stageSpan.textContent = ev.season?.slug ? ev.season.slug.replace(/-/g, ' ') : 'Matchday';
+        head.append(statusSpan, stageSpan);
+        card.appendChild(head);
+
+        const competitors = comp?.competitors;
+        if (Array.isArray(competitors) && competitors.length >= 2) {
+          const sorted = [...competitors].sort((a, b) => (a.homeAway === 'home' ? -1 : 1));
+          const teamsBox = document.createElement('div');
+          teamsBox.className = 'sport-teams';
+
+          sorted.slice(0, 2).forEach((teamEntry) => {
+            const teamName =
+              teamEntry.team?.shortDisplayName ||
+              teamEntry.team?.displayName ||
+              teamEntry.athlete?.shortName ||
+              'TBD';
+            const logo = teamEntry.team?.logo || teamEntry.athlete?.flag?.href;
+
+            const row = document.createElement('div');
+            row.className = `sport-team-row${teamEntry.winner ? ' is-winner' : ''}`;
+
+            const idWrap = document.createElement('div');
+            idWrap.className = 'sport-team-id';
+            idWrap.appendChild(makeTeamCrest(logo, teamName));
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'sport-team-name';
+            nameSpan.textContent = teamName;
+            idWrap.appendChild(nameSpan);
+
+            const scoreSpan = document.createElement('span');
+            scoreSpan.className = 'sport-team-score';
+            scoreSpan.textContent = state === 'pre' ? '—' : String(teamEntry.score ?? '0');
+
+            row.append(idWrap, scoreSpan);
+            teamsBox.appendChild(row);
+          });
+          card.appendChild(teamsBox);
+        }
+
+        const foot = document.createElement('div');
+        foot.className = 'sport-match-foot';
+        foot.textContent = comp?.venue?.fullName || ev.shortName || 'Matchday update';
+        card.appendChild(foot);
+        fragmentWrap.appendChild(card);
+      });
+      while (fragmentWrap.firstChild) {
+        prevEl.appendChild(fragmentWrap.firstChild);
+      }
+    } else if (!leadStory) {
+      const empty = document.createElement('div');
+      empty.className = 'sport-loading';
+      empty.textContent = 'No live trending fixtures right now.';
+      matchesListEl.appendChild(empty);
+    }
+  }
+
+  const saSoccerKeywordsRx =
+    /\bpsl\b|betway premiership|kaizer chiefs|amakhosi|orlando pirates|buccaneers|mamelodi sundowns|sundowns|bafana|chippa|stellenbosch|stellies|sekhukhune|amazulu|ts galaxy|golden arrows|polokwane|supersport united|marumo|mofokeng|rayners|cardoso|ouaddou|benni mccarthy|motsepe|carling|nedbank cup|mtn8|south africa|phakaaathi|farpost/i;
+
+  function parseRssItemsToSportArticles(json, sourceName, sourceTag, fallbackTag, stripTxt) {
+    const out = [];
+    (json?.items || []).forEach((item) => {
+      const headline = stripTxt(item.title);
+      if (!headline) return;
+      const img = upgradeSportThumbUrl(item.thumbnail || item.enclosure?.link || item.enclosure?.thumbnail || '');
+      out.push({
+        headline,
+        description: stripTxt(item.description || item.content || ''),
+        published: item.pubDate || '',
+        images: img ? [{ url: img }] : [],
+        img,
+        link: item.link || '',
+        links: { web: { href: item.link || '' } },
+        sourceName,
+        sourceTag,
+        fallbackTag,
+      });
+    });
+    return out;
+  }
+
+  async function fetchLiveSaSoccerPool(stripTxt) {
+    const [tsaRes, phakRes, farpostRes, espnPslRes] = await Promise.allSettled([
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thesouthafrican.com%2Fsport%2Fsoccer%2Ffeed%2F'),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Fphakaaathi%2Ffeed%2F'),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffarpost.co.za%2Ffeed%2F'),
+      fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news?limit=8'),
+    ]);
+
+    const pool = [];
+    const readRss = async (res, sourceName, sourceTag, fallbackTag) => {
+      if (res.status !== 'fulfilled' || !res.value.ok) return;
+      try {
+        const json = await res.value.json();
+        pool.push(...parseRssItemsToSportArticles(json, sourceName, sourceTag, fallbackTag, stripTxt));
+      } catch {
+        // Ignore malformed upstream feed
+      }
+    };
+
+    await Promise.all([
+      readRss(tsaRes, 'The South African', 'SA SOCCER · THE SOUTH AFRICAN', 'PSL'),
+      readRss(phakRes, 'Phakaaathi · The Citizen', 'SA SOCCER · PHAKAAATHI', 'PSL'),
+      readRss(farpostRes, 'FARPost', 'SA SOCCER · FARPOST', 'PSL'),
+      (async () => {
+        if (espnPslRes.status !== 'fulfilled' || !espnPslRes.value.ok) return;
+        try {
+          const json = await espnPslRes.value.json();
+          (json.articles || []).forEach((a) => {
+            if (!a.headline) return;
+            const img = upgradeSportThumbUrl(a.images?.[0]?.url || '');
+            pool.push({
+              headline: a.headline,
+              description: a.description || '',
+              published: a.published || '',
+              images: img ? [{ url: img }] : [],
+              img,
+              link: a.links?.web?.href || '',
+              links: a.links,
+              sourceName: 'ESPN SA Football',
+              sourceTag: 'SA PREMIERSHIP',
+              fallbackTag: 'PSL',
+            });
+          });
+        } catch {
+          // Ignore malformed upstream feed
+        }
+      })(),
+    ]);
+
+    pool.sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0));
+    return deduplicateLiveNewsItems(pool, (item) => ({
+      title: item?.headline || '',
+      body: item?.description || '',
+      url: item?.link || '',
+    }));
+  }
+
+  async function loadTrendingSport(options = {}) {
+    const parser = new DOMParser();
+    const stripTxt = (raw) => {
+      if (!raw) return '';
+      return (parser.parseFromString(String(raw), 'text/html').body.textContent || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    };
+
+    const [
+      saSoccerItems,
+      citizenSportRes,
+      bbcSportRes,
+      espnPlRes,
+      espnCafRes,
+      espnPslScoreRes,
+      espnPlScoreRes,
+    ] = await Promise.all([
+      fetchLiveSaSoccerPool(stripTxt),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Ffeed%2F').catch(() => null),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fsport%2Frss.xml').catch(() => null),
+      fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8').catch(() => null),
+      fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.nations/news?limit=6').catch(() => null),
+      fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard').catch(() => null),
+      fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard').catch(() => null),
+    ]);
+
+    const generalPool = [];
+    const pushRssResp = async (resp, sourceName, sourceTag, fallbackTag) => {
+      if (!resp || !resp.ok) return;
+      try {
+        const json = await resp.json();
+        generalPool.push(...parseRssItemsToSportArticles(json, sourceName, sourceTag, fallbackTag, stripTxt));
+      } catch {
+        // Ignore malformed upstream feed
+      }
+    };
+
+    const pushEspnResp = async (resp, sourceName, sourceTag, fallbackTag) => {
+      if (!resp || !resp.ok) return;
+      try {
+        const json = await resp.json();
+        (json.articles || []).forEach((a) => {
+          if (!a.headline) return;
+          const img = upgradeSportThumbUrl(a.images?.[0]?.url || '');
+          generalPool.push({
+            headline: a.headline,
+            description: a.description || '',
+            published: a.published || '',
+            images: img ? [{ url: img }] : [],
+            img,
+            link: a.links?.web?.href || '',
+            links: a.links,
+            sourceName,
+            sourceTag,
+            fallbackTag,
+          });
+        });
+      } catch {
+        // Ignore malformed upstream feed
+      }
+    };
+
+    const scoreEvents = [];
+    const pushScoreResp = async (resp) => {
+      if (!resp || !resp.ok) return;
+      try {
+        const json = await resp.json();
+        if (Array.isArray(json.events)) scoreEvents.push(...json.events);
+      } catch {
+        // Ignore malformed upstream feed
+      }
+    };
+
+    await Promise.all([
+      pushRssResp(citizenSportRes, 'The Citizen SA', 'SA SPORT · CITIZEN', 'SA'),
+      pushRssResp(bbcSportRes, 'BBC Sport', 'GLOBAL · BBC SPORT', 'BBC'),
+      pushEspnResp(espnPlRes, 'ESPN Football', 'PREMIER LEAGUE', 'EPL'),
+      pushEspnResp(espnCafRes, 'ESPN Africa', 'CAF · AFRICA', 'AFCON'),
+      pushScoreResp(espnPslScoreRes),
+      pushScoreResp(espnPlScoreRes),
+    ]);
+
+    generalPool.sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0));
+
+    // Blend latest South African soccer news prominently (spotlight + top slots) with fresh global sport stories
+    const saSpotlightPool = saSoccerItems.filter(
+      (item) => saSoccerKeywordsRx.test(`${item.headline} ${item.description}`) || item.sourceTag?.includes('SA SOCCER')
+    );
+    const blendedPool = [];
+    const maxLen = Math.max(saSoccerItems.length, generalPool.length);
+    for (let i = 0; i < maxLen; i += 1) {
+      if (saSoccerItems[i * 2]) blendedPool.push(saSoccerItems[i * 2]);
+      if (saSoccerItems[i * 2 + 1]) blendedPool.push(saSoccerItems[i * 2 + 1]);
+      if (generalPool[i]) blendedPool.push(generalPool[i]);
+    }
+
+    const uniqueTrending = deduplicateLiveNewsItems([...saSpotlightPool.slice(0, 2), ...blendedPool], (item) => ({
+      title: item?.headline || '',
+      body: item?.description || '',
+      url: item?.link || '',
+    }));
+
+    if (uniqueTrending.length === 0) {
+      if (!options.silent) {
+        if (boardUpdatedEl) boardUpdatedEl.textContent = 'TRENDING';
+        renderBafanaBoard();
+      }
+      return;
+    }
+
+    const spotlightStory =
+      saSpotlightPool.find((item) => item.img) ||
+      uniqueTrending.find((item) => item.img) ||
+      uniqueTrending[0] ||
+      null;
+    const remainingNews = uniqueTrending.filter((item) => item !== spotlightStory);
+
+    const nowStr = new Date().toLocaleTimeString('en-ZA', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    if (boardUpdatedEl) boardUpdatedEl.textContent = `TRENDING · ${nowStr}`;
+    stampSportLiveClock();
+    renderTrendingSpotlightAndMatches(spotlightStory, scoreEvents);
+    renderSportNews(remainingNews, 'TRENDING');
+  }
+
+  async function loadSaSoccerLeague(options = {}) {
+    const parser = new DOMParser();
+    const stripTxt = (raw) => {
+      if (!raw) return '';
+      return (parser.parseFromString(String(raw), 'text/html').body.textContent || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    };
+
+    const [saSoccerItems, pslScoreResp] = await Promise.all([
+      fetchLiveSaSoccerPool(stripTxt),
+      fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard').catch(() => null),
+    ]);
+
+    let scoreEvents = [];
+    if (pslScoreResp && pslScoreResp.ok) {
+      try {
+        const sj = await pslScoreResp.json();
+        if (Array.isArray(sj.events)) scoreEvents = sj.events;
+      } catch {
+        // Ignore malformed upstream feed
+      }
+    }
+
+    if (saSoccerItems.length === 0) {
+      if (!options.silent) {
+        if (boardUpdatedEl) boardUpdatedEl.textContent = 'SA SOCCER';
+        renderBafanaBoard();
+      }
+      return;
+    }
+
+    const spotlightStory = saSoccerItems.find((item) => item.img) || saSoccerItems[0] || null;
+    const remainingNews = saSoccerItems.filter((item) => item !== spotlightStory);
+
+    const nowStr = new Date().toLocaleTimeString('en-ZA', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    if (boardUpdatedEl) boardUpdatedEl.textContent = `SA SOCCER · ${nowStr}`;
+    stampSportLiveClock();
+    renderTrendingSpotlightAndMatches(spotlightStory, scoreEvents);
+    renderSportNews(remainingNews, 'SA SOCCER');
+  }
+
   async function loadLeague(key, options = {}) {
-    const cfg = leagues[key] || leagues.bafana;
+    const cfg = leagues[key] || leagues.trending;
     activeLeagueKey = key;
     if (boardTitleEl) boardTitleEl.textContent = cfg.title;
     if (newsTitleEl) newsTitleEl.textContent = cfg.newsTitle;
     if (boardUpdatedEl && !options.silent) boardUpdatedEl.textContent = 'UPDATING…';
+
+    if (key === 'trending') {
+      await loadTrendingSport(options);
+      return;
+    }
+
+    if (key === 'sa-soccer') {
+      await loadSaSoccerLeague(options);
+      return;
+    }
 
     if (key === 'bafana') {
       try {
@@ -2470,7 +2920,16 @@ document.addEventListener('keydown', (event) => {
     }
 
     try {
-      const [scoreRes, newsRes] = await Promise.all([fetch(cfg.scoreboard), fetch(cfg.news)]);
+      const parser = new DOMParser();
+      const stripTxt = (raw) =>
+        raw
+          ? (parser.parseFromString(String(raw), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim()
+          : '';
+      const [scoreRes, newsRes, saPslPool] = await Promise.all([
+        fetch(cfg.scoreboard),
+        fetch(cfg.news),
+        key === 'rsa-psl' ? fetchLiveSaSoccerPool(stripTxt) : Promise.resolve([]),
+      ]);
       if (!scoreRes.ok || !newsRes.ok) throw new Error('Feed error');
       const [scoreJson, newsJson] = await Promise.all([scoreRes.json(), newsRes.json()]);
 
@@ -2481,7 +2940,11 @@ document.addEventListener('keydown', (event) => {
       if (boardUpdatedEl) boardUpdatedEl.textContent = `LIVE · ${nowStr}`;
       stampSportLiveClock();
       renderMatches(scoreJson.events || []);
-      renderSportNews(newsJson.articles || [], scoreJson.leagues?.[0]?.abbreviation || 'SPORT');
+      const combinedNews =
+        key === 'rsa-psl' && saPslPool.length > 0
+          ? [...saPslPool, ...(newsJson.articles || [])]
+          : newsJson.articles || [];
+      renderSportNews(combinedNews, scoreJson.leagues?.[0]?.abbreviation || 'SPORT');
     } catch {
       if (options.silent) return;
       if (boardUpdatedEl) boardUpdatedEl.textContent = 'UNAVAILABLE';
@@ -2685,8 +3148,13 @@ document.addEventListener('keydown', (event) => {
       /south africa|springbok|proteas|bafana|kaizer chiefs|orlando pirates|sundowns|du plessis|dricus|binder|higgo|lawrence|bezuidenhout|van rooyen|oosthuizen|schwartzel|harris|simbine|van niekerk|tatjana|blitzboks|stormers|bulls|sharks|lions/i;
 
     const [
+      tsaSoccerRes,
+      phakaaathiRes,
+      farpostRes,
       citizenRes,
+      citizenSoccerRes,
       citizenRugbyRes,
+      bbcSportRes,
       saCricketRes,
       espnPslRes,
       espnPlRes,
@@ -2695,8 +3163,13 @@ document.addEventListener('keydown', (event) => {
       espnGolfRes,
       espnUfcRes,
     ] = await Promise.allSettled([
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thesouthafrican.com%2Fsport%2Fsoccer%2Ffeed%2F'),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Fphakaaathi%2Ffeed%2F'),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffarpost.co.za%2Ffeed%2F'),
       fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Ffeed%2F'),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Ffeed%2F'),
       fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Frugby%2Ffeed%2F'),
+      fetch('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fsport%2Frss.xml'),
       fetch('https://www.sacricketmag.com/wp-json/wp/v2/posts?per_page=8&_embed=1'),
       fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news?limit=8'),
       fetch('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8'),
@@ -2708,30 +3181,64 @@ document.addEventListener('keydown', (event) => {
 
     const nextBuckets = { football: [], rugby: [], cricket: [], other: [] };
 
-    if (citizenRes.status === 'fulfilled' && citizenRes.value.ok) {
+    const pushRssSportsFeed = (resObj, forceBucket, forceTag, forceFallback, sourceLabel) => {
+      if (resObj.status !== 'fulfilled' || !resObj.value.ok) return null;
+      return resObj.value
+        .json()
+        .then((cj) => {
+          (cj.items || []).forEach((item) => {
+            const classified = forceBucket
+              ? { bucket: forceBucket, tag: forceTag }
+              : classifyCitizenSportItem(item);
+            if (!classified) return;
+            const cleanTitle = stripSportHtml(item.title);
+            if (!cleanTitle) return;
+            nextBuckets[classified.bucket].push({
+              title: cleanTitle,
+              summary: stripSportHtml(item.description || item.content || ''),
+              img: upgradeSportThumbUrl(item.thumbnail || item.enclosure?.link || item.enclosure?.thumbnail || ''),
+              published: item.pubDate || '',
+              link: item.link || '',
+              tag: classified.tag,
+              source: sourceLabel || 'The Citizen SA',
+              fallbackTag:
+                forceFallback ||
+                (classified.bucket === 'football'
+                  ? 'PSL'
+                  : classified.bucket === 'rugby'
+                    ? 'BOKS'
+                    : classified.bucket === 'cricket'
+                      ? 'PRO'
+                      : 'SA'),
+            });
+          });
+        })
+        .catch(() => {});
+    };
+
+    await Promise.all([
+      pushRssSportsFeed(tsaSoccerRes, 'football', 'TRENDING SA SOCCER', 'PSL', 'The South African'),
+      pushRssSportsFeed(phakaaathiRes, 'football', 'TRENDING SA SOCCER', 'PSL', 'Phakaaathi'),
+      pushRssSportsFeed(farpostRes, 'football', 'TRENDING SA SOCCER', 'PSL', 'FARPost'),
+      pushRssSportsFeed(citizenSoccerRes, 'football', 'TRENDING · FOOTBALL', 'PSL', 'The Citizen SA'),
+      pushRssSportsFeed(citizenRes, null, null, null, 'The Citizen SA'),
+    ]);
+
+    if (bbcSportRes.status === 'fulfilled' && bbcSportRes.value.ok) {
       try {
-        const cj = await citizenRes.value.json();
-        (cj.items || []).forEach((item) => {
-          const classified = classifyCitizenSportItem(item);
-          if (!classified) return;
+        const bj = await bbcSportRes.value.json();
+        (bj.items || []).forEach((item) => {
           const cleanTitle = stripSportHtml(item.title);
           if (!cleanTitle) return;
-          nextBuckets[classified.bucket].push({
+          nextBuckets.football.push({
             title: cleanTitle,
             summary: stripSportHtml(item.description || item.content || ''),
-            img: item.thumbnail || item.enclosure?.link || '',
+            img: upgradeSportThumbUrl(item.thumbnail || item.enclosure?.link || ''),
             published: item.pubDate || '',
             link: item.link || '',
-            tag: classified.tag,
-            source: 'The Citizen SA',
-            fallbackTag:
-              classified.bucket === 'football'
-                ? 'PSL'
-                : classified.bucket === 'rugby'
-                  ? 'BOKS'
-                  : classified.bucket === 'cricket'
-                    ? 'PRO'
-                    : 'SA',
+            tag: 'TRENDING · BBC SPORT',
+            source: 'BBC Sport',
+            fallbackTag: 'BBC',
           });
         });
       } catch {
@@ -2885,6 +3392,20 @@ document.addEventListener('keydown', (event) => {
       if (byTag['UFC · MMA'][i]) interleavedOther.push(byTag['UFC · MMA'][i]);
     }
     nextBuckets.other.push(...saPriorityOther, ...interleavedOther);
+
+    const sortByNewest = (arr) =>
+      arr.sort((a, b) => (Date.parse(b.published) || 0) - (Date.parse(a.published) || 0));
+    sortByNewest(nextBuckets.football);
+    nextBuckets.football = [
+      ...nextBuckets.football.filter(
+        (i) => i.tag === 'TRENDING SA SOCCER' || saSoccerKeywordsRx.test(`${i.title} ${i.summary}`)
+      ),
+      ...nextBuckets.football.filter(
+        (i) => i.tag !== 'TRENDING SA SOCCER' && !saSoccerKeywordsRx.test(`${i.title} ${i.summary}`)
+      ),
+    ];
+    sortByNewest(nextBuckets.rugby);
+    sortByNewest(nextBuckets.cricket);
 
     const hasAnyFresh =
       nextBuckets.football.length +
@@ -3046,7 +3567,7 @@ document.addEventListener('keydown', (event) => {
     },
   };
 
-  let quoteCurrency = 'zar';
+  let quoteCurrency = 'usd';
   let marketSnapshot = null;
   let fxPerUsd = { USD: 1, ZAR: null, EUR: null, GBP: null };
   let isLoadingNews = false;
@@ -3271,7 +3792,9 @@ document.addEventListener('keydown', (event) => {
 
     const ethCard = cards[5];
     if (compactMetaEl && ethCard) {
-      compactMetaEl.textContent = `ETH ${ethCard.price} · Gold, crypto & 8 African FX cross rates live.`;
+      compactMetaEl.textContent = isZar
+        ? `ETH ${ethCard.price} · Gold, crypto & 8 African FX cross rates live.`
+        : `ETH ${ethCard.price} USD · Gold, crypto & 8 African FX cross rates live.`;
     }
   }
 
@@ -4084,72 +4607,72 @@ document.addEventListener('keydown', (event) => {
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'SPONSORED | AMAZON SA DEALS',
-        title: 'Amazon Black Friday Deals',
+        brand: 'SPONSORED | AMAZON TRENDING NOW',
+        title: 'Amazon Trending Now Picks',
         description:
-          'Top-rated tech, home, and lifestyle savings with South Africa delivery and live ZAR conversion.',
-        img: './src/assets/images/amazon-bf-b0hswb4i2-clean.jpg',
-        alt: 'Amazon Black Friday Deals featured on NEF123123',
-        href: 'https://link.amazon/B0hSwb4I2',
+          'Curated trending streetwear, seasonal outerwear, holiday decor, and popular gift picks on Amazon.',
+        img: 'https://m.media-amazon.com/images/G/01/Associates/Marketing/TrendingNow/Onsite_Fallback_Banner_DT_2880x738_1.png',
+        alt: 'Amazon Trending Now featured products on NEF123123',
+        href: 'https://link.amazon/B02EcbnxA',
         external: true,
-        priceFallback: 'From R262.77 ZAR',
-        ctaLabel: 'Shop Deal ↗',
+        priceFallback: 'Trending Now · Amazon',
+        ctaLabel: 'Explore Picks ↗',
       },
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER OFFER | KITCHEN TECH',
-        title: 'Chefman 4 QT Compact Air Fryer',
+        brand: 'PARTNER PICK | STREETWEAR',
+        title: 'Fisoew Wide-Leg Baggy Cotton Pants',
         description:
-          'Space-saving 450°F compact air fryer with viewing window and dishwasher-safe nonstick basket.',
-        img: './src/assets/images/chefman-airfryer-b0eqzyyrm.jpg',
-        alt: 'Chefman 4 QT Compact Air Fryer promotional slide',
-        href: 'https://link.amazon/B0eqZyyRm',
+          'Soft drawstring elastic-waist barrel trousers with deep pockets for everyday streetwear and travel.',
+        img: 'https://m.media-amazon.com/images/I/61Or9fvOdNL._AC_UL640_QL65_.jpg',
+        alt: 'Fisoew Wide-Leg Baggy Cotton Pants promotional slide',
+        href: 'https://www.amazon.com/dp/B0GLFLN11K?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
         external: true,
-        priceFallback: 'R876.32 ZAR',
-        ctaLabel: 'View Deal ↗',
+        priceFallback: 'Trending · Streetwear',
+        ctaLabel: 'View Pick ↗',
       },
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER OFFER | AUDIO',
-        title: 'JBL Charge 6 Portable Speaker',
+        brand: 'PARTNER PICK | SEASONAL STYLE',
+        title: 'PRETTYGARDEN 2-Piece Sweater & Skirt Set',
         description:
-          'Bold waterproof Bluetooth speaker with up to 28 hours of playtime and built-in powerbank.',
-        img: './src/assets/images/jbl-charge-6-b0fshbmai.jpg',
-        alt: 'JBL Charge 6 Portable Bluetooth Speaker promotional slide',
-        href: 'https://link.amazon/B0fSHBMaI',
+          'Matching long-sleeve crewneck knit pullover and high-waist A-line mini skirt.',
+        img: 'https://m.media-amazon.com/images/I/813kmndibVL._AC_UL640_QL65_.jpg',
+        alt: 'PRETTYGARDEN 2-Piece Sweater and Mini Skirt Set promotional slide',
+        href: 'https://www.amazon.com/dp/B0H4GDT2WP?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
         external: true,
-        priceFallback: 'R3,505.12 ZAR',
-        ctaLabel: 'View Deal ↗',
+        priceFallback: 'Trending · Apparel',
+        ctaLabel: 'View Pick ↗',
       },
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER OFFER | SMART HOME',
-        title: 'Shark AV2501AE AI Robot Vacuum',
+        brand: 'PARTNER PICK | OUTERWEAR',
+        title: 'Tankaneo Oversized Denim Jacket',
         description:
-          'Self-emptying robot vacuum with LIDAR home mapping and 60-day HEPA dust base.',
-        img: './src/assets/images/regenerated_image_1794856423304.avif',
-        alt: 'Shark AV2501AE AI Robot Vacuum promotional slide',
-        href: 'https://link.amazon/B09K4dGYQ',
+          'Relaxed loose-fit boyfriend jean coat with stand collar and classic zip-and-snap front.',
+        img: 'https://m.media-amazon.com/images/I/71qlba5VgnL._AC_UL640_QL65_.jpg',
+        alt: 'Tankaneo Oversized Denim Boyfriend Jacket promotional slide',
+        href: 'https://www.amazon.com/dp/B0H9S464NJ?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
         external: true,
-        priceFallback: 'R11,394.32 ZAR',
-        ctaLabel: 'View Deal ↗',
+        priceFallback: 'Trending · Outerwear',
+        ctaLabel: 'View Pick ↗',
       },
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER OFFER | MOBILE POWER',
-        title: 'Miady 2-Pack 10000mAh Power Bank',
+        brand: 'PARTNER PICK | HOLIDAY DECOR',
+        title: '4-Pack 18" Velvet Christmas Stockings',
         description:
-          'Dual-pack slim USB-C portable chargers ideal for load-shedding backup and daily travel.',
-        img: './src/assets/images/miady-powerbank-b03xfr4dt.jpg',
-        alt: 'Miady 2-Pack 10000mAh Slim Power Bank promotional slide',
-        href: 'https://link.amazon/B03xFr4DT',
+          'Oversized velvet holiday stockings with reinforced hanging loops for festive mantel and gift decor.',
+        img: 'https://m.media-amazon.com/images/I/81ds5hg9AeL._AC_UL640_QL65_.jpg',
+        alt: '4-Pack 18-Inch Velvet Christmas Stockings promotional slide',
+        href: 'https://www.amazon.com/dp/B0H4ZN1RGG?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
         external: true,
-        priceFallback: 'R420.54 ZAR',
-        ctaLabel: 'View Deal ↗',
+        priceFallback: 'Trending · Holiday',
+        ctaLabel: 'View Pick ↗',
       },
       {
         badge: 'ADVERTISE HERE',
@@ -4172,12 +4695,7 @@ document.addEventListener('keydown', (event) => {
     let adPaused = false;
 
     function resolveLiveZarPrice(slide) {
-      if (!slide.external) return slide.priceFallback;
-      const matchingCard = document.querySelector(
-        `#news-ads a[href="${slide.href}"]`
-      )?.closest('.affiliate-ad-card');
-      const livePriceText = matchingCard?.querySelector('.ad-price')?.textContent?.trim();
-      return livePriceText || slide.priceFallback;
+      return slide.priceFallback || 'Trending Now · Amazon';
     }
 
     function applyLinkAttrs(anchorEl, slide) {
