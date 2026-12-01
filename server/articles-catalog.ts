@@ -40,6 +40,11 @@ export interface CanonicalNewsArticle {
   status?: string;
   draft?: boolean;
   published?: boolean;
+  deleted?: boolean;
+  retracted?: boolean;
+  archived?: boolean;
+  unpublished?: boolean;
+  deletedAt?: string;
 }
 
 interface RawCatalogArticle {
@@ -63,6 +68,11 @@ interface RawCatalogArticle {
   status?: string;
   draft?: boolean;
   published?: boolean;
+  deleted?: boolean;
+  retracted?: boolean;
+  archived?: boolean;
+  unpublished?: boolean;
+  deletedAt?: string;
 }
 
 export const OFFICIAL_SITE_ORIGIN = (
@@ -174,6 +184,11 @@ function loadCanonicalArticles(): CanonicalNewsArticle[] {
     ...(item.status !== undefined ? { status: item.status } : {}),
     ...(item.draft !== undefined ? { draft: item.draft } : {}),
     ...(item.published !== undefined ? { published: item.published } : {}),
+    ...(item.deleted !== undefined ? { deleted: item.deleted } : {}),
+    ...(item.retracted !== undefined ? { retracted: item.retracted } : {}),
+    ...(item.archived !== undefined ? { archived: item.archived } : {}),
+    ...(item.unpublished !== undefined ? { unpublished: item.unpublished } : {}),
+    ...(item.deletedAt !== undefined ? { deletedAt: item.deletedAt } : {}),
   }));
   return deduplicateArticlesBySlug(mapped);
 }

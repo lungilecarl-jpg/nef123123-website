@@ -78,7 +78,19 @@ function parseValidIsoDate(value) {
 
 function isPublishedRawArticle(article) {
   if (!article || typeof article !== 'object') return false;
-  if (article.draft === true || article.published === false) return false;
+  if (
+    article.draft === true ||
+    article.published === false ||
+    article.deleted === true ||
+    article.retracted === true ||
+    article.archived === true ||
+    article.unpublished === true
+  ) {
+    return false;
+  }
+  if (typeof article.deletedAt === 'string' && article.deletedAt.trim() !== '') {
+    return false;
+  }
   if (article.status !== undefined && String(article.status).trim() !== '') {
     if (!ALLOWED_PUBLISHED_STATUSES.has(String(article.status).trim().toLowerCase())) return false;
   }
@@ -86,6 +98,21 @@ function isPublishedRawArticle(article) {
   if (!slug || !/^[a-z0-9-]+$/.test(slug)) return false;
   if (!String(article.title || '').trim()) return false;
   if (!parseValidIsoDate(article.publishedDate)) return false;
+
+  const rawCanonical = String(article.canonicalUrl || '').trim();
+  if (rawCanonical) {
+    try {
+      const officialHost = new URL(OFFICIAL_ORIGIN).hostname.toLowerCase();
+      const apexHost = officialHost.replace(/^www\./, '');
+      const parsed = new URL(rawCanonical);
+      const host = parsed.hostname.toLowerCase();
+      if (host !== officialHost && host !== apexHost) return false;
+      const cleanPath = parsed.pathname.replace(/\.html$/i, '').replace(/\/+$/, '').toLowerCase();
+      if (cleanPath !== `/news/${slug}`) return false;
+    } catch {
+      return false;
+    }
+  }
   return true;
 }
 
@@ -152,6 +179,8 @@ export function deduplicateRawArticles(list) {
     .sort((a, b) => a.order - b.order)
     .map((entry) => entry.article);
 
+  const seenCanonicalUrls = new Set();
+  const seenGuids = new Set();
   const seenExternalUrls = new Set();
   const seenBodyFingerprints = new Set();
   const seenHeadlines = new Map();
@@ -159,6 +188,17 @@ export function deduplicateRawArticles(list) {
   const finalArticles = [];
 
   for (const article of slugDeduped) {
+    const normSlug = String(article.slug || '').trim().toLowerCase();
+    const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${normSlug}`;
+    if (seenCanonicalUrls.has(canonicalUrl)) {
+      console.warn(`[NEF123123 duplicate-guard] Blocked duplicate canonical URL: ${canonicalUrl}`);
+      continue;
+    }
+    const guidKey = String(article.guid || canonicalUrl).trim().toLowerCase();
+    if (seenGuids.has(guidKey)) {
+      console.warn(`[NEF123123 duplicate-guard] Blocked duplicate GUID on "${normSlug}": ${guidKey}`);
+      continue;
+    }
     const extKey = normalizeExternalUrlKey(article.externalUrl);
     if (extKey && seenExternalUrls.has(extKey)) {
       console.warn(`[NEF123123 duplicate-guard] Blocked duplicate externalUrl on "${article.slug}": ${extKey}`);
@@ -187,6 +227,8 @@ export function deduplicateRawArticles(list) {
       continue;
     }
 
+    seenCanonicalUrls.add(canonicalUrl);
+    seenGuids.add(guidKey);
     if (extKey) seenExternalUrls.add(extKey);
     if (bodyFp) seenBodyFingerprints.add(bodyFp);
     if (headlineKey) seenHeadlines.set(headlineKey, { slug: article.slug, bodyTokens });
@@ -229,30 +271,40 @@ export function removeOrphanedNewsHtml(targetNewsDir, activeSlugs) {
 const rawArticles = deduplicateRawArticles(JSON.parse(fs.readFileSync(catalogPath, 'utf8')));
 
 function resolveAbsoluteImageUrl(imgPath) {
-  if (/^https?:\/\//i.test(imgPath)) {
-    return imgPath;
+  const cleaned = String(imgPath || '').trim();
+  if (!cleaned) return `${OFFICIAL_ORIGIN}/favicon.png`;
+  if (/^https?:\/\//i.test(cleaned)) {
+    return cleaned;
   }
-  const normalized = imgPath.startsWith('/') ? imgPath : `/${imgPath.replace(/^\.\.\//, '')}`;
+  const normalized = cleaned.startsWith('/') ? cleaned : `/${cleaned.replace(/^\.\.\//, '')}`;
   return `${OFFICIAL_ORIGIN}${normalized}`;
 }
 
-const ARTICLES = rawArticles.map((article) => {
-  const pubParsed = parseValidIsoDate(article.publishedDate);
-  const updParsed = article.updatedDate ? parseValidIsoDate(article.updatedDate) : null;
+function normalizeStaticArticleRecord(article) {
+  const slug = String(article.slug).trim().toLowerCase();
+  const pubIso = article.publishedDateIso || article.publishedDate;
+  const pubParsed = parseValidIsoDate(pubIso);
+  const rawUpdatedIso = article.updatedDateIso || article.updatedDate;
+  const updParsed = rawUpdatedIso ? parseValidIsoDate(rawUpdatedIso) : null;
   const effectiveUpdatedIso =
     updParsed && pubParsed && updParsed.getTime() >= pubParsed.getTime()
-      ? article.updatedDate
-      : article.publishedDate;
+      ? rawUpdatedIso
+      : pubIso;
 
   return {
     ...article,
-    slug: String(article.slug).trim().toLowerCase(),
-    ogImageAbsolute: resolveAbsoluteImageUrl(article.ogImage || article.img),
-    publishedDateIso: article.publishedDate,
+    slug,
+    title: String(article.title).trim(),
+    canonicalUrl: `${OFFICIAL_ORIGIN}/news/${slug}`,
+    ogImageAbsolute:
+      article.ogImageAbsolute || resolveAbsoluteImageUrl(article.ogImage || article.imageUrl || article.img),
+    publishedDateIso: pubIso,
     updatedDateIso: effectiveUpdatedIso,
-    publishedDateDisplay: String(article.publishedDate).slice(0, 10),
+    publishedDateDisplay: String(pubIso).slice(0, 10),
   };
-});
+}
+
+const ARTICLES = rawArticles.map(normalizeStaticArticleRecord);
 
 const hasGitDir = fs.existsSync(path.join(rootDir, '.git'));
 
@@ -1028,31 +1080,52 @@ const STATIC_TOPIC_FEEDS = {
 
 const WEBSUB_HUB_URL = 'https://pubsubhubbub.appspot.com/';
 
-function sortArticlesNewestFirst(list) {
-  return [...list].sort((a, b) => Date.parse(b.publishedDateIso) - Date.parse(a.publishedDateIso));
+export function getEligibleStaticFeedArticles(list) {
+  const deduped = deduplicateRawArticles(
+    (Array.isArray(list) ? list : []).map((article) => ({
+      ...article,
+      publishedDate: article.publishedDate || article.publishedDateIso,
+      updatedDate: article.updatedDate || article.updatedDateIso,
+    }))
+  ).map(normalizeStaticArticleRecord);
+
+  return deduped.sort((a, b) => {
+    const pubDiff =
+      (parseValidIsoDate(b.publishedDateIso)?.getTime() || 0) -
+      (parseValidIsoDate(a.publishedDateIso)?.getTime() || 0);
+    if (pubDiff !== 0) return pubDiff;
+    return (
+      (parseValidIsoDate(b.updatedDateIso || b.publishedDateIso)?.getTime() || 0) -
+      (parseValidIsoDate(a.updatedDateIso || a.publishedDateIso)?.getTime() || 0)
+    );
+  });
 }
 
-function buildStaticRssFeedXml(articles, topicMeta = null) {
-  const sorted = sortArticlesNewestFirst(articles);
-  const lastBuildDate =
-    (sorted[0] && toRfc2822(sorted[0].updatedDateIso || sorted[0].publishedDateIso)) ||
-    new Date().toUTCString();
+export function buildStaticRssFeedXml(articles, topicMeta = null, nowMs = Date.now()) {
+  const sorted = getEligibleStaticFeedArticles(articles);
+  const lastBuildDate = new Date(nowMs).toUTCString();
   const channelTitle = topicMeta ? topicMeta.title : 'NEF123123 — Navigant Economic Freedom News';
   const channelDescription = topicMeta
     ? topicMeta.description
     : 'Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.';
   const selfUrl = `${OFFICIAL_ORIGIN}${topicMeta ? topicMeta.feedPath : '/rss.xml'}`;
 
-  const items = sorted.map((article) => {
-    const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
-    const hasHttpImg =
-      article.ogImageAbsolute.startsWith('https://') || article.ogImageAbsolute.startsWith('http://');
-    const mime = inferImageMime(article.ogImageAbsolute);
-    const mediaBlock = hasHttpImg
-      ? `\n      <enclosure url="${escapeXml(article.ogImageAbsolute)}" type="${mime}" />\n      <media:content url="${escapeXml(article.ogImageAbsolute)}" medium="image" type="${mime}" />`
-      : '';
-    const pubRfc = toRfc2822(article.publishedDateIso) || lastBuildDate;
-    return `    <item>
+  const seenGuids = new Set();
+  const items = sorted
+    .map((article) => {
+      const pubRfc = toRfc2822(article.publishedDateIso);
+      if (!pubRfc) return null;
+      const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+      if (seenGuids.has(canonicalUrl)) return null;
+      seenGuids.add(canonicalUrl);
+
+      const hasHttpImg =
+        article.ogImageAbsolute.startsWith('https://') || article.ogImageAbsolute.startsWith('http://');
+      const mime = inferImageMime(article.ogImageAbsolute);
+      const mediaBlock = hasHttpImg
+        ? `\n      <enclosure url="${escapeXml(article.ogImageAbsolute)}" type="${mime}" />\n      <media:content url="${escapeXml(article.ogImageAbsolute)}" medium="image" type="${mime}" />`
+        : '';
+      return `    <item>
       <title>${escapeXml(article.title)}</title>
       <link>${escapeXml(canonicalUrl)}</link>
       <guid isPermaLink="true">${escapeXml(canonicalUrl)}</guid>
@@ -1060,7 +1133,8 @@ function buildStaticRssFeedXml(articles, topicMeta = null) {
       <category>${escapeXml(article.category)}</category>
       <description>${escapeXml(article.metaDescription)}</description>${mediaBlock}
     </item>`;
-  });
+    })
+    .filter(Boolean);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
@@ -1085,23 +1159,29 @@ ${items.join('\n')}
 `;
 }
 
-function buildStaticAtomFeedXml(articles) {
-  const sorted = sortArticlesNewestFirst(articles);
+export function buildStaticAtomFeedXml(articles) {
+  const sorted = getEligibleStaticFeedArticles(articles);
   const updated =
     (sorted[0] && toIsoDateTime(sorted[0].updatedDateIso || sorted[0].publishedDateIso)) ||
     new Date().toISOString();
   const selfUrl = `${OFFICIAL_ORIGIN}/atom.xml`;
 
-  const entries = sorted.map((article) => {
-    const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
-    const hasHttpImg =
-      article.ogImageAbsolute.startsWith('https://') || article.ogImageAbsolute.startsWith('http://');
-    const mediaTag = hasHttpImg
-      ? `\n    <media:content url="${escapeXml(article.ogImageAbsolute)}" medium="image" type="${inferImageMime(article.ogImageAbsolute)}" />`
-      : '';
-    const pubIso = toIsoDateTime(article.publishedDateIso) || updated;
-    const updIso = toIsoDateTime(article.updatedDateIso || article.publishedDateIso) || pubIso;
-    return `  <entry>
+  const seenIds = new Set();
+  const entries = sorted
+    .map((article) => {
+      const pubIso = toIsoDateTime(article.publishedDateIso);
+      if (!pubIso) return null;
+      const updIso = toIsoDateTime(article.updatedDateIso || article.publishedDateIso) || pubIso;
+      const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+      if (seenIds.has(canonicalUrl)) return null;
+      seenIds.add(canonicalUrl);
+
+      const hasHttpImg =
+        article.ogImageAbsolute.startsWith('https://') || article.ogImageAbsolute.startsWith('http://');
+      const mediaTag = hasHttpImg
+        ? `\n    <media:content url="${escapeXml(article.ogImageAbsolute)}" medium="image" type="${inferImageMime(article.ogImageAbsolute)}" />`
+        : '';
+      return `  <entry>
     <id>${escapeXml(canonicalUrl)}</id>
     <title>${escapeXml(article.title)}</title>
     <link href="${escapeXml(canonicalUrl)}" rel="alternate" type="text/html" />
@@ -1114,7 +1194,8 @@ function buildStaticAtomFeedXml(articles) {
     </author>
     <summary type="text">${escapeXml(article.metaDescription)}</summary>${mediaTag}
   </entry>`;
-  });
+    })
+    .filter(Boolean);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"
@@ -1135,8 +1216,43 @@ ${entries.join('\n')}
 `;
 }
 
-function buildStaticJsonFeed(articles) {
-  const sorted = sortArticlesNewestFirst(articles);
+export function buildStaticJsonFeed(articles) {
+  const sorted = getEligibleStaticFeedArticles(articles);
+  const seenIds = new Set();
+  const items = sorted
+    .map((article) => {
+      const pubIso = toIsoDateTime(article.publishedDateIso);
+      if (!pubIso) return null;
+      const updIso = toIsoDateTime(article.updatedDateIso || article.publishedDateIso) || pubIso;
+      const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+      if (seenIds.has(canonicalUrl)) return null;
+      seenIds.add(canonicalUrl);
+
+      const bodyParas = Array.isArray(article.paragraphs) ? article.paragraphs : [];
+      const topics = Array.isArray(article.topics) ? article.topics : ['south-africa'];
+      const keywords = Array.isArray(article.keywords) ? article.keywords : [article.category];
+      return {
+        id: canonicalUrl,
+        url: canonicalUrl,
+        ...(article.externalUrl ? { external_url: article.externalUrl } : {}),
+        title: article.title,
+        summary: article.metaDescription,
+        content_text: bodyParas.length > 0 ? bodyParas.join('\n\n') : article.metaDescription,
+        image: article.ogImageAbsolute,
+        date_published: pubIso,
+        date_modified: updIso,
+        language: 'en-ZA',
+        tags: Array.from(new Set([article.category, ...topics, ...keywords])),
+        authors: [
+          {
+            name: article.source || 'NEF123123 Editorial Desk',
+            url: `${OFFICIAL_ORIGIN}/`,
+          },
+        ],
+      };
+    })
+    .filter(Boolean);
+
   return {
     version: 'https://jsonfeed.org/version/1.1',
     title: 'NEF123123 — Navigant Economic Freedom News',
@@ -1159,32 +1275,7 @@ function buildStaticJsonFeed(articles) {
         url: WEBSUB_HUB_URL,
       },
     ],
-    items: sorted.map((article) => {
-      const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
-      const bodyParas = Array.isArray(article.paragraphs) ? article.paragraphs : [];
-      const topics = Array.isArray(article.topics) ? article.topics : ['south-africa'];
-      const keywords = Array.isArray(article.keywords) ? article.keywords : [article.category];
-      return {
-        id: canonicalUrl,
-        url: canonicalUrl,
-        ...(article.externalUrl ? { external_url: article.externalUrl } : {}),
-        title: article.title,
-        summary: article.metaDescription,
-        content_text: bodyParas.length > 0 ? bodyParas.join('\n\n') : article.metaDescription,
-        image: article.ogImageAbsolute,
-        date_published: toIsoDateTime(article.publishedDateIso) || article.publishedDateIso,
-        date_modified:
-          toIsoDateTime(article.updatedDateIso || article.publishedDateIso) || article.publishedDateIso,
-        language: 'en-ZA',
-        tags: Array.from(new Set([article.category, ...topics, ...keywords])),
-        authors: [
-          {
-            name: article.source || 'NEF123123 Editorial Desk',
-            url: `${OFFICIAL_ORIGIN}/`,
-          },
-        ],
-      };
-    }),
+    items,
   };
 }
 

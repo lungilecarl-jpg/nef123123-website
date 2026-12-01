@@ -166,7 +166,19 @@ function toRfc2822(value: string): string | null {
 
 export function isPublishedArticle(article: CanonicalNewsArticle): boolean {
   if (!article || typeof article !== 'object') return false;
-  if (article.draft === true || article.published === false) return false;
+  if (
+    article.draft === true ||
+    article.published === false ||
+    article.deleted === true ||
+    article.retracted === true ||
+    article.archived === true ||
+    article.unpublished === true
+  ) {
+    return false;
+  }
+  if (typeof article.deletedAt === 'string' && article.deletedAt.trim() !== '') {
+    return false;
+  }
   if (article.status !== undefined && String(article.status).trim() !== '') {
     const normalizedStatus = String(article.status).trim().toLowerCase();
     if (!ALLOWED_PUBLISHED_STATUSES.has(normalizedStatus)) return false;
@@ -195,11 +207,11 @@ export function normalizeCanonicalArticleUrl(article: CanonicalNewsArticle): str
       if (host !== officialHost && host !== apexHost) {
         return null;
       }
-      const cleanPath = parsed.pathname.replace(/\.html$/i, '').replace(/\/+$/, '');
-      if (!/^\/news\/[a-z0-9-]+$/i.test(cleanPath)) {
+      const cleanPath = parsed.pathname.replace(/\.html$/i, '').replace(/\/+$/, '').toLowerCase();
+      if (!/^\/news\/[a-z0-9-]+$/i.test(cleanPath) || cleanPath !== `/news/${slug}`) {
         return null;
       }
-      return `${OFFICIAL_SITE_ORIGIN}${cleanPath.toLowerCase()}`;
+      return `${OFFICIAL_SITE_ORIGIN}/news/${slug}`;
     } catch {
       return null;
     }
@@ -264,6 +276,25 @@ export function filterIndexablePublishedArticles(
   }
 
   return accepted;
+}
+
+/**
+ * Single authoritative article dataset selector shared identically across RSS 2.0,
+ * Atom 1.0, and JSON Feed 1.1 builders. Preserves genuine publication order newest-first.
+ */
+export function getEligibleFeedArticles(
+  articles: CanonicalNewsArticle[] = CANONICAL_ARTICLES
+): CanonicalNewsArticle[] {
+  return [...filterIndexablePublishedArticles(articles)].sort((a, b) => {
+    const pubDiff =
+      (parseValidIsoDate(b.publishedDate)?.getTime() || 0) -
+      (parseValidIsoDate(a.publishedDate)?.getTime() || 0);
+    if (pubDiff !== 0) return pubDiff;
+    return (
+      (parseValidIsoDate(b.updatedDate || b.publishedDate)?.getTime() || 0) -
+      (parseValidIsoDate(a.updatedDate || a.publishedDate)?.getTime() || 0)
+    );
+  });
 }
 
 const gitLastmodCache = new Map<string, string | null>();
@@ -518,14 +549,12 @@ ${note}${entries.join('\n')}
 
 export function buildRssFeedXml(
   articles: CanonicalNewsArticle[] = CANONICAL_ARTICLES,
-  topicMeta?: TopicFeedMeta
+  topicMeta?: TopicFeedMeta,
+  options: { nowMs?: number } = {}
 ): string {
-  const sorted = [...filterIndexablePublishedArticles(articles)].sort(
-    (a, b) => Date.parse(b.publishedDate) - Date.parse(a.publishedDate)
-  );
-  const lastBuildDate =
-    (sorted[0] && toRfc2822(sorted[0].updatedDate || sorted[0].publishedDate)) ||
-    new Date().toUTCString();
+  const sorted = getEligibleFeedArticles(articles);
+  const generatedAt = new Date(options.nowMs ?? Date.now());
+  const lastBuildDate = generatedAt.toUTCString();
 
   const channelTitle = topicMeta
     ? topicMeta.title
@@ -536,23 +565,31 @@ export function buildRssFeedXml(
   const selfUrl = `${OFFICIAL_SITE_ORIGIN}${topicMeta ? topicMeta.feedPath : '/rss.xml'}`;
   const hubUrl = getWebSubHubUrl();
 
-  const items = sorted.map((article) => {
-    const hasHttpImg =
-      article.imageUrl.startsWith('https://') || article.imageUrl.startsWith('http://');
-    const mime = inferImageMime(article.imageUrl);
-    const mediaBlock = hasHttpImg
-      ? `\n      <enclosure url="${escapeXml(article.imageUrl)}" type="${mime}" />\n      <media:content url="${escapeXml(article.imageUrl)}" medium="image" type="${mime}" />`
-      : '';
-    const pubRfc = toRfc2822(article.publishedDate) || lastBuildDate;
-    return `    <item>
+  const seenGuids = new Set<string>();
+  const items = sorted
+    .map((article) => {
+      const pubRfc = toRfc2822(article.publishedDate);
+      if (!pubRfc) return null;
+      const canonicalGuid = article.canonicalUrl;
+      if (seenGuids.has(canonicalGuid)) return null;
+      seenGuids.add(canonicalGuid);
+
+      const hasHttpImg =
+        article.imageUrl.startsWith('https://') || article.imageUrl.startsWith('http://');
+      const mime = inferImageMime(article.imageUrl);
+      const mediaBlock = hasHttpImg
+        ? `\n      <enclosure url="${escapeXml(article.imageUrl)}" type="${mime}" />\n      <media:content url="${escapeXml(article.imageUrl)}" medium="image" type="${mime}" />`
+        : '';
+      return `    <item>
       <title>${escapeXml(article.title)}</title>
       <link>${escapeXml(article.canonicalUrl)}</link>
-      <guid isPermaLink="true">${escapeXml(article.canonicalUrl)}</guid>
+      <guid isPermaLink="true">${escapeXml(canonicalGuid)}</guid>
       <pubDate>${escapeXml(pubRfc)}</pubDate>
       <category>${escapeXml(article.category)}</category>
       <description>${escapeXml(article.metaDescription)}</description>${mediaBlock}
     </item>`;
-  });
+    })
+    .filter((entry): entry is string => entry !== null);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
@@ -580,25 +617,30 @@ ${items.join('\n')}
 export function buildAtomFeedXml(
   articles: CanonicalNewsArticle[] = CANONICAL_ARTICLES
 ): string {
-  const sorted = [...filterIndexablePublishedArticles(articles)].sort(
-    (a, b) => Date.parse(b.publishedDate) - Date.parse(a.publishedDate)
-  );
+  const sorted = getEligibleFeedArticles(articles);
   const updated =
     (sorted[0] && toIsoDateTime(sorted[0].updatedDate || sorted[0].publishedDate)) ||
     new Date().toISOString();
   const selfUrl = `${OFFICIAL_SITE_ORIGIN}/atom.xml`;
   const hubUrl = getWebSubHubUrl();
 
-  const entries = sorted.map((article) => {
-    const hasHttpImg =
-      article.imageUrl.startsWith('https://') || article.imageUrl.startsWith('http://');
-    const mediaTag = hasHttpImg
-      ? `\n    <media:content url="${escapeXml(article.imageUrl)}" medium="image" type="${inferImageMime(article.imageUrl)}" />`
-      : '';
-    const pubIso = toIsoDateTime(article.publishedDate) || updated;
-    const updIso = toIsoDateTime(article.updatedDate || article.publishedDate) || pubIso;
-    return `  <entry>
-    <id>${escapeXml(article.canonicalUrl)}</id>
+  const seenIds = new Set<string>();
+  const entries = sorted
+    .map((article) => {
+      const pubIso = toIsoDateTime(article.publishedDate);
+      if (!pubIso) return null;
+      const updIso = toIsoDateTime(article.updatedDate || article.publishedDate) || pubIso;
+      const canonicalId = article.canonicalUrl;
+      if (seenIds.has(canonicalId)) return null;
+      seenIds.add(canonicalId);
+
+      const hasHttpImg =
+        article.imageUrl.startsWith('https://') || article.imageUrl.startsWith('http://');
+      const mediaTag = hasHttpImg
+        ? `\n    <media:content url="${escapeXml(article.imageUrl)}" medium="image" type="${inferImageMime(article.imageUrl)}" />`
+        : '';
+      return `  <entry>
+    <id>${escapeXml(canonicalId)}</id>
     <title>${escapeXml(article.title)}</title>
     <link href="${escapeXml(article.canonicalUrl)}" rel="alternate" type="text/html" />
     <published>${escapeXml(pubIso)}</published>
@@ -610,7 +652,8 @@ export function buildAtomFeedXml(
     </author>
     <summary type="text">${escapeXml(article.metaDescription)}</summary>${mediaTag}
   </entry>`;
-  });
+    })
+    .filter((entry): entry is string => entry !== null);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"
@@ -634,10 +677,40 @@ ${entries.join('\n')}
 export function buildJsonFeed(
   articles: CanonicalNewsArticle[] = CANONICAL_ARTICLES
 ): Record<string, unknown> {
-  const sorted = [...filterIndexablePublishedArticles(articles)].sort(
-    (a, b) => Date.parse(b.publishedDate) - Date.parse(a.publishedDate)
-  );
+  const sorted = getEligibleFeedArticles(articles);
   const hubUrl = getWebSubHubUrl();
+  const seenIds = new Set<string>();
+  const items = sorted
+    .map((article) => {
+      const pubIso = toIsoDateTime(article.publishedDate);
+      if (!pubIso) return null;
+      const updIso = toIsoDateTime(article.updatedDate || article.publishedDate) || pubIso;
+      if (seenIds.has(article.canonicalUrl)) return null;
+      seenIds.add(article.canonicalUrl);
+      return {
+        id: article.canonicalUrl,
+        url: article.canonicalUrl,
+        ...(article.externalUrl ? { external_url: article.externalUrl } : {}),
+        title: article.title,
+        summary: article.metaDescription,
+        content_text:
+          article.paragraphs.length > 0
+            ? article.paragraphs.join('\n\n')
+            : article.metaDescription,
+        image: article.imageUrl,
+        date_published: pubIso,
+        date_modified: updIso,
+        language: 'en-ZA',
+        tags: Array.from(new Set([article.category, ...article.topics, ...article.keywords])),
+        authors: [
+          {
+            name: article.source || 'NEF123123 Editorial Desk',
+            url: `${OFFICIAL_SITE_ORIGIN}/`,
+          },
+        ],
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
   return {
     version: 'https://jsonfeed.org/version/1.1',
@@ -661,29 +734,7 @@ export function buildJsonFeed(
         url: hubUrl,
       },
     ],
-    items: sorted.map((article) => ({
-      id: article.canonicalUrl,
-      url: article.canonicalUrl,
-      ...(article.externalUrl ? { external_url: article.externalUrl } : {}),
-      title: article.title,
-      summary: article.metaDescription,
-      content_text:
-        article.paragraphs.length > 0
-          ? article.paragraphs.join('\n\n')
-          : article.metaDescription,
-      image: article.imageUrl,
-      date_published: toIsoDateTime(article.publishedDate) || article.publishedDate,
-      date_modified:
-        toIsoDateTime(article.updatedDate || article.publishedDate) || article.publishedDate,
-      language: 'en-ZA',
-      tags: Array.from(new Set([article.category, ...article.topics, ...article.keywords])),
-      authors: [
-        {
-          name: article.source || 'NEF123123 Editorial Desk',
-          url: `${OFFICIAL_SITE_ORIGIN}/`,
-        },
-      ],
-    })),
+    items,
   };
 }
 

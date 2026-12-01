@@ -27,7 +27,11 @@ import {
   submitUrlsToIndexNow,
 } from '../server/seo-distribution.ts';
 import {
+  buildStaticAtomFeedXml,
+  buildStaticJsonFeed,
+  buildStaticRssFeedXml,
   deduplicateRawArticles,
+  getEligibleStaticFeedArticles,
   removeOrphanedNewsHtml,
 } from '../scripts/generate-seo-pages.mjs';
 
@@ -724,6 +728,182 @@ test('P2-17. Sitemaps exclude drafts/unpublished/invalid dates/duplicates, prese
   assert.ok(workflowYaml.includes('actions/upload-pages-artifact@v3'));
   assert.ok(workflowYaml.includes('path: dist'));
   assert.ok(workflowYaml.includes('actions/deploy-pages@v4'));
+});
+
+test('P2-18. RSS, Atom, and JSON feeds enforce UTC lastBuildDate, genuine article pubDates, canonical HTTPS www URLs, exclusion of draft/deleted/duplicate items, and exact dataset parity', async () => {
+  const rootDir = process.cwd();
+  const distDir = path.resolve(rootDir, 'dist');
+
+  // 1. Live /rss.xml, /atom.xml, /feed.json + static root & dist/ files share identical eligible article URLs in newest-first order
+  const [liveRssRes, liveAtomRes, liveJsonRes] = await Promise.all([
+    fetch(`${baseUrl}/rss.xml`),
+    fetch(`${baseUrl}/atom.xml`),
+    fetch(`${baseUrl}/feed.json`),
+  ]);
+  assert.equal(liveRssRes.status, 200);
+  assert.equal(liveAtomRes.status, 200);
+  assert.equal(liveJsonRes.status, 200);
+
+  const liveRss = await liveRssRes.text();
+  const liveAtom = await liveAtomRes.text();
+  const liveJson = (await liveJsonRes.json()) as {
+    version: string;
+    feed_url: string;
+    items: Array<{ id: string; url: string; date_published: string; date_modified: string }>;
+  };
+
+  const staticRss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
+  const staticAtom = fs.readFileSync(path.join(distDir, 'atom.xml'), 'utf8');
+  const staticJson = JSON.parse(fs.readFileSync(path.join(distDir, 'feed.json'), 'utf8')) as typeof liveJson;
+
+  const extractTagValues = (xml: string, tagName: string): string[] =>
+    [...xml.matchAll(new RegExp(`<${tagName}(?:\\s[^>]*)?>([^<]+)<\\/${tagName}>`, 'g'))].map((m) => m[1].trim());
+
+  const extractRssItemBlocks = (xml: string): string[] =>
+    [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+
+  const extractAtomEntryBlocks = (xml: string): string[] =>
+    [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => m[1]);
+
+  const liveRssUrls = extractRssItemBlocks(liveRss).map((b) => extractTagValues(b, 'link')[0]);
+  const liveRssGuids = extractRssItemBlocks(liveRss).map((b) => extractTagValues(b, 'guid')[0]);
+  const liveAtomIds = extractAtomEntryBlocks(liveAtom).map((b) => extractTagValues(b, 'id')[0]);
+  const liveJsonUrls = liveJson.items.map((item) => item.url);
+  const liveJsonIds = liveJson.items.map((item) => item.id);
+
+  const staticRssUrls = extractRssItemBlocks(staticRss).map((b) => extractTagValues(b, 'link')[0]);
+  const staticAtomIds = extractAtomEntryBlocks(staticAtom).map((b) => extractTagValues(b, 'id')[0]);
+  const staticJsonUrls = staticJson.items.map((item) => item.url);
+
+  // All 6 datasets match identically in length, URLs, and ordering
+  assert.equal(liveRssUrls.length, 13);
+  assert.deepEqual(liveRssGuids, liveRssUrls);
+  assert.deepEqual(liveAtomIds, liveRssUrls);
+  assert.deepEqual(liveJsonUrls, liveRssUrls);
+  assert.deepEqual(liveJsonIds, liveRssUrls);
+  assert.deepEqual(staticRssUrls, liveRssUrls);
+  assert.deepEqual(staticAtomIds, liveRssUrls);
+  assert.deepEqual(staticJsonUrls, liveRssUrls);
+
+  // Zero duplicates and strict https://www.nef123123.co.za/news/<slug> formatting
+  assert.equal(new Set(liveRssUrls).size, liveRssUrls.length);
+  for (const url of liveRssUrls) {
+    assert.match(url, /^https:\/\/www\.nef123123\.co\.za\/news\/[a-z0-9-]+$/);
+  }
+
+  // 2. <lastBuildDate> reflects genuine generation time in UTC (GMT), NOT frozen on 2026-11-26 15:15:00
+  for (const [label, rssXml] of [
+    ['live /rss.xml', liveRss],
+    ['dist/rss.xml', staticRss],
+    ['dist/rss/south-africa.xml', fs.readFileSync(path.join(distDir, 'rss', 'south-africa.xml'), 'utf8')],
+  ] as const) {
+    const match = /<lastBuildDate>([^<]+)<\/lastBuildDate>/.exec(rssXml);
+    assert.ok(match, `${label} missing <lastBuildDate>`);
+    assert.match(
+      match[1],
+      /^[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d{2}:\d{2}:\d{2} GMT$/,
+      `${label} <lastBuildDate> must be RFC 2822 UTC ending in GMT`
+    );
+    assert.notEqual(
+      match[1],
+      'Thu, 26 Nov 2026 15:15:00 GMT',
+      `${label} must not freeze <lastBuildDate> to stale article updatedDate`
+    );
+    const parsedBuildMs = Date.parse(match[1]);
+    assert.ok(Number.isFinite(parsedBuildMs), `${label} unparseable <lastBuildDate>: ${match[1]}`);
+    assert.ok(
+      Math.abs(Date.now() - parsedBuildMs) < 10 * 60 * 1000,
+      `${label} <lastBuildDate> (${match[1]}) should match current generation time in UTC`
+    );
+  }
+
+  // 3. Changing feed generation time updates <lastBuildDate> WITHOUT inflating article <pubDate> values
+  const futureBuildMs = Date.parse('2027-01-15T14:22:33Z');
+  const futureServerRss = buildRssFeedXml(CANONICAL_ARTICLES, undefined, { nowMs: futureBuildMs });
+  const futureStaticRss = buildStaticRssFeedXml(
+    JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'articles-catalog.json'), 'utf8')),
+    null,
+    futureBuildMs
+  );
+  assert.ok(futureServerRss.includes('<lastBuildDate>Fri, 15 Jan 2027 14:22:33 GMT</lastBuildDate>'));
+  assert.ok(futureStaticRss.includes('<lastBuildDate>Fri, 15 Jan 2027 14:22:33 GMT</lastBuildDate>'));
+
+  // Genuine April 15 2026 pubDates remain unchanged despite 2027 build timestamp
+  for (const rssDoc of [liveRss, staticRss, futureServerRss, futureStaticRss]) {
+    assert.ok(rssDoc.includes('<pubDate>Wed, 15 Apr 2026 09:00:00 GMT</pubDate>'));
+    assert.ok(rssDoc.includes('<pubDate>Wed, 15 Apr 2026 08:30:00 GMT</pubDate>'));
+    assert.ok(rssDoc.includes('<pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>'));
+  }
+
+  // 4. Both server builders and static generator builders exclude draft, unpublished, deleted, retracted, archived, invalid-date, mismatched-canonical, and duplicate items
+  const base = CANONICAL_ARTICLES[0];
+  const validStory: CanonicalNewsArticle = {
+    ...base,
+    slug: 'genuine-feed-story',
+    canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/genuine-feed-story`,
+    title: 'Genuine Published Feed Story',
+    publishedDate: '2026-06-15T09:00:00+02:00',
+    updatedDate: '2026-06-15T09:30:00+02:00',
+    status: 'published',
+    paragraphs: [
+      'Independent audit of municipal water reticulation cooperatives in KwaZulu-Natal and Eastern Cape agricultural basins.',
+      'Community engineering boards confirmed direct local supplier procurement and transparent treasury reporting.',
+    ],
+    sections: undefined,
+  };
+
+  const dirtyDataset: CanonicalNewsArticle[] = [
+    validStory,
+    { ...validStory, slug: 'draft-status-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/draft-status-item`, status: 'draft' },
+    { ...validStory, slug: 'draft-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/draft-flag-item`, status: undefined, draft: true },
+    { ...validStory, slug: 'unpublished-bool-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/unpublished-bool-item`, status: undefined, published: false },
+    { ...validStory, slug: 'unpublished-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/unpublished-flag-item`, status: undefined, unpublished: true },
+    { ...validStory, slug: 'deleted-status-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-status-item`, status: 'deleted' },
+    { ...validStory, slug: 'deleted-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-flag-item`, deleted: true },
+    { ...validStory, slug: 'deleted-at-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-at-item`, deletedAt: '2026-06-16T08:00:00+02:00' },
+    { ...validStory, slug: 'retracted-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/retracted-flag-item`, retracted: true },
+    { ...validStory, slug: 'archived-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/archived-flag-item`, archived: true },
+    { ...validStory, slug: 'bad-date-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/bad-date-item`, publishedDate: '2026-02-30T10:00:00+02:00', updatedDate: '' },
+    { ...validStory, slug: 'mismatched-canonical-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/some-other-slug`, paragraphs: ['Completely distinct paragraph about port tariffs in Durban.'] },
+    { ...validStory, slug: 'repackaged-duplicate-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/repackaged-duplicate-item`, title: 'Slightly Tweaked Repackaged Headline' },
+  ];
+
+  const serverRss = buildRssFeedXml(dirtyDataset, undefined, { nowMs: futureBuildMs });
+  const serverAtom = buildAtomFeedXml(dirtyDataset);
+  const serverJson = buildJsonFeed(dirtyDataset) as { items: Array<{ id: string; url: string }> };
+
+  const staticEligible = getEligibleStaticFeedArticles(dirtyDataset);
+  const cleanStaticRss = buildStaticRssFeedXml(dirtyDataset, null, futureBuildMs);
+  const cleanStaticAtom = buildStaticAtomFeedXml(dirtyDataset);
+  const cleanStaticJson = buildStaticJsonFeed(dirtyDataset);
+
+  assert.equal(extractRssItemBlocks(serverRss).length, 1);
+  assert.equal(extractAtomEntryBlocks(serverAtom).length, 1);
+  assert.equal(serverJson.items.length, 1);
+  assert.equal(staticEligible.length, 1);
+  assert.equal(extractRssItemBlocks(cleanStaticRss).length, 1);
+  assert.equal(extractAtomEntryBlocks(cleanStaticAtom).length, 1);
+  assert.equal(cleanStaticJson.items.length, 1);
+
+  for (const doc of [serverRss, serverAtom, JSON.stringify(serverJson), cleanStaticRss, cleanStaticAtom, JSON.stringify(cleanStaticJson)]) {
+    assert.ok(doc.includes(`${OFFICIAL_SITE_ORIGIN}/news/genuine-feed-story`));
+    for (const excluded of [
+      'draft-status-item',
+      'draft-flag-item',
+      'unpublished-bool-item',
+      'unpublished-flag-item',
+      'deleted-status-item',
+      'deleted-flag-item',
+      'deleted-at-item',
+      'retracted-flag-item',
+      'archived-flag-item',
+      'bad-date-item',
+      'mismatched-canonical-item',
+      'repackaged-duplicate-item',
+    ]) {
+      assert.equal(doc.includes(excluded), false, `Excluded item leaked into feed: ${excluded}`);
+    }
+  }
 });
 
 
