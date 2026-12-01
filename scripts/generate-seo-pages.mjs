@@ -1194,6 +1194,7 @@ const isDirectExecution =
 if (isDirectExecution) {
   fs.mkdirSync(newsDir, { recursive: true });
   fs.mkdirSync(publicDir, { recursive: true });
+  fs.mkdirSync(path.join(rootDir, 'rss'), { recursive: true });
   fs.mkdirSync(path.join(publicDir, 'rss'), { recursive: true });
 
   for (const article of ARTICLES) {
@@ -1217,21 +1218,23 @@ if (isDirectExecution) {
   writeFileIfChanged(path.join(publicDir, 'news-sitemap.xml'), newsSitemapXml);
 
   const rssXml = buildStaticRssFeedXml(ARTICLES);
+  writeFileIfChanged(path.join(rootDir, 'rss.xml'), rssXml);
   writeFileIfChanged(path.join(publicDir, 'rss.xml'), rssXml);
   for (const [topicKey, topicMeta] of Object.entries(STATIC_TOPIC_FEEDS)) {
     const topicArticles = ARTICLES.filter(
       (a) => Array.isArray(a.topics) && a.topics.includes(topicKey)
     );
-    writeFileIfChanged(
-      path.join(publicDir, 'rss', `${topicKey}.xml`),
-      buildStaticRssFeedXml(topicArticles, topicMeta)
-    );
+    const topicRssXml = buildStaticRssFeedXml(topicArticles, topicMeta);
+    writeFileIfChanged(path.join(rootDir, 'rss', `${topicKey}.xml`), topicRssXml);
+    writeFileIfChanged(path.join(publicDir, 'rss', `${topicKey}.xml`), topicRssXml);
   }
 
   const atomXml = buildStaticAtomFeedXml(ARTICLES);
+  writeFileIfChanged(path.join(rootDir, 'atom.xml'), atomXml);
   writeFileIfChanged(path.join(publicDir, 'atom.xml'), atomXml);
 
   const jsonFeedStr = `${JSON.stringify(buildStaticJsonFeed(ARTICLES), null, 2)}\n`;
+  writeFileIfChanged(path.join(rootDir, 'feed.json'), jsonFeedStr);
   writeFileIfChanged(path.join(publicDir, 'feed.json'), jsonFeedStr);
 
   const robotsTxt = buildRobotsTxt();
@@ -1243,9 +1246,10 @@ if (isDirectExecution) {
     const cnameContent = fs.readFileSync(rootCnamePath, 'utf8');
     writeFileIfChanged(path.join(publicDir, 'CNAME'), cnameContent);
   }
+  writeFileIfChanged(path.join(rootDir, '.nojekyll'), '');
   writeFileIfChanged(path.join(publicDir, '.nojekyll'), '');
 
   console.log(
-    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, and robots.txt from data/articles-catalog.json.`
+    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, and robots.txt in root and public/ from data/articles-catalog.json.`
   );
 }

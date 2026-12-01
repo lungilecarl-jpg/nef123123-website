@@ -549,7 +549,7 @@ test('CAN-7. All 20 sitemap URLs return HTTP 200 (zero redirects) with single se
   }
 });
 
-test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds) return valid RSS 2.0, Atom, and JSON Feed with real published articles', async () => {
+test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json at published root, dist/, and Express) return valid RSS 2.0, Atom, and JSON Feed with real published articles and homepage discovery links', async () => {
   const prevEnv = process.env.NODE_ENV;
   process.env.NODE_ENV = 'production';
   const prodApp = await createApp({ attachFrontend: true });
@@ -559,12 +559,37 @@ test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds)
   });
   const addr = prodServer.address() as AddressInfo;
   const prodBaseUrl = `http://127.0.0.1:${addr.port}`;
-  const distDir = path.resolve(process.cwd(), 'dist');
+  const rootDir = process.cwd();
+  const distDir = path.resolve(rootDir, 'dist');
 
   try {
     const canonicalArticleUrls = CANONICAL_ARTICLES.map((a) => a.canonicalUrl);
 
-    // 1. Live Express /rss.xml + static dist/rss.xml
+    // 0. Homepage HTML discovery links + published root .nojekyll
+    assert.ok(fs.existsSync(path.join(rootDir, '.nojekyll')), 'Root .nojekyll missing for GitHub Pages branch deploy');
+    for (const [label, htmlPath] of [
+      ['root index.html', path.join(rootDir, 'index.html')],
+      ['dist/index.html', path.join(distDir, 'index.html')],
+    ] as const) {
+      const homeHtml = fs.readFileSync(htmlPath, 'utf8');
+      assert.ok(
+        homeHtml.includes(`type="application/rss+xml"`) &&
+          homeHtml.includes(`href="${OFFICIAL_SITE_ORIGIN}/rss.xml"`),
+        `${label} missing RSS <link rel="alternate">`
+      );
+      assert.ok(
+        homeHtml.includes(`type="application/atom+xml"`) &&
+          homeHtml.includes(`href="${OFFICIAL_SITE_ORIGIN}/atom.xml"`),
+        `${label} missing Atom <link rel="alternate">`
+      );
+      assert.ok(
+        homeHtml.includes(`type="application/feed+json"`) &&
+          homeHtml.includes(`href="${OFFICIAL_SITE_ORIGIN}/feed.json"`),
+        `${label} missing JSON Feed <link rel="alternate">`
+      );
+    }
+
+    // 1. Live Express /rss.xml + published root rss.xml + dist/rss.xml
     const rssRes = await rawRequestAt(prodBaseUrl, '/rss.xml', {
       Host: 'www.nef123123.co.za',
       'X-Forwarded-Proto': 'https',
@@ -575,14 +600,17 @@ test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds)
     assert.ok(rssRes.body.includes('<rss version="2.0"'));
     assert.ok(rssRes.body.includes(`<atom:link href="${OFFICIAL_SITE_ORIGIN}/rss.xml" rel="self"`));
 
-    const staticRss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
-    assert.ok(staticRss.includes('<rss version="2.0"'));
+    const rootRss = fs.readFileSync(path.join(rootDir, 'rss.xml'), 'utf8');
+    const distRss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
+    assert.ok(rootRss.includes('<rss version="2.0"'));
+    assert.ok(distRss.includes('<rss version="2.0"'));
     for (const url of canonicalArticleUrls) {
       assert.ok(rssRes.body.includes(`<link>${url}</link>`), `Live RSS missing ${url}`);
-      assert.ok(staticRss.includes(`<link>${url}</link>`), `Static dist/rss.xml missing ${url}`);
+      assert.ok(rootRss.includes(`<link>${url}</link>`), `Root rss.xml missing ${url}`);
+      assert.ok(distRss.includes(`<link>${url}</link>`), `Static dist/rss.xml missing ${url}`);
     }
 
-    // 2. Live Express /atom.xml + static dist/atom.xml
+    // 2. Live Express /atom.xml + published root atom.xml + dist/atom.xml
     const atomRes = await rawRequestAt(prodBaseUrl, '/atom.xml', {
       Host: 'www.nef123123.co.za',
       'X-Forwarded-Proto': 'https',
@@ -592,14 +620,17 @@ test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds)
     assert.equal(/<!doctype html/i.test(atomRes.body), false);
     assert.ok(atomRes.body.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
 
-    const staticAtom = fs.readFileSync(path.join(distDir, 'atom.xml'), 'utf8');
-    assert.ok(staticAtom.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
+    const rootAtom = fs.readFileSync(path.join(rootDir, 'atom.xml'), 'utf8');
+    const distAtom = fs.readFileSync(path.join(distDir, 'atom.xml'), 'utf8');
+    assert.ok(rootAtom.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
+    assert.ok(distAtom.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
     for (const url of canonicalArticleUrls) {
       assert.ok(atomRes.body.includes(`<id>${url}</id>`), `Live Atom missing ${url}`);
-      assert.ok(staticAtom.includes(`<id>${url}</id>`), `Static dist/atom.xml missing ${url}`);
+      assert.ok(rootAtom.includes(`<id>${url}</id>`), `Root atom.xml missing ${url}`);
+      assert.ok(distAtom.includes(`<id>${url}</id>`), `Static dist/atom.xml missing ${url}`);
     }
 
-    // 3. Live Express /feed.json + static dist/feed.json
+    // 3. Live Express /feed.json + published root feed.json + dist/feed.json
     const jsonRes = await rawRequestAt(prodBaseUrl, '/feed.json', {
       Host: 'www.nef123123.co.za',
       'X-Forwarded-Proto': 'https',
@@ -609,10 +640,12 @@ test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds)
     assert.equal(/<!doctype html/i.test(jsonRes.body), false);
 
     const liveJson = JSON.parse(jsonRes.body);
-    const staticJson = JSON.parse(fs.readFileSync(path.join(distDir, 'feed.json'), 'utf8'));
+    const rootJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'feed.json'), 'utf8'));
+    const distJson = JSON.parse(fs.readFileSync(path.join(distDir, 'feed.json'), 'utf8'));
     for (const [label, feed] of [
       ['live /feed.json', liveJson],
-      ['dist/feed.json', staticJson],
+      ['root feed.json', rootJson],
+      ['dist/feed.json', distJson],
     ] as const) {
       assert.equal(feed.version, 'https://jsonfeed.org/version/1.1', `${label} invalid version`);
       assert.equal(feed.home_page_url, `${OFFICIAL_SITE_ORIGIN}/`, `${label} invalid home_page_url`);
@@ -622,6 +655,12 @@ test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds)
       for (const url of canonicalArticleUrls) {
         assert.ok(itemUrls.has(url), `${label} missing ${url}`);
       }
+    }
+
+    // Topic feeds exist at both published root and dist/
+    for (const topic of ['south-africa', 'africa', 'parliament', 'economy']) {
+      assert.ok(fs.existsSync(path.join(rootDir, 'rss', `${topic}.xml`)), `Missing root rss/${topic}.xml`);
+      assert.ok(fs.existsSync(path.join(distDir, 'rss', `${topic}.xml`)), `Missing dist/rss/${topic}.xml`);
     }
   } finally {
     process.env.NODE_ENV = prevEnv;

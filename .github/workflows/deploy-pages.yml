@@ -36,9 +36,9 @@ jobs:
       - name: Build SEO pages, sitemaps, and production dist bundle
         run: npm run build
 
-      - name: Verify required SEO and GitHub Pages root files exist in dist/
+      - name: Verify required SEO and GitHub Pages root files exist in root and dist/
         run: |
-          for file in dist/index.html dist/robots.txt dist/sitemap.xml dist/news-sitemap.xml dist/rss.xml dist/atom.xml dist/feed.json dist/CNAME dist/.nojekyll; do
+          for file in index.html robots.txt sitemap.xml news-sitemap.xml rss.xml atom.xml feed.json CNAME .nojekyll dist/index.html dist/robots.txt dist/sitemap.xml dist/news-sitemap.xml dist/rss.xml dist/atom.xml dist/feed.json dist/CNAME dist/.nojekyll; do
             if [ ! -f "$file" ]; then
               echo "ERROR: Missing required build output: $file"
               exit 1
@@ -54,10 +54,12 @@ jobs:
             exit 1
           fi
           grep -q 'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"' dist/news-sitemap.xml
-          grep -q '<rss version="2.0"' dist/rss.xml
-          grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' dist/atom.xml
-          grep -q '"https://jsonfeed.org/version/1.1"' dist/feed.json
-          echo "Verified dist/robots.txt, dist/sitemap.xml, dist/news-sitemap.xml, dist/rss.xml, dist/atom.xml, dist/feed.json, dist/CNAME, and dist/.nojekyll."
+          for dir_prefix in "" "dist/"; do
+            grep -q '<rss version="2.0"' "${dir_prefix}rss.xml"
+            grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' "${dir_prefix}atom.xml"
+            grep -q '"https://jsonfeed.org/version/1.1"' "${dir_prefix}feed.json"
+          done
+          echo "Verified root and dist/ robots.txt, sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, CNAME, and .nojekyll."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
