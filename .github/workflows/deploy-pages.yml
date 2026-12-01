@@ -38,7 +38,7 @@ jobs:
 
       - name: Verify required SEO and GitHub Pages root files exist in dist/
         run: |
-          for file in dist/index.html dist/robots.txt dist/sitemap.xml dist/news-sitemap.xml dist/CNAME dist/.nojekyll; do
+          for file in dist/index.html dist/robots.txt dist/sitemap.xml dist/news-sitemap.xml dist/rss.xml dist/atom.xml dist/feed.json dist/CNAME dist/.nojekyll; do
             if [ ! -f "$file" ]; then
               echo "ERROR: Missing required build output: $file"
               exit 1
@@ -54,7 +54,10 @@ jobs:
             exit 1
           fi
           grep -q 'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"' dist/news-sitemap.xml
-          echo "Verified dist/robots.txt, dist/sitemap.xml, dist/news-sitemap.xml, dist/CNAME, and dist/.nojekyll."
+          grep -q '<rss version="2.0"' dist/rss.xml
+          grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' dist/atom.xml
+          grep -q '"https://jsonfeed.org/version/1.1"' dist/feed.json
+          echo "Verified dist/robots.txt, dist/sitemap.xml, dist/news-sitemap.xml, dist/rss.xml, dist/atom.xml, dist/feed.json, dist/CNAME, and dist/.nojekyll."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

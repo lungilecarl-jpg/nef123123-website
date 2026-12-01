@@ -117,6 +117,7 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
     );
 
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
 
   // Canonical HTTPS + www redirect for official domain (http/non-www -> https://www.nef123123.co.za)
   // Scoped strictly to nef123123.co.za / www.nef123123.co.za so localhost and preview hosts are unaffected.
@@ -142,7 +143,7 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
     const isOfficialApex = hostname === 'nef123123.co.za';
     const isOfficialWww = hostname === 'www.nef123123.co.za';
 
-    if (isOfficialApex || (isOfficialWww && effectiveProto === 'http')) {
+    if (isOfficialApex || (isOfficialWww && effectiveProto !== 'https')) {
       res.redirect(301, `${OFFICIAL_SITE_ORIGIN}${normalizedPathUrl}`);
       return;
     }

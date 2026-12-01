@@ -89,6 +89,48 @@ function isPublishedRawArticle(article) {
   return true;
 }
 
+function normalizeHeadlineFingerprint(title) {
+  return String(title || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
+    .replace(/[\u2013\u2014]/g, ' ')
+    .replace(/\s*\|\s*(nef123123|sabc|timeslive|news24|ewn|iol|reuters|bbc|espn|businesstech).*$/i, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function getBodyWordTokens(article) {
+  const parts = [
+    ...(Array.isArray(article.paragraphs) ? article.paragraphs : []),
+    ...((Array.isArray(article.sections) ? article.sections : []).flatMap((s) =>
+      Array.isArray(s?.paragraphs) ? s.paragraphs : []
+    )),
+  ];
+  const text = parts
+    .join(' ')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text ? text.split(' ').filter((w) => w.length >= 3) : [];
+}
+
+function jaccardSimilarity(tokensA, tokensB) {
+  if (tokensA.length === 0 || tokensB.length === 0) return 0;
+  const setA = new Set(tokensA);
+  const setB = new Set(tokensB);
+  let intersection = 0;
+  for (const token of setA) {
+    if (setB.has(token)) intersection += 1;
+  }
+  const union = setA.size + setB.size - intersection;
+  return union === 0 ? 0 : intersection / union;
+}
+
 export function deduplicateRawArticles(list) {
   const bySlug = new Map();
   list.forEach((article, index) => {
@@ -112,6 +154,8 @@ export function deduplicateRawArticles(list) {
 
   const seenExternalUrls = new Set();
   const seenBodyFingerprints = new Set();
+  const seenHeadlines = new Map();
+  const acceptedBodyTokens = [];
   const finalArticles = [];
 
   for (const article of slugDeduped) {
@@ -125,8 +169,28 @@ export function deduplicateRawArticles(list) {
       console.warn(`[NEF123123 duplicate-guard] Blocked duplicate exact content fingerprint on "${article.slug}"`);
       continue;
     }
+    const headlineKey = normalizeHeadlineFingerprint(article.title);
+    const bodyTokens = getBodyWordTokens(article);
+    if (headlineKey && seenHeadlines.has(headlineKey)) {
+      const prev = seenHeadlines.get(headlineKey);
+      const overlap = jaccardSimilarity(bodyTokens, prev.bodyTokens);
+      if (overlap >= 0.45) {
+        console.warn(`[NEF123123 duplicate-guard] Blocked duplicate headline/story on "${article.slug}" (matched "${prev.slug}")`);
+        continue;
+      }
+    }
+    const nearDup = acceptedBodyTokens.find(
+      (prev) => bodyTokens.length >= 25 && prev.tokens.length >= 25 && jaccardSimilarity(bodyTokens, prev.tokens) >= 0.78
+    );
+    if (nearDup) {
+      console.warn(`[NEF123123 duplicate-guard] Blocked near-identical body on "${article.slug}" (matched "${nearDup.slug}")`);
+      continue;
+    }
+
     if (extKey) seenExternalUrls.add(extKey);
     if (bodyFp) seenBodyFingerprints.add(bodyFp);
+    if (headlineKey) seenHeadlines.set(headlineKey, { slug: article.slug, bodyTokens });
+    acceptedBodyTokens.push({ slug: article.slug, tokens: bodyTokens });
     finalArticles.push(article);
   }
 
@@ -908,12 +972,229 @@ Sitemap: ${OFFICIAL_ORIGIN}/news-sitemap.xml
 `;
 }
 
+function toIsoDateTime(value) {
+  const trimmed = String(value || '').trim();
+  const parsed = parseValidIsoDate(trimmed);
+  if (!parsed) return null;
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(trimmed)) {
+    return trimmed;
+  }
+  return parsed.toISOString();
+}
+
+function toRfc2822(value) {
+  const parsed = parseValidIsoDate(value);
+  return parsed ? parsed.toUTCString() : null;
+}
+
+function inferImageMime(url) {
+  const lower = String(url || '').toLowerCase();
+  if (lower.endsWith('.png')) return 'image/png';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.avif')) return 'image/avif';
+  return 'image/jpeg';
+}
+
+const STATIC_TOPIC_FEEDS = {
+  'south-africa': {
+    key: 'south-africa',
+    title: 'NEF123123 — South Africa News',
+    description:
+      'South African politics, accountability, municipal governance, and national dispatches from NEF123123.',
+    feedPath: '/rss/south-africa.xml',
+  },
+  africa: {
+    key: 'africa',
+    title: 'NEF123123 — Africa in Focus',
+    description:
+      'Continental trade, African supply chains, industrialisation, and self-determination coverage from NEF123123.',
+    feedPath: '/rss/africa.xml',
+  },
+  parliament: {
+    key: 'parliament',
+    title: 'NEF123123 — Parliament & Legislation',
+    description:
+      'South African Parliamentary committees, legislative bills, oversight, and public accountability dispatches.',
+    feedPath: '/rss/parliament.xml',
+  },
+  economy: {
+    key: 'economy',
+    title: 'NEF123123 — Navigant Economic Freedom & Economy',
+    description:
+      'Economic sovereignty, stokvels, local beneficiation, land stewardship, and African manufacturing analysis.',
+    feedPath: '/rss/economy.xml',
+  },
+};
+
+const WEBSUB_HUB_URL = 'https://pubsubhubbub.appspot.com/';
+
+function sortArticlesNewestFirst(list) {
+  return [...list].sort((a, b) => Date.parse(b.publishedDateIso) - Date.parse(a.publishedDateIso));
+}
+
+function buildStaticRssFeedXml(articles, topicMeta = null) {
+  const sorted = sortArticlesNewestFirst(articles);
+  const lastBuildDate =
+    (sorted[0] && toRfc2822(sorted[0].updatedDateIso || sorted[0].publishedDateIso)) ||
+    new Date().toUTCString();
+  const channelTitle = topicMeta ? topicMeta.title : 'NEF123123 — Navigant Economic Freedom News';
+  const channelDescription = topicMeta
+    ? topicMeta.description
+    : 'Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.';
+  const selfUrl = `${OFFICIAL_ORIGIN}${topicMeta ? topicMeta.feedPath : '/rss.xml'}`;
+
+  const items = sorted.map((article) => {
+    const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+    const hasHttpImg =
+      article.ogImageAbsolute.startsWith('https://') || article.ogImageAbsolute.startsWith('http://');
+    const mime = inferImageMime(article.ogImageAbsolute);
+    const mediaBlock = hasHttpImg
+      ? `\n      <enclosure url="${escapeXml(article.ogImageAbsolute)}" type="${mime}" />\n      <media:content url="${escapeXml(article.ogImageAbsolute)}" medium="image" type="${mime}" />`
+      : '';
+    const pubRfc = toRfc2822(article.publishedDateIso) || lastBuildDate;
+    return `    <item>
+      <title>${escapeXml(article.title)}</title>
+      <link>${escapeXml(canonicalUrl)}</link>
+      <guid isPermaLink="true">${escapeXml(canonicalUrl)}</guid>
+      <pubDate>${escapeXml(pubRfc)}</pubDate>
+      <category>${escapeXml(article.category)}</category>
+      <description>${escapeXml(article.metaDescription)}</description>${mediaBlock}
+    </item>`;
+  });
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>${escapeXml(channelTitle)}</title>
+    <link>${escapeXml(`${OFFICIAL_ORIGIN}/`)}</link>
+    <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
+    <atom:link href="${escapeXml(WEBSUB_HUB_URL)}" rel="hub" />
+    <description>${escapeXml(channelDescription)}</description>
+    <language>en-za</language>
+    <lastBuildDate>${escapeXml(lastBuildDate)}</lastBuildDate>
+    <image>
+      <url>${escapeXml(`${OFFICIAL_ORIGIN}/favicon.png`)}</url>
+      <title>${escapeXml(channelTitle)}</title>
+      <link>${escapeXml(`${OFFICIAL_ORIGIN}/`)}</link>
+    </image>
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+}
+
+function buildStaticAtomFeedXml(articles) {
+  const sorted = sortArticlesNewestFirst(articles);
+  const updated =
+    (sorted[0] && toIsoDateTime(sorted[0].updatedDateIso || sorted[0].publishedDateIso)) ||
+    new Date().toISOString();
+  const selfUrl = `${OFFICIAL_ORIGIN}/atom.xml`;
+
+  const entries = sorted.map((article) => {
+    const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+    const hasHttpImg =
+      article.ogImageAbsolute.startsWith('https://') || article.ogImageAbsolute.startsWith('http://');
+    const mediaTag = hasHttpImg
+      ? `\n    <media:content url="${escapeXml(article.ogImageAbsolute)}" medium="image" type="${inferImageMime(article.ogImageAbsolute)}" />`
+      : '';
+    const pubIso = toIsoDateTime(article.publishedDateIso) || updated;
+    const updIso = toIsoDateTime(article.updatedDateIso || article.publishedDateIso) || pubIso;
+    return `  <entry>
+    <id>${escapeXml(canonicalUrl)}</id>
+    <title>${escapeXml(article.title)}</title>
+    <link href="${escapeXml(canonicalUrl)}" rel="alternate" type="text/html" />
+    <published>${escapeXml(pubIso)}</published>
+    <updated>${escapeXml(updIso)}</updated>
+    <category term="${escapeXml(article.category)}" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>${escapeXml(`${OFFICIAL_ORIGIN}/`)}</uri>
+    </author>
+    <summary type="text">${escapeXml(article.metaDescription)}</summary>${mediaTag}
+  </entry>`;
+  });
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:media="http://search.yahoo.com/mrss/"
+      xml:lang="en-ZA">
+  <id>${escapeXml(`${OFFICIAL_ORIGIN}/`)}</id>
+  <title>NEF123123 — Navigant Economic Freedom News</title>
+  <subtitle>Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.</subtitle>
+  <link href="${escapeXml(`${OFFICIAL_ORIGIN}/`)}" rel="alternate" type="text/html" />
+  <link href="${escapeXml(selfUrl)}" rel="self" type="application/atom+xml" />
+  <link href="${escapeXml(WEBSUB_HUB_URL)}" rel="hub" />
+  <updated>${escapeXml(updated)}</updated>
+  <icon>${escapeXml(`${OFFICIAL_ORIGIN}/favicon.png`)}</icon>
+  <logo>${escapeXml(`${OFFICIAL_ORIGIN}/favicon.png`)}</logo>
+  <rights>© NEF123123 — Navigant Economic Freedom</rights>
+${entries.join('\n')}
+</feed>
+`;
+}
+
+function buildStaticJsonFeed(articles) {
+  const sorted = sortArticlesNewestFirst(articles);
+  return {
+    version: 'https://jsonfeed.org/version/1.1',
+    title: 'NEF123123 — Navigant Economic Freedom News',
+    home_page_url: `${OFFICIAL_ORIGIN}/`,
+    feed_url: `${OFFICIAL_ORIGIN}/feed.json`,
+    description:
+      'Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.',
+    language: 'en-ZA',
+    icon: `${OFFICIAL_ORIGIN}/favicon.png`,
+    favicon: `${OFFICIAL_ORIGIN}/favicon.ico`,
+    authors: [
+      {
+        name: 'NEF123123 Editorial Desk',
+        url: `${OFFICIAL_ORIGIN}/`,
+      },
+    ],
+    hubs: [
+      {
+        type: 'WebSub',
+        url: WEBSUB_HUB_URL,
+      },
+    ],
+    items: sorted.map((article) => {
+      const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+      const bodyParas = Array.isArray(article.paragraphs) ? article.paragraphs : [];
+      const topics = Array.isArray(article.topics) ? article.topics : ['south-africa'];
+      const keywords = Array.isArray(article.keywords) ? article.keywords : [article.category];
+      return {
+        id: canonicalUrl,
+        url: canonicalUrl,
+        ...(article.externalUrl ? { external_url: article.externalUrl } : {}),
+        title: article.title,
+        summary: article.metaDescription,
+        content_text: bodyParas.length > 0 ? bodyParas.join('\n\n') : article.metaDescription,
+        image: article.ogImageAbsolute,
+        date_published: toIsoDateTime(article.publishedDateIso) || article.publishedDateIso,
+        date_modified:
+          toIsoDateTime(article.updatedDateIso || article.publishedDateIso) || article.publishedDateIso,
+        language: 'en-ZA',
+        tags: Array.from(new Set([article.category, ...topics, ...keywords])),
+        authors: [
+          {
+            name: article.source || 'NEF123123 Editorial Desk',
+            url: `${OFFICIAL_ORIGIN}/`,
+          },
+        ],
+      };
+    }),
+  };
+}
+
 const isDirectExecution =
   process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isDirectExecution) {
   fs.mkdirSync(newsDir, { recursive: true });
   fs.mkdirSync(publicDir, { recursive: true });
+  fs.mkdirSync(path.join(publicDir, 'rss'), { recursive: true });
 
   for (const article of ARTICLES) {
     const html = buildArticleHtml(article);
@@ -935,6 +1216,24 @@ if (isDirectExecution) {
   writeFileIfChanged(path.join(rootDir, 'news-sitemap.xml'), newsSitemapXml);
   writeFileIfChanged(path.join(publicDir, 'news-sitemap.xml'), newsSitemapXml);
 
+  const rssXml = buildStaticRssFeedXml(ARTICLES);
+  writeFileIfChanged(path.join(publicDir, 'rss.xml'), rssXml);
+  for (const [topicKey, topicMeta] of Object.entries(STATIC_TOPIC_FEEDS)) {
+    const topicArticles = ARTICLES.filter(
+      (a) => Array.isArray(a.topics) && a.topics.includes(topicKey)
+    );
+    writeFileIfChanged(
+      path.join(publicDir, 'rss', `${topicKey}.xml`),
+      buildStaticRssFeedXml(topicArticles, topicMeta)
+    );
+  }
+
+  const atomXml = buildStaticAtomFeedXml(ARTICLES);
+  writeFileIfChanged(path.join(publicDir, 'atom.xml'), atomXml);
+
+  const jsonFeedStr = `${JSON.stringify(buildStaticJsonFeed(ARTICLES), null, 2)}\n`;
+  writeFileIfChanged(path.join(publicDir, 'feed.json'), jsonFeedStr);
+
   const robotsTxt = buildRobotsTxt();
   writeFileIfChanged(path.join(rootDir, 'robots.txt'), robotsTxt);
   writeFileIfChanged(path.join(publicDir, 'robots.txt'), robotsTxt);
@@ -947,6 +1246,6 @@ if (isDirectExecution) {
   writeFileIfChanged(path.join(publicDir, '.nojekyll'), '');
 
   console.log(
-    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, and robots.txt from data/articles-catalog.json.`
+    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, and robots.txt from data/articles-catalog.json.`
   );
 }

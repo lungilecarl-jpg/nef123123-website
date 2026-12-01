@@ -369,3 +369,264 @@ test('CAN-5. Express server enforces permanent 301 redirects for HTTP, non-www, 
     );
   }
 });
+
+function rawRequestAt(
+  targetBaseUrl: string,
+  reqPath: string,
+  headers: Record<string, string> = {}
+) {
+  return new Promise<{
+    status: number;
+    location: string | undefined;
+    contentType: string;
+    body: string;
+  }>((resolve, reject) => {
+    const target = new URL(targetBaseUrl);
+    const req = http.request(
+      {
+        hostname: target.hostname,
+        port: Number(target.port),
+        path: reqPath,
+        method: 'GET',
+        headers,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)));
+        res.on('end', () => {
+          resolve({
+            status: res.statusCode || 0,
+            location: res.headers.location,
+            contentType: String(res.headers['content-type'] || ''),
+            body: Buffer.concat(chunks).toString('utf8'),
+          });
+        });
+      }
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+test('CAN-6. Production Express enforces 301 across all HTTP/HTTPS and www/non-www combinations (http www never returns 200)', async () => {
+  const prevEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  const prodApp = await createApp({ attachFrontend: true });
+  const prodServer = http.createServer(prodApp);
+  await new Promise<void>((resolve) => {
+    prodServer.listen(0, '127.0.0.1', () => resolve());
+  });
+  const addr = prodServer.address() as AddressInfo;
+  const prodBaseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const paths = [
+      '/',
+      '/news/',
+      '/about',
+      '/rss.xml',
+      '/atom.xml',
+      '/feed.json',
+      '/news/african-owned-supply-chains',
+      '/news/stokvels-and-savings-circles',
+      '/news/project-mayibuye-spy-operation',
+    ];
+
+    for (const reqPath of paths) {
+      const expectedTarget = `${OFFICIAL_SITE_ORIGIN}${reqPath}`;
+
+      // 1. http://www.nef123123.co.za/* (with X-Forwarded-Proto: http AND direct HTTP without header) -> MUST 301, NEVER 200
+      for (const protoHeaders of [
+        { Host: 'www.nef123123.co.za', 'X-Forwarded-Proto': 'http' },
+        { Host: 'www.nef123123.co.za' },
+      ]) {
+        const res = await rawRequestAt(prodBaseUrl, reqPath, protoHeaders);
+        assert.equal(
+          res.status,
+          301,
+          `http://www.nef123123.co.za${reqPath} must return 301 (not ${res.status})`
+        );
+        assert.equal(res.location, expectedTarget);
+      }
+
+      // 2. http://nef123123.co.za/* -> MUST 301 to https://www.nef123123.co.za/*
+      const httpApexRes = await rawRequestAt(prodBaseUrl, reqPath, {
+        Host: 'nef123123.co.za',
+        'X-Forwarded-Proto': 'http',
+      });
+      assert.equal(httpApexRes.status, 301, `http://nef123123.co.za${reqPath} must return 301`);
+      assert.equal(httpApexRes.location, expectedTarget);
+
+      // 3. https://nef123123.co.za/* -> MUST 301 to https://www.nef123123.co.za/*
+      const httpsApexRes = await rawRequestAt(prodBaseUrl, reqPath, {
+        Host: 'nef123123.co.za',
+        'X-Forwarded-Proto': 'https',
+      });
+      assert.equal(httpsApexRes.status, 301, `https://nef123123.co.za${reqPath} must return 301`);
+      assert.equal(httpsApexRes.location, expectedTarget);
+
+      // 4. https://www.nef123123.co.za/* -> MUST return 200 (no redirect loop)
+      const httpsWwwRes = await rawRequestAt(prodBaseUrl, reqPath, {
+        Host: 'www.nef123123.co.za',
+        'X-Forwarded-Proto': 'https',
+      });
+      assert.equal(httpsWwwRes.status, 200, `https://www.nef123123.co.za${reqPath} must return 200`);
+    }
+
+    // Variant path over http -> HTTPS www 301, followed by clean lowercase canonical 301
+    const variantHttpRes = await rawRequestAt(
+      prodBaseUrl,
+      '/news/African-Owned-Supply-Chains.html',
+      { Host: 'www.nef123123.co.za', 'X-Forwarded-Proto': 'http' }
+    );
+    assert.equal(variantHttpRes.status, 301);
+    assert.equal(
+      variantHttpRes.location,
+      `${OFFICIAL_SITE_ORIGIN}/news/African-Owned-Supply-Chains.html`
+    );
+    const variantCleanRes = await rawRequestAt(
+      prodBaseUrl,
+      '/news/African-Owned-Supply-Chains.html',
+      { Host: 'www.nef123123.co.za', 'X-Forwarded-Proto': 'https' }
+    );
+    assert.equal(variantCleanRes.status, 301);
+    assert.equal(variantCleanRes.location, '/news/african-owned-supply-chains');
+  } finally {
+    process.env.NODE_ENV = prevEnv;
+    await new Promise<void>((resolve, reject) => {
+      prodServer.close((err) => (err ? reject(err) : resolve()));
+    });
+  }
+});
+
+test('CAN-7. All 20 sitemap URLs return HTTP 200 (zero redirects) with single server-delivered canonical, matching og:url, JSON-LD, GA4, and AdSense', async () => {
+  const prevEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  const prodApp = await createApp({ attachFrontend: true });
+  const prodServer = http.createServer(prodApp);
+  await new Promise<void>((resolve) => {
+    prodServer.listen(0, '127.0.0.1', () => resolve());
+  });
+  const addr = prodServer.address() as AddressInfo;
+  const prodBaseUrl = `http://127.0.0.1:${addr.port}`;
+
+  try {
+    const sitemapRes = await rawRequestAt(prodBaseUrl, '/sitemap.xml', {
+      Host: 'www.nef123123.co.za',
+      'X-Forwarded-Proto': 'https',
+    });
+    assert.equal(sitemapRes.status, 200);
+    const locs = [...sitemapRes.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    assert.equal(locs.length, 20, `Expected 20 sitemap URLs, got ${locs.length}`);
+
+    for (const loc of locs) {
+      const parsed = new URL(loc);
+      assert.equal(parsed.origin, OFFICIAL_SITE_ORIGIN);
+      const res = await rawRequestAt(prodBaseUrl, `${parsed.pathname}${parsed.search}`, {
+        Host: 'www.nef123123.co.za',
+        'X-Forwarded-Proto': 'https',
+      });
+      assert.equal(res.status, 200, `Sitemap URL ${loc} returned HTTP ${res.status} (must be 200, no redirect)`);
+
+      const canonicalMatches = [...res.body.matchAll(/<link[^>]*rel="canonical"[^>]*>/gi)];
+      assert.equal(canonicalMatches.length, 1, `Expected 1 canonical tag on ${loc}`);
+      const canonicalHref = /href="([^"]+)"/i.exec(canonicalMatches[0][0])?.[1];
+      assert.equal(canonicalHref, loc, `Canonical mismatch on ${loc}: got ${canonicalHref}`);
+
+      const ogMatches = [...res.body.matchAll(/<meta[^>]*property="og:url"[^>]*>/gi)];
+      assert.equal(ogMatches.length, 1, `Expected 1 og:url on ${loc}`);
+      const ogHref = /content="([^"]+)"/i.exec(ogMatches[0][0])?.[1];
+      assert.equal(ogHref, loc, `og:url mismatch on ${loc}: got ${ogHref}`);
+
+      assert.ok(res.body.includes('G-LRM7QXKF2Q'), `Missing GA4 on ${loc}`);
+      assert.ok(res.body.includes('ca-pub-7782426836472981'), `Missing AdSense on ${loc}`);
+    }
+  } finally {
+    process.env.NODE_ENV = prevEnv;
+    await new Promise<void>((resolve, reject) => {
+      prodServer.close((err) => (err ? reject(err) : resolve()));
+    });
+  }
+});
+
+test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json, and dist static feeds) return valid RSS 2.0, Atom, and JSON Feed with real published articles', async () => {
+  const prevEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'production';
+  const prodApp = await createApp({ attachFrontend: true });
+  const prodServer = http.createServer(prodApp);
+  await new Promise<void>((resolve) => {
+    prodServer.listen(0, '127.0.0.1', () => resolve());
+  });
+  const addr = prodServer.address() as AddressInfo;
+  const prodBaseUrl = `http://127.0.0.1:${addr.port}`;
+  const distDir = path.resolve(process.cwd(), 'dist');
+
+  try {
+    const canonicalArticleUrls = CANONICAL_ARTICLES.map((a) => a.canonicalUrl);
+
+    // 1. Live Express /rss.xml + static dist/rss.xml
+    const rssRes = await rawRequestAt(prodBaseUrl, '/rss.xml', {
+      Host: 'www.nef123123.co.za',
+      'X-Forwarded-Proto': 'https',
+    });
+    assert.equal(rssRes.status, 200);
+    assert.match(rssRes.contentType, /^application\/rss\+xml/i);
+    assert.equal(/<!doctype html/i.test(rssRes.body), false);
+    assert.ok(rssRes.body.includes('<rss version="2.0"'));
+    assert.ok(rssRes.body.includes(`<atom:link href="${OFFICIAL_SITE_ORIGIN}/rss.xml" rel="self"`));
+
+    const staticRss = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
+    assert.ok(staticRss.includes('<rss version="2.0"'));
+    for (const url of canonicalArticleUrls) {
+      assert.ok(rssRes.body.includes(`<link>${url}</link>`), `Live RSS missing ${url}`);
+      assert.ok(staticRss.includes(`<link>${url}</link>`), `Static dist/rss.xml missing ${url}`);
+    }
+
+    // 2. Live Express /atom.xml + static dist/atom.xml
+    const atomRes = await rawRequestAt(prodBaseUrl, '/atom.xml', {
+      Host: 'www.nef123123.co.za',
+      'X-Forwarded-Proto': 'https',
+    });
+    assert.equal(atomRes.status, 200);
+    assert.match(atomRes.contentType, /^application\/atom\+xml/i);
+    assert.equal(/<!doctype html/i.test(atomRes.body), false);
+    assert.ok(atomRes.body.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
+
+    const staticAtom = fs.readFileSync(path.join(distDir, 'atom.xml'), 'utf8');
+    assert.ok(staticAtom.includes('<feed xmlns="http://www.w3.org/2005/Atom"'));
+    for (const url of canonicalArticleUrls) {
+      assert.ok(atomRes.body.includes(`<id>${url}</id>`), `Live Atom missing ${url}`);
+      assert.ok(staticAtom.includes(`<id>${url}</id>`), `Static dist/atom.xml missing ${url}`);
+    }
+
+    // 3. Live Express /feed.json + static dist/feed.json
+    const jsonRes = await rawRequestAt(prodBaseUrl, '/feed.json', {
+      Host: 'www.nef123123.co.za',
+      'X-Forwarded-Proto': 'https',
+    });
+    assert.equal(jsonRes.status, 200);
+    assert.match(jsonRes.contentType, /^application\/feed\+json/i);
+    assert.equal(/<!doctype html/i.test(jsonRes.body), false);
+
+    const liveJson = JSON.parse(jsonRes.body);
+    const staticJson = JSON.parse(fs.readFileSync(path.join(distDir, 'feed.json'), 'utf8'));
+    for (const [label, feed] of [
+      ['live /feed.json', liveJson],
+      ['dist/feed.json', staticJson],
+    ] as const) {
+      assert.equal(feed.version, 'https://jsonfeed.org/version/1.1', `${label} invalid version`);
+      assert.equal(feed.home_page_url, `${OFFICIAL_SITE_ORIGIN}/`, `${label} invalid home_page_url`);
+      assert.equal(feed.feed_url, `${OFFICIAL_SITE_ORIGIN}/feed.json`, `${label} invalid feed_url`);
+      assert.equal(feed.items.length, CANONICAL_ARTICLES.length, `${label} wrong item count`);
+      const itemUrls = new Set(feed.items.map((item: { url: string }) => item.url));
+      for (const url of canonicalArticleUrls) {
+        assert.ok(itemUrls.has(url), `${label} missing ${url}`);
+      }
+    }
+  } finally {
+    process.env.NODE_ENV = prevEnv;
+    await new Promise<void>((resolve, reject) => {
+      prodServer.close((err) => (err ? reject(err) : resolve()));
+    });
+  }
+});

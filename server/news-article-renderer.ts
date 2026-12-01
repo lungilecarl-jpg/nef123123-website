@@ -131,7 +131,7 @@ export function renderDynamicArticleHtml(
         author: {
           '@type': 'Organization',
           name: authorName,
-          url: `${OFFICIAL_SITE_ORIGIN}/`,
+          url: `${OFFICIAL_SITE_ORIGIN}/about`,
         },
         publisher: {
           '@type': 'NewsMediaOrganization',

@@ -6,6 +6,10 @@ const coalitionImg =
   document.querySelector('#openCoalitionImage img')?.getAttribute('src') ||
   './src/assets/images/assets/aistudio/image_e921a8c9.png';
 
+const effWorldAidsDayImg =
+  document.querySelector('#openWorldAidsDayImage img')?.getAttribute('src') ||
+  './src/assets/images/eff-world-aids-day-2026.jpg';
+
 const malemaZilleImg =
   document.querySelector('#openMalemaZilleImage img')?.getAttribute('src') ||
   './src/assets/images/regenerated_image_1794932529148.jpg';
@@ -125,17 +129,17 @@ const heroSlides = [
     ariaLabel: 'Read full story: EFF Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years',
   },
   {
-    href: '/news/da-invites-eff-mk-party-municipal-coalition-talks',
-    articleId: 'coalition',
-    img: coalitionImg,
+    href: 'https://news.google.com/rss/articles/CBMiZkFVX3lxTE04OFkwUERQQ2VSeVFud1cyUWhVdnlhTUFmeHZvd2YwUWJiX2ViVjVqdVRwZjRTVThEX2tjZkhoM0Z6WHVqTmN6ZDVSbUxJdHRjX0tFeUVmdUtERUV3bVlrczFwLUw0UQ?oc=5',
+    articleId: 'effWorldAidsDay2026',
+    img: effWorldAidsDayImg,
     imgPosition: 'center top',
-    alt: 'EFF leader Julius Malema waving in an EFF cap surrounded by supporters',
-    label: 'POLITICS DESK',
-    category: 'SOUTH AFRICA · COALITION TALKS',
-    title: 'DA Invites EFF and MK Party to Municipal Coalition Talks',
-    desc: "TimesLIVE reports the EFF confirmed an official DA letter and initial meeting, while Adv. Dali Mpofu told SABC the MK Party accepted talks within 48 hours—marking a turn from the DA's prior GNU stance.",
+    alt: 'Official EFF Statement on World AIDS Day 2026 welcoming South Africa Lenacapavir HIV prevention rollout',
+    label: '1 DEC 2026',
+    category: 'NEF123123 NEWS | WORLD AIDS DAY 2026',
+    title: 'EFF Statement on World AIDS Day 2026: Welcomes Lenacapavir Rollout Reaching 55,123 People',
+    desc: 'EFF welcomes twice-yearly Lenacapavir HIV prevention injections across 360 South African public health facilities in six provinces.',
     cta: 'Read Full Story',
-    ariaLabel: 'Read full story: DA Invites EFF and MK Party to Municipal Coalition Talks',
+    ariaLabel: 'Read full story: EFF Statement on World AIDS Day 2026',
   },
   {
     href: '/news/eff-sihle-lonzi-weekly-parliament-youth-initiative',
@@ -892,6 +896,24 @@ const articleCatalog = {
       '"We are suing her in Johannesburg, but she insists that the case be heard in Cape Town. What does she know about that court that gives her such confidence?" Malema stated.',
       'He further argued that Zille made the remarks in Johannesburg and is also a mayoral candidate in the city, questioning why she would prefer the matter to be heard outside Johannesburg.',
       'Malema maintained that the applicants would fight to have the case heard where the alleged conduct took place.',
+    ],
+  },
+  effWorldAidsDay2026: {
+    dot: 'N',
+    category: 'NEF123123 NEWS | WORLD AIDS DAY 2026',
+    title: 'EFF Statement on World AIDS Day 2026: Welcomes Lenacapavir Rollout Reaching 55,123 People',
+    img: effWorldAidsDayImg,
+    alt: 'Official EFF Statement on World AIDS Day 2026 dated 1 December 2026',
+    imgPosition: 'center top',
+    source: 'Economic Freedom Fighters via Google News · 1 December 2026',
+    externalUrl:
+      'https://news.google.com/rss/articles/CBMiZkFVX3lxTE04OFkwUERQQ2VSeVFud1cyUWhVdnlhTUFmeHZvd2YwUWJiX2ViVjVqdVRwZjRTVThEX2tjZkhoM0Z6WHVqTmN6ZDVSbUxJdHRjX0tFeUVmdUtERUV3bVlrczFwLUw0UQ?oc=5',
+    externalLabel: 'Read Original Source →',
+    paragraphs: [
+      'On Tuesday, 1 December 2026, the Economic Freedom Fighters (EFF) joined the international community in commemorating World AIDS Day, remembering those who have lost their lives to AIDS-related illnesses and reaffirming its commitment to ending HIV/AIDS as a public health threat.',
+      'The EFF noted that South Africa has made significant progress in combating HIV/AIDS through the expansion of antiretroviral treatment, expanded testing, and improved prevention methods—demonstrating what intentional public investment and scientific advancement can achieve.',
+      'In particular, the EFF welcomed the introduction and rollout of Lenacapavir (LEN), a long-acting HIV prevention injection administered twice a year. By 7 September 2026, 55,123 people had initiated the injection across 360 public healthcare facilities in 24 districts and six provinces, with 71% of recipients being women—predominantly pregnant and breastfeeding mothers.',
+      'Despite declining national HIV incidence, the EFF highlighted that infection remains concentrated among vulnerable groups—including female sex workers, young women aged 15–24, transgender women, and men who have sex with men—calling for sustained targeted prevention and equitable public healthcare.',
     ],
   },
   coalition: {

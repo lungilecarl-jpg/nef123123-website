@@ -65,6 +65,9 @@ function cleanNewsUrlMiddleware(baseDir) {
 }
 
 export default defineConfig({
+  server: {
+    allowedHosts: true,
+  },
   plugins: [
     {
       name: 'nef123123-clean-news-urls',
