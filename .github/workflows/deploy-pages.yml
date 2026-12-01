@@ -33,12 +33,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build SEO pages, sitemaps, and production dist bundle
+      - name: Verify committed main branch root contains required published files (before build)
+        run: |
+          for file in index.html CNAME .nojekyll robots.txt sitemap.xml news-sitemap.xml rss.xml atom.xml feed.json rss/south-africa.xml rss/africa.xml rss/parliament.xml rss/economy.xml; do
+            if [ ! -f "$file" ]; then
+              echo "ERROR: Missing committed file at repository root: $file"
+              echo "GitHub Pages publishes from main branch / (root), so feed files and .nojekyll must be committed at the repository root (not only generated in dist/)."
+              exit 1
+            fi
+          done
+          grep -q '<rss version="2.0"' rss.xml
+          grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' atom.xml
+          grep -q '"https://jsonfeed.org/version/1.1"' feed.json
+
+      - name: Build SEO pages, sitemaps, feeds, and production dist bundle
         run: npm run build
 
-      - name: Verify required SEO and GitHub Pages root files exist in root and dist/
+      - name: Verify required SEO and GitHub Pages files exist in root and dist/ and match
         run: |
-          for file in index.html robots.txt sitemap.xml news-sitemap.xml rss.xml atom.xml feed.json CNAME .nojekyll dist/index.html dist/robots.txt dist/sitemap.xml dist/news-sitemap.xml dist/rss.xml dist/atom.xml dist/feed.json dist/CNAME dist/.nojekyll; do
+          for file in index.html robots.txt sitemap.xml news-sitemap.xml rss.xml atom.xml feed.json rss/south-africa.xml rss/africa.xml rss/parliament.xml rss/economy.xml CNAME .nojekyll dist/index.html dist/robots.txt dist/sitemap.xml dist/news-sitemap.xml dist/rss.xml dist/atom.xml dist/feed.json dist/rss/south-africa.xml dist/rss/africa.xml dist/rss/parliament.xml dist/rss/economy.xml dist/CNAME dist/.nojekyll; do
             if [ ! -f "$file" ]; then
               echo "ERROR: Missing required build output: $file"
               exit 1
@@ -59,7 +72,15 @@ jobs:
             grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' "${dir_prefix}atom.xml"
             grep -q '"https://jsonfeed.org/version/1.1"' "${dir_prefix}feed.json"
           done
-          echo "Verified root and dist/ robots.txt, sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, CNAME, and .nojekyll."
+          for feed in rss.xml atom.xml feed.json rss/south-africa.xml rss/africa.xml rss/parliament.xml rss/economy.xml .nojekyll CNAME; do
+            cmp -s "$feed" "dist/$feed" || { echo "ERROR: Root $feed differs from dist/$feed"; exit 1; }
+          done
+          if [ -n "$(git status --porcelain -- rss.xml atom.xml feed.json rss .nojekyll public/rss.xml public/atom.xml public/feed.json public/rss)" ]; then
+            echo "ERROR: Committed root/public feed files are out of sync with data/articles-catalog.json. Run 'npm run build' and commit updated feeds to main."
+            git status --short -- rss.xml atom.xml feed.json rss .nojekyll public/rss.xml public/atom.xml public/feed.json public/rss
+            exit 1
+          fi
+          echo "Verified committed root feeds, dist/ artifact feeds, CNAME, .nojekyll, sitemaps, and robots.txt."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

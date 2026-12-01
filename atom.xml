@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:media="http://search.yahoo.com/mrss/"
+      xml:lang="en-ZA">
+  <id>https://www.nef123123.co.za/</id>
+  <title>NEF123123 — Navigant Economic Freedom News</title>
+  <subtitle>Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.</subtitle>
+  <link href="https://www.nef123123.co.za/" rel="alternate" type="text/html" />
+  <link href="https://www.nef123123.co.za/atom.xml" rel="self" type="application/atom+xml" />
+  <link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+  <updated>2026-11-26T17:15:00+02:00</updated>
+  <icon>https://www.nef123123.co.za/favicon.png</icon>
+  <logo>https://www.nef123123.co.za/favicon.png</logo>
+  <rights>© NEF123123 — Navigant Economic Freedom</rights>
+  <entry>
+    <id>https://www.nef123123.co.za/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails</id>
+    <title>Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba</title>
+    <link href="https://www.nef123123.co.za/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails" rel="alternate" type="text/html" />
+    <published>2026-04-15T11:00:00+02:00</published>
+    <updated>2026-11-26T17:15:00+02:00</updated>
+    <category term="NEF123123 NEWS | SOUTH AFRICA" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Emails between Glynnis Breytenbach and Herman Mashaba rebut Helen Zille, proving the DA—not Julius Malema or the EFF—recommended Shadrack Sibiya.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/news/da-emails-shadrack-sibiya.jpg" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/malema-challenges-helen-zille-court-venue</id>
+    <title>Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies</title>
+    <link href="https://www.nef123123.co.za/news/malema-challenges-helen-zille-court-venue" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:30:00+02:00</published>
+    <updated>2026-04-15T10:30:00+02:00</updated>
+    <category term="NEF123123 NEWS | SOUTH AFRICA" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">EFF leader Julius Malema challenges Helen Zille over her push to move their High Court legal dispute from Johannesburg to Cape Town.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/news/malema-court-venue.jpg" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/african-owned-supply-chains</id>
+    <title>African-Owned Supply Chains: Building Continental Value &amp; Sovereign Trade</title>
+    <link href="https://www.nef123123.co.za/news/african-owned-supply-chains" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="AFRICA · ECONOMIC FREEDOM" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">How African-owned supply chains, local beneficiation, and intra-continental logistics build sovereign wealth and economic freedom across Africa.</summary>
+    <media:content url="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/stokvels-and-savings-circles</id>
+    <title>Stokvels and Savings Circles: Mobilising Collective African Capital</title>
+    <link href="https://www.nef123123.co.za/news/stokvels-and-savings-circles" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="ECONOMIC FREEDOM · FINANCE" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Exploring how South African stokvels and community savings circles pool grassroots capital to fund cooperative enterprise and shared wealth.</summary>
+    <media:content url="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/project-mayibuye-spy-operation</id>
+    <title>Project Mayibuye Spy Operation: Declassified Records &amp; Accountability</title>
+    <link href="https://www.nef123123.co.za/news/project-mayibuye-spy-operation" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="SOUTH AFRICA · INVESTIGATIONS" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.</summary>
+    <media:content url="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/da-invites-eff-mk-party-municipal-coalition-talks</id>
+    <title>DA Makes U-Turn, Invites EFF and MK Party to Municipal Coalition Talks</title>
+    <link href="https://www.nef123123.co.za/news/da-invites-eff-mk-party-municipal-coalition-talks" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="SOUTH AFRICA · POLITICS" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">In a major political shift, the Democratic Alliance formally invites the EFF and MK Party to municipal coalition talks across South Africa.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/news/da-eff-mk-coalition.png" medium="image" type="image/png" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament</id>
+    <title>EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years</title>
+    <link href="https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="NEF123123 NEWS | PARLIAMENT" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">EFF Treasurer-General Hon. Omphile Maotwe urges Parliament to advance the Insourcing Bill to the desirability stage after four years.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/news/eff-insourcing-bill-maotwe.jpg" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative</id>
+    <title>EFF MP Hon. Sihle Lonzi Invites Students &amp; Young Professionals Into Parliament Weekly</title>
+    <link href="https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="NEF123123 NEWS | PARLIAMENT" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">EFF MP Hon. Sihle Lonzi launches a weekly initiative inviting South African students and young professionals to observe Parliamentary committees.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/aistudio/Screenshot_2026-11-19_093542_1cad536d.png" medium="image" type="image/png" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis</id>
+    <title>Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates</title>
+    <link href="https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="NEF123123 NEWS | SOUTH AFRICA" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/news/malema-water-crisis-warning.jpg" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/african-future-dignity-self-determination</id>
+    <title>Building an African future rooted in dignity and self-determination</title>
+    <link href="https://www.nef123123.co.za/news/african-future-dignity-self-determination" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="AFRICA" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Examining how accountable institutions, regional trade corridors, and economic agency build an African future rooted in dignity and self-determination.</summary>
+    <media:content url="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/who-owns-future-of-african-development</id>
+    <title>Who owns the future of African development?</title>
+    <link href="https://www.nef123123.co.za/news/who-owns-future-of-african-development" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="DEVELOPMENT" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">As infrastructure reshapes African cities, domestic procurement, local engineering, and transparent financing determine who owns long-term value.</summary>
+    <media:content url="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/land-resources-shared-prosperity</id>
+    <title>Land, resources and the promise of shared prosperity</title>
+    <link href="https://www.nef123123.co.za/news/land-resources-shared-prosperity" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="LAND &amp; RESOURCES" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">How equitable land tenure, local mineral beneficiation, and stewardship turn Africa’s natural wealth into durable, shared prosperity.</summary>
+    <media:content url="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+  <entry>
+    <id>https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing</id>
+    <title>Continental Value Addition &amp; Local Manufacturing</title>
+    <link href="https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing" rel="alternate" type="text/html" />
+    <published>2026-04-15T10:00:00+02:00</published>
+    <updated>2026-04-15T10:00:00+02:00</updated>
+    <category term="INDUSTRIALISATION" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Why shifting from raw commodity exports to African beneficiation and local manufacturing strengthens jobs, currencies, and economic sovereignty.</summary>
+    <media:content url="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+  </entry>
+</feed>

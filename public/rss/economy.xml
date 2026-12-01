@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>NEF123123 — Navigant Economic Freedom &amp; Economy</title>
+    <link>https://www.nef123123.co.za/</link>
+    <atom:link href="https://www.nef123123.co.za/rss/economy.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+    <description>Economic sovereignty, stokvels, local beneficiation, land stewardship, and African manufacturing analysis.</description>
+    <language>en-za</language>
+    <lastBuildDate>Wed, 15 Apr 2026 08:00:00 GMT</lastBuildDate>
+    <image>
+      <url>https://www.nef123123.co.za/favicon.png</url>
+      <title>NEF123123 — Navigant Economic Freedom &amp; Economy</title>
+      <link>https://www.nef123123.co.za/</link>
+    </image>
+    <item>
+      <title>African-Owned Supply Chains: Building Continental Value &amp; Sovereign Trade</title>
+      <link>https://www.nef123123.co.za/news/african-owned-supply-chains</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/african-owned-supply-chains</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>AFRICA · ECONOMIC FREEDOM</category>
+      <description>How African-owned supply chains, local beneficiation, and intra-continental logistics build sovereign wealth and economic freedom across Africa.</description>
+      <enclosure url="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Stokvels and Savings Circles: Mobilising Collective African Capital</title>
+      <link>https://www.nef123123.co.za/news/stokvels-and-savings-circles</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/stokvels-and-savings-circles</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>ECONOMIC FREEDOM · FINANCE</category>
+      <description>Exploring how South African stokvels and community savings circles pool grassroots capital to fund cooperative enterprise and shared wealth.</description>
+      <enclosure url="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Who owns the future of African development?</title>
+      <link>https://www.nef123123.co.za/news/who-owns-future-of-african-development</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/who-owns-future-of-african-development</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>DEVELOPMENT</category>
+      <description>As infrastructure reshapes African cities, domestic procurement, local engineering, and transparent financing determine who owns long-term value.</description>
+      <enclosure url="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Land, resources and the promise of shared prosperity</title>
+      <link>https://www.nef123123.co.za/news/land-resources-shared-prosperity</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/land-resources-shared-prosperity</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>LAND &amp; RESOURCES</category>
+      <description>How equitable land tenure, local mineral beneficiation, and stewardship turn Africa’s natural wealth into durable, shared prosperity.</description>
+      <enclosure url="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>Continental Value Addition &amp; Local Manufacturing</title>
+      <link>https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>INDUSTRIALISATION</category>
+      <description>Why shifting from raw commodity exports to African beneficiation and local manufacturing strengthens jobs, currencies, and economic sovereignty.</description>
+      <enclosure url="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+    </item>
+  </channel>
+</rss>

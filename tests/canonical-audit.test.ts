@@ -657,11 +657,54 @@ test('CAN-8. News feeds (/rss.xml, /atom.xml, /feed.json at published root, dist
       }
     }
 
-    // Topic feeds exist at both published root and dist/
-    for (const topic of ['south-africa', 'africa', 'parliament', 'economy']) {
-      assert.ok(fs.existsSync(path.join(rootDir, 'rss', `${topic}.xml`)), `Missing root rss/${topic}.xml`);
-      assert.ok(fs.existsSync(path.join(distDir, 'rss', `${topic}.xml`)), `Missing dist/rss/${topic}.xml`);
+    // Topic feeds exist at both published root and dist/ and match byte-for-byte
+    const publicDir = path.resolve(rootDir, 'public');
+    for (const feedFile of [
+      'rss.xml',
+      'atom.xml',
+      'feed.json',
+      '.nojekyll',
+      'CNAME',
+      'rss/south-africa.xml',
+      'rss/africa.xml',
+      'rss/parliament.xml',
+      'rss/economy.xml',
+    ]) {
+      const rootFile = path.join(rootDir, feedFile);
+      const publicFile = path.join(publicDir, feedFile);
+      const distFile = path.join(distDir, feedFile);
+      assert.ok(fs.existsSync(rootFile), `Missing repository root file: ${feedFile}`);
+      assert.ok(fs.existsSync(publicFile), `Missing public file: ${feedFile}`);
+      assert.ok(fs.existsSync(distFile), `Missing final deployment dist/ file: ${feedFile}`);
+      assert.equal(
+        fs.readFileSync(rootFile, 'utf8'),
+        fs.readFileSync(distFile, 'utf8'),
+        `Repository root ${feedFile} differs from dist/${feedFile}`
+      );
+      assert.equal(
+        fs.readFileSync(publicFile, 'utf8'),
+        fs.readFileSync(distFile, 'utf8'),
+        `public/${feedFile} differs from dist/${feedFile}`
+      );
     }
+
+    // GitHub Pages workflow verifies committed root files BEFORE build as well as dist/ artifact
+    const workflowYaml = fs.readFileSync(
+      path.join(rootDir, '.github', 'workflows', 'deploy-pages.yml'),
+      'utf8'
+    );
+    assert.ok(
+      workflowYaml.includes('Verify committed main branch root contains required published files (before build)'),
+      'deploy-pages.yml must verify committed main branch root feeds before running build'
+    );
+    assert.ok(
+      workflowYaml.includes('cmp -s "$feed" "dist/$feed"'),
+      'deploy-pages.yml must verify root and dist/ feed parity'
+    );
+    assert.ok(
+      workflowYaml.includes('path: dist'),
+      'deploy-pages.yml must upload dist/ artifact containing feeds'
+    );
   } finally {
     process.env.NODE_ENV = prevEnv;
     await new Promise<void>((resolve, reject) => {

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>NEF123123 — Parliament &amp; Legislation</title>
+    <link>https://www.nef123123.co.za/</link>
+    <atom:link href="https://www.nef123123.co.za/rss/parliament.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+    <description>South African Parliamentary committees, legislative bills, oversight, and public accountability dispatches.</description>
+    <language>en-za</language>
+    <lastBuildDate>Wed, 15 Apr 2026 08:00:00 GMT</lastBuildDate>
+    <image>
+      <url>https://www.nef123123.co.za/favicon.png</url>
+      <title>NEF123123 — Parliament &amp; Legislation</title>
+      <link>https://www.nef123123.co.za/</link>
+    </image>
+    <item>
+      <title>Project Mayibuye Spy Operation: Declassified Records &amp; Accountability</title>
+      <link>https://www.nef123123.co.za/news/project-mayibuye-spy-operation</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/project-mayibuye-spy-operation</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>SOUTH AFRICA · INVESTIGATIONS</category>
+      <description>Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.</description>
+      <enclosure url="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" type="image/jpeg" />
+      <media:content url="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years</title>
+      <link>https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>NEF123123 NEWS | PARLIAMENT</category>
+      <description>EFF Treasurer-General Hon. Omphile Maotwe urges Parliament to advance the Insourcing Bill to the desirability stage after four years.</description>
+      <enclosure url="https://www.nef123123.co.za/assets/news/eff-insourcing-bill-maotwe.jpg" type="image/jpeg" />
+      <media:content url="https://www.nef123123.co.za/assets/news/eff-insourcing-bill-maotwe.jpg" medium="image" type="image/jpeg" />
+    </item>
+    <item>
+      <title>EFF MP Hon. Sihle Lonzi Invites Students &amp; Young Professionals Into Parliament Weekly</title>
+      <link>https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative</guid>
+      <pubDate>Wed, 15 Apr 2026 08:00:00 GMT</pubDate>
+      <category>NEF123123 NEWS | PARLIAMENT</category>
+      <description>EFF MP Hon. Sihle Lonzi launches a weekly initiative inviting South African students and young professionals to observe Parliamentary committees.</description>
+      <enclosure url="https://www.nef123123.co.za/assets/aistudio/Screenshot_2026-11-19_093542_1cad536d.png" type="image/png" />
+      <media:content url="https://www.nef123123.co.za/assets/aistudio/Screenshot_2026-11-19_093542_1cad536d.png" medium="image" type="image/png" />
+    </item>
+  </channel>
+</rss>

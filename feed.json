@@ -1,0 +1,377 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "NEF123123 — Navigant Economic Freedom News",
+  "home_page_url": "https://www.nef123123.co.za/",
+  "feed_url": "https://www.nef123123.co.za/feed.json",
+  "description": "Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.",
+  "language": "en-ZA",
+  "icon": "https://www.nef123123.co.za/favicon.png",
+  "favicon": "https://www.nef123123.co.za/favicon.ico",
+  "authors": [
+    {
+      "name": "NEF123123 Editorial Desk",
+      "url": "https://www.nef123123.co.za/"
+    }
+  ],
+  "hubs": [
+    {
+      "type": "WebSub",
+      "url": "https://pubsubhubbub.appspot.com/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://www.nef123123.co.za/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
+      "url": "https://www.nef123123.co.za/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
+      "external_url": "https://www.facebook.com/share/v/18wMnUjfC7/",
+      "title": "Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba",
+      "summary": "Emails between Glynnis Breytenbach and Herman Mashaba rebut Helen Zille, proving the DA—not Julius Malema or the EFF—recommended Shadrack Sibiya.",
+      "content_text": "Following a statement from EFF President Julius Malema objecting to lies told about him, the NEF123123 report addresses claims made by Helen Zille alleging that Malema and the EFF influenced Herman Mashaba’s Johannesburg government between 2016 and 2019, specifically regarding the appointment of Shadrack Sibiya.\n\nAccording to the report, emails exchanged between senior Democratic Alliance figure Glynnis Breytenbach and former Johannesburg Mayor Herman Mashaba prove that it was actually the DA that advised Sibiya’s appointment as a fit and proper candidate.\n\nThose emails were handed over to the EFF’s legal team, now form part of the official court record, and have been submitted as evidence to the Matlanga Commission investigating the processes surrounding Shadrack Sibiya’s appointment.\n\nThe disclosures directly challenge public narratives attempting to blame Julius Malema and the Economic Freedom Fighters for staffing decisions taken inside the 2016–2019 Johannesburg coalition administration.",
+      "image": "https://www.nef123123.co.za/assets/news/da-emails-shadrack-sibiya.jpg",
+      "date_published": "2026-04-15T11:00:00+02:00",
+      "date_modified": "2026-11-26T17:15:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "NEF123123 NEWS | SOUTH AFRICA",
+        "south-africa",
+        "Julius Malema",
+        "Helen Zille",
+        "Herman Mashaba",
+        "Shadrack Sibiya",
+        "Glynnis Breytenbach",
+        "Matlanga Commission",
+        "EFF",
+        "South Africa politics"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 · Facebook Video",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/malema-challenges-helen-zille-court-venue",
+      "url": "https://www.nef123123.co.za/news/malema-challenges-helen-zille-court-venue",
+      "title": "Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies",
+      "summary": "EFF leader Julius Malema challenges Helen Zille over her push to move their High Court legal dispute from Johannesburg to Cape Town.",
+      "content_text": "Julius Malema questions Helen Zille's decision to oppose proceedings in the Western Cape High Court, insisting that the legal dispute should be heard in Johannesburg, where the alleged conduct took place.\n\nEconomic Freedom Fighters (EFF) leader Julius Sello Malema has publicly questioned Helen Zille's decision to oppose a legal application brought against her in the Western Cape Division of the High Court in Cape Town.\n\nIn a statement published on his official X account, Malema indicated that he and the EFF intend to pursue the matter in Johannesburg, arguing that the alleged conduct at the centre of the dispute took place there.\n\nMalema questioned why Zille appears determined to have the proceedings heard in Cape Town rather than Johannesburg.\n\n\"We are suing her in Johannesburg, but she insists that the case be heard in Cape Town. What does she know about that court that gives her such confidence?\" Malema stated.\n\nHe further argued that Zille made the remarks in Johannesburg and is also a mayoral candidate in the city, questioning why she would prefer the matter to be heard outside Johannesburg.\n\nMalema maintained that the applicants would fight to have the case heard where the alleged conduct took place.",
+      "image": "https://www.nef123123.co.za/assets/news/malema-court-venue.jpg",
+      "date_published": "2026-04-15T10:30:00+02:00",
+      "date_modified": "2026-04-15T10:30:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "NEF123123 NEWS | SOUTH AFRICA",
+        "south-africa",
+        "Julius Malema",
+        "Helen Zille",
+        "Western Cape High Court",
+        "Johannesburg",
+        "EFF"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 News | South Africa",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/african-owned-supply-chains",
+      "url": "https://www.nef123123.co.za/news/african-owned-supply-chains",
+      "title": "African-Owned Supply Chains: Building Continental Value & Sovereign Trade",
+      "summary": "How African-owned supply chains, local beneficiation, and intra-continental logistics build sovereign wealth and economic freedom across Africa.",
+      "content_text": "Across Africa, true economic freedom depends on more than extracting raw materials—it requires African ownership and control over the entire supply chain, from local sourcing and industrial processing to freight logistics, cold-chain storage, and cross-border wholesale distribution.\n\nFor decades, colonial-era trade corridors were designed to move unprocessed minerals, timber, and agricultural harvests directly to ports for export, leaving African producers locked out of packaging, refining, shipping, and retail margins.\n\nBuilding African-owned supply chains under the African Continental Free Trade Area (AfCFTA) framework means investing in regional rail networks, cooperative aggregation hubs, domestic agro-processing plants, and African-financed trade credit so smallholder farmers and local manufacturers can supply continental supermarkets and state procurement directly.\n\nWithin the Seven Pillars of Navigant Economic Freedom, strengthening African-owned supply chains retains capital inside local communities, reduces import vulnerability, creates skilled jobs across logistics and manufacturing, and anchors long-term continental wealth sovereignty.",
+      "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "AFRICA · ECONOMIC FREEDOM",
+        "africa",
+        "economy",
+        "African supply chains",
+        "AfCFTA",
+        "local beneficiation",
+        "economic freedom",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 Editorial Desk · Economic Sovereignty",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/stokvels-and-savings-circles",
+      "url": "https://www.nef123123.co.za/news/stokvels-and-savings-circles",
+      "title": "Stokvels and Savings Circles: Mobilising Collective African Capital",
+      "summary": "Exploring how South African stokvels and community savings circles pool grassroots capital to fund cooperative enterprise and shared wealth.",
+      "content_text": "South Africa’s stokvels and Africa’s rotating savings circles represent one of the continent’s most resilient, trusted grassroots financial institutions—mobilising tens of billions of rand every year through disciplined collective saving, mutual accountability, and Ubuntu.\n\nTraditionally used for groceries, burials, and education expenses, modern investment stokvels are increasingly channelling pooled community capital into bulk procurement, property acquisition, agricultural cooperatives, renewable energy micro-projects, and community-owned retail outlets.\n\nBy formalising transparent constitutions, collective bargaining with wholesalers, and cooperative banking partnerships, stokvels can negotiate lower input costs and retain financial returns inside townships and rural economies rather than losing wealth to predatory high-interest lending.\n\nWithin Navigant Economic Freedom, stokvels and savings circles demonstrate that African communities already possess the social trust and capital discipline required to build democratic, community-owned wealth from the ground up.",
+      "image": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "ECONOMIC FREEDOM · FINANCE",
+        "south-africa",
+        "economy",
+        "stokvels",
+        "savings circles",
+        "cooperative finance",
+        "South Africa economy",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 Editorial Desk · Cooperative Finance",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/project-mayibuye-spy-operation",
+      "url": "https://www.nef123123.co.za/news/project-mayibuye-spy-operation",
+      "title": "Project Mayibuye Spy Operation: Declassified Records & Accountability",
+      "summary": "Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.",
+      "content_text": "Public disclosures and testimony surrounding the State Security Agency’s (SSA) covert \"Project Mayibuye\" operation have renewed national scrutiny over how South Africa’s intelligence services operated, how secret funds were authorised, and whether covert programmes strayed beyond their constitutional mandate.\n\nRecords cited in parliamentary oversight and inquiry proceedings indicate that Project Mayibuye operated within the SSA’s Special Operations structures, raising urgent questions from civil society, opposition parties, and legal analysts about domestic surveillance, political interference, and weak oversight controls.\n\nConstitutional law experts and accountability advocates emphasise that Section 199 of South Africa’s Constitution prohibits security services from furthering any partisan political interest or prejudicing legitimate political activity, making independent parliamentary review and declassification essential to public trust.\n\nCalls continue for full transparency, strengthened powers for the Inspector-General of Intelligence, and clear legislative safeguards to ensure state intelligence institutions protect national sovereignty and citizens’ constitutional rights rather than factional agendas.",
+      "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "SOUTH AFRICA · INVESTIGATIONS",
+        "south-africa",
+        "parliament",
+        "Project Mayibuye",
+        "State Security Agency",
+        "South Africa intelligence oversight",
+        "Section 199",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 News Desk · South Africa Oversight",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/da-invites-eff-mk-party-municipal-coalition-talks",
+      "url": "https://www.nef123123.co.za/news/da-invites-eff-mk-party-municipal-coalition-talks",
+      "title": "DA Makes U-Turn, Invites EFF and MK Party to Municipal Coalition Talks",
+      "summary": "In a major political shift, the Democratic Alliance formally invites the EFF and MK Party to municipal coalition talks across South Africa.",
+      "content_text": "In a surprising political shift, the Democratic Alliance (DA) has formally initiated coalition discussions with both the Economic Freedom Fighters (EFF) and the uMkhonto weSizwe (MK) Party as political parties scramble to form municipal coalition governments.\n\nAccording to confirmation from the EFF to TimesLIVE, the party received an official letter from the DA expressing interest in working together at the municipal level. EFF leadership has reportedly already held an initial meeting with the DA regarding the proposal, though the party stated it has not yet issued a formal response.\n\nSimultaneously, the DA is preparing to sit down with the MK Party within the next 48 hours. Speaking to the SABC, the MK Party’s national negotiator, Advocate Dali Mpofu, confirmed that the party has officially accepted the DA's invitation to begin coalition talks.\n\nThe move has sparked wide debate across the political landscape, given the DA's long-standing public stance against partnering with either party. The DA previously entered the Government of National Unity (GNU) explicitly to keep the EFF and MK Party out of national governance, frequently warning voters against what it termed a \"doomsday coalition\" involving the ANC, EFF, and MK Party. With meetings now underway and scheduled, all eyes are on how these unexpected negotiations will reshape local governance.",
+      "image": "https://www.nef123123.co.za/assets/news/da-eff-mk-coalition.png",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "SOUTH AFRICA · POLITICS",
+        "south-africa",
+        "Democratic Alliance",
+        "EFF",
+        "MK Party",
+        "municipal coalition talks",
+        "South Africa politics"
+      ],
+      "authors": [
+        {
+          "name": "Sources cited: TimesLIVE & SABC",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament",
+      "url": "https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament",
+      "external_url": "https://www.facebook.com/share/v/1JN4arz1oe/",
+      "title": "EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years",
+      "summary": "EFF Treasurer-General Hon. Omphile Maotwe urges Parliament to advance the Insourcing Bill to the desirability stage after four years.",
+      "content_text": "In a video address from Parliament, EFF Treasurer-General and Member of Parliament Hon. Omphile Maotwe reflects on the four-year legislative journey of the Economic Freedom Fighters’ Insourcing Bill, which was first tabled in Parliament on 18 November 2022.\n\nHon. Maotwe confirms that key state institutions—including National Treasury, the Presidency, and the Department of Public Service and Administration (DPSA)—have all expressed support for insourcing, noting that the remaining outstanding matters relate strictly to the technicalities of implementation.\n\nAddressing workers and the broader public, she stresses that the Insourcing Bill must now advance to the desirability stage without any further delays.\n\nShe warns that workers and ordinary citizens cannot be expected to wait indefinitely for the legislation to be enacted into law, calling for decisive parliamentary momentum to end precarious outsourcing.",
+      "image": "https://www.nef123123.co.za/assets/news/eff-insourcing-bill-maotwe.jpg",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "NEF123123 NEWS | PARLIAMENT",
+        "south-africa",
+        "parliament",
+        "Omphile Maotwe",
+        "Insourcing Bill",
+        "Parliament of South Africa",
+        "EFF",
+        "workers rights"
+      ],
+      "authors": [
+        {
+          "name": "Economic Freedom Fighters · Parliament Reel",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative",
+      "url": "https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative",
+      "external_url": "https://www.facebook.com/share/v/1KMb6CGar7/",
+      "title": "EFF MP Hon. Sihle Lonzi Invites Students & Young Professionals Into Parliament Weekly",
+      "summary": "EFF MP Hon. Sihle Lonzi launches a weekly initiative inviting South African students and young professionals to observe Parliamentary committees.",
+      "content_text": "Standing on the steps of Parliament, Economic Freedom Fighters (EFF) Member of Parliament Hon. Sihle Lonzi announced a weekly initiative welcoming students and young professionals from across South Africa to attend and observe Parliamentary Portfolio Committee proceedings.\n\nHon. Lonzi explained that the programme is designed to give young citizens firsthand exposure to how Parliament operates, how oversight of government departments takes place, and how legislation and public budgets are interrogated.\n\nHe emphasised that youth must be brought closer to Parliament and given meaningful opportunities to participate in decisions shaping their future, rather than having their future discussed behind closed doors without their involvement.",
+      "image": "https://www.nef123123.co.za/assets/aistudio/Screenshot_2026-11-19_093542_1cad536d.png",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "NEF123123 NEWS | PARLIAMENT",
+        "south-africa",
+        "parliament",
+        "Sihle Lonzi",
+        "Parliament of South Africa",
+        "youth participation",
+        "EFF",
+        "Portfolio Committees"
+      ],
+      "authors": [
+        {
+          "name": "Economic Freedom Fighters · Parliament Video",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis",
+      "url": "https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis",
+      "external_url": "https://www.facebook.com/share/v/1Drffe8xqh/",
+      "title": "Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates",
+      "summary": "Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.",
+      "content_text": "Julius Malema previously told communities facing water shortages to demand help from the party they voted for. Now, as reported from the ground, the water crisis has become a serious concern for South Africans across multiple municipalities.\n\nIn Bronkhorstspruit, desperate residents are forced to fetch water from a local stream after a chlorine issue at the water treatment facility left over 500 people hospitalised with stomach cramps.\n\nSince 20 October, the City of Tshwane has restricted residents in affected areas to using tap water only to flush toilets as municipal water supply and safety pressures mount.\n\nMeanwhile, the City of Johannesburg is implementing Level 2 water restrictions starting on the 21st—banning the watering of gardens and hosing down of driveways to support strained reservoir levels while multiple areas remain without water.",
+      "image": "https://www.nef123123.co.za/assets/news/malema-water-crisis-warning.jpg",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "NEF123123 NEWS | SOUTH AFRICA",
+        "south-africa",
+        "South Africa water crisis",
+        "Julius Malema",
+        "Bronkhorstspruit",
+        "Tshwane",
+        "Johannesburg"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 · Facebook Video",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/african-future-dignity-self-determination",
+      "url": "https://www.nef123123.co.za/news/african-future-dignity-self-determination",
+      "title": "Building an African future rooted in dignity and self-determination",
+      "summary": "Examining how accountable institutions, regional trade corridors, and economic agency build an African future rooted in dignity and self-determination.",
+      "content_text": "Across the continent, a renewed conversation is taking shape around what true self-determination requires in the twenty-first century: institutions built to serve citizens, regional trade corridors controlled by African producers, and civic education rooted in shared accountability.\n\nEconomists and community organisers point out that political independence reaches its full promise only when accompanied by economic agency—where households, workers, and local enterprises participate directly in value creation.\n\nStrengthening cross-border partnerships between African universities, cooperatives, and municipal planners is creating practical pathways to share technical skills, lower barriers to intra-African commerce, and build resilient public institutions.\n\nAt the heart of this vision is human dignity: ensuring that policy decisions prioritise safe neighbourhoods, quality education, reliable infrastructure, and opportunities that allow young people to build lasting prosperity at home.",
+      "image": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "AFRICA",
+        "africa",
+        "African self-determination",
+        "regional trade",
+        "accountable institutions",
+        "economic agency",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 Perspective · Africa in Focus",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/who-owns-future-of-african-development",
+      "url": "https://www.nef123123.co.za/news/who-owns-future-of-african-development",
+      "title": "Who owns the future of African development?",
+      "summary": "As infrastructure reshapes African cities, domestic procurement, local engineering, and transparent financing determine who owns long-term value.",
+      "content_text": "From ports and power grids to digital backbone networks and urban transit, infrastructure investment is reshaping African cities at unprecedented speed. Yet a critical question remains at the centre of every project: who captures the long-term economic value?\n\nWhen public-interest safeguards, domestic procurement rules, and local engineering participation are embedded from the outset, major capital projects build lasting domestic industrial capacity rather than leaving behind debt and imported dependency.\n\nRegional development specialists advocate transparent financing terms, municipal technical capacity building, and stronger participation by local pension funds and development banks so communities share in the returns of productive assets.\n\nOwning the future of development means measuring success not merely by ribbon-cutting ceremonies, but by reliable energy for small manufacturers, affordable logistics for local producers, and durable public value for generations.",
+      "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "DEVELOPMENT",
+        "africa",
+        "economy",
+        "African infrastructure",
+        "domestic procurement",
+        "development financing",
+        "economic sovereignty",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 Perspective · Development & Infrastructure",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/land-resources-shared-prosperity",
+      "url": "https://www.nef123123.co.za/news/land-resources-shared-prosperity",
+      "title": "Land, resources and the promise of shared prosperity",
+      "summary": "How equitable land tenure, local mineral beneficiation, and stewardship turn Africa’s natural wealth into durable, shared prosperity.",
+      "content_text": "Land and natural resources form the foundation of Africa’s economic potential—spanning fertile arable soils, freshwater basins, critical transition minerals, and renewable energy corridors.\n\nFor decades, raw resource extraction without local beneficiation exported jobs and industrial margins abroad while leaving host communities vulnerable to ecological strain and volatile boom-and-bust cycles.\n\nA stewardship-driven model places equitable land tenure, environmental restoration, and domestic mineral and agricultural processing at the centre of national development strategies.\n\nBy pairing fair ownership frameworks with accessible credit, extension services, and community equity stakes, Africa’s natural wealth can anchor broad-based opportunity and shared prosperity across both rural and urban communities.",
+      "image": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "LAND & RESOURCES",
+        "africa",
+        "economy",
+        "land tenure",
+        "mineral beneficiation",
+        "natural resources",
+        "shared prosperity",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 Perspective · Land & Resources",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    },
+    {
+      "id": "https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing",
+      "url": "https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing",
+      "title": "Continental Value Addition & Local Manufacturing",
+      "summary": "Why shifting from raw commodity exports to African beneficiation and local manufacturing strengthens jobs, currencies, and economic sovereignty.",
+      "content_text": "Across Africa’s industrial corridors, policy attention is increasingly shifting away from exporting raw commodities and toward domestic beneficiation, component assembly, and finished-goods manufacturing.\n\nEconomists note that exporting unprocessed minerals and agricultural crops transfers the highest-margin stages of production—and the skilled engineering, logistics, and fabrication jobs tied to them—to external markets.\n\nExpanding special industrial zones powered by reliable electricity, regional rail links, and technical training colleges enables domestic enterprises to turn local raw materials into construction steel, processed foods, pharmaceuticals, and clean-energy hardware.\n\nRetaining value addition on the continent strengthens currency stability, widens the tax base for public services, and creates durable pathways for youth employment and technological sovereignty.",
+      "image": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85",
+      "date_published": "2026-04-15T10:00:00+02:00",
+      "date_modified": "2026-04-15T10:00:00+02:00",
+      "language": "en-ZA",
+      "tags": [
+        "INDUSTRIALISATION",
+        "africa",
+        "economy",
+        "local manufacturing",
+        "industrialisation",
+        "value addition",
+        "African beneficiation",
+        "NEF123123"
+      ],
+      "authors": [
+        {
+          "name": "NEF123123 Editorial Desk · Industrialisation",
+          "url": "https://www.nef123123.co.za/"
+        }
+      ]
+    }
+  ]
+}
