@@ -507,43 +507,45 @@ export function buildGoogleNewsSitemapXml(
         })
   ).slice(0, GOOGLE_NEWS_MAX_URLS);
 
+  const seenLocs = new Set<string>();
   const entries = eligible
     .map((article) => {
       const pubIso = toIsoDateTime(article.publishedDate);
-      if (!pubIso) return null;
+      const title = String(article.title || '').trim();
+      const loc = String(article.canonicalUrl || '').trim();
+      if (!pubIso || !title || !loc.startsWith(`${OFFICIAL_SITE_ORIGIN}/news/`) || seenLocs.has(loc)) {
+        return null;
+      }
+      seenLocs.add(loc);
+
       const lastmodIso = toIsoDateTime(article.updatedDate || article.publishedDate);
       const lastmodTag = lastmodIso ? `\n    <lastmod>${escapeXml(lastmodIso)}</lastmod>` : '';
       const imageBlock = article.imageUrl.startsWith('https://')
         ? `\n    <image:image>
       <image:loc>${escapeXml(article.imageUrl)}</image:loc>
-      <image:title>${escapeXml(article.title)}</image:title>
+      <image:title>${escapeXml(title)}</image:title>
     </image:image>`
         : '';
       return `  <url>
-    <loc>${escapeXml(article.canonicalUrl)}</loc>${lastmodTag}
+    <loc>${escapeXml(loc)}</loc>${lastmodTag}
     <news:news>
       <news:publication>
         <news:name>NEF123123</news:name>
         <news:language>en</news:language>
       </news:publication>
       <news:publication_date>${escapeXml(pubIso)}</news:publication_date>
-      <news:title>${escapeXml(article.title)}</news:title>
+      <news:title>${escapeXml(title)}</news:title>
     </news:news>${imageBlock}
   </url>`;
     })
     .filter((entry): entry is string => entry !== null);
 
-  const note =
-    entries.length === 0
-      ? '  <!-- No published articles within the last 48 hours per Google News Sitemap guidelines -->\n'
-      : '';
+  const body = entries.length > 0 ? `\n${entries.join('\n')}\n` : '\n';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${note}${entries.join('\n')}
-</urlset>
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${body}</urlset>
 `;
 }
 

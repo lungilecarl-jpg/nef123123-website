@@ -29,6 +29,7 @@ import {
 import {
   buildStaticAtomFeedXml,
   buildStaticJsonFeed,
+  buildStaticNewsSitemapXml,
   buildStaticRssFeedXml,
   deduplicateRawArticles,
   getEligibleStaticFeedArticles,
@@ -903,6 +904,158 @@ test('P2-18. RSS, Atom, and JSON feeds enforce UTC lastBuildDate, genuine articl
     ]) {
       assert.equal(doc.includes(excluded), false, `Excluded item leaked into feed: ${excluded}`);
     }
+  }
+});
+
+test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces, zero empty <url> elements, complete <news:news> tags within 48h, and root/public/dist parity', async () => {
+  const rootDir = process.cwd();
+  const publicDir = path.resolve(rootDir, 'public');
+  const distDir = path.resolve(rootDir, 'dist');
+
+  // 1. Empty news sitemap (no articles within 48h): clean <urlset> closure, zero <url> elements, zero incomplete tags, identical across root, public/, dist/, and live endpoint
+  const emptyServerXml = buildGoogleNewsSitemapXml(CANONICAL_ARTICLES, {
+    nowMs: Date.parse('2026-12-01T12:00:00Z'),
+    includeAll: false,
+  });
+  const emptyStaticXml = buildStaticNewsSitemapXml(
+    JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'articles-catalog.json'), 'utf8')),
+    { nowMs: Date.parse('2026-12-01T12:00:00Z'), includeAll: false }
+  );
+  const rootNewsSitemap = fs.readFileSync(path.join(rootDir, 'news-sitemap.xml'), 'utf8');
+  const publicNewsSitemap = fs.readFileSync(path.join(publicDir, 'news-sitemap.xml'), 'utf8');
+  const distNewsSitemap = fs.readFileSync(path.join(distDir, 'news-sitemap.xml'), 'utf8');
+  const liveNewsSitemapRes = await fetch(`${baseUrl}/news-sitemap.xml`);
+  assert.equal(liveNewsSitemapRes.status, 200);
+  const liveNewsSitemap = await liveNewsSitemapRes.text();
+
+  assert.equal(rootNewsSitemap, publicNewsSitemap, 'Root news-sitemap.xml must match public/news-sitemap.xml');
+  assert.equal(publicNewsSitemap, distNewsSitemap, 'public/news-sitemap.xml must match dist/news-sitemap.xml');
+
+  for (const [label, xml] of [
+    ['empty server buildGoogleNewsSitemapXml', emptyServerXml],
+    ['empty static buildStaticNewsSitemapXml', emptyStaticXml],
+    ['root news-sitemap.xml', rootNewsSitemap],
+    ['public/news-sitemap.xml', publicNewsSitemap],
+    ['dist/news-sitemap.xml', distNewsSitemap],
+    ['live /news-sitemap.xml', liveNewsSitemap],
+  ] as const) {
+    assert.ok(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), `${label} missing XML header`);
+    assert.ok(xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), `${label} missing sitemap xmlns`);
+    assert.ok(xml.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'), `${label} missing news xmlns`);
+    assert.ok(xml.trim().endsWith('</urlset>'), `${label} not properly closed`);
+    assert.equal(/<url\b/i.test(xml), false, `${label} must not emit empty or partial <url> elements when 0 articles exist in 48h`);
+    assert.equal(xml.includes('<!--'), false, `${label} empty <urlset> must stay clean without stray XML comments`);
+  }
+
+  // 2. Populated news sitemap: genuine published articles within 48 hours emit complete <url> + <news:news> metadata; >48h, draft, deleted, and duplicate stories stay excluded
+  const nowMs = Date.parse('2026-08-20T12:00:00Z');
+  const base = CANONICAL_ARTICLES[0];
+  const dataset: CanonicalNewsArticle[] = [
+    {
+      ...base,
+      slug: 'recent-parliament-briefing',
+      canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-parliament-briefing`,
+      title: 'Parliament Advances Municipal Procurement Oversight & Trade Bill',
+      publishedDate: '2026-08-20T09:15:00+02:00',
+      updatedDate: '2026-08-20T09:45:00+02:00',
+      status: 'published',
+      paragraphs: [
+        'Members of Parliament reviewed municipal infrastructure procurement controls and regional supplier development targets during committee hearings in Cape Town.',
+        'Treasury officials presented quarterly audit findings covering water and energy distribution boards across provincial municipalities.',
+      ],
+      sections: undefined,
+    },
+    {
+      ...base,
+      slug: 'recent-africa-energy-grid',
+      canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-africa-energy-grid`,
+      title: 'Southern African Power Pool Adds Cross-Border Transmission Capacity',
+      publishedDate: '2026-08-19T14:00:00+02:00',
+      updatedDate: '2026-08-19T14:00:00+02:00',
+      status: 'published',
+      paragraphs: [
+        'Regional grid operators commissioned upgraded high-voltage interconnectors linking industrial corridors across Southern Africa this week.',
+        'Energy analysts project lower peak tariff volatility for manufacturing cooperatives once full transmission dispatch begins.',
+      ],
+      sections: undefined,
+    },
+    // Expired (>48 hours old)
+    {
+      ...base,
+      slug: 'older-than-48h-story',
+      canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/older-than-48h-story`,
+      title: 'Older Report Beyond 48 Hours',
+      publishedDate: '2026-08-17T08:00:00+02:00',
+      updatedDate: '2026-08-17T08:00:00+02:00',
+      status: 'published',
+      paragraphs: ['Historical report outside the 48-hour Google News cutoff window.'],
+      sections: undefined,
+    },
+    // Draft & deleted inside 48h window (must stay excluded)
+    {
+      ...base,
+      slug: 'recent-draft-story',
+      canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-draft-story`,
+      title: 'Unpublished Recent Draft',
+      publishedDate: '2026-08-20T10:00:00+02:00',
+      status: 'draft',
+      paragraphs: ['Draft body excluded from news sitemap.'],
+      sections: undefined,
+    },
+    {
+      ...base,
+      slug: 'recent-deleted-story',
+      canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-deleted-story`,
+      title: 'Deleted Recent Story',
+      publishedDate: '2026-08-20T10:00:00+02:00',
+      deleted: true,
+      paragraphs: ['Deleted body excluded from news sitemap.'],
+      sections: undefined,
+    },
+    // Blank title (must never produce an incomplete <url>)
+    {
+      ...base,
+      slug: 'missing-title-story',
+      canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/missing-title-story`,
+      title: '   ',
+      publishedDate: '2026-08-20T11:00:00+02:00',
+      status: 'published',
+      paragraphs: ['Article missing headline must never emit partial <url>.'],
+      sections: undefined,
+    },
+  ];
+
+  const populatedServerXml = buildGoogleNewsSitemapXml(dataset, { nowMs, includeAll: false });
+  const populatedStaticXml = buildStaticNewsSitemapXml(dataset, { nowMs, includeAll: false });
+
+  for (const [label, xml] of [
+    ['populated server news-sitemap', populatedServerXml],
+    ['populated static news-sitemap', populatedStaticXml],
+  ] as const) {
+    assert.ok(xml.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), label);
+    assert.ok(xml.includes('xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"'), label);
+    assert.ok(xml.trim().endsWith('</urlset>'), label);
+
+    const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
+    assert.equal(urlBlocks.length, 2, `${label} must emit exactly 2 eligible 48h <url> entries`);
+
+    for (const block of urlBlocks) {
+      assert.match(block, /<loc>https:\/\/www\.nef123123\.co\.za\/news\/[a-z0-9-]+<\/loc>/, label);
+      assert.ok(block.includes('<news:news>'), label);
+      assert.ok(block.includes('<news:publication>'), label);
+      assert.ok(block.includes('<news:name>NEF123123</news:name>'), label);
+      assert.ok(block.includes('<news:language>en</news:language>'), label);
+      assert.match(block, /<news:publication_date>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+02:00<\/news:publication_date>/, label);
+      assert.match(block, /<news:title>[^<]+<\/news:title>/, label);
+      assert.ok(block.includes('</news:publication>'), label);
+      assert.ok(block.includes('</news:news>'), label);
+    }
+
+    assert.ok(xml.includes('Parliament Advances Municipal Procurement Oversight &amp; Trade Bill'), `${label} XML-escapes &`);
+    assert.equal(xml.includes('older-than-48h-story'), false, label);
+    assert.equal(xml.includes('recent-draft-story'), false, label);
+    assert.equal(xml.includes('recent-deleted-story'), false, label);
+    assert.equal(xml.includes('missing-title-story'), false, label);
   }
 });
 

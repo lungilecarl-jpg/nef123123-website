@@ -956,53 +956,67 @@ ${urls.join('\n')}
 `;
 }
 
-function buildNewsSitemapXml(nowMs = Date.now()) {
+export function buildStaticNewsSitemapXml(articles = ARTICLES, options = {}) {
+  const nowMs = options.nowMs ?? Date.now();
+  const includeAll = Boolean(options.includeAll);
+  const eligibleBase = getEligibleStaticFeedArticles(articles);
   const fortyEightHoursMs = 48 * 60 * 60 * 1000;
-  const eligible = [...ARTICLES]
-    .sort((a, b) => Date.parse(b.publishedDateIso) - Date.parse(a.publishedDateIso))
-    .filter((article) => {
-      const parsed = parseValidIsoDate(article.publishedDateIso);
-      if (!parsed) return false;
-      const ts = parsed.getTime();
-      return nowMs - ts <= fortyEightHoursMs && ts <= nowMs + 60_000;
-    })
-    .slice(0, 1000);
 
-  const entries = eligible.map((article) => {
-    const lastmodTag = article.updatedDateIso
-      ? `\n    <lastmod>${escapeXml(article.updatedDateIso)}</lastmod>`
-      : '';
-    const imageBlock = article.ogImageAbsolute.startsWith('https://')
-      ? `\n    <image:image>
+  const eligible = (
+    includeAll
+      ? eligibleBase
+      : eligibleBase.filter((article) => {
+          const parsed = parseValidIsoDate(article.publishedDateIso);
+          if (!parsed) return false;
+          const ts = parsed.getTime();
+          return nowMs - ts <= fortyEightHoursMs && ts <= nowMs + 60_000;
+        })
+  ).slice(0, 1000);
+
+  const seenLocs = new Set();
+  const entries = eligible
+    .map((article) => {
+      const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+      const pubIso = toIsoDateTime(article.publishedDateIso);
+      const title = String(article.title || '').trim();
+      if (!article.slug || !pubIso || !title || seenLocs.has(canonicalUrl)) {
+        return null;
+      }
+      seenLocs.add(canonicalUrl);
+
+      const updIso = toIsoDateTime(article.updatedDateIso || article.publishedDateIso);
+      const lastmodTag = updIso ? `\n    <lastmod>${escapeXml(updIso)}</lastmod>` : '';
+      const imageBlock = article.ogImageAbsolute.startsWith('https://')
+        ? `\n    <image:image>
       <image:loc>${escapeXml(article.ogImageAbsolute)}</image:loc>
-      <image:title>${escapeXml(article.title)}</image:title>
+      <image:title>${escapeXml(title)}</image:title>
     </image:image>`
-      : '';
-    return `  <url>
-    <loc>${escapeXml(`${OFFICIAL_ORIGIN}/news/${article.slug}`)}</loc>${lastmodTag}
+        : '';
+      return `  <url>
+    <loc>${escapeXml(canonicalUrl)}</loc>${lastmodTag}
     <news:news>
       <news:publication>
         <news:name>NEF123123</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>${escapeXml(article.publishedDateIso)}</news:publication_date>
-      <news:title>${escapeXml(article.title)}</news:title>
+      <news:publication_date>${escapeXml(pubIso)}</news:publication_date>
+      <news:title>${escapeXml(title)}</news:title>
     </news:news>${imageBlock}
   </url>`;
-  });
+    })
+    .filter(Boolean);
 
-  const note =
-    entries.length === 0
-      ? '  <!-- No published articles within the last 48 hours per Google News Sitemap guidelines -->\n'
-      : '';
+  const body = entries.length > 0 ? `\n${entries.join('\n')}\n` : '\n';
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${note}${entries.join('\n')}
-</urlset>
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${body}</urlset>
 `;
+}
+
+function buildNewsSitemapXml(nowMs = Date.now()) {
+  return buildStaticNewsSitemapXml(ARTICLES, { nowMs });
 }
 
 function buildRobotsTxt() {
