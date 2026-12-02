@@ -547,10 +547,16 @@ test('LT-5. Static daily updater, dist/ snapshot parity, daily workflow, and pre
   assert.equal(distHtml.includes('hero-side-news-card'), false, 'Old South Africa Investigations card in hero-side-stack must be replaced');
   const heroStackIdx = distHtml.indexOf('class="hero-side-stack"');
   const adBoardIdx = distHtml.indexOf('id="adSlideBoardCard"');
-  const weatherSlotIdx = distHtml.indexOf('class="hero-side-weather-slot"');
+  const saSlidesIdx = distHtml.indexOf('id="saNewsSlidesCard"');
+  const latestNewsGridIdx = distHtml.indexOf('id="latestNewsMsnGrid"');
+  const weatherSlotIdx = distHtml.indexOf('id="weather"');
   assert.ok(
-    heroStackIdx > -1 && adBoardIdx > heroStackIdx && adBoardIdx < weatherSlotIdx,
-    'AD Slide Board must appear inside hero-side-stack before the weather card'
+    heroStackIdx > -1 && adBoardIdx > heroStackIdx && saSlidesIdx > adBoardIdx && saSlidesIdx < latestNewsGridIdx,
+    'SA News Slides must appear inside hero-side-stack after AD Slide Board'
+  );
+  assert.ok(
+    weatherSlotIdx > latestNewsGridIdx && distHtml.includes('hero-side-weather-slot'),
+    'Live Weather South Africa card must appear inside #latestNewsMsnGrid'
   );
   assert.ok(distHtml.includes('NEF123123 Intelligence Desk'));
   assert.ok(distHtml.includes('Breaking News Wire'));

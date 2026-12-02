@@ -79,7 +79,7 @@ jobs:
             grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' "${dir_prefix}atom.xml"
             grep -q '"https://jsonfeed.org/version/1.1"' "${dir_prefix}feed.json"
           done
-          for feed in rss.xml atom.xml feed.json sitemap.xml news-sitemap.xml robots.txt rss/south-africa.xml rss/africa.xml rss/parliament.xml rss/economy.xml data/live-trending-wire.json .nojekyll CNAME; do
+          for feed in rss.xml atom.xml feed.json sitemap.xml news-sitemap.xml robots.txt rss/south-africa.xml rss/africa.xml rss/parliament.xml rss/economy.xml data/live-trending-wire.json data/live-trending-ads.json .nojekyll CNAME; do
             cmp -s "$feed" "dist/$feed" || { echo "ERROR: Root $feed differs from dist/$feed"; exit 1; }
           done
           if [ -n "$(git status --porcelain -- atom.xml feed.json .nojekyll public/atom.xml public/feed.json)" ]; then

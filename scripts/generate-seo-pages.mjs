@@ -1365,7 +1365,16 @@ if (isDirectExecution) {
     await runDailyWireUpdate({ skipNetwork: true });
   }
 
+  const rootAdsPath = path.join(rootDir, 'data', 'live-trending-ads.json');
+  const publicAdsPath = path.join(publicWireDir, 'live-trending-ads.json');
+  if (fs.existsSync(rootAdsPath)) {
+    writeFileIfChanged(publicAdsPath, fs.readFileSync(rootAdsPath, 'utf8'));
+  } else {
+    const { runDailyAdsUpdate } = await import('./update-daily-ads.mjs');
+    await runDailyAdsUpdate({ skipNetwork: true });
+  }
+
   console.log(
-    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, live-trending-wire.json, and robots.txt in root and public/ from data/articles-catalog.json.`
+    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, live-trending-wire.json, live-trending-ads.json, and robots.txt in root and public/ from data/articles-catalog.json.`
   );
 }

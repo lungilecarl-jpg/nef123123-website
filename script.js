@@ -4625,17 +4625,32 @@ document.addEventListener('keydown', (event) => {
     const priceEl = document.getElementById('adSlidePrice');
     const ctaLinkEl = document.getElementById('adSlideCtaLink');
 
-    const AD_SLIDES = [
+    const advertiseHereSlide = {
+      badge: 'ADVERTISE HERE',
+      dot: 'SA',
+      brand: 'NEF123123 | BRAND PLACEMENTS',
+      title: 'Advertise Your Brand on NEF123123',
+      description:
+        'Reach engaged South African news readers on our front-page slide board and partner showcase.',
+      img: './src/assets/images/regenerated_image_1794535449785.jpg',
+      alt: 'Advertise on NEF123123 South Africa news portal',
+      href: '/contact',
+      external: false,
+      priceFallback: 'Partner Desk Open',
+      ctaLabel: 'Book Ad Space →',
+    };
+
+    let adSlides = [
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
         brand: 'SPONSORED | AMAZON TRENDING NOW',
         title: 'Amazon Trending Now Picks',
         description:
-          'Curated trending streetwear, seasonal outerwear, holiday decor, and popular gift picks on Amazon.',
+          'Curated trending deals, home essentials, electronics, and popular picks from Amazon.',
         img: 'https://m.media-amazon.com/images/G/01/Associates/Marketing/TrendingNow/Onsite_Fallback_Banner_DT_2880x738_1.png',
         alt: 'Amazon Trending Now featured products on NEF123123',
-        href: 'https://link.amazon/B02EcbnxA',
+        href: 'https://link.amazon/B0fHX002w',
         external: true,
         priceFallback: 'Trending Now · Amazon',
         ctaLabel: 'Explore Picks ↗',
@@ -4696,20 +4711,7 @@ document.addEventListener('keydown', (event) => {
         priceFallback: 'Trending · Holiday',
         ctaLabel: 'View Pick ↗',
       },
-      {
-        badge: 'ADVERTISE HERE',
-        dot: 'SA',
-        brand: 'NEF123123 | BRAND PLACEMENTS',
-        title: 'Advertise Your Brand on NEF123123',
-        description:
-          'Reach engaged South African news readers on our front-page slide board and partner showcase.',
-        img: './src/assets/images/regenerated_image_1794535449785.jpg',
-        alt: 'Advertise on NEF123123 South Africa news portal',
-        href: '/contact',
-        external: false,
-        priceFallback: 'Partner Desk Open',
-        ctaLabel: 'Book Ad Space →',
-      },
+      advertiseHereSlide,
     ];
 
     let adIdx = 0;
@@ -4735,7 +4737,7 @@ document.addEventListener('keydown', (event) => {
     function buildAdDots() {
       if (!dotsEl) return;
       dotsEl.textContent = '';
-      AD_SLIDES.forEach((slide, idx) => {
+      adSlides.forEach((slide, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = `msn-mini-dot${idx === adIdx ? ' active' : ''}`;
@@ -4752,8 +4754,8 @@ document.addEventListener('keydown', (event) => {
     }
 
     function renderAdSlide(idx) {
-      adIdx = ((idx % AD_SLIDES.length) + AD_SLIDES.length) % AD_SLIDES.length;
-      const slide = AD_SLIDES[adIdx];
+      adIdx = ((idx % adSlides.length) + adSlides.length) % adSlides.length;
+      const slide = adSlides[adIdx];
 
       applyLinkAttrs(mediaLinkEl, slide);
       applyLinkAttrs(titleLinkEl, slide);
@@ -4765,7 +4767,7 @@ document.addEventListener('keydown', (event) => {
         imgEl.setAttribute('alt', slide.alt);
       }
       if (badgeEl) badgeEl.textContent = slide.badge;
-      if (countEl) countEl.textContent = `${adIdx + 1} / ${AD_SLIDES.length}`;
+      if (countEl) countEl.textContent = `${adIdx + 1} / ${adSlides.length}`;
       if (dotEl) dotEl.textContent = slide.dot;
       if (brandEl) brandEl.textContent = slide.brand;
       if (titleLinkEl) titleLinkEl.textContent = slide.title;
@@ -4789,6 +4791,33 @@ document.addEventListener('keydown', (event) => {
         }
       }, 5500);
     }
+
+    window.nefUpdateAdSlideBoard = function (items) {
+      if (!Array.isArray(items) || items.length === 0) return;
+      const dynamicSlides = items
+        .filter((item) => item && /^https:\/\//i.test(item.url || '') && /^https:\/\//i.test(item.imageUrl || ''))
+        .slice(0, 5)
+        .map((item) => ({
+          badge: 'LIVE TRENDING AD',
+          dot: 'AD',
+          brand: `SPONSORED | ${item.brandBadge || 'AMAZON LIVE DEAL'}`,
+          title: item.title,
+          description: item.description || item.fullTitle || item.title,
+          img: item.imageUrl,
+          alt: item.imageAlt || item.title,
+          href: item.url,
+          external: true,
+          priceFallback: item.priceLabel || 'Live Trending · Amazon',
+          ctaLabel: 'View Deal ↗',
+        }));
+
+      if (dynamicSlides.length === 0) return;
+      adSlides = [...dynamicSlides, advertiseHereSlide];
+      adIdx = 0;
+      buildAdDots();
+      renderAdSlide(0);
+      restartAdTimer();
+    };
 
     prevBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -4820,6 +4849,105 @@ document.addEventListener('keydown', (event) => {
   }
 })();
 
+// Live Trending Amazon Products Updater (#news-ads blocks + #adSlideBoardCard from https://link.amazon/B0fHX002w)
+(() => {
+  const adsGrid =
+    document.getElementById('liveTrendingAdsGrid') ||
+    document.querySelector('#news-ads .affiliate-ad-grid');
+
+  function applyLiveTrendingItemsToAdsGrid(items) {
+    if (!adsGrid || !Array.isArray(items) || items.length === 0) return;
+    const cards = Array.from(adsGrid.querySelectorAll('a.affiliate-ad-card'));
+    const limit = Math.min(cards.length, items.length);
+
+    for (let i = 0; i < limit; i += 1) {
+      const card = cards[i];
+      const item = items[i];
+      if (
+        !item ||
+        !/^https:\/\//i.test(item.url || '') ||
+        !/^https:\/\//i.test(item.imageUrl || '') ||
+        !item.title
+      ) {
+        continue;
+      }
+
+      card.setAttribute('href', item.url);
+      card.setAttribute('title', item.fullTitle || item.title);
+      card.setAttribute('aria-label', `Shop ${item.title} on Amazon`);
+      card.setAttribute('target', '_blank');
+      card.setAttribute('rel', 'noopener noreferrer sponsored');
+      if (item.asin) {
+        card.setAttribute('data-live-ad-asin', item.asin);
+      }
+
+      const img = card.querySelector('.ad-thumb img');
+      if (img) {
+        img.setAttribute('src', item.imageUrl);
+        img.setAttribute('alt', item.imageAlt || item.title);
+      }
+
+      const badge = card.querySelector('.ad-brand-badge');
+      if (badge) {
+        badge.textContent = item.brandBadge || 'AMAZON · TRENDING DEAL';
+      }
+
+      const titleEl = card.querySelector('h4');
+      if (titleEl) {
+        titleEl.textContent = item.title;
+      }
+
+      const descEl = card.querySelector('p');
+      if (descEl) {
+        descEl.textContent = item.description || item.fullTitle || item.title;
+      }
+
+      const ctaEl = card.querySelector('.ad-cta');
+      if (ctaEl) {
+        ctaEl.textContent = '';
+        ctaEl.appendChild(document.createTextNode('View on Amazon '));
+        const arrow = document.createElement('b');
+        arrow.textContent = '→';
+        ctaEl.appendChild(arrow);
+      }
+    }
+  }
+
+  async function fetchLiveAdsSnapshot() {
+    for (const endpoint of ['/api/ads/live-trending?limit=7', '/data/live-trending-ads.json']) {
+      try {
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const payload = await res.json();
+        if (payload && Array.isArray(payload.items)) {
+          return payload;
+        }
+      } catch {
+        // Try next endpoint
+      }
+    }
+    return null;
+  }
+
+  async function refreshLiveTrendingAds() {
+    const payload = await fetchLiveAdsSnapshot();
+    if (!payload || payload.hasLatestProducts === false || payload.items.length === 0) {
+      return;
+    }
+    applyLiveTrendingItemsToAdsGrid(payload.items);
+    if (typeof window.nefUpdateAdSlideBoard === 'function') {
+      window.nefUpdateAdSlideBoard(payload.items);
+    }
+  }
+
+  refreshLiveTrendingAds();
+  window.setInterval(() => {
+    if (!document.hidden) {
+      refreshLiveTrendingAds();
+    }
+  }, 15 * 60 * 1000);
+})();
+
 // Live & Trending News (#latestNewsMsnGrid) — Critical & High Photo News from NEF123123 Intelligence Desk & Breaking News Wire
 (() => {
   const panel = document.getElementById('liveTrendingWirePanel');
@@ -4827,7 +4955,8 @@ document.addEventListener('keydown', (event) => {
   if (!gridEl) return;
 
   const badgeEl = document.getElementById('liveWireUpdatedBadge');
-  const slidesAnchor = document.getElementById('saNewsSlidesCard');
+  const slidesAnchor =
+    document.getElementById('weather') || document.getElementById('saNewsSlidesCard');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
   const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
 

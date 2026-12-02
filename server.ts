@@ -25,6 +25,7 @@ import {
   LiveTrendingWireService,
   type WireDeskName,
 } from './server/live-trending-wire.ts';
+import { LiveTrendingAdsService } from './server/live-trending-ads.ts';
 import {
   auditPublishedArticlesForDuplicates,
   duplicateRejectionRegistry,
@@ -100,6 +101,8 @@ function getPublicFeedsMap() {
     jsonFeed: '/feed.json',
     liveTrendingWire: '/api/news/live-trending',
     liveTrendingSnapshot: '/data/live-trending-wire.json',
+    liveTrendingAds: '/api/ads/live-trending',
+    liveTrendingAdsSnapshot: '/data/live-trending-ads.json',
     topicFeeds,
     robots: '/robots.txt',
   };
@@ -109,9 +112,11 @@ export interface CreateAppOptions {
   attachFrontend?: boolean;
   publishingBridge?: ExternalPublishingBridge;
   liveTrendingWire?: LiveTrendingWireService;
+  liveTrendingAds?: LiveTrendingAdsService;
 }
 
 export { LiveTrendingWireService, type WireDeskName };
+export { LiveTrendingAdsService };
 
 export async function createApp(options: CreateAppOptions = {}): Promise<Express> {
   const app = express();
@@ -130,6 +135,12 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
     new LiveTrendingWireService({
       getArticlesProvider: getAllPublishedArticles,
       fetchWireEnabled: true,
+    });
+
+  const liveAds =
+    options.liveTrendingAds ||
+    new LiveTrendingAdsService({
+      fetchLiveEnabled: true,
     });
 
   app.disable('x-powered-by');
@@ -283,6 +294,55 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
       }
     }
     const snapshot = await liveWire.getSnapshot({ limit: 24 });
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(snapshot);
+  });
+
+  app.get('/api/ads/live-trending', async (req, res) => {
+    const forceRefresh = req.query.refresh === '1';
+    const rawLimit = Number(req.query.limit || 10);
+    const limit =
+      Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(Math.floor(rawLimit), 20) : 10;
+
+    try {
+      const snapshot = await liveAds.getSnapshot({ forceRefresh, limit });
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader(
+        'Cache-Control',
+        forceRefresh ? 'no-store' : 'public, max-age=300'
+      );
+      res.json(snapshot);
+    } catch {
+      res.status(503).json({
+        error: 'live_ads_unavailable',
+        hasLatestProducts: false,
+        items: [],
+      });
+    }
+  });
+
+  app.get('/data/live-trending-ads.json', async (_req, res) => {
+    const candidates = isProduction
+      ? [
+          path.join(distDir, 'data', 'live-trending-ads.json'),
+          path.join(__dirname, 'public', 'data', 'live-trending-ads.json'),
+          path.join(__dirname, 'data', 'live-trending-ads.json'),
+        ]
+      : [
+          path.join(__dirname, 'public', 'data', 'live-trending-ads.json'),
+          path.join(__dirname, 'data', 'live-trending-ads.json'),
+          path.join(distDir, 'data', 'live-trending-ads.json'),
+        ];
+    for (const candidate of candidates) {
+      if (fs.existsSync(candidate)) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', 'public, max-age=300');
+        res.sendFile(candidate);
+        return;
+      }
+    }
+    const snapshot = await liveAds.getSnapshot({ limit: 12 });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.json(snapshot);

@@ -758,6 +758,14 @@ export async function runDailyWireUpdate(options = {}) {
   if (options.syncHtml !== false) {
     syncIndexHtmlLiveTrendingCards(snapshot);
   }
+  if (options.syncAds === true) {
+    const { runDailyAdsUpdate } = await import('./update-daily-ads.mjs');
+    await runDailyAdsUpdate({
+      nowMs,
+      skipNetwork: options.skipNetwork === true,
+      syncHtml: options.syncHtml !== false,
+    });
+  }
   return snapshot;
 }
 
@@ -765,7 +773,7 @@ const isDirectExecution =
   process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
 if (isDirectExecution) {
-  runDailyWireUpdate()
+  runDailyWireUpdate({ syncAds: true })
     .then((snapshot) => {
       console.log(
         `Updated Live & Trending News daily snapshot (${snapshot.dayKey}): ${snapshot.counts.total} items (${snapshot.counts.critical} critical, ${snapshot.counts.high} high | ${snapshot.counts.intelligenceDesk} Intelligence Desk, ${snapshot.counts.breakingWire} Breaking News Wire).`

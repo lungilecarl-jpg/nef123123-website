@@ -67,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data/live-trending-wire.json public/data/live-trending-wire.json news-sitemap.xml public/news-sitemap.xml rss.xml public/rss.xml rss/ public/rss/ atom.xml public/atom.xml feed.json public/feed.json sitemap.xml public/sitemap.xml
+          git add index.html data/live-trending-wire.json public/data/live-trending-wire.json data/live-trending-ads.json public/data/live-trending-ads.json news-sitemap.xml public/news-sitemap.xml rss.xml public/rss.xml rss/ public/rss/ atom.xml public/atom.xml feed.json public/feed.json sitemap.xml public/sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to daily Live & Trending News wire."
             exit 0
