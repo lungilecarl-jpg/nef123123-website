@@ -1354,7 +1354,18 @@ if (isDirectExecution) {
   writeFileIfChanged(path.join(rootDir, '.nojekyll'), '');
   writeFileIfChanged(path.join(publicDir, '.nojekyll'), '');
 
+  const rootWirePath = path.join(rootDir, 'data', 'live-trending-wire.json');
+  const publicWireDir = path.join(publicDir, 'data');
+  const publicWirePath = path.join(publicWireDir, 'live-trending-wire.json');
+  fs.mkdirSync(publicWireDir, { recursive: true });
+  if (fs.existsSync(rootWirePath)) {
+    writeFileIfChanged(publicWirePath, fs.readFileSync(rootWirePath, 'utf8'));
+  } else {
+    const { runDailyWireUpdate } = await import('./update-daily-wire.mjs');
+    await runDailyWireUpdate({ skipNetwork: true });
+  }
+
   console.log(
-    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, and robots.txt in root and public/ from data/articles-catalog.json.`
+    `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, live-trending-wire.json, and robots.txt in root and public/ from data/articles-catalog.json.`
   );
 }

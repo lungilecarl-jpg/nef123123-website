@@ -180,18 +180,31 @@
           </div>
         </article>
 
-        <div class="hero-side-stack" aria-label="Featured news dispatches">
-          <a class="hero-side-card hero-side-news-card" href="/news/project-mayibuye-spy-operation" title="Project Mayibuye Spy Operation: Declassified Records &amp; Accountability" aria-label="Read full report: Project Mayibuye Spy Operation: Declassified Records and Accountability" data-searchable>
-            <div class="hero-side-thumb hero-side-news-thumb">
-              <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80" alt="Parliamentary accountability and legal oversight gavel representing public scrutiny" referrerpolicy="no-referrer">
+        <div class="hero-side-stack" aria-label="Advertising slide board and live weather">
+          <article class="hero-side-card msn-mini-slider-card msn-ad-slideboard-card" id="adSlideBoardCard" data-searchable aria-label="Advertising slide board">
+            <div class="msn-card-media msn-mini-slider-media">
+              <a class="msn-card-media-link" id="adSlideMediaLink" href="https://link.amazon/B02EcbnxA" target="_blank" rel="noopener noreferrer sponsored" aria-label="Open Amazon Trending Now deals">
+                <img id="adSlideImg" src="https://m.media-amazon.com/images/G/01/Associates/Marketing/TrendingNow/Onsite_Fallback_Banner_DT_2880x738_1.png" alt="Amazon Trending Now featured products on NEF123123 Advertising Slide Board" referrerpolicy="no-referrer">
+              </a>
+              <span class="msn-mini-slide-badge is-ad" id="adSlideBadge">AD SLIDE BOARD</span>
+              <span class="msn-mini-slide-count" id="adSlideCount">1 / 6</span>
+              <button type="button" class="msn-mini-nav-btn is-prev" id="adSlidePrev" aria-label="Previous advertising slide">‹</button>
+              <button type="button" class="msn-mini-nav-btn is-next" id="adSlideNext" aria-label="Next advertising slide">›</button>
+              <div class="msn-mini-dots" id="adSlideDots" role="tablist" aria-label="Advertising slides"></div>
             </div>
-            <div class="hero-side-copy">
-              <span class="hero-side-news-cat">SOUTH AFRICA · INVESTIGATIONS</span>
-              <h3>Project Mayibuye Spy Operation: Declassified Records &amp; Accountability</h3>
-              <p>Public disclosures around the SSA’s covert Project Mayibuye operation renew parliamentary calls for Section 199 intelligence oversight.</p>
-              <span class="ad-cta">Read Full Report <b>→</b></span>
+            <div class="story-body">
+              <div class="msn-meta">
+                <span class="msn-source-dot is-ad-dot" id="adSlideDot">AD</span>
+                <span class="category" id="adSlideBrand">SPONSORED | AMAZON TRENDING NOW</span>
+              </div>
+              <h3><a class="story-article-link" id="adSlideTitleLink" href="https://link.amazon/B02EcbnxA" target="_blank" rel="noopener noreferrer sponsored">Amazon Trending Now Picks</a></h3>
+              <p id="adSlideDesc">Curated trending streetwear, seasonal outerwear, holiday decor, and popular gift picks on Amazon.</p>
+              <div class="story-card-actions ad-slide-actions">
+                <span class="ad-slide-price" id="adSlidePrice">Trending Now · Amazon</span>
+                <a class="story-video-link ad-slide-cta" id="adSlideCtaLink" href="https://link.amazon/B02EcbnxA" target="_blank" rel="noopener noreferrer sponsored">View Deal ↗</a>
+              </div>
             </div>
-          </a>
+          </article>
 
           <div class="hero-side-weather-slot" id="weather" data-searchable>
             <button type="button" class="hero-side-card hero-side-weather-card" id="weatherCompactTrigger" aria-haspopup="dialog" aria-controls="weatherDetailModal" aria-expanded="false" aria-label="Open full live weather, 5-day forecast, and South African cities snapshot">
@@ -223,120 +236,142 @@
     </section>
 
     <section class="wrap portal-section" id="latest-news">
-      <div class="msn-feed-grid bento-lead-left">
-        <article class="msn-card" data-searchable>
+      <div class="msn-feed-grid bento-lead-left" id="latestNewsMsnGrid">
+        <!-- LIVE_TRENDING_NEWS_START -->
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="critical" data-desk="Breaking News Wire" data-wire-id="citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/" data-searchable>
           <div class="msn-card-media">
-            <a class="msn-card-media-link" id="openMalemaFiresBackZilleImage" href="https://www.facebook.com/share/v/18wMnUjfC7/" target="_blank" rel="noopener noreferrer" aria-label="Watch NEF123123 video on Facebook: Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba">
-              <img class="msn-card-photo-top msn-card-photo-sibiya" src="./src/assets/images/da-emails-shadrack-sibiya.jpg" alt="Split-screen showing Glynnis Breytenbach, Helen Zille, and EFF President Julius Malema speaking into a studio microphone in his red EFF beret">
+            <a class="msn-card-media-link" href="https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/" target="_blank" rel="noopener noreferrer" aria-label="Gauteng heat alert: Pretoria to hit 36°C as scorching temperatures grip province">
+              <img class="msn-card-photo-top" src="https://media.citizen.co.za/wp-content/uploads/2026/12/Heatwave-1.jpg" alt="Gauteng heat alert: Pretoria to hit 36°C as scorching temperatures grip province" referrerpolicy="no-referrer" decoding="async">
             </a>
           </div>
-          <div class="story-body story-body-clickable" id="malemaFiresBackZilleStoryBody" data-article-id="malemaFiresBackZille" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
             <div class="msn-meta">
-              <span class="msn-source-dot">N</span>
-              <span class="category">NEF123123 NEWS | SOUTH AFRICA</span>
+              <span class="msn-source-dot is-wire-dot">BW</span>
+              <span class="category">THE CITIZEN WIRE</span>
             </div>
-            <h3><a class="story-article-link" href="/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails">Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba</a></h3>
-            <p>Following Julius Malema’s objection to claims by Helen Zille, emails between Glynnis Breytenbach and Herman Mashaba—now in the official court record and Matlanga Commission evidence—prove it was the DA that recommended Shadrack Sibiya’s appointment.</p>
+            <h3><a class="story-article-link" href="https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/" target="_blank" rel="noopener noreferrer">Gauteng heat alert: Pretoria to hit 36°C as scorching temperatures grip province</a></h3>
+            <p>Residents are urged to stay hydrated, drink plenty of water, and avoid direct sunlight.</p>
             <div class="story-card-actions">
-              <button type="button" class="story-read-btn" id="openMalemaFiresBackZilleArticle">Read Full Story <span>→</span></button>
-              <a class="story-video-link" href="https://www.facebook.com/share/v/18wMnUjfC7/" target="_blank" rel="noopener noreferrer">Watch Video ↗</a>
+              <a class="story-read-btn" href="https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/" target="_blank" rel="noopener noreferrer">Read Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-12-02T08:37:56.000Z">02 Dec 2026</time>
             </div>
           </div>
         </article>
-        <article class="msn-card" data-searchable>
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="critical" data-desk="Breaking News Wire" data-wire-id="dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/" data-searchable>
           <div class="msn-card-media">
-            <button type="button" class="msn-card-media-btn" id="openWorldAidsDayImage" data-article-id="effWorldAidsDay2026" aria-haspopup="dialog" aria-controls="articleReaderModal" aria-label="Read full story: EFF Statement on World AIDS Day 2026: Welcomes Lenacapavir Rollout Reaching 55,123 People">
-              <img class="msn-card-photo-top" src="./src/assets/images/eff-world-aids-day-2026.jpg" alt="Official EFF Statement on World AIDS Day 2026 welcoming South Africa's Lenacapavir HIV prevention rollout">
-            </button>
+            <a class="msn-card-media-link" href="https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/" target="_blank" rel="noopener noreferrer" aria-label="HEALTH EMERGENCY OP-ED: While COP fails, here’s how the WHO can act on the climate crisis">
+              <img class="msn-card-photo-top" src="https://cdn.dailymaverick.co.za/i/YK00VymIOwm1yxwLS104Wv2Fen0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Oped-COP-whocanact_560590.jpg" alt="HEALTH EMERGENCY OP-ED: While COP fails, here’s how the WHO can act on the climate crisis" referrerpolicy="no-referrer" decoding="async">
+            </a>
           </div>
-          <div class="story-body story-body-clickable" id="worldAidsDayStoryBody" data-article-id="effWorldAidsDay2026" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
             <div class="msn-meta">
-              <span class="msn-source-dot">N</span>
-              <span class="category">NEF123123 NEWS | 1 DEC 2026</span>
+              <span class="msn-source-dot is-wire-dot">BW</span>
+              <span class="category">DAILY MAVERICK WIRE</span>
             </div>
-            <h3><a class="story-article-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE04OFkwUERQQ2VSeVFud1cyUWhVdnlhTUFmeHZvd2YwUWJiX2ViVjVqdVRwZjRTVThEX2tjZkhoM0Z6WHVqTmN6ZDVSbUxJdHRjX0tFeUVmdUtERUV3bVlrczFwLUw0UQ?oc=5" target="_blank" rel="noopener noreferrer">EFF Statement on World AIDS Day 2026: Welcomes Lenacapavir Rollout Reaching 55,123 People</a></h3>
-            <p>On World AIDS Day (1 December 2026), the EFF welcomes the rollout of twice-yearly Lenacapavir (LEN) HIV prevention injections across 360 public facilities in six provinces—with 71% of recipients being women.</p>
+            <h3><a class="story-article-link" href="https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/" target="_blank" rel="noopener noreferrer">HEALTH EMERGENCY OP-ED: While COP fails, here’s how the WHO can act on the climate crisis</a></h3>
+            <p>As traditional COP consensus structures fail to match the crisis’s urgency, framing climate change as a Public Health Emergency of International Concern through the World Health Organization could offer a binding, equit…</p>
             <div class="story-card-actions">
-              <button type="button" class="story-read-btn" id="openWorldAidsDayArticle">Read Full Story <span>→</span></button>
-              <a class="story-video-link" href="https://news.google.com/rss/articles/CBMiZkFVX3lxTE04OFkwUERQQ2VSeVFud1cyUWhVdnlhTUFmeHZvd2YwUWJiX2ViVjVqdVRwZjRTVThEX2tjZkhoM0Z6WHVqTmN6ZDVSbUxJdHRjX0tFeUVmdUtERUV3bVlrczFwLUw0UQ?oc=5" target="_blank" rel="noopener noreferrer">Read Source ↗</a>
+              <a class="story-read-btn" href="https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/" target="_blank" rel="noopener noreferrer">Read Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-12-01T22:12:25.000Z">01 Dec 2026</time>
             </div>
           </div>
         </article>
-        <article class="msn-card" data-searchable>
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="critical" data-desk="Breaking News Wire" data-wire-id="citizen-south-africa:https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/" data-searchable>
           <div class="msn-card-media">
-            <a class="msn-card-media-link" id="openAgricultureImage" href="https://www.facebook.com/share/v/1JN4arz1oe/" target="_blank" rel="noopener noreferrer" aria-label="Watch EFF Treasurer-General Hon. Omphile Maotwe speak on the EFF Insourcing Bill on Facebook">
-              <img class="msn-card-photo-top" src="./src/assets/images/eff-insourcing-bill-maotwe.jpg" alt="EFF Treasurer-General and MP Hon. Omphile Maotwe speaking outside Parliament on the EFF Insourcing Bill">
+            <a class="msn-card-media-link" href="https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/" target="_blank" rel="noopener noreferrer" aria-label="River of rubbish piles up along Jukskei in Alexandra, probe finds">
+              <img class="msn-card-photo-top" src="https://media.citizen.co.za/wp-content/uploads/2026/11/River-of-rubbish-piles-up-along-Jukskei-in-Alexandra-probe-finds.jpg" alt="River of rubbish piles up along Jukskei in Alexandra, probe finds" referrerpolicy="no-referrer" decoding="async">
             </a>
           </div>
-          <div class="story-body story-body-clickable" id="agricultureStoryBody" data-article-id="agriculture" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
             <div class="msn-meta">
-              <span class="msn-source-dot">N</span>
-              <span class="category">NEF123123 NEWS | PARLIAMENT</span>
+              <span class="msn-source-dot is-wire-dot">BW</span>
+              <span class="category">THE CITIZEN WIRE</span>
             </div>
-            <h3><a class="story-article-link" href="/news/eff-omphile-maotwe-insourcing-bill-parliament">EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years</a></h3>
-            <p>EFF Treasurer-General and MP Hon. Omphile Maotwe reflects on the four-year journey of the Insourcing Bill tabled on 18 November 2022, confirming Treasury, Presidency, and DPSA support while urging movement to the desirability stage.</p>
+            <h3><a class="story-article-link" href="https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/" target="_blank" rel="noopener noreferrer">River of rubbish piles up along Jukskei in Alexandra, probe finds</a></h3>
+            <p>Urgent action is needed to address large-scale illegal waste dumping along the Jukskei River in Alexandra.</p>
             <div class="story-card-actions">
-              <button type="button" class="story-read-btn" id="openAgricultureArticle">Read Full Story <span>→</span></button>
-              <a class="story-video-link" href="https://www.facebook.com/share/v/1JN4arz1oe/" target="_blank" rel="noopener noreferrer">Watch Video ↗</a>
+              <a class="story-read-btn" href="https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/" target="_blank" rel="noopener noreferrer">Read Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-12-01T05:30:00.000Z">01 Dec 2026</time>
             </div>
           </div>
         </article>
-        <article class="msn-card msn-card-featured-row" data-searchable>
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="critical" data-desk="NEF123123 Intelligence Desk" data-slug="project-mayibuye-spy-operation" data-wire-id="desk:project-mayibuye-spy-operation" data-searchable>
           <div class="msn-card-media">
-            <a class="msn-card-media-link" id="openSihleLonziImage" href="https://www.facebook.com/share/v/1KMb6CGar7/" target="_blank" rel="noopener noreferrer" aria-label="Watch EFF MP Hon. Sihle Lonzi speak on inviting students and young professionals to Parliament on Facebook">
-              <img class="msn-card-photo-top" src="/assets/aistudio/Screenshot_2026-11-19_093542_1cad536d.png" alt="EFF Member of Parliament Hon. Sihle Lonzi posing with students and young professionals in front of the Parliament of South Africa backdrop">
+            <a class="msn-card-media-link" href="/news/project-mayibuye-spy-operation" aria-label="Project Mayibuye Spy Operation: Declassified Records &amp; Accountability">
+              <img class="msn-card-photo-top" src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Parliamentary accountability and legal oversight gavel representing public scrutiny" referrerpolicy="no-referrer" decoding="async">
             </a>
           </div>
-          <div class="story-body story-body-clickable" id="sihleLonziStoryBody" data-article-id="sihleLonzi" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
             <div class="msn-meta">
               <span class="msn-source-dot">N</span>
-              <span class="category">NEF123123 NEWS | PARLIAMENT</span>
+              <span class="category">NEF123123 NEWS DESK · SOUTH AFRICA OVERSIGHT</span>
             </div>
-            <h3><a class="story-article-link" href="/news/eff-sihle-lonzi-weekly-parliament-youth-initiative">EFF MP Hon. Sihle Lonzi Invites Students &amp; Young Professionals Into Parliament Weekly</a></h3>
-            <p>EFF Member of Parliament Hon. Sihle Lonzi introduces a weekly initiative inviting students and young professionals from across the country to observe Portfolio Committee proceedings and see how Parliament works—emphasising that young people must participate meaningfully in shaping their future rather than having decisions made without them.</p>
+            <h3><a class="story-article-link" href="/news/project-mayibuye-spy-operation">Project Mayibuye Spy Operation: Declassified Records &amp; Accountability</a></h3>
+            <p>Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.</p>
             <div class="story-card-actions">
-              <button type="button" class="story-read-btn" id="openSihleLonziArticle">Read Full Story <span>→</span></button>
-              <a class="story-video-link" href="https://www.facebook.com/share/v/1KMb6CGar7/" target="_blank" rel="noopener noreferrer">Watch Video ↗</a>
+              <a class="story-read-btn" href="/news/project-mayibuye-spy-operation">Read Full Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-04-15T08:00:00.000Z">15 Apr 2026</time>
             </div>
           </div>
         </article>
-        <article class="msn-card msn-card-featured-row" data-searchable>
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="critical" data-desk="NEF123123 Intelligence Desk" data-slug="malema-past-warning-south-africa-water-crisis" data-wire-id="desk:malema-past-warning-south-africa-water-crisis" data-searchable>
           <div class="msn-card-media">
-            <a class="msn-card-media-link" id="openMalemaWaterCrisisImage" href="https://www.facebook.com/share/v/1Drffe8xqh/" target="_blank" rel="noopener noreferrer" aria-label="Watch NEF123123 video on Julius Malema's past warning as South Africa's water crisis escalates on Facebook">
-              <img class="msn-card-photo-top" src="./src/assets/images/malema-water-crisis-warning.jpg" alt="NEF123123 video report featuring Julius Malema and Bronkhorstspruit residents facing a worsening water crisis">
+            <a class="msn-card-media-link" href="/news/malema-past-warning-south-africa-water-crisis" aria-label="Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates">
+              <img class="msn-card-photo-top" src="/assets/news/malema-water-crisis-warning.jpg" alt="NEF123123 video report featuring Julius Malema and Bronkhorstspruit residents facing a worsening water crisis" referrerpolicy="no-referrer" decoding="async">
             </a>
           </div>
-          <div class="story-body story-body-clickable" id="malemaWaterCrisisStoryBody" data-article-id="malemaWaterCrisis" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
             <div class="msn-meta">
               <span class="msn-source-dot">N</span>
-              <span class="category">NEF123123 NEWS | SOUTH AFRICA</span>
+              <span class="category">NEF123123 · FACEBOOK VIDEO</span>
             </div>
             <h3><a class="story-article-link" href="/news/malema-past-warning-south-africa-water-crisis">Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates</a></h3>
-            <p>Julius Malema previously told communities facing water shortages to demand help from the party they voted for. As South Africa’s water crisis deepens, Bronkhorstspruit residents fetch water from a local stream after a treatment chlorine issue hospitalised over 500 people, Tshwane restricts tap water to flushing toilets, and Johannesburg enforces Level 2 water restrictions.</p>
+            <p>Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.</p>
             <div class="story-card-actions">
-              <button type="button" class="story-read-btn" id="openMalemaWaterCrisisArticle">Read Full Story <span>→</span></button>
-              <a class="story-video-link" href="https://www.facebook.com/share/v/1Drffe8xqh/" target="_blank" rel="noopener noreferrer">Watch Video ↗</a>
+              <a class="story-read-btn" href="/news/malema-past-warning-south-africa-water-crisis">Read Full Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-04-15T08:00:00.000Z">15 Apr 2026</time>
             </div>
           </div>
         </article>
-        <article class="msn-card msn-card-featured-row" data-searchable>
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="high" data-desk="NEF123123 Intelligence Desk" data-slug="malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails" data-wire-id="desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails" data-searchable>
           <div class="msn-card-media">
-            <button type="button" class="msn-card-media-btn" id="openMalemaZilleImage" data-article-id="malemaZille" aria-haspopup="dialog" aria-controls="articleReaderModal" aria-label="Read full story: Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies">
-              <img class="msn-card-photo-top" src="./src/assets/images/regenerated_image_1794932529148.jpg" alt="EFF leader Julius Malema smiling in a red beret while speaking with journalists">
-            </button>
+            <a class="msn-card-media-link" href="/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails" aria-label="Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba">
+              <img class="msn-card-photo-top" src="/assets/news/da-emails-shadrack-sibiya.jpg" alt="Split-screen showing Glynnis Breytenbach, Helen Zille, and EFF President Julius Malema speaking into a studio microphone in his red EFF beret" referrerpolicy="no-referrer" decoding="async">
+            </a>
           </div>
-          <div class="story-body story-body-clickable" id="malemaZilleStoryBody" data-article-id="malemaZille" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
+            <div class="msn-meta">
+              <span class="msn-source-dot">N</span>
+              <span class="category">NEF123123 · FACEBOOK VIDEO</span>
+            </div>
+            <h3><a class="story-article-link" href="/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails">Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba</a></h3>
+            <p>Emails between Glynnis Breytenbach and Herman Mashaba rebut Helen Zille, proving the DA—not Julius Malema or the EFF—recommended Shadrack Sibiya.</p>
+            <div class="story-card-actions">
+              <a class="story-read-btn" href="/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails">Read Full Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-04-15T09:00:00.000Z">15 Apr 2026</time>
+            </div>
+          </div>
+        </article>
+        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="high" data-desk="NEF123123 Intelligence Desk" data-slug="malema-challenges-helen-zille-court-venue" data-wire-id="desk:malema-challenges-helen-zille-court-venue" data-searchable>
+          <div class="msn-card-media">
+            <a class="msn-card-media-link" href="/news/malema-challenges-helen-zille-court-venue" aria-label="Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies">
+              <img class="msn-card-photo-top" src="/assets/news/malema-court-venue.jpg" alt="EFF leader Julius Malema smiling in a red beret while speaking with journalists" referrerpolicy="no-referrer" decoding="async">
+            </a>
+          </div>
+          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">
             <div class="msn-meta">
               <span class="msn-source-dot">N</span>
               <span class="category">NEF123123 NEWS | SOUTH AFRICA</span>
             </div>
             <h3><a class="story-article-link" href="/news/malema-challenges-helen-zille-court-venue">Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies</a></h3>
-            <p>Julius Malema questions Helen Zille&#39;s decision to oppose proceedings in the Western Cape High Court, insisting that the legal dispute should be heard in Johannesburg, where the alleged conduct took place.</p>
+            <p>EFF leader Julius Malema challenges Helen Zille over her push to move their High Court legal dispute from Johannesburg to Cape Town.</p>
             <div class="story-card-actions">
-              <button type="button" class="story-read-btn" id="openMalemaZilleArticle">Read Full Story <span>→</span></button>
+              <a class="story-read-btn" href="/news/malema-challenges-helen-zille-court-venue">Read Full Story <span>→</span></a>
+              <time class="live-wire-date-tag" datetime="2026-04-15T08:30:00.000Z">15 Apr 2026</time>
             </div>
           </div>
         </article>
+        <!-- LIVE_TRENDING_NEWS_END -->
         <article class="msn-card msn-mini-slider-card" id="saNewsSlidesCard" data-searchable aria-label="Latest South Africa news slides">
           <div class="msn-card-media msn-mini-slider-media">
             <button type="button" class="msn-card-media-btn" id="saNewsSlideMediaBtn" aria-haspopup="dialog" aria-controls="articleReaderModal" aria-label="Open latest South Africa news slide">
@@ -358,30 +393,6 @@
             <div class="story-card-actions">
               <button type="button" class="story-read-btn" id="saNewsSlideReadBtn">Read Full Story <span>→</span></button>
               <span class="msn-mini-slide-time" id="saNewsSlideTime">Live Feed</span>
-            </div>
-          </div>
-        </article>
-        <article class="msn-card msn-mini-slider-card msn-ad-slideboard-card" id="adSlideBoardCard" data-searchable aria-label="Advertising slide board">
-          <div class="msn-card-media msn-mini-slider-media">
-            <a class="msn-card-media-link" id="adSlideMediaLink" href="https://link.amazon/B02EcbnxA" target="_blank" rel="noopener noreferrer sponsored" aria-label="Open Amazon Trending Now deals">
-              <img id="adSlideImg" src="https://m.media-amazon.com/images/G/01/Associates/Marketing/TrendingNow/Onsite_Fallback_Banner_DT_2880x738_1.png" alt="Amazon Trending Now featured products on NEF123123 Advertising Slide Board" referrerpolicy="no-referrer">
-            </a>
-            <span class="msn-mini-slide-badge is-ad" id="adSlideBadge">AD SLIDE BOARD</span>
-            <span class="msn-mini-slide-count" id="adSlideCount">1 / 6</span>
-            <button type="button" class="msn-mini-nav-btn is-prev" id="adSlidePrev" aria-label="Previous advertising slide">‹</button>
-            <button type="button" class="msn-mini-nav-btn is-next" id="adSlideNext" aria-label="Next advertising slide">›</button>
-            <div class="msn-mini-dots" id="adSlideDots" role="tablist" aria-label="Advertising slides"></div>
-          </div>
-          <div class="story-body">
-            <div class="msn-meta">
-              <span class="msn-source-dot is-ad-dot" id="adSlideDot">AD</span>
-              <span class="category" id="adSlideBrand">SPONSORED | AMAZON TRENDING NOW</span>
-            </div>
-            <h3><a class="story-article-link" id="adSlideTitleLink" href="https://link.amazon/B02EcbnxA" target="_blank" rel="noopener noreferrer sponsored">Amazon Trending Now Picks</a></h3>
-            <p id="adSlideDesc">Curated trending streetwear, seasonal outerwear, holiday decor, and popular gift picks on Amazon.</p>
-            <div class="story-card-actions ad-slide-actions">
-              <span class="ad-slide-price" id="adSlidePrice">Trending Now · Amazon</span>
-              <a class="story-video-link ad-slide-cta" id="adSlideCtaLink" href="https://link.amazon/B02EcbnxA" target="_blank" rel="noopener noreferrer sponsored">View Deal ↗</a>
             </div>
           </div>
         </article>

@@ -8,15 +8,15 @@ const coalitionImg =
 
 const effWorldAidsDayImg =
   document.querySelector('#openWorldAidsDayImage img')?.getAttribute('src') ||
-  './src/assets/images/eff-world-aids-day-2026.jpg';
+  '/assets/news/eff-world-aids-day-2026.jpg';
 
 const malemaZilleImg =
   document.querySelector('#openMalemaZilleImage img')?.getAttribute('src') ||
-  './src/assets/images/regenerated_image_1794932529148.jpg';
+  '/assets/news/malema-court-venue.jpg';
 
 const effInsourcingImg =
   document.querySelector('#openAgricultureImage img')?.getAttribute('src') ||
-  './src/assets/images/eff-insourcing-bill-maotwe.jpg';
+  '/assets/news/eff-insourcing-bill-maotwe.jpg';
 
 const faoSchwarzImg =
   document.getElementById('heroSlideFaoImgRef')?.getAttribute('href') ||
@@ -32,15 +32,15 @@ const sihleLonziImg =
 
 const malemaWaterCrisisImg =
   document.querySelector('#openMalemaWaterCrisisImage img')?.getAttribute('src') ||
-  './src/assets/images/malema-water-crisis-warning.jpg';
+  '/assets/news/malema-water-crisis-warning.jpg';
 
 const malemaFiresBackZilleImg =
   document.querySelector('#openMalemaFiresBackZilleImage img')?.getAttribute('src') ||
-  './src/assets/images/da-emails-shadrack-sibiya.jpg';
+  '/assets/news/da-emails-shadrack-sibiya.jpg';
 
 const malemaBombshellNamesImg =
   document.getElementById('heroSlideMalemaNamesImgRef')?.getAttribute('href') ||
-  './src/assets/images/malema-bombshell-names.jpg';
+  '/assets/news/malema-bombshell-names.jpg';
 
 const today = new Date();
 const todayEl = document.getElementById('today');
@@ -4819,5 +4819,593 @@ document.addEventListener('keydown', (event) => {
     restartAdTimer();
   }
 })();
+
+// Live & Trending News (#latestNewsMsnGrid) — Critical & High Photo News from NEF123123 Intelligence Desk & Breaking News Wire
+(() => {
+  const panel = document.getElementById('liveTrendingWirePanel');
+  const gridEl = document.getElementById('latestNewsMsnGrid');
+  if (!gridEl) return;
+
+  const badgeEl = document.getElementById('liveWireUpdatedBadge');
+  const slidesAnchor = document.getElementById('saNewsSlidesCard');
+  const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
+  const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
+
+  const INTELLIGENCE_DESK = 'NEF123123 Intelligence Desk';
+  const BREAKING_WIRE = 'Breaking News Wire';
+  const FALLBACK_NEWS_IMAGE = '/assets/news/da-emails-shadrack-sibiya.jpg';
+
+  const CRITICAL_SIGNAL_RE =
+    /\b(breaking|urgent|alert|critical|state of disaster|constitutional court|supreme court|impeachment|motion of no confidence|reserve bank|sarb|repo rate|sovereign debt|national grid|loadshedding|load shedding|blackout|water crisis|cholera|hospitalis|outbreak|emergency|presidential address|state security|espionage|spying|declassified|treason|bombshell|commission of inquiry|madlanga|matlanga|corruption|assassination)\b/i;
+  const HIGH_SIGNAL_RE =
+    /\b(parliament|parliamentary|cabinet|minister|treasury|budget|sars|tax|eskom|transnet|prasa|municipality|municipal|coalition|mayor|metro|tshwane|johannesburg|cape town|durban|ethekwini|gauteng|kwazulu-natal|eastern cape|limpopo|mpumalanga|free state|northern cape|north west|western cape|eff|anc|mk party|da\b|gnu|sadc|afcfta|brics|african union|high court|magistrate|court|ruling|judgment|tariff|inflation|cpi|gdp|unemployment|strike|protest|mining|beneficiation|supply chain|stokvel|bill\b|legislation|insourcing|energy|water|lenacapavir|hiv)\b/i;
+  const NON_PRIORITY_RE =
+    /\b(horoscope|lottery|powerball|lotto results|celebrity|gossip|recipe|review:|black friday deal|gift guide|fashion week|tv guide)\b/i;
+
+  let allItems = [];
+  let activeDesk = 'all';
+  let activePriority = 'all';
+
+  function isVerifiedWirePhoto(candidate) {
+    const trimmed = String(candidate || '').trim();
+    if (!trimmed) return false;
+    if (/\/favicon(?:-96x96)?\.(?:png|ico)(?:\?.*)?$/i.test(trimmed)) return false;
+    if (/^\/assets\//i.test(trimmed) || /^\.\/assets\//i.test(trimmed)) return true;
+    return /^https:\/\//i.test(trimmed);
+  }
+
+  function resolveNewsImageSrc(candidate) {
+    const trimmed = String(candidate || '').trim();
+    if (!isVerifiedWirePhoto(trimmed)) return FALLBACK_NEWS_IMAGE;
+    if (trimmed.startsWith(`${OFFICIAL_SITE_ORIGIN}/`)) {
+      return trimmed.slice(OFFICIAL_SITE_ORIGIN.length);
+    }
+    return trimmed;
+  }
+
+  function classifyPriority(item) {
+    const raw = String(item?.priority || '').trim().toLowerCase();
+    if (raw === 'critical' || raw === 'high' || raw === 'medium' || raw === 'low') {
+      return raw;
+    }
+    const safeCategory = String(item?.category || '')
+      .replace(/breaking\s*news\s*wire/gi, ' ')
+      .replace(/nef123123\s*intelligence\s*desk/gi, ' ');
+    const text = `${safeCategory} ${item?.title || ''} ${item?.summary || ''}`;
+    if (NON_PRIORITY_RE.test(text)) return 'low';
+    if (CRITICAL_SIGNAL_RE.test(text)) return 'critical';
+    if (HIGH_SIGNAL_RE.test(text)) return 'high';
+    return 'medium';
+  }
+
+  function formatDisplayDate(iso) {
+    const d = new Date(iso || '');
+    if (Number.isNaN(d.getTime())) return 'Daily Wire';
+    return d.toLocaleDateString('en-ZA', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  function cleanPlainText(raw, maxLen = 200) {
+    const str = String(raw || '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return str.length > maxLen ? `${str.slice(0, maxLen - 1).trim()}…` : str;
+  }
+
+  function normalizeSafeUrl(rawUrl) {
+    const trimmed = String(rawUrl || '').trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith('/news/')) return `${OFFICIAL_SITE_ORIGIN}${trimmed}`;
+    try {
+      const parsed = new URL(trimmed, OFFICIAL_SITE_ORIGIN);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+      return parsed.protocol === 'https:' ? parsed.toString() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function buildCatalogIntelligenceItems() {
+    return Object.values(articleCatalog)
+      .filter((entry) => entry && entry.slug && entry.title)
+      .map((entry) => {
+        const priority = classifyPriority({
+          title: entry.title,
+          summary: entry.metaDescription || (entry.paragraphs && entry.paragraphs[0]) || '',
+          category: entry.category,
+        });
+        return {
+          id: `desk:${entry.slug}`,
+          slug: entry.slug,
+          title: entry.title,
+          summary: entry.metaDescription || (entry.paragraphs && entry.paragraphs[0]) || '',
+          paragraphs: Array.isArray(entry.paragraphs) ? entry.paragraphs : [],
+          url: `${OFFICIAL_SITE_ORIGIN}/news/${entry.slug}`,
+          externalUrl: entry.externalUrl,
+          isInternalArticle: true,
+          publishedAt: entry.publishedDate || '',
+          imageUrl: resolveNewsImageSrc(entry.img),
+          category: entry.category || 'NEF123123 NEWS',
+          desk: INTELLIGENCE_DESK,
+          publisherName: entry.source || INTELLIGENCE_DESK,
+          priority,
+          trendingScore: priority === 'critical' ? 1100 : 600,
+        };
+      })
+      .filter((item) => item.priority === 'critical' || item.priority === 'high');
+  }
+
+  async function fetchBrowserWireFallback() {
+    const citizenUrl =
+      'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fnews%2Fsouth-africa%2Ffeed%2F';
+    const dmUrl =
+      'https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.dailymaverick.co.za%2Fdmrss%2F';
+    const businessTechUrl =
+      'https://businesstech.co.za/news/wp-json/wp/v2/posts?per_page=10&_embed=1';
+
+    const [citizenRes, dmRes, btRes] = await Promise.allSettled([
+      fetch(citizenUrl).then((r) => (r.ok ? r.json() : null)),
+      fetch(dmUrl).then((r) => (r.ok ? r.json() : null)),
+      fetch(businessTechUrl).then((r) => (r.ok ? r.json() : null)),
+    ]);
+
+    const items = [];
+    const collectRss2Json = (res, feedKey, publisherName) => {
+      if (res.status !== 'fulfilled' || !Array.isArray(res.value?.items)) return;
+      for (const entry of res.value.items) {
+        const title = cleanPlainText(entry.title, 160);
+        const summary = cleanPlainText(entry.description || entry.content, 200);
+        const url = normalizeSafeUrl(entry.link);
+        const rawImg = entry.enclosure?.link || entry.thumbnail || '';
+        if (!title || !url || !isVerifiedWirePhoto(rawImg)) continue;
+        const priority = classifyPriority({ title, summary, category: 'BREAKING NEWS WIRE' });
+        if (priority !== 'critical' && priority !== 'high') continue;
+        items.push({
+          id: `wire:${feedKey}:${url}`,
+          slug: null,
+          title,
+          summary: summary || `Live breaking news report from ${publisherName}.`,
+          paragraphs: [summary || `Live breaking news report from ${publisherName}.`],
+          url,
+          externalUrl: url,
+          isInternalArticle: false,
+          publishedAt: entry.pubDate || new Date().toISOString(),
+          imageUrl: rawImg,
+          category: 'BREAKING NEWS WIRE | SOUTH AFRICA',
+          desk: BREAKING_WIRE,
+          publisherName,
+          priority,
+          trendingScore: priority === 'critical' ? 1080 : 580,
+        });
+      }
+    };
+
+    collectRss2Json(citizenRes, 'citizen', 'The Citizen Wire');
+    collectRss2Json(dmRes, 'dailymaverick', 'Daily Maverick Wire');
+
+    if (btRes.status === 'fulfilled' && Array.isArray(btRes.value)) {
+      for (const post of btRes.value) {
+        const title = cleanPlainText(post.title?.rendered, 160);
+        const summary = cleanPlainText(post.excerpt?.rendered, 200);
+        const url = normalizeSafeUrl(post.link);
+        const mediaUrl = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '';
+        if (!title || !url || !isVerifiedWirePhoto(mediaUrl)) continue;
+        const priority = classifyPriority({ title, summary, category: 'BREAKING NEWS WIRE' });
+        if (priority !== 'critical' && priority !== 'high') continue;
+        items.push({
+          id: `wire:bt:${url}`,
+          slug: null,
+          title,
+          summary: summary || 'Live economy and policy report from BusinessTech Wire.',
+          paragraphs: [summary || 'Live economy and policy report from BusinessTech Wire.'],
+          url,
+          externalUrl: url,
+          isInternalArticle: false,
+          publishedAt: post.date || new Date().toISOString(),
+          imageUrl: mediaUrl,
+          category: 'BREAKING NEWS WIRE | ECONOMY & POLICY',
+          desk: BREAKING_WIRE,
+          publisherName: 'BusinessTech Wire',
+          priority,
+          trendingScore: priority === 'critical' ? 1070 : 570,
+        });
+      }
+    }
+    return items;
+  }
+
+  function openWireItem(item, triggerEl) {
+    if (!item) return;
+    if (item.slug && articleCatalog[item.slug] && typeof openArticleReader === 'function') {
+      openArticleReader(articleCatalog[item.slug], triggerEl);
+      return;
+    }
+    const matchingKey = Object.keys(articleCatalog).find(
+      (key) => articleCatalog[key]?.slug === item.slug
+    );
+    if (matchingKey && typeof openArticleReader === 'function') {
+      openArticleReader(matchingKey, triggerEl);
+      return;
+    }
+    if (typeof openArticleReader === 'function') {
+      openArticleReader(
+        {
+          slug: item.slug || undefined,
+          dot: item.priority === 'critical' ? 'CR' : 'HI',
+          category: `${item.priority.toUpperCase()} · ${item.desk.toUpperCase()}`,
+          title: item.title,
+          img: resolveNewsImageSrc(item.imageUrl),
+          alt: item.imageAlt || item.title,
+          paragraphs:
+            Array.isArray(item.paragraphs) && item.paragraphs.length > 0
+              ? item.paragraphs
+              : [item.summary],
+          source: `Desk: ${item.desk} (${item.publisherName || item.desk}) · `,
+          externalUrl:
+            item.externalUrl && /^https:\/\//i.test(item.externalUrl)
+              ? item.externalUrl
+              : item.url && /^https:\/\//i.test(item.url)
+                ? item.url
+                : undefined,
+          externalLabel: item.isInternalArticle
+            ? 'Open permanent article page →'
+            : `Read source on ${item.publisherName || BREAKING_WIRE} ↗`,
+        },
+        triggerEl
+      );
+    }
+  }
+
+  function clearRenderedWireCards() {
+    Array.from(
+      gridEl.querySelectorAll('[data-live-trending-card="true"], .live-wire-empty-card')
+    ).forEach((el) => el.remove());
+  }
+
+  function insertCardBeforeSlides(el) {
+    if (slidesAnchor && slidesAnchor.parentElement === gridEl) {
+      gridEl.insertBefore(el, slidesAnchor);
+    } else {
+      gridEl.appendChild(el);
+    }
+  }
+
+  function renderNewsCardsGrid() {
+    const pool = allItems
+      .filter((item) => item.priority === 'critical' || item.priority === 'high')
+      .filter((item) => {
+        if (activeDesk === 'intelligence') return item.desk === INTELLIGENCE_DESK;
+        if (activeDesk === 'wire') return item.desk === BREAKING_WIRE;
+        return true;
+      })
+      .filter((item) => {
+        if (activePriority === 'critical') return item.priority === 'critical';
+        if (activePriority === 'high') return item.priority === 'high';
+        return true;
+      });
+
+    let filtered;
+    const maxDisplay = 7;
+    if (activeDesk === 'all' && pool.length > maxDisplay) {
+      const half = Math.ceil(maxDisplay / 2);
+      const intelPick = pool.filter((i) => i.desk === INTELLIGENCE_DESK).slice(0, half);
+      const wirePick = pool.filter((i) => i.desk === BREAKING_WIRE).slice(0, half);
+      const used = new Set([...intelPick, ...wirePick].map((i) => i.id));
+      const fill = pool.filter((i) => !used.has(i.id));
+      filtered = [...intelPick, ...wirePick, ...fill].slice(0, maxDisplay).sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority === 'critical' ? -1 : 1;
+        return (b.trendingScore || 0) - (a.trendingScore || 0);
+      });
+    } else {
+      filtered = pool.slice(0, maxDisplay);
+    }
+
+    clearRenderedWireCards();
+
+    if (filtered.length === 0) {
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'live-wire-empty-card';
+      emptyBox.textContent =
+        'No stories matched that filter today. Switch filters to view all Critical & High news.';
+      insertCardBeforeSlides(emptyBox);
+      return;
+    }
+
+    for (const item of filtered) {
+      const isInternal = Boolean(item.isInternalArticle && item.slug);
+      const href = isInternal ? `/news/${item.slug}` : item.url;
+      const prioLabel = item.priority.toUpperCase();
+      const deskLabel = item.desk || INTELLIGENCE_DESK;
+
+      const card = document.createElement('article');
+      card.className = 'msn-card live-trending-msn-card';
+      card.dataset.liveTrendingCard = 'true';
+      card.dataset.priority = item.priority;
+      card.dataset.desk = deskLabel;
+      if (item.slug) card.dataset.slug = item.slug;
+      card.dataset.wireId = String(item.id || href);
+      card.setAttribute('data-searchable', '');
+
+      // Top photo media box matching .msn-card-media
+      const media = document.createElement('div');
+      media.className = 'msn-card-media';
+
+      const mediaLink = document.createElement('a');
+      mediaLink.className = 'msn-card-media-link';
+      mediaLink.href = href;
+      mediaLink.setAttribute('aria-label', item.title);
+      if (!isInternal) {
+        mediaLink.target = '_blank';
+        mediaLink.rel = 'noopener noreferrer';
+      }
+      mediaLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        openWireItem(item, mediaLink);
+      });
+
+      const img = document.createElement('img');
+      img.className = 'msn-card-photo-top';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.decoding = 'async';
+      img.src = resolveNewsImageSrc(item.imageUrl);
+      img.alt = item.imageAlt || item.title;
+      img.addEventListener('error', () => {
+        if (!img.dataset.fallbackApplied) {
+          img.dataset.fallbackApplied = '1';
+          img.src = FALLBACK_NEWS_IMAGE;
+        }
+      });
+
+      mediaLink.appendChild(img);
+      media.appendChild(mediaLink);
+
+      // Story body matching .msn-card .story-body
+      const body = document.createElement('div');
+      body.className = 'story-body story-body-clickable';
+      body.setAttribute('role', 'button');
+      body.tabIndex = 0;
+      body.setAttribute('aria-haspopup', 'dialog');
+      body.setAttribute('aria-controls', 'articleReaderModal');
+
+      const meta = document.createElement('div');
+      meta.className = 'msn-meta';
+
+      const dot = document.createElement('span');
+      dot.className = `msn-source-dot${deskLabel === BREAKING_WIRE ? ' is-wire-dot' : ''}`;
+      dot.textContent = deskLabel === BREAKING_WIRE ? 'BW' : 'N';
+
+      const catSpan = document.createElement('span');
+      catSpan.className = 'category';
+      catSpan.textContent = String(item.publisherName || deskLabel).toUpperCase();
+
+      meta.append(dot, catSpan);
+
+      const heading = document.createElement('h3');
+      const titleLink = document.createElement('a');
+      titleLink.className = 'story-article-link';
+      titleLink.href = href;
+      titleLink.textContent = item.title;
+      if (!isInternal) {
+        titleLink.target = '_blank';
+        titleLink.rel = 'noopener noreferrer';
+      }
+      titleLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openWireItem(item, titleLink);
+      });
+      heading.appendChild(titleLink);
+
+      const summaryP = document.createElement('p');
+      summaryP.textContent = item.summary;
+
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'story-card-actions';
+
+      const readLink = document.createElement('a');
+      readLink.className = 'story-read-btn';
+      readLink.href = href;
+      if (!isInternal) {
+        readLink.target = '_blank';
+        readLink.rel = 'noopener noreferrer';
+      }
+      readLink.innerHTML = isInternal
+        ? 'Read Full Story <span>→</span>'
+        : 'Read Story <span>→</span>';
+      readLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openWireItem(item, readLink);
+      });
+
+      const dateTag = document.createElement('time');
+      dateTag.className = 'live-wire-date-tag';
+      dateTag.dateTime = item.publishedAt || '';
+      dateTag.textContent = formatDisplayDate(item.publishedAt);
+
+      actionsRow.append(readLink, dateTag);
+
+      body.addEventListener('click', () => openWireItem(item, body));
+      body.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openWireItem(item, body);
+        }
+      });
+
+      body.append(meta, heading, summaryP, actionsRow);
+      card.append(media, body);
+      insertCardBeforeSlides(card);
+    }
+  }
+
+  deskButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDesk = btn.dataset.wireDesk || 'all';
+      deskButtons.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+      renderNewsCardsGrid();
+    });
+  });
+
+  priorityButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activePriority = btn.dataset.wirePriority || 'all';
+      priorityButtons.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-pressed', String(isActive));
+      });
+      renderNewsCardsGrid();
+    });
+  });
+
+  async function loadDailyLiveTrendingWire() {
+    let snapshot = null;
+
+    // 1. Try live Node/Express daily endpoint first
+    try {
+      const res = await fetch('/api/news/live-trending?limit=20', { cache: 'no-store' });
+      if (res.ok) {
+        const contentType = String(res.headers.get('content-type') || '');
+        if (contentType.includes('application/json')) {
+          snapshot = await res.json();
+        }
+      }
+    } catch {
+      // Static GitHub Pages or offline fallback below
+    }
+
+    // 2. Fallback to daily generated GitHub Pages JSON snapshot
+    if (!snapshot || !Array.isArray(snapshot.items) || snapshot.items.length === 0) {
+      try {
+        const snapRes = await fetch('/data/live-trending-wire.json');
+        if (snapRes.ok) {
+          snapshot = await snapRes.json();
+        }
+      } catch {
+        // Proceed with catalog + client live feed fallback
+      }
+    }
+
+    const combinedRaw = [
+      ...(Array.isArray(snapshot?.items) ? snapshot.items : []).filter((item) =>
+        isVerifiedWirePhoto(item?.imageUrl)
+      ),
+      ...buildCatalogIntelligenceItems(),
+    ];
+
+    // If static snapshot had no verified-image Breaking News Wire items yet, top up live in the browser
+    const hasWireItems = combinedRaw.some(
+      (i) => i.desk === BREAKING_WIRE && isVerifiedWirePhoto(i.imageUrl)
+    );
+    if (!hasWireItems) {
+      const liveWireExtra = await fetchBrowserWireFallback();
+      combinedRaw.push(...liveWireExtra);
+    }
+
+    const strictItems = combinedRaw
+      .map((item) => ({
+        ...item,
+        priority: classifyPriority(item),
+        imageUrl: resolveNewsImageSrc(item.imageUrl),
+      }))
+      .filter(
+        (item) =>
+          (item.priority === 'critical' || item.priority === 'high') &&
+          (item.desk === INTELLIGENCE_DESK || item.desk === BREAKING_WIRE)
+      )
+      .sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority === 'critical' ? -1 : 1;
+        return (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0);
+      });
+
+    const deskSeenUrls = new Set();
+    const deskItems = [];
+    for (const item of strictItems) {
+      if (item.desk !== INTELLIGENCE_DESK) continue;
+      const key = String(item.url || item.id).toLowerCase().replace(/\/+$/, '');
+      if (deskSeenUrls.has(key)) continue;
+      deskSeenUrls.add(key);
+      deskItems.push(item);
+    }
+
+    const wireItemsRaw = strictItems.filter((item) => item.desk === BREAKING_WIRE);
+    const wireItemsDeduped =
+      typeof deduplicateLiveNewsItems === 'function'
+        ? deduplicateLiveNewsItems(wireItemsRaw, (item) => ({
+            title: item.title,
+            body: item.summary || (item.paragraphs && item.paragraphs[0]) || '',
+            url: item.externalUrl || item.url,
+          }))
+        : wireItemsRaw;
+
+    const mergedUnique = [...deskItems, ...wireItemsDeduped];
+    mergedUnique.sort((a, b) => {
+      if (a.priority !== b.priority) return a.priority === 'critical' ? -1 : 1;
+      return (
+        (b.trendingScore || 0) - (a.trendingScore || 0) ||
+        (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0)
+      );
+    });
+
+    allItems = mergedUnique;
+
+    if (badgeEl) {
+      const dayText = snapshot?.dayKey || new Date().toISOString().slice(0, 10);
+      const critCount = allItems.filter((i) => i.priority === 'critical').length;
+      const highCount = allItems.filter((i) => i.priority === 'high').length;
+      badgeEl.textContent = `Updated ${dayText} · ${critCount} Critical · ${highCount} High`;
+    }
+
+    renderNewsCardsGrid();
+
+    // Enrich dynamic hero carousel with Critical/High Breaking News Wire photo items
+    if (typeof window.nefAddDynamicHeroSlides === 'function') {
+      const wireHeroPicks = allItems
+        .filter((i) => i.desk === BREAKING_WIRE && isVerifiedWirePhoto(i.imageUrl))
+        .slice(0, 3)
+        .map((item) => ({
+          href: '#latest-news',
+          img: item.imageUrl,
+          imgPosition: 'center top',
+          alt: item.title,
+          label: `${item.priority.toUpperCase()} WIRE`,
+          category: `${item.desk.toUpperCase()} | ${item.priority.toUpperCase()}`,
+          title: item.title,
+          desc: item.summary,
+          cta: 'Read Dispatch',
+          ariaLabel: `Read ${item.priority} wire report: ${item.title}`,
+          readerArticle: {
+            dot: item.priority === 'critical' ? 'CR' : 'HI',
+            category: `${item.priority.toUpperCase()} · ${item.desk.toUpperCase()}`,
+            title: item.title,
+            img: item.imageUrl,
+            alt: item.title,
+            paragraphs: [
+              item.summary,
+              `Source: ${item.publisherName || item.desk}. Selected by NEF123123 daily Critical & High wire curation.`,
+            ],
+            source: `Desk: ${item.desk} · `,
+            externalUrl: item.externalUrl || item.url,
+            externalLabel: `Read source on ${item.publisherName || BREAKING_WIRE} ↗`,
+          },
+        }));
+      if (wireHeroPicks.length > 0) {
+        window.nefAddDynamicHeroSlides(wireHeroPicks);
+      }
+    }
+  }
+
+  loadDailyLiveTrendingWire();
+})();
+
 
 

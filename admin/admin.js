@@ -40,6 +40,7 @@ const seoActionResult = document.getElementById('seoActionResult');
 const bridgeStateBadge = document.getElementById('bridgeStateBadge');
 const bridgeStatusList = document.getElementById('bridgeStatusList');
 const triggerBridgeSyncBtn = document.getElementById('triggerBridgeSyncBtn');
+const triggerWireRefreshBtn = document.getElementById('triggerWireRefreshBtn');
 const bridgeSyncResult = document.getElementById('bridgeSyncResult');
 
 let authInstance = null;
@@ -408,5 +409,24 @@ triggerBridgeSyncBtn?.addEventListener('click', async () => {
     bridgeSyncResult.className = 'banner banner-warn';
     bridgeSyncResult.textContent =
       err instanceof Error ? err.message : 'Publishing bridge sync failed.';
+  }
+});
+
+triggerWireRefreshBtn?.addEventListener('click', async () => {
+  if (!bridgeSyncResult) return;
+  bridgeSyncResult.className = 'banner banner-lock';
+  bridgeSyncResult.textContent =
+    'Refreshing Live & Trending Wire (Critical & High from NEF123123 Intelligence Desk & Breaking News Wire)...';
+  try {
+    const data = await adminFetch('/api/admin/news/refresh-wire', { method: 'POST' });
+    const counts = data.snapshot?.counts;
+    bridgeSyncResult.className = 'banner banner-ok';
+    bridgeSyncResult.textContent = counts
+      ? `[refreshed] ${counts.total} dispatches (${counts.critical} Critical, ${counts.high} High | Intelligence Desk: ${counts.intelligenceDesk}, Breaking News Wire: ${counts.breakingWire}).`
+      : 'Live & Trending Wire refreshed cleanly.';
+  } catch (err) {
+    bridgeSyncResult.className = 'banner banner-warn';
+    bridgeSyncResult.textContent =
+      err instanceof Error ? err.message : 'Live & Trending Wire refresh failed.';
   }
 });

@@ -1,0 +1,76 @@
+name: Daily NEF123123 Live & Trending News Update
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (06:00 SAST)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-news-update
+  cancel-in-progress: false
+
+jobs:
+  update-daily-wire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refresh Daily Live & Trending News (Critical & High from Intelligence Desk & Breaking News Wire)
+        run: npm run sync:daily-news
+
+      - name: Rebuild static SEO pages, feeds, and sitemaps
+        run: npm run build
+
+      - name: Verify daily wire output contains only Critical & High priorities with images
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            for (const p of ['data/live-trending-wire.json', 'public/data/live-trending-wire.json', 'dist/data/live-trending-wire.json']) {
+              const snap = JSON.parse(fs.readFileSync(p, 'utf8'));
+              if (!Array.isArray(snap.items) || snap.items.length === 0) throw new Error(p + ' is empty');
+              for (const item of snap.items) {
+                if (item.priority !== 'critical' && item.priority !== 'high') {
+                  throw new Error(p + ' contains disallowed priority: ' + item.priority);
+                }
+                if (item.desk !== 'NEF123123 Intelligence Desk' && item.desk !== 'Breaking News Wire') {
+                  throw new Error(p + ' contains disallowed desk: ' + item.desk);
+                }
+                if (!item.imageUrl || /favicon/i.test(item.imageUrl)) {
+                  throw new Error(p + ' missing verified news image: ' + item.imageUrl);
+                }
+              }
+            }
+            const distHtml = fs.readFileSync('dist/index.html', 'utf8');
+            if (!distHtml.includes('data-live-trending-card=\"true\"')) {
+              throw new Error('dist/index.html missing pre-rendered live trending photo cards');
+            }
+          "
+
+      - name: Commit daily Live & Trending News update if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html data/live-trending-wire.json public/data/live-trending-wire.json news-sitemap.xml public/news-sitemap.xml rss.xml public/rss.xml rss/ public/rss/ atom.xml public/atom.xml feed.json public/feed.json sitemap.xml public/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No changes to daily Live & Trending News wire."
+            exit 0
+          fi
+          git commit -m "chore(news): daily live & trending critical/high wire update"
+          git push

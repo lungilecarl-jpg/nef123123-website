@@ -22,6 +22,10 @@ import {
   externalPublishingBridge,
 } from './server/external-publishing-source.ts';
 import {
+  LiveTrendingWireService,
+  type WireDeskName,
+} from './server/live-trending-wire.ts';
+import {
   auditPublishedArticlesForDuplicates,
   duplicateRejectionRegistry,
   evaluateArticleForDuplicates,
@@ -94,6 +98,8 @@ function getPublicFeedsMap() {
     rss: '/rss.xml',
     atom: '/atom.xml',
     jsonFeed: '/feed.json',
+    liveTrendingWire: '/api/news/live-trending',
+    liveTrendingSnapshot: '/data/live-trending-wire.json',
     topicFeeds,
     robots: '/robots.txt',
   };
@@ -102,7 +108,10 @@ function getPublicFeedsMap() {
 export interface CreateAppOptions {
   attachFrontend?: boolean;
   publishingBridge?: ExternalPublishingBridge;
+  liveTrendingWire?: LiveTrendingWireService;
 }
+
+export { LiveTrendingWireService, type WireDeskName };
 
 export async function createApp(options: CreateAppOptions = {}): Promise<Express> {
   const app = express();
@@ -115,6 +124,13 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
       bridge.getApprovedArticles(),
       bridge.getRemovedSlugs()
     );
+
+  const liveWire =
+    options.liveTrendingWire ||
+    new LiveTrendingWireService({
+      getArticlesProvider: getAllPublishedArticles,
+      fetchWireEnabled: true,
+    });
 
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -214,6 +230,62 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
     res.setHeader('Content-Type', 'application/feed+json; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.json(buildJsonFeed(getAllPublishedArticles()));
+  });
+
+  app.get('/api/news/live-trending', async (req, res) => {
+    const rawDesk = String(req.query.desk || 'all').trim().toLowerCase();
+    const deskFilter: 'all' | 'intelligence' | 'wire' =
+      rawDesk === 'intelligence' || rawDesk === 'wire' ? rawDesk : 'all';
+
+    const rawPriority = String(req.query.priority || 'all').trim().toLowerCase();
+    const priorityFilter: 'all' | 'critical' | 'high' =
+      rawPriority === 'critical' || rawPriority === 'high' ? rawPriority : 'all';
+
+    const rawLimit = Number(req.query.limit || 16);
+    const limit =
+      Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(Math.floor(rawLimit), 40) : 16;
+
+    try {
+      const snapshot = await liveWire.getSnapshot({
+        deskFilter,
+        priorityFilter,
+        limit,
+      });
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.json(snapshot);
+    } catch {
+      res.status(503).json({
+        error: 'live_wire_unavailable',
+        message: 'Unable to compile live & trending wire snapshot at this time.',
+      });
+    }
+  });
+
+  app.get('/data/live-trending-wire.json', async (_req, res) => {
+    const candidates = isProduction
+      ? [
+          path.join(distDir, 'data', 'live-trending-wire.json'),
+          path.join(__dirname, 'public', 'data', 'live-trending-wire.json'),
+          path.join(__dirname, 'data', 'live-trending-wire.json'),
+        ]
+      : [
+          path.join(__dirname, 'public', 'data', 'live-trending-wire.json'),
+          path.join(__dirname, 'data', 'live-trending-wire.json'),
+          path.join(distDir, 'data', 'live-trending-wire.json'),
+        ];
+    for (const candidate of candidates) {
+      if (fs.existsSync(candidate)) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.setHeader('Cache-Control', 'public, max-age=300');
+        res.sendFile(candidate);
+        return;
+      }
+    }
+    const snapshot = await liveWire.getSnapshot({ limit: 24 });
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(snapshot);
   });
 
   app.get('/robots.txt', (_req, res) => {
@@ -412,6 +484,14 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
     res.status(sync.outcome === 'error' ? 502 : 200).json({
       sync,
       publishingBridge: bridge.getStatus(),
+    });
+  });
+
+  app.post('/api/admin/news/refresh-wire', requireAdmin, async (_req, res) => {
+    const snapshot = await liveWire.getSnapshot({ forceRefresh: true });
+    res.json({
+      refreshed: true,
+      snapshot,
     });
   });
 

@@ -6,6 +6,7 @@ import {
   isValidTopicFeed,
   type CanonicalNewsArticle,
   type TopicFeedKey,
+  type WirePriorityLevel,
 } from './articles-catalog.ts';
 import { getConfiguredAdminEmail } from './admin-auth.ts';
 import {
@@ -73,6 +74,11 @@ export interface ExternalRawArticle {
   paragraphs?: unknown;
   externalUrl?: unknown;
   externalLabel?: unknown;
+  priority?: unknown;
+  severity?: unknown;
+  urgency?: unknown;
+  desk?: unknown;
+  wire?: unknown;
 }
 
 export interface ExternalRemovedSlug {
@@ -458,7 +464,27 @@ interface NormalizedArticleFields {
   paragraphs: string[];
   externalUrl?: string;
   externalLabel?: string;
+  priority?: WirePriorityLevel;
+  desk?: string;
   contentFingerprint: string;
+}
+
+function parseOptionalPriority(raw: ExternalRawArticle): WirePriorityLevel | undefined {
+  const candidate = stripControlChars(
+    String(raw.priority ?? raw.severity ?? raw.urgency ?? '')
+  ).toLowerCase();
+  if (candidate === 'critical' || candidate === 'high' || candidate === 'medium' || candidate === 'low') {
+    return candidate;
+  }
+  return undefined;
+}
+
+function parseOptionalDesk(raw: ExternalRawArticle, fallbackSource: string): string | undefined {
+  const explicit = stripControlChars(String(raw.desk ?? raw.wire ?? '')).slice(0, 120);
+  if (explicit) return explicit;
+  if (/breaking\s+news\s+wire/i.test(fallbackSource)) return 'Breaking News Wire';
+  if (/intelligence\s+desk/i.test(fallbackSource)) return 'NEF123123 Intelligence Desk';
+  return undefined;
 }
 
 function normalizeArticleFields(
@@ -569,6 +595,9 @@ function normalizeArticleFields(
     externalLabel,
   });
 
+  const priority = parseOptionalPriority(raw);
+  const desk = parseOptionalDesk(raw, source);
+
   return {
     ok: true,
     value: {
@@ -589,6 +618,8 @@ function normalizeArticleFields(
       paragraphs,
       externalUrl,
       externalLabel,
+      ...(priority ? { priority } : {}),
+      ...(desk ? { desk } : {}),
       contentFingerprint,
     },
   };
@@ -1237,6 +1268,8 @@ export class ExternalPublishingBridge {
         paragraphs: normalized.value.paragraphs,
         ...(normalized.value.externalUrl ? { externalUrl: normalized.value.externalUrl } : {}),
         ...(normalized.value.externalLabel ? { externalLabel: normalized.value.externalLabel } : {}),
+        ...(normalized.value.priority ? { priority: normalized.value.priority } : {}),
+        ...(normalized.value.desk ? { desk: normalized.value.desk } : {}),
         externalId: normalized.value.id,
         author: normalized.value.author,
         approvedBy,

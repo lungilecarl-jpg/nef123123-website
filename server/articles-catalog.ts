@@ -7,6 +7,7 @@ import {
 } from './duplicate-prevention.ts';
 
 export type TopicFeedKey = 'south-africa' | 'africa' | 'parliament' | 'economy';
+export type WirePriorityLevel = 'critical' | 'high' | 'medium' | 'low';
 
 export interface TopicFeedMeta {
   key: TopicFeedKey;
@@ -45,6 +46,8 @@ export interface CanonicalNewsArticle {
   archived?: boolean;
   unpublished?: boolean;
   deletedAt?: string;
+  priority?: WirePriorityLevel;
+  desk?: string;
 }
 
 interface RawCatalogArticle {
@@ -73,6 +76,8 @@ interface RawCatalogArticle {
   archived?: boolean;
   unpublished?: boolean;
   deletedAt?: string;
+  priority?: WirePriorityLevel;
+  desk?: string;
 }
 
 export const OFFICIAL_SITE_ORIGIN = (
@@ -189,6 +194,8 @@ function loadCanonicalArticles(): CanonicalNewsArticle[] {
     ...(item.archived !== undefined ? { archived: item.archived } : {}),
     ...(item.unpublished !== undefined ? { unpublished: item.unpublished } : {}),
     ...(item.deletedAt !== undefined ? { deletedAt: item.deletedAt } : {}),
+    ...(item.priority !== undefined ? { priority: item.priority } : {}),
+    ...(item.desk !== undefined ? { desk: item.desk } : {}),
   }));
   return deduplicateArticlesBySlug(mapped);
 }
