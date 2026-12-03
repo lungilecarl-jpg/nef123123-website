@@ -101,15 +101,23 @@
   ]
 }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -177,11 +185,11 @@
       </nav>
 
       <div class="news-article-layout">
-        <article class="news-article-shell">
-          <div class="news-article-kicker">AFRICA · ECONOMIC FREEDOM</div>
+        <article class="news-article-shell" data-article-id="nef-2026-african-owned-supply-chains">
+          <div class="news-article-kicker">ANALYSIS · AFRICA · ECONOMIC FREEDOM</div>
           <h1>African-Owned Supply Chains: Building Continental Value &amp; Sovereign Trade</h1>
           <div class="news-article-byline">
-            <span><strong>Source &amp; Desk:</strong> NEF123123 Editorial Desk · Economic Sovereignty</span>
+            <span><strong>Source &amp; Attribution:</strong> NEF123123 Editorial Desk · Economic Sovereignty</span>
             <span>Published: <time datetime="2026-04-15T10:00:00+02:00">2026-04-15</time></span>
           </div>
 
@@ -216,39 +224,39 @@
             <h2>More NEF123123 Reports</h2>
             <ul class="news-related-list">
             <li>
+              <a href="/news/who-owns-future-of-african-development">
+                <span class="news-related-cat">DEVELOPMENT</span>
+                Who owns the future of African development?
+              </a>
+            </li>
+            <li>
+              <a href="/news/land-resources-shared-prosperity">
+                <span class="news-related-cat">LAND &amp; RESOURCES</span>
+                Land, resources and the promise of shared prosperity
+              </a>
+            </li>
+            <li>
+              <a href="/news/continental-value-addition-local-manufacturing">
+                <span class="news-related-cat">INDUSTRIALISATION</span>
+                Continental Value Addition &amp; Local Manufacturing
+              </a>
+            </li>
+            <li>
               <a href="/news/stokvels-and-savings-circles">
                 <span class="news-related-cat">ECONOMIC FREEDOM · FINANCE</span>
                 Stokvels and Savings Circles: Mobilising Collective African Capital
               </a>
             </li>
             <li>
+              <a href="/news/african-future-dignity-self-determination">
+                <span class="news-related-cat">AFRICA</span>
+                Building an African future rooted in dignity and self-determination
+              </a>
+            </li>
+            <li>
               <a href="/news/project-mayibuye-spy-operation">
                 <span class="news-related-cat">SOUTH AFRICA · INVESTIGATIONS</span>
                 Project Mayibuye Spy Operation: Declassified Records &amp; Accountability
-              </a>
-            </li>
-            <li>
-              <a href="/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails">
-                <span class="news-related-cat">NEF123123 NEWS | SOUTH AFRICA</span>
-                Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba
-              </a>
-            </li>
-            <li>
-              <a href="/news/malema-challenges-helen-zille-court-venue">
-                <span class="news-related-cat">NEF123123 NEWS | SOUTH AFRICA</span>
-                Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies
-              </a>
-            </li>
-            <li>
-              <a href="/news/da-invites-eff-mk-party-municipal-coalition-talks">
-                <span class="news-related-cat">SOUTH AFRICA · POLITICS</span>
-                DA Makes U-Turn, Invites EFF and MK Party to Municipal Coalition Talks
-              </a>
-            </li>
-            <li>
-              <a href="/news/eff-omphile-maotwe-insourcing-bill-parliament">
-                <span class="news-related-cat">NEF123123 NEWS | PARLIAMENT</span>
-                EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years
               </a>
             </li>
             </ul>
@@ -298,6 +306,7 @@
       <div class="wrap">
         <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom</span>
         <span>OFFICIAL DOMAIN: WWW.NEF123123.CO.ZA</span>
+        <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
         <a href="/">Back to homepage ↑</a>
       </div>
     </div>

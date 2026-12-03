@@ -6,6 +6,7 @@ import { getCanonicalArticles } from '../server/articles-catalog.ts';
 import {
   DuplicateRejectionRegistry,
   auditPublishedArticlesForDuplicates,
+  buildCrossSectionPlacementIndex,
   evaluateArticleForDuplicates,
   filterDuplicateFeedImports,
   normalizeUrlForDuplicateCheck,
@@ -16,6 +17,7 @@ import {
   PUBLISHING_CONTRACT_VERSION,
   signApprovedArticlePayload,
 } from '../server/external-publishing-source.ts';
+import { deduplicateRawArticles } from '../scripts/generate-seo-pages.mjs';
 
 const TEST_APPROVAL_SECRET = 'nef123123-duplicate-test-secret-0123456789abcdef';
 const TEST_APPROVER = 'admin@nef123123.co.za';
@@ -406,3 +408,120 @@ test('DUP-9. Protected admin duplicate API routes enforce HTTP 401 and public co
     await closeServer(srv.server);
   }
 });
+
+test('DUP-10. Canonical ID collision (duplicate_article_id) and identical normalized headline across publishers are blocked', () => {
+  const existing = getCanonicalArticles();
+  const registry = new DuplicateRejectionRegistry();
+
+  // Different slug, title, and body — but collides on canonical article ID
+  const collidingIdCandidate: DuplicateCandidateArticle = {
+    id: 'nef-2026-stokvels-and-savings-circles',
+    slug: 'completely-different-slug-2026',
+    title: 'Completely Unrelated Headline About Regional Port Logistics',
+    source: 'External Partner',
+    publishedDate: '2026-06-01T10:00:00+02:00',
+    paragraphs: [
+      'Port terminals in Durban and Richards Bay expanded rail sidings for bulk container transfers this quarter.',
+      'Shipping operators reported faster turnaround across coastal berths.',
+    ],
+  };
+
+  const idResult = evaluateArticleForDuplicates(collidingIdCandidate, existing, {
+    channel: 'publish_gate',
+    registry,
+  });
+  assert.equal(idResult.allowed, false);
+  assert.equal(idResult.reasonCode, 'duplicate_article_id');
+  assert.equal(idResult.matchedArticle?.slug, 'stokvels-and-savings-circles');
+
+  // Different publishers, identical normalized headline and overlapping facts without sufficient novel details
+  const publisherA: DuplicateCandidateArticle = {
+    id: 'pub-a-001',
+    slug: 'reserve-bank-holds-repo-rate-steady-may',
+    title: 'Reserve Bank Holds Repo Rate Steady Amid Food Inflation Concerns',
+    source: 'Publisher Alpha Wire',
+    publishedDate: '2026-06-02T09:00:00+02:00',
+    paragraphs: [
+      'The South African Reserve Bank Monetary Policy Committee held the benchmark repo rate steady on Thursday citing persistent food and fuel price pressures.',
+      'Governor Lesetja Kganyago told reporters in Pretoria that inflation expectations remained anchored near the midpoint.',
+    ],
+  };
+
+  const publisherB: DuplicateCandidateArticle = {
+    id: 'pub-b-001',
+    slug: 'sarb-repo-rate-steady-food-inflation',
+    title: 'Reserve Bank Holds Repo Rate Steady Amid Food Inflation Concerns | News24',
+    source: 'Publisher Beta Dispatch',
+    publishedDate: '2026-06-02T09:15:00+02:00',
+    paragraphs: [
+      'South Africa central bank MPC kept the benchmark repo rate unchanged Thursday due to food and fuel price pressures in Pretoria.',
+      'Governor Kganyago noted inflation expectations are still near the midpoint.',
+    ],
+  };
+
+  const crossResult = evaluateArticleForDuplicates(publisherB, [publisherA], {
+    channel: 'rss_import',
+    registry,
+  });
+  assert.equal(crossResult.allowed, false);
+  assert.equal(crossResult.reasonCode, 'duplicate_cross_source_story');
+  assert.equal(crossResult.matchedArticle?.slug, publisherA.slug);
+});
+
+test('DUP-11. buildCrossSectionPlacementIndex maps single canonical article records across multiple homepage sections without creating duplicates', () => {
+  const existing = getCanonicalArticles();
+  const index = buildCrossSectionPlacementIndex(existing);
+
+  assert.equal(index.uniqueCanonicalCount, 13);
+  assert.ok(Array.isArray(index.bySection.archive));
+  assert.equal(index.bySection.archive.length, 13);
+  assert.ok(Array.isArray(index.bySection['latest-grid']) && index.bySection['latest-grid'].length > 0);
+  assert.ok(Array.isArray(index.bySection.africa) && index.bySection.africa.length > 0);
+  assert.ok(Array.isArray(index.bySection.economy) && index.bySection.economy.length > 0);
+
+  // Confirm african-owned-supply-chains appears in multiple homepage sections with the SAME single permanent ID and URL
+  const targetSlug = 'african-owned-supply-chains';
+  const heroHits = (index.bySection.hero || []).filter((e) => e.slug === targetSlug);
+  const africaHits = (index.bySection.africa || []).filter((e) => e.slug === targetSlug);
+  const archiveHits = (index.bySection.archive || []).filter((e) => e.slug === targetSlug);
+  assert.equal(heroHits.length, 1);
+  assert.equal(africaHits.length, 1);
+  assert.equal(archiveHits.length, 1);
+  assert.equal(heroHits[0].id, africaHits[0].id);
+  assert.equal(heroHits[0].canonicalUrl, archiveHits[0].canonicalUrl);
+});
+
+test('DUP-12. Static SEO page generator deduplicateRawArticles blocks duplicate canonical IDs and cross-publisher headline copies', () => {
+  const existing = getCanonicalArticles();
+  const duplicateIdItem = {
+    id: 'nef-2026-stokvels-and-savings-circles',
+    slug: 'shadow-duplicate-id-slug',
+    title: 'Completely Distinct Headline That Must Be Blocked By Canonical ID',
+    source: 'Syndication Desk',
+    publishedDate: '2026-06-05T10:00:00+02:00',
+    paragraphs: [
+      'A completely unrelated story discussing rail freight capacity across KwaZulu-Natal corridors.',
+    ],
+  };
+
+  const crossPublisherCopy = {
+    id: 'nef-2026-cross-copy-test',
+    slug: 'cross-publisher-copy-test-slug',
+    title: `${existing[0].title} | TimesLIVE`,
+    source: 'Other Publisher Wire',
+    publishedDate: '2026-06-05T11:00:00+02:00',
+    paragraphs: [...existing[0].paragraphs],
+  };
+
+  const result = deduplicateRawArticles([...existing, duplicateIdItem, crossPublisherCopy]);
+  assert.equal(result.length, 13);
+  assert.equal(
+    result.some((a: { slug: string }) => a.slug === 'shadow-duplicate-id-slug'),
+    false
+  );
+  assert.equal(
+    result.some((a: { slug: string }) => a.slug === 'cross-publisher-copy-test-slug'),
+    false
+  );
+});
+

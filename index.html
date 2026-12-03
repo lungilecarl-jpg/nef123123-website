@@ -16,11 +16,16 @@
   <meta property="og:description" content="Reporting, teaching and building. Captaining our own journey to economic freedom.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.nef123123.co.za/">
-  <meta property="og:image" content="https://www.nef123123.co.za/favicon.png">
+  <meta property="og:image" content="https://www.nef123123.co.za/nef123123-social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="NEF123123 — Navigant Economic Freedom (The Movement Gazette)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NEF123123 | Navigating the Path to Economic Freedom">
   <meta name="twitter:description" content="Reporting, teaching and building. Captaining our own journey to economic freedom.">
-  <meta name="twitter:image" content="https://www.nef123123.co.za/favicon.png">
+  <meta name="twitter:image" content="https://www.nef123123.co.za/nef123123-social-card.png">
+  <meta name="twitter:image:alt" content="NEF123123 — Navigant Economic Freedom (The Movement Gazette)">
   <title>NEF123123 | Navigating the Path to Economic Freedom</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -74,16 +79,23 @@
     ]
   }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -474,8 +486,9 @@
           <div class="ads-showcase-panel msn-widget-card">
             <div class="panel-subhead">
               <h3>Sponsored Placements &amp; Partner Storefronts</h3>
-              <span class="ad-disclosure-tag">NEF123123</span>
+              <span class="ad-disclosure-tag">SPONSORED · AFFILIATE LINKS</span>
             </div>
+            <p class="ad-commercial-disclosure">Commercial disclosure: Partner links and sponsored placements (including Amazon Associates tag <code>nef123123-20</code> and Shopify partner stores) may earn NEF123123 a referral commission at no extra cost to readers. Display advertising via Google AdSense loads only if Advertising consent is enabled. Editorial reporting remains independent.</p>
             <div class="affiliate-ad-grid" id="liveTrendingAdsGrid" data-trending-source="https://link.amazon/B0fHX002w">
               <!-- LIVE_TRENDING_ADS_START -->
               <a class="affiliate-ad-card" href="https://www.amazon.com/dp/B0F5JFTR1Q?tag=nef123123-20&amp;linkCode=sl2&amp;language=en_US&amp;ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer sponsored" title="Ninja Luxe Café Pro 4-in-1 Espresso Machine, Drip Coffee, &amp; Cold Brew | Built-in Grinder, Hot Water, Hands-Free Milk Frother, and Integrated Tamper for Cappuccinos, Lattes, Tea, Stainless Steel" aria-label="Shop Ninja Luxe Café Pro 4-in-1 Espresso Machine, Drip Coffee, &amp; Cold… on Amazon" data-live-ad-asin="B0F5JFTR1Q" data-searchable>
@@ -757,7 +770,7 @@
                 <input id="email" type="email" placeholder="you@example.com" required>
                 <button type="submit">Sign me up <span>→</span></button>
               </div>
-              <small id="formMessage">NEF123123 email briefings are launching soon. Follow our latest reports on <a href="/news/">The Movement Gazette</a> or reach us via <a href="/contact">Contact Us</a>.</small>
+              <small id="formMessage">Email newsletter storage is currently paused—submitting this form does not store or transmit your email address. Follow daily dispatches via <a href="/rss.xml">RSS</a>, <a href="/atom.xml">Atom</a>, <a href="/feed.json">JSON Feed</a>, or email <a href="mailto:info@nef123123.co.za">info@nef123123.co.za</a>.</small>
             </form>
           </div>
         </div>
@@ -808,6 +821,7 @@
         <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom</span>
         <span>OFFICIAL DOMAIN: WWW.NEF123123.CO.ZA</span>
         <a href="/privacy">Privacy</a>
+        <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
         <a href="/terms">Terms</a>
         <a href="/editorial-policy">Editorial Policy</a>
         <a href="#home">Back to top ↑</a>

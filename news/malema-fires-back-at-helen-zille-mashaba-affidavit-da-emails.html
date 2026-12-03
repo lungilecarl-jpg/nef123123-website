@@ -101,15 +101,23 @@
   ]
 }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -177,12 +185,13 @@
       </nav>
 
       <div class="news-article-layout">
-        <article class="news-article-shell">
-          <div class="news-article-kicker">NEF123123 NEWS | SOUTH AFRICA</div>
+        <article class="news-article-shell" data-article-id="nef-2026-malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails">
+          <div class="news-article-kicker">NEWS REPORT · NEF123123 NEWS | SOUTH AFRICA</div>
           <h1>Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba</h1>
           <div class="news-article-byline">
-            <span><strong>Source &amp; Desk:</strong> NEF123123 · Facebook Video</span>
+            <span><strong>Source &amp; Attribution:</strong> NEF123123 · Facebook Video</span>
             <span>Published: <time datetime="2026-04-15T11:00:00+02:00">2026-04-15</time></span>
+            <span>Updated: <time datetime="2026-11-26T17:15:00+02:00">2026-11-26</time></span>
           </div>
 
           <figure class="news-article-figure">
@@ -217,24 +226,6 @@
             <h2>More NEF123123 Reports</h2>
             <ul class="news-related-list">
             <li>
-              <a href="/news/african-owned-supply-chains">
-                <span class="news-related-cat">AFRICA · ECONOMIC FREEDOM</span>
-                African-Owned Supply Chains: Building Continental Value &amp; Sovereign Trade
-              </a>
-            </li>
-            <li>
-              <a href="/news/stokvels-and-savings-circles">
-                <span class="news-related-cat">ECONOMIC FREEDOM · FINANCE</span>
-                Stokvels and Savings Circles: Mobilising Collective African Capital
-              </a>
-            </li>
-            <li>
-              <a href="/news/project-mayibuye-spy-operation">
-                <span class="news-related-cat">SOUTH AFRICA · INVESTIGATIONS</span>
-                Project Mayibuye Spy Operation: Declassified Records &amp; Accountability
-              </a>
-            </li>
-            <li>
               <a href="/news/malema-challenges-helen-zille-court-venue">
                 <span class="news-related-cat">NEF123123 NEWS | SOUTH AFRICA</span>
                 Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies
@@ -247,9 +238,27 @@
               </a>
             </li>
             <li>
+              <a href="/news/malema-past-warning-south-africa-water-crisis">
+                <span class="news-related-cat">NEF123123 NEWS | SOUTH AFRICA</span>
+                Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates
+              </a>
+            </li>
+            <li>
               <a href="/news/eff-omphile-maotwe-insourcing-bill-parliament">
                 <span class="news-related-cat">NEF123123 NEWS | PARLIAMENT</span>
                 EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years
+              </a>
+            </li>
+            <li>
+              <a href="/news/eff-sihle-lonzi-weekly-parliament-youth-initiative">
+                <span class="news-related-cat">NEF123123 NEWS | PARLIAMENT</span>
+                EFF MP Hon. Sihle Lonzi Invites Students &amp; Young Professionals Into Parliament Weekly
+              </a>
+            </li>
+            <li>
+              <a href="/news/stokvels-and-savings-circles">
+                <span class="news-related-cat">ECONOMIC FREEDOM · FINANCE</span>
+                Stokvels and Savings Circles: Mobilising Collective African Capital
               </a>
             </li>
             </ul>
@@ -299,6 +308,7 @@
       <div class="wrap">
         <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom</span>
         <span>OFFICIAL DOMAIN: WWW.NEF123123.CO.ZA</span>
+        <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
         <a href="/">Back to homepage ↑</a>
       </div>
     </div>

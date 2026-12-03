@@ -8,6 +8,7 @@ import {
 
 export type TopicFeedKey = 'south-africa' | 'africa' | 'parliament' | 'economy';
 export type WirePriorityLevel = 'critical' | 'high' | 'medium' | 'low';
+export type ArticleContentType = 'News Report' | 'Analysis' | 'Opinion';
 
 export interface TopicFeedMeta {
   key: TopicFeedKey;
@@ -22,11 +23,13 @@ export interface ArticleContentSection {
 }
 
 export interface CanonicalNewsArticle {
+  id: string;
   slug: string;
   seoTitle: string;
   metaDescription: string;
   publishedDate: string; // Full ISO-8601 with timezone offset (+02:00)
   updatedDate: string;
+  contentType: ArticleContentType;
   category: string;
   topics: TopicFeedKey[];
   keywords: string[];
@@ -35,6 +38,8 @@ export interface CanonicalNewsArticle {
   imageAlt: string;
   canonicalUrl: string;
   source: string;
+  sourceAttribution: string;
+  placements: string[];
   paragraphs: string[];
   sections?: ArticleContentSection[];
   externalUrl?: string;
@@ -51,11 +56,13 @@ export interface CanonicalNewsArticle {
 }
 
 interface RawCatalogArticle {
+  id?: string;
   slug: string;
   seoTitle: string;
   metaDescription: string;
   publishedDate: string;
   updatedDate?: string;
+  contentType?: string;
   category: string;
   topics?: TopicFeedKey[];
   keywords?: string[];
@@ -64,6 +71,8 @@ interface RawCatalogArticle {
   ogImage?: string;
   alt: string;
   source: string;
+  sourceAttribution?: string;
+  placements?: string[];
   paragraphs?: string[];
   sections?: ArticleContentSection[];
   externalUrl?: string;
@@ -123,6 +132,19 @@ function toCanonical(slug: string): string {
   return `${OFFICIAL_SITE_ORIGIN}/news/${slug}`;
 }
 
+function normalizeArticleContentType(raw?: string): ArticleContentType {
+  const cleaned = String(raw || '').trim().toLowerCase();
+  if (cleaned === 'analysis') return 'Analysis';
+  if (cleaned === 'opinion' || cleaned === 'perspective' || cleaned === 'op-ed') return 'Opinion';
+  return 'News Report';
+}
+
+function resolveCanonicalArticleId(slug: string, rawId?: string): string {
+  const trimmed = String(rawId || '').trim();
+  if (trimmed) return trimmed;
+  return `nef-2026-${String(slug || '').trim().toLowerCase()}`;
+}
+
 function resolveAbsoluteImageUrl(imgPath: string): string {
   if (/^https?:\/\//i.test(imgPath)) {
     return imgPath;
@@ -170,11 +192,13 @@ export function deduplicateArticlesBySlug(
 function loadCanonicalArticles(): CanonicalNewsArticle[] {
   const raw = JSON.parse(fs.readFileSync(catalogPath, 'utf8')) as RawCatalogArticle[];
   const mapped: CanonicalNewsArticle[] = raw.map((item) => ({
+    id: resolveCanonicalArticleId(item.slug, item.id),
     slug: item.slug,
     seoTitle: item.seoTitle,
     metaDescription: item.metaDescription,
     publishedDate: item.publishedDate,
     updatedDate: item.updatedDate || item.publishedDate,
+    contentType: normalizeArticleContentType(item.contentType),
     category: item.category,
     topics: Array.isArray(item.topics) ? item.topics : ['south-africa'],
     keywords: Array.isArray(item.keywords) ? item.keywords : [item.category],
@@ -183,6 +207,11 @@ function loadCanonicalArticles(): CanonicalNewsArticle[] {
     imageAlt: item.alt || item.title,
     canonicalUrl: toCanonical(item.slug),
     source: item.source,
+    sourceAttribution: String(item.sourceAttribution || item.source).trim(),
+    placements:
+      Array.isArray(item.placements) && item.placements.length > 0
+        ? Array.from(new Set(item.placements.map((p) => String(p).trim().toLowerCase()).filter(Boolean)))
+        : ['archive'],
     paragraphs: Array.isArray(item.paragraphs) ? item.paragraphs : [],
     ...(Array.isArray(item.sections) && item.sections.length > 0 ? { sections: item.sections } : {}),
     ...(item.externalUrl ? { externalUrl: item.externalUrl } : {}),

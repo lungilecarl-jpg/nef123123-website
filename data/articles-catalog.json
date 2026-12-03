@@ -1,11 +1,15 @@
 [
   {
+    "id": "nef-2026-african-owned-supply-chains",
     "slug": "african-owned-supply-chains",
     "seoTitle": "African-Owned Supply Chains & Continental Trade | NEF123123",
     "metaDescription": "How African-owned supply chains, local beneficiation, and intra-continental logistics build sovereign wealth and economic freedom across Africa.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "Analysis",
     "category": "AFRICA · ECONOMIC FREEDOM",
+    "sourceAttribution": "NEF123123 Editorial Desk · Economic Sovereignty",
+    "placements": ["archive", "africa", "hero"],
     "topics": ["africa", "economy"],
     "keywords": [
       "African supply chains",
@@ -42,12 +46,16 @@
     ]
   },
   {
+    "id": "nef-2026-stokvels-and-savings-circles",
     "slug": "stokvels-and-savings-circles",
     "seoTitle": "Stokvels and Savings Circles: Collective Capital | NEF123123",
     "metaDescription": "Exploring how South African stokvels and community savings circles pool grassroots capital to fund cooperative enterprise and shared wealth.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "Analysis",
     "category": "ECONOMIC FREEDOM · FINANCE",
+    "sourceAttribution": "NEF123123 Editorial Desk · Cooperative Finance",
+    "placements": ["archive", "economy"],
     "topics": ["south-africa", "economy"],
     "keywords": [
       "stokvels",
@@ -84,12 +92,16 @@
     ]
   },
   {
+    "id": "nef-2026-project-mayibuye-spy-operation",
     "slug": "project-mayibuye-spy-operation",
     "seoTitle": "Project Mayibuye Spy Operation & Accountability | NEF123123",
     "metaDescription": "Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "News Report",
     "category": "SOUTH AFRICA · INVESTIGATIONS",
+    "sourceAttribution": "NEF123123 News Desk · South Africa Oversight",
+    "placements": ["archive", "latest-grid"],
     "topics": ["south-africa", "parliament"],
     "keywords": [
       "Project Mayibuye",
@@ -126,12 +138,16 @@
     ]
   },
   {
+    "id": "nef-2026-malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
     "slug": "malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
     "seoTitle": "Emails Rebut Helen Zille: DA Recommended Shadrack Sibiya | NEF123123",
     "metaDescription": "Emails between Glynnis Breytenbach and Herman Mashaba rebut Helen Zille, proving the DA—not Julius Malema or the EFF—recommended Shadrack Sibiya.",
     "publishedDate": "2026-04-15T11:00:00+02:00",
     "updatedDate": "2026-11-26T17:15:00+02:00",
+    "contentType": "News Report",
     "category": "NEF123123 NEWS | SOUTH AFRICA",
+    "sourceAttribution": "NEF123123 · Facebook Video",
+    "placements": ["archive", "hero", "latest-grid"],
     "topics": ["south-africa"],
     "keywords": [
       "Julius Malema",
@@ -173,12 +189,16 @@
     ]
   },
   {
+    "id": "nef-2026-malema-challenges-helen-zille-court-venue",
     "slug": "malema-challenges-helen-zille-court-venue",
     "seoTitle": "Malema Challenges Helen Zille Over Court Venue | NEF123123",
     "metaDescription": "EFF leader Julius Malema challenges Helen Zille over her push to move their High Court legal dispute from Johannesburg to Cape Town.",
     "publishedDate": "2026-04-15T10:30:00+02:00",
     "updatedDate": "2026-04-15T10:30:00+02:00",
+    "contentType": "News Report",
     "category": "NEF123123 NEWS | SOUTH AFRICA",
+    "sourceAttribution": "NEF123123 News | South Africa",
+    "placements": ["archive", "hero", "latest-grid"],
     "topics": ["south-africa"],
     "keywords": [
       "Julius Malema",
@@ -212,12 +232,16 @@
     ]
   },
   {
+    "id": "nef-2026-da-invites-eff-mk-party-municipal-coalition-talks",
     "slug": "da-invites-eff-mk-party-municipal-coalition-talks",
     "seoTitle": "DA Invites EFF & MK to Municipal Coalition Talks | NEF123123",
     "metaDescription": "In a major political shift, the Democratic Alliance formally invites the EFF and MK Party to municipal coalition talks across South Africa.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "News Report",
     "category": "SOUTH AFRICA · POLITICS",
+    "sourceAttribution": "Sources cited: TimesLIVE & SABC",
+    "placements": ["archive", "hero", "latest-grid"],
     "topics": ["south-africa"],
     "keywords": [
       "Democratic Alliance",
@@ -248,12 +272,16 @@
     ]
   },
   {
+    "id": "nef-2026-eff-omphile-maotwe-insourcing-bill-parliament",
     "slug": "eff-omphile-maotwe-insourcing-bill-parliament",
     "seoTitle": "Omphile Maotwe Urges Insourcing Bill Progress | NEF123123",
     "metaDescription": "EFF Treasurer-General Hon. Omphile Maotwe urges Parliament to advance the Insourcing Bill to the desirability stage after four years.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "News Report",
     "category": "NEF123123 NEWS | PARLIAMENT",
+    "sourceAttribution": "Economic Freedom Fighters · Parliament Reel",
+    "placements": ["archive", "hero", "latest-grid"],
     "topics": ["south-africa", "parliament"],
     "keywords": [
       "Omphile Maotwe",
@@ -286,12 +314,16 @@
     ]
   },
   {
+    "id": "nef-2026-eff-sihle-lonzi-weekly-parliament-youth-initiative",
     "slug": "eff-sihle-lonzi-weekly-parliament-youth-initiative",
     "seoTitle": "Hon. Sihle Lonzi Invites Youth Into Parliament | NEF123123",
     "metaDescription": "EFF MP Hon. Sihle Lonzi launches a weekly initiative inviting South African students and young professionals to observe Parliamentary committees.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "News Report",
     "category": "NEF123123 NEWS | PARLIAMENT",
+    "sourceAttribution": "Economic Freedom Fighters · Parliament Video",
+    "placements": ["archive", "hero", "latest-grid"],
     "topics": ["south-africa", "parliament"],
     "keywords": [
       "Sihle Lonzi",
@@ -323,12 +355,16 @@
     ]
   },
   {
+    "id": "nef-2026-malema-past-warning-south-africa-water-crisis",
     "slug": "malema-past-warning-south-africa-water-crisis",
     "seoTitle": "Julius Malema’s Warning as SA Water Crisis Grows | NEF123123",
     "metaDescription": "Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "News Report",
     "category": "NEF123123 NEWS | SOUTH AFRICA",
+    "sourceAttribution": "NEF123123 · Facebook Video",
+    "placements": ["archive", "hero", "latest-grid"],
     "topics": ["south-africa"],
     "keywords": [
       "South Africa water crisis",
@@ -361,12 +397,16 @@
     ]
   },
   {
+    "id": "nef-2026-african-future-dignity-self-determination",
     "slug": "african-future-dignity-self-determination",
     "seoTitle": "African Future Rooted in Dignity & Self-Rule | NEF123123",
     "metaDescription": "Examining how accountable institutions, regional trade corridors, and economic agency build an African future rooted in dignity and self-determination.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "Opinion",
     "category": "AFRICA",
+    "sourceAttribution": "NEF123123 Perspective · Africa in Focus",
+    "placements": ["archive", "africa"],
     "topics": ["africa"],
     "keywords": [
       "African self-determination",
@@ -403,12 +443,16 @@
     ]
   },
   {
+    "id": "nef-2026-who-owns-future-of-african-development",
     "slug": "who-owns-future-of-african-development",
     "seoTitle": "Who Owns the Future of African Development? | NEF123123",
     "metaDescription": "As infrastructure reshapes African cities, domestic procurement, local engineering, and transparent financing determine who owns long-term value.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "Opinion",
     "category": "DEVELOPMENT",
+    "sourceAttribution": "NEF123123 Perspective · Development & Infrastructure",
+    "placements": ["archive", "africa"],
     "topics": ["africa", "economy"],
     "keywords": [
       "African infrastructure",
@@ -439,12 +483,16 @@
     ]
   },
   {
+    "id": "nef-2026-land-resources-shared-prosperity",
     "slug": "land-resources-shared-prosperity",
     "seoTitle": "Land, Resources & Shared African Prosperity | NEF123123",
     "metaDescription": "How equitable land tenure, local mineral beneficiation, and stewardship turn Africa’s natural wealth into durable, shared prosperity.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "Opinion",
     "category": "LAND & RESOURCES",
+    "sourceAttribution": "NEF123123 Perspective · Land & Resources",
+    "placements": ["archive", "africa"],
     "topics": ["africa", "economy"],
     "keywords": [
       "land tenure",
@@ -475,12 +523,16 @@
     ]
   },
   {
+    "id": "nef-2026-continental-value-addition-local-manufacturing",
     "slug": "continental-value-addition-local-manufacturing",
     "seoTitle": "Continental Value Addition & Manufacturing | NEF123123",
     "metaDescription": "Why shifting from raw commodity exports to African beneficiation and local manufacturing strengthens jobs, currencies, and economic sovereignty.",
     "publishedDate": "2026-04-15T10:00:00+02:00",
     "updatedDate": "2026-04-15T10:00:00+02:00",
+    "contentType": "Analysis",
     "category": "INDUSTRIALISATION",
+    "sourceAttribution": "NEF123123 Editorial Desk · Industrialisation",
+    "placements": ["archive", "africa", "economy"],
     "topics": ["africa", "economy"],
     "keywords": [
       "local manufacturing",

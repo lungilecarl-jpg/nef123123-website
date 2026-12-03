@@ -95,6 +95,10 @@ export function renderDynamicArticleHtml(
   const publishedIso = article.publishedDate;
   const updatedIso = article.updatedDate || article.publishedDate;
   const publishedDisplay = String(publishedIso).slice(0, 10);
+  const updatedDisplay = String(updatedIso).slice(0, 10);
+  const hasVisibleUpdate = Boolean(updatedIso && updatedIso !== publishedIso);
+  const contentTypeLabel = article.contentType || 'News Report';
+  const sourceAttributionText = article.sourceAttribution || article.source;
   const authorName = options.author || 'NEF123123 Editorial Desk';
 
   const safeImageUrl = isStrictHttpsPublicUrl(article.imageUrl)
@@ -105,9 +109,24 @@ export function renderDynamicArticleHtml(
       ? article.externalUrl
       : undefined;
 
+  const baseTopics = new Set((article.topics || []).map((t) => String(t).toLowerCase()));
+  const baseKeywords = new Set((article.keywords || []).map((k) => String(k).toLowerCase()));
   const related = allPublishedArticles
     .filter((item) => item.slug !== article.slug)
-    .slice(0, 6);
+    .map((item, idx) => {
+      let score = 0;
+      for (const t of item.topics || []) {
+        if (baseTopics.has(String(t).toLowerCase())) score += 3;
+      }
+      for (const k of item.keywords || []) {
+        if (baseKeywords.has(String(k).toLowerCase())) score += 2;
+      }
+      if (item.category === article.category) score += 2;
+      return { item, score, idx };
+    })
+    .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx))
+    .slice(0, 6)
+    .map((entry) => entry.item);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -232,15 +251,23 @@ export function renderDynamicArticleHtml(
   <script type="application/ld+json" id="structuredData">
   ${serializeJsonLdSafe(jsonLd)}
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -302,10 +329,10 @@ export function renderDynamicArticleHtml(
     </nav>
 
     <div class="news-article-layout">
-      <article class="news-article-card">
+      <article class="news-article-card" data-article-id="${escapeHtml(article.id || `nef-2026-${article.slug}`)}">
         <div class="news-article-meta">
-          <span class="pill">${escapeHtml(article.category)}</span>
-          <time datetime="${escapeHtml(publishedIso)}">${escapeHtml(publishedDisplay)}</time>
+          <span class="pill">${escapeHtml(contentTypeLabel)} · ${escapeHtml(article.category)}</span>
+          <time datetime="${escapeHtml(publishedIso)}">Published: ${escapeHtml(publishedDisplay)}</time>${hasVisibleUpdate ? `\n          <time datetime="${escapeHtml(updatedIso)}">Updated: ${escapeHtml(updatedDisplay)}</time>` : ''}
         </div>
 
         <h1>${escapeHtml(article.title)}</h1>
@@ -321,7 +348,7 @@ ${paragraphsHtml}
         </div>
 
         <div class="news-article-footer">
-          <p class="news-article-source"><strong>Source &amp; Attribution:</strong> ${escapeHtml(article.source)}</p>
+          <p class="news-article-source"><strong>Source &amp; Attribution:</strong> ${escapeHtml(sourceAttributionText)}</p>
           <div class="news-article-actions">
             <a class="news-article-back" href="/news/">← All NEF123123 News</a>${externalButtonHtml}
           </div>
@@ -342,6 +369,7 @@ ${relatedHtml}
   <footer class="site-footer">
     <div class="wrap footer-bottom">
       <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom.</span>
+      <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
       <span><a href="/about">About</a> · <a href="/editorial-policy">Editorial Policy</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></span>
     </div>
   </footer>${articleScriptTag}

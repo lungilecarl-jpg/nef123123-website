@@ -81,7 +81,7 @@ document.getElementById('joinForm')?.addEventListener('submit', (event) => {
   const message = document.getElementById('formMessage');
   if (!message) return;
   message.textContent =
-    'Thank you for your interest. Email briefings are launching soon—follow our latest dispatches on The Movement Gazette or contact info@nef123123.co.za.';
+    'Email newsletter signups are currently paused—your address was not stored or transmitted. Follow daily updates via /rss.xml, /atom.xml, /feed.json, or contact info@nef123123.co.za.';
   message.classList.add('form-success');
 });
 
@@ -640,7 +640,7 @@ const HOME_SEO = {
     'NEF123123 — Navigant Economic Freedom. Navigating the path to African liberation, wealth sovereignty and economic justice. Unity, Land, and Freedom.',
   canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/`,
   ogType: 'website',
-  image: `${OFFICIAL_SITE_ORIGIN}/favicon.png`,
+  image: `${OFFICIAL_SITE_ORIGIN}/nef123123-social-card.png`,
 };
 
 function buildDynamicCanonicalUrl(pathname) {
@@ -688,7 +688,7 @@ function upsertCanonicalTag(canonicalUrl) {
 }
 
 function resolveAbsoluteImageUrl(imgUrl) {
-  if (!imgUrl) return `${OFFICIAL_SITE_ORIGIN}/favicon.png`;
+  if (!imgUrl) return `${OFFICIAL_SITE_ORIGIN}/nef123123-social-card.png`;
   if (/^https?:\/\//i.test(imgUrl)) return imgUrl;
   const cleaned = imgUrl.replace(/^\.\//, '').replace(/^\/+/, '');
   return `${OFFICIAL_SITE_ORIGIN}/${cleaned}`;
@@ -736,7 +736,7 @@ function applyPageSeo({ title, description, canonicalUrl, ogType, image, article
       description: resolvedDesc,
       image: [resolvedImage],
       datePublished: article.publishedDate || '2026-04-15',
-      dateModified: article.publishedDate || '2026-04-15',
+      dateModified: article.updatedDate || article.publishedDate || '2026-04-15',
       author: {
         '@type': 'Organization',
         name: 'NEF123123 Editorial Desk',
@@ -859,6 +859,7 @@ const articleCatalog = {
     metaDescription:
       'Emails between Glynnis Breytenbach and Herman Mashaba rebut Helen Zille, proving the DA—not Julius Malema or the EFF—recommended Shadrack Sibiya.',
     publishedDate: '2026-04-15',
+    updatedDate: '2026-11-26',
     dot: 'N',
     category: 'NEF123123 NEWS | SOUTH AFRICA',
     title: 'Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba',

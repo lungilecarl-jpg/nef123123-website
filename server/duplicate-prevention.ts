@@ -4,6 +4,7 @@ import { OFFICIAL_SITE_ORIGIN, type CanonicalNewsArticle } from './articles-cata
 export type DuplicateReasonCode =
   | 'duplicate_slug'
   | 'duplicate_canonical_url'
+  | 'duplicate_article_id'
   | 'duplicate_external_id'
   | 'duplicate_source_url'
   | 'duplicate_exact_content'
@@ -396,6 +397,7 @@ function normalizeSourceName(source?: string): string {
 
 interface PreparedArticle {
   raw: DuplicateCandidateArticle;
+  articleId: string;
   slug: string;
   externalId: string;
   canonicalUrl: string;
@@ -420,7 +422,8 @@ interface PreparedArticle {
 
 function prepareArticle(article: DuplicateCandidateArticle): PreparedArticle {
   const slug = String(article.slug || '').trim().toLowerCase();
-  const externalId = String(article.externalId || article.id || '').trim();
+  const articleId = String(article.id || '').trim().toLowerCase();
+  const externalId = String(article.externalId || '').trim().toLowerCase();
   const canonicalUrl =
     article.canonicalUrl || (slug ? `${OFFICIAL_SITE_ORIGIN}/news/${slug}` : '');
   const normalizedCanonicalUrl = normalizeUrlForDuplicateCheck(canonicalUrl);
@@ -452,6 +455,7 @@ function prepareArticle(article: DuplicateCandidateArticle): PreparedArticle {
 
   return {
     raw: article,
+    articleId,
     slug,
     externalId,
     canonicalUrl,
@@ -593,7 +597,17 @@ function evaluatePair(
     };
   }
 
-  // 3. Duplicate upstream externalId
+  // 3a. Duplicate explicit canonical article ID
+  if (candidate.articleId && existing.articleId && candidate.articleId === existing.articleId) {
+    return {
+      status: 'duplicate',
+      reasonCode: 'duplicate_article_id',
+      explanation: `Blocked duplicate canonical article ID "${candidate.articleId}" already published under "${existing.slug}".`,
+      scores,
+    };
+  }
+
+  // 3b. Duplicate upstream externalId
   if (candidate.externalId && existing.externalId && candidate.externalId === existing.externalId) {
     return {
       status: 'duplicate',
@@ -653,7 +667,13 @@ function evaluatePair(
 
   // 7. Editorial Quality Guard: Distinguish legitimate developing-story updates from cross-source duplicates
   // Never rely on headlines alone — check whether the incoming article contributes substantial novel facts/reporting.
+  const sameNormalizedHeadlineAcrossPublishers =
+    Boolean(candidate.normalizedHeadline) &&
+    candidate.normalizedHeadline === existing.normalizedHeadline &&
+    scores.novelFactRatio < 0.62;
+
   const isCrossSourceDuplicate =
+    sameNormalizedHeadlineAcrossPublishers ||
     // Standard multi-source rewrite of the same facts without substantial new information
     (scores.headlineCosine >= 0.4 &&
       (scores.bodyCosine >= 0.58 || scores.bodyTokenJaccard >= 0.4) &&
@@ -662,12 +682,17 @@ function evaluatePair(
     (scores.headlineCosine >= 0.8 &&
       scores.bodyCosine >= 0.46 &&
       scores.novelFactRatio < 0.46) ||
+    // Multi-publisher wire summary rewrite with high headline similarity & shared body context
+    (!scores.sameSource &&
+      scores.headlineCosine >= 0.68 &&
+      scores.bodyCosine >= 0.48 &&
+      scores.novelFactRatio < 0.5) ||
     // Short RSS/wire blurbs (< 35 words) imported across feeds with strong headline + body overlap
     (minBodyWords > 0 &&
       minBodyWords < 35 &&
-      scores.headlineCosine >= 0.62 &&
-      scores.bodyCosine >= 0.52 &&
-      scores.novelFactRatio < 0.42);
+      scores.headlineCosine >= 0.58 &&
+      scores.bodyCosine >= 0.48 &&
+      scores.novelFactRatio < 0.48);
 
   if (isCrossSourceDuplicate) {
     const sourceContext = scores.sameSource
@@ -1034,5 +1059,49 @@ export function auditPublishedArticlesForDuplicates(
     duplicateUrlEntries,
     cleanStatus: exactDuplicates.length === 0 && suspectedNearDuplicates.length === 0,
     recommendations,
+  };
+}
+
+/**
+ * Maps one canonical article record across multiple homepage sections (e.g. hero, latest-grid,
+ * africa, economy, archive) using its singular permanent id & canonicalUrl, preventing duplicate
+ * catalog or sitemap records while allowing curated multi-section visibility.
+ */
+export function buildCrossSectionPlacementIndex(
+  articles: Array<CanonicalNewsArticle & { placements?: string[] }>
+): {
+  uniqueCanonicalCount: number;
+  bySection: Record<string, Array<{ id: string; slug: string; canonicalUrl: string; title: string }>>;
+} {
+  const uniqueById = new Map<string, CanonicalNewsArticle>();
+  const bySection: Record<string, Array<{ id: string; slug: string; canonicalUrl: string; title: string }>> = {};
+
+  for (const article of articles) {
+    const id = String(article.id || `nef-2026-${article.slug}`).trim();
+    if (!uniqueById.has(id)) {
+      uniqueById.set(id, article);
+    }
+    const placements =
+      Array.isArray(article.placements) && article.placements.length > 0
+        ? article.placements
+        : ['archive'];
+    const seenSectionsForArticle = new Set<string>();
+    for (const rawSection of placements) {
+      const section = String(rawSection || '').trim().toLowerCase();
+      if (!section || seenSectionsForArticle.has(section)) continue;
+      seenSectionsForArticle.add(section);
+      if (!bySection[section]) bySection[section] = [];
+      bySection[section].push({
+        id,
+        slug: article.slug,
+        canonicalUrl: article.canonicalUrl,
+        title: article.title,
+      });
+    }
+  }
+
+  return {
+    uniqueCanonicalCount: uniqueById.size,
+    bySection,
   };
 }

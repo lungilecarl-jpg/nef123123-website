@@ -428,11 +428,17 @@ export function buildSitemapXml(
   }, null);
 
   const seenLocs = new Set<string>();
+  const isCanonicalSitemapLoc = (loc: string): boolean => {
+    if (!loc.startsWith(`${OFFICIAL_SITE_ORIGIN}/`)) return false;
+    if (/\.html$/i.test(loc)) return false;
+    if (loc === `${OFFICIAL_SITE_ORIGIN}/news`) return false;
+    return true;
+  };
   const urls: string[] = [];
 
   for (const page of PUBLIC_CORE_PAGES) {
     const loc = `${OFFICIAL_SITE_ORIGIN}${page.path}`;
-    if (seenLocs.has(loc)) continue;
+    if (!isCanonicalSitemapLoc(loc) || seenLocs.has(loc)) continue;
     seenLocs.add(loc);
 
     let lastmod: string | null;
@@ -454,7 +460,7 @@ export function buildSitemapXml(
 
   for (const article of uniqueArticles) {
     const loc = article.canonicalUrl;
-    if (seenLocs.has(loc)) continue;
+    if (!isCanonicalSitemapLoc(loc) || seenLocs.has(loc)) continue;
     seenLocs.add(loc);
 
     const lastmod = toIsoDate(article.updatedDate || article.publishedDate);

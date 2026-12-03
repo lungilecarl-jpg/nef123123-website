@@ -89,6 +89,7 @@ test('P2-2. Google News Sitemap enforces strict 48-hour window and emits <lastmo
   const synthetic: CanonicalNewsArticle[] = [
     {
       ...sampleBase,
+      id: 'nef-test-fresh-breaking-story',
       slug: 'fresh-breaking-story',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/fresh-breaking-story`,
       title: 'Fresh Breaking Report Within 48 Hours',
@@ -102,6 +103,7 @@ test('P2-2. Google News Sitemap enforces strict 48-hour window and emits <lastmo
     },
     {
       ...sampleBase,
+      id: 'nef-test-archive-older-story',
       slug: 'archive-older-story',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/archive-older-story`,
       title: 'Archive Report Older Than 48 Hours',
@@ -840,6 +842,7 @@ test('P2-18. RSS, Atom, and JSON feeds enforce UTC lastBuildDate, genuine articl
   const base = CANONICAL_ARTICLES[0];
   const validStory: CanonicalNewsArticle = {
     ...base,
+    id: 'nef-test-genuine-feed-story',
     slug: 'genuine-feed-story',
     canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/genuine-feed-story`,
     title: 'Genuine Published Feed Story',
@@ -855,18 +858,18 @@ test('P2-18. RSS, Atom, and JSON feeds enforce UTC lastBuildDate, genuine articl
 
   const dirtyDataset: CanonicalNewsArticle[] = [
     validStory,
-    { ...validStory, slug: 'draft-status-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/draft-status-item`, status: 'draft' },
-    { ...validStory, slug: 'draft-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/draft-flag-item`, status: undefined, draft: true },
-    { ...validStory, slug: 'unpublished-bool-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/unpublished-bool-item`, status: undefined, published: false },
-    { ...validStory, slug: 'unpublished-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/unpublished-flag-item`, status: undefined, unpublished: true },
-    { ...validStory, slug: 'deleted-status-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-status-item`, status: 'deleted' },
-    { ...validStory, slug: 'deleted-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-flag-item`, deleted: true },
-    { ...validStory, slug: 'deleted-at-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-at-item`, deletedAt: '2026-06-16T08:00:00+02:00' },
-    { ...validStory, slug: 'retracted-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/retracted-flag-item`, retracted: true },
-    { ...validStory, slug: 'archived-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/archived-flag-item`, archived: true },
-    { ...validStory, slug: 'bad-date-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/bad-date-item`, publishedDate: '2026-02-30T10:00:00+02:00', updatedDate: '' },
-    { ...validStory, slug: 'mismatched-canonical-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/some-other-slug`, paragraphs: ['Completely distinct paragraph about port tariffs in Durban.'] },
-    { ...validStory, slug: 'repackaged-duplicate-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/repackaged-duplicate-item`, title: 'Slightly Tweaked Repackaged Headline' },
+    { ...validStory, id: 'nef-test-draft-status', slug: 'draft-status-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/draft-status-item`, status: 'draft' },
+    { ...validStory, id: 'nef-test-draft-flag', slug: 'draft-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/draft-flag-item`, status: undefined, draft: true },
+    { ...validStory, id: 'nef-test-unpub-bool', slug: 'unpublished-bool-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/unpublished-bool-item`, status: undefined, published: false },
+    { ...validStory, id: 'nef-test-unpub-flag', slug: 'unpublished-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/unpublished-flag-item`, status: undefined, unpublished: true },
+    { ...validStory, id: 'nef-test-deleted-status', slug: 'deleted-status-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-status-item`, status: 'deleted' },
+    { ...validStory, id: 'nef-test-deleted-flag', slug: 'deleted-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-flag-item`, deleted: true },
+    { ...validStory, id: 'nef-test-deleted-at', slug: 'deleted-at-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/deleted-at-item`, deletedAt: '2026-06-16T08:00:00+02:00' },
+    { ...validStory, id: 'nef-test-retracted', slug: 'retracted-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/retracted-flag-item`, retracted: true },
+    { ...validStory, id: 'nef-test-archived', slug: 'archived-flag-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/archived-flag-item`, archived: true },
+    { ...validStory, id: 'nef-test-bad-date', slug: 'bad-date-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/bad-date-item`, publishedDate: '2026-02-30T10:00:00+02:00', updatedDate: '' },
+    { ...validStory, id: 'nef-test-mismatched', slug: 'mismatched-canonical-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/some-other-slug`, paragraphs: ['Completely distinct paragraph about port tariffs in Durban.'] },
+    { ...validStory, id: 'nef-test-repackaged', slug: 'repackaged-duplicate-item', canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/repackaged-duplicate-item`, title: 'Slightly Tweaked Repackaged Headline' },
   ];
 
   const serverRss = buildRssFeedXml(dirtyDataset, undefined, { nowMs: futureBuildMs });
@@ -953,6 +956,7 @@ test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces,
   const dataset: CanonicalNewsArticle[] = [
     {
       ...base,
+      id: 'nef-test-recent-parliament-briefing',
       slug: 'recent-parliament-briefing',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-parliament-briefing`,
       title: 'Parliament Advances Municipal Procurement Oversight & Trade Bill',
@@ -967,6 +971,7 @@ test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces,
     },
     {
       ...base,
+      id: 'nef-test-recent-africa-energy-grid',
       slug: 'recent-africa-energy-grid',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-africa-energy-grid`,
       title: 'Southern African Power Pool Adds Cross-Border Transmission Capacity',
@@ -982,6 +987,7 @@ test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces,
     // Expired (>48 hours old)
     {
       ...base,
+      id: 'nef-test-older-than-48h-story',
       slug: 'older-than-48h-story',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/older-than-48h-story`,
       title: 'Older Report Beyond 48 Hours',
@@ -994,6 +1000,7 @@ test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces,
     // Draft & deleted inside 48h window (must stay excluded)
     {
       ...base,
+      id: 'nef-test-recent-draft-story',
       slug: 'recent-draft-story',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-draft-story`,
       title: 'Unpublished Recent Draft',
@@ -1004,6 +1011,7 @@ test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces,
     },
     {
       ...base,
+      id: 'nef-test-recent-deleted-story',
       slug: 'recent-deleted-story',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/recent-deleted-story`,
       title: 'Deleted Recent Story',
@@ -1015,6 +1023,7 @@ test('P2-19. Empty and populated news-sitemap.xml maintain valid XML namespaces,
     // Blank title (must never produce an incomplete <url>)
     {
       ...base,
+      id: 'nef-test-missing-title-story',
       slug: 'missing-title-story',
       canonicalUrl: `${OFFICIAL_SITE_ORIGIN}/news/missing-title-story`,
       title: '   ',

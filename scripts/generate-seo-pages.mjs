@@ -158,6 +158,17 @@ function jaccardSimilarity(tokensA, tokensB) {
   return union === 0 ? 0 : intersection / union;
 }
 
+function computeNovelRatio(tokensA, tokensB) {
+  const setB = new Set(tokensB);
+  const distinct = Array.from(new Set(tokensA.filter((w) => w.length >= 4 || /^\d+$/.test(w))));
+  if (distinct.length === 0) return 1;
+  let novel = 0;
+  for (const tok of distinct) {
+    if (!setB.has(tok)) novel += 1;
+  }
+  return novel / distinct.length;
+}
+
 export function deduplicateRawArticles(list) {
   const bySlug = new Map();
   list.forEach((article, index) => {
@@ -180,6 +191,7 @@ export function deduplicateRawArticles(list) {
     .map((entry) => entry.article);
 
   const seenCanonicalUrls = new Set();
+  const seenArticleIds = new Set();
   const seenGuids = new Set();
   const seenExternalUrls = new Set();
   const seenBodyFingerprints = new Set();
@@ -192,6 +204,11 @@ export function deduplicateRawArticles(list) {
     const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${normSlug}`;
     if (seenCanonicalUrls.has(canonicalUrl)) {
       console.warn(`[NEF123123 duplicate-guard] Blocked duplicate canonical URL: ${canonicalUrl}`);
+      continue;
+    }
+    const articleIdKey = String(article.id || '').trim().toLowerCase();
+    if (articleIdKey && seenArticleIds.has(articleIdKey)) {
+      console.warn(`[NEF123123 duplicate-guard] Blocked duplicate canonical article ID on "${normSlug}": ${articleIdKey}`);
       continue;
     }
     const guidKey = String(article.guid || canonicalUrl).trim().toLowerCase();
@@ -210,29 +227,44 @@ export function deduplicateRawArticles(list) {
       continue;
     }
     const headlineKey = normalizeHeadlineFingerprint(article.title);
+    const headlineTokens = headlineKey ? headlineKey.split(' ').filter((w) => w.length >= 3) : [];
     const bodyTokens = getBodyWordTokens(article);
+    const normalizedSource = String(article.source || '').trim().toLowerCase();
     if (headlineKey && seenHeadlines.has(headlineKey)) {
       const prev = seenHeadlines.get(headlineKey);
       const overlap = jaccardSimilarity(bodyTokens, prev.bodyTokens);
-      if (overlap >= 0.45) {
+      const novelRatio = computeNovelRatio(bodyTokens, prev.bodyTokens);
+      if (overlap >= 0.45 || novelRatio < 0.62) {
         console.warn(`[NEF123123 duplicate-guard] Blocked duplicate headline/story on "${article.slug}" (matched "${prev.slug}")`);
         continue;
       }
     }
-    const nearDup = acceptedBodyTokens.find(
-      (prev) => bodyTokens.length >= 25 && prev.tokens.length >= 25 && jaccardSimilarity(bodyTokens, prev.tokens) >= 0.78
-    );
-    if (nearDup) {
-      console.warn(`[NEF123123 duplicate-guard] Blocked near-identical body on "${article.slug}" (matched "${nearDup.slug}")`);
+    const crossSourceDup = acceptedBodyTokens.find((prev) => {
+      if (bodyTokens.length < 18 || prev.tokens.length < 18) return false;
+      const bodySim = jaccardSimilarity(bodyTokens, prev.tokens);
+      if (bodySim >= 0.78) return true;
+      const headSim = jaccardSimilarity(headlineTokens, prev.headlineTokens);
+      const novelRatio = computeNovelRatio(bodyTokens, prev.tokens);
+      const sameSource = normalizedSource && normalizedSource === prev.normalizedSource;
+      return !sameSource && headSim >= 0.55 && bodySim >= 0.4 && novelRatio < 0.5;
+    });
+    if (crossSourceDup) {
+      console.warn(`[NEF123123 duplicate-guard] Blocked near-identical/cross-source story on "${article.slug}" (matched "${crossSourceDup.slug}")`);
       continue;
     }
 
     seenCanonicalUrls.add(canonicalUrl);
+    if (articleIdKey) seenArticleIds.add(articleIdKey);
     seenGuids.add(guidKey);
     if (extKey) seenExternalUrls.add(extKey);
     if (bodyFp) seenBodyFingerprints.add(bodyFp);
     if (headlineKey) seenHeadlines.set(headlineKey, { slug: article.slug, bodyTokens });
-    acceptedBodyTokens.push({ slug: article.slug, tokens: bodyTokens });
+    acceptedBodyTokens.push({
+      slug: article.slug,
+      tokens: bodyTokens,
+      headlineTokens,
+      normalizedSource,
+    });
     finalArticles.push(article);
   }
 
@@ -290,9 +322,19 @@ function normalizeStaticArticleRecord(article) {
     updParsed && pubParsed && updParsed.getTime() >= pubParsed.getTime()
       ? rawUpdatedIso
       : pubIso;
+  const contentType = ['News Report', 'Analysis', 'Opinion'].includes(article.contentType)
+    ? article.contentType
+    : 'News Report';
 
   return {
     ...article,
+    id: String(article.id || `nef-2026-${slug}`).trim(),
+    contentType,
+    sourceAttribution: String(article.sourceAttribution || article.source || 'NEF123123 Editorial Desk').trim(),
+    placements:
+      Array.isArray(article.placements) && article.placements.length > 0
+        ? article.placements
+        : ['archive'],
     slug,
     title: String(article.title).trim(),
     canonicalUrl: `${OFFICIAL_ORIGIN}/news/${slug}`,
@@ -301,6 +343,7 @@ function normalizeStaticArticleRecord(article) {
     publishedDateIso: pubIso,
     updatedDateIso: effectiveUpdatedIso,
     publishedDateDisplay: String(pubIso).slice(0, 10),
+    updatedDateDisplay: String(effectiveUpdatedIso).slice(0, 10),
   };
 }
 
@@ -375,7 +418,23 @@ function escapeXml(value) {
 
 function buildArticleHtml(article) {
   const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
-  const related = ARTICLES.filter((item) => item.slug !== article.slug).slice(0, 6);
+  const baseTopics = new Set((article.topics || []).map((t) => String(t).toLowerCase()));
+  const baseKeywords = new Set((article.keywords || []).map((k) => String(k).toLowerCase()));
+  const related = ARTICLES.filter((item) => item.slug !== article.slug)
+    .map((item, idx) => {
+      let score = 0;
+      for (const t of item.topics || []) {
+        if (baseTopics.has(String(t).toLowerCase())) score += 3;
+      }
+      for (const k of item.keywords || []) {
+        if (baseKeywords.has(String(k).toLowerCase())) score += 2;
+      }
+      if (item.category === article.category) score += 2;
+      return { item, score, idx };
+    })
+    .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx))
+    .slice(0, 6)
+    .map((entry) => entry.item);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -512,15 +571,23 @@ function buildArticleHtml(article) {
   <script type="application/ld+json" id="structuredData">
   ${JSON.stringify(jsonLd, null, 2)}
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -588,12 +655,16 @@ function buildArticleHtml(article) {
       </nav>
 
       <div class="news-article-layout">
-        <article class="news-article-shell">
-          <div class="news-article-kicker">${escapeHtml(article.category)}</div>
+        <article class="news-article-shell" data-article-id="${escapeHtml(article.id)}">
+          <div class="news-article-kicker">${escapeHtml(article.contentType.toUpperCase())} · ${escapeHtml(article.category)}</div>
           <h1>${escapeHtml(article.title)}</h1>
           <div class="news-article-byline">
-            <span><strong>Source &amp; Desk:</strong> ${escapeHtml(article.source)}</span>
-            <span>Published: <time datetime="${escapeHtml(article.publishedDateIso)}">${escapeHtml(article.publishedDateDisplay)}</time></span>
+            <span><strong>Source &amp; Attribution:</strong> ${escapeHtml(article.sourceAttribution)}</span>
+            <span>Published: <time datetime="${escapeHtml(article.publishedDateIso)}">${escapeHtml(article.publishedDateDisplay)}</time></span>${
+              article.updatedDateIso && article.updatedDateIso !== article.publishedDateIso
+                ? `\n            <span>Updated: <time datetime="${escapeHtml(article.updatedDateIso)}">${escapeHtml(article.updatedDateDisplay)}</time></span>`
+                : ''
+            }
           </div>
 
           <figure class="news-article-figure">
@@ -670,6 +741,7 @@ ${relatedHtml}
       <div class="wrap">
         <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom</span>
         <span>OFFICIAL DOMAIN: WWW.NEF123123.CO.ZA</span>
+        <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
         <a href="/">Back to homepage ↑</a>
       </div>
     </div>
@@ -684,13 +756,13 @@ ${relatedHtml}
 function buildNewsArchiveHtml() {
   const canonicalUrl = `${OFFICIAL_ORIGIN}/news/`;
   const cardsHtml = ARTICLES.map(
-    (article) => `          <article class="archive-card">
+    (article) => `          <article class="archive-card" data-article-id="${escapeHtml(article.id)}">
             <a class="archive-card-media" href="/news/${article.slug}" aria-label="${escapeHtml(article.title)}">
               <img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.alt)}" loading="lazy">
             </a>
             <div class="archive-card-body">
               <div class="archive-card-meta">
-                <span class="archive-card-cat">${escapeHtml(article.category)}</span>
+                <span class="archive-card-cat">${escapeHtml(article.contentType)} · ${escapeHtml(article.category)}</span>
                 <time datetime="${escapeHtml(article.publishedDateIso)}">${escapeHtml(article.publishedDateDisplay)}</time>
               </div>
               <h2><a href="/news/${article.slug}">${escapeHtml(article.title)}</a></h2>
@@ -751,11 +823,16 @@ function buildNewsArchiveHtml() {
   <meta property="og:title" content="All News &amp; Reports — NEF123123 | The Movement Gazette">
   <meta property="og:description" content="Browse all South African news reports, parliamentary dispatches, and African economic freedom analyses published by NEF123123.">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${OFFICIAL_ORIGIN}/favicon.png">
+  <meta property="og:image" content="${OFFICIAL_ORIGIN}/nef123123-social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="NEF123123 — Navigant Economic Freedom (The Movement Gazette)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="All News &amp; Reports — NEF123123 | The Movement Gazette">
   <meta name="twitter:description" content="Browse all South African news reports, parliamentary dispatches, and African economic freedom analyses published by NEF123123.">
-  <meta name="twitter:image" content="${OFFICIAL_ORIGIN}/favicon.png">
+  <meta name="twitter:image" content="${OFFICIAL_ORIGIN}/nef123123-social-card.png">
+  <meta name="twitter:image:alt" content="NEF123123 — Navigant Economic Freedom (The Movement Gazette)">
   <title>All News &amp; Reports — NEF123123 | The Movement Gazette</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -766,15 +843,23 @@ function buildNewsArchiveHtml() {
   <script type="application/ld+json">
   ${JSON.stringify(jsonLd, null, 2)}
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -891,6 +976,7 @@ ${cardsHtml}
       <div class="wrap">
         <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom</span>
         <span>OFFICIAL DOMAIN: WWW.NEF123123.CO.ZA</span>
+        <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
         <a href="/">Back to homepage ↑</a>
       </div>
     </div>
@@ -919,18 +1005,32 @@ function buildSitemapXml() {
     { path: '/terms', file: 'terms.html', changefreq: 'monthly', priority: '0.5' },
   ];
 
+  const seenLocs = new Set();
+  const isCanonicalSitemapLoc = (loc) => {
+    if (!loc.startsWith(`${OFFICIAL_ORIGIN}/`)) return false;
+    if (/\.html$/i.test(loc)) return false;
+    if (loc === `${OFFICIAL_ORIGIN}/news`) return false;
+    return true;
+  };
+
   const urls = [
     ...corePages.map((page) => {
+      const loc = `${OFFICIAL_ORIGIN}${page.path}`;
+      if (!isCanonicalSitemapLoc(loc) || seenLocs.has(loc)) return null;
+      seenLocs.add(loc);
       const fileDate = getFileLastmodDate(page.file);
       const lastmod = page.includesArticles ? maxDate(fileDate, latestArticleDate) : fileDate;
       const lastmodTag = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : '';
       return `  <url>
-    <loc>${escapeXml(`${OFFICIAL_ORIGIN}${page.path}`)}</loc>${lastmodTag}
+    <loc>${escapeXml(loc)}</loc>${lastmodTag}
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`;
     }),
     ...ARTICLES.map((article) => {
+      const loc = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
+      if (!isCanonicalSitemapLoc(loc) || seenLocs.has(loc)) return null;
+      seenLocs.add(loc);
       const parsed = parseValidIsoDate(article.updatedDateIso || article.publishedDateIso);
       const lastmod = parsed ? parsed.toISOString().slice(0, 10) : null;
       const lastmodTag = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : '';
@@ -941,12 +1041,12 @@ function buildSitemapXml() {
     </image:image>`
         : '';
       return `  <url>
-    <loc>${escapeXml(`${OFFICIAL_ORIGIN}/news/${article.slug}`)}</loc>${lastmodTag}
+    <loc>${escapeXml(loc)}</loc>${lastmodTag}
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>${imageBlock}
   </url>`;
     }),
-  ];
+  ].filter(Boolean);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -1314,22 +1414,24 @@ if (isDirectExecution) {
     ARTICLES.map((article) => article.slug)
   );
 
+  const generationNowMs = Date.now();
+
   const sitemapXml = buildSitemapXml();
   writeFileIfChanged(path.join(rootDir, 'sitemap.xml'), sitemapXml);
   writeFileIfChanged(path.join(publicDir, 'sitemap.xml'), sitemapXml);
 
-  const newsSitemapXml = buildNewsSitemapXml();
+  const newsSitemapXml = buildNewsSitemapXml(generationNowMs);
   writeFileIfChanged(path.join(rootDir, 'news-sitemap.xml'), newsSitemapXml);
   writeFileIfChanged(path.join(publicDir, 'news-sitemap.xml'), newsSitemapXml);
 
-  const rssXml = buildStaticRssFeedXml(ARTICLES);
+  const rssXml = buildStaticRssFeedXml(ARTICLES, null, generationNowMs);
   writeFileIfChanged(path.join(rootDir, 'rss.xml'), rssXml);
   writeFileIfChanged(path.join(publicDir, 'rss.xml'), rssXml);
   for (const [topicKey, topicMeta] of Object.entries(STATIC_TOPIC_FEEDS)) {
     const topicArticles = ARTICLES.filter(
       (a) => Array.isArray(a.topics) && a.topics.includes(topicKey)
     );
-    const topicRssXml = buildStaticRssFeedXml(topicArticles, topicMeta);
+    const topicRssXml = buildStaticRssFeedXml(topicArticles, topicMeta, generationNowMs);
     writeFileIfChanged(path.join(rootDir, 'rss', `${topicKey}.xml`), topicRssXml);
     writeFileIfChanged(path.join(publicDir, 'rss', `${topicKey}.xml`), topicRssXml);
   }
@@ -1353,6 +1455,33 @@ if (isDirectExecution) {
   }
   writeFileIfChanged(path.join(rootDir, '.nojekyll'), '');
   writeFileIfChanged(path.join(publicDir, '.nojekyll'), '');
+
+  const publicAdsTxtPath = path.join(publicDir, 'ads.txt');
+  const rootAdsTxtPath = path.join(rootDir, 'ads.txt');
+  if (fs.existsSync(publicAdsTxtPath)) {
+    writeFileIfChanged(rootAdsTxtPath, fs.readFileSync(publicAdsTxtPath, 'utf8'));
+  } else if (fs.existsSync(rootAdsTxtPath)) {
+    writeFileIfChanged(publicAdsTxtPath, fs.readFileSync(rootAdsTxtPath, 'utf8'));
+  }
+
+  const publicConsentPath = path.join(publicDir, 'consent-manager.js');
+  const rootConsentPath = path.join(rootDir, 'consent-manager.js');
+  if (fs.existsSync(publicConsentPath)) {
+    writeFileIfChanged(rootConsentPath, fs.readFileSync(publicConsentPath, 'utf8'));
+  } else if (fs.existsSync(rootConsentPath)) {
+    writeFileIfChanged(publicConsentPath, fs.readFileSync(rootConsentPath, 'utf8'));
+  }
+
+  const publicSocialCardPath = path.join(publicDir, 'nef123123-social-card.png');
+  const rootSocialCardPath = path.join(rootDir, 'nef123123-social-card.png');
+  if (fs.existsSync(publicSocialCardPath)) {
+    const cardBuf = fs.readFileSync(publicSocialCardPath);
+    if (!fs.existsSync(rootSocialCardPath) || !fs.readFileSync(rootSocialCardPath).equals(cardBuf)) {
+      fs.writeFileSync(rootSocialCardPath, cardBuf);
+    }
+  } else if (fs.existsSync(rootSocialCardPath)) {
+    fs.writeFileSync(publicSocialCardPath, fs.readFileSync(rootSocialCardPath));
+  }
 
   const rootWirePath = path.join(rootDir, 'data', 'live-trending-wire.json');
   const publicWireDir = path.join(publicDir, 'data');

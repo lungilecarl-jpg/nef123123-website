@@ -13,11 +13,16 @@
   <meta property="og:title" content="Privacy Policy — NEF123123 | Navigant Economic Freedom">
   <meta property="og:description" content="How NEF123123 handles reader privacy, Google AdSense cookies, Google Analytics, third-party links, and POPIA data rights.">
   <meta property="og:url" content="https://www.nef123123.co.za/privacy">
-  <meta property="og:image" content="https://www.nef123123.co.za/favicon.png">
+  <meta property="og:image" content="https://www.nef123123.co.za/nef123123-social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="NEF123123 — Navigant Economic Freedom (The Movement Gazette)">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy Policy — NEF123123 | Navigant Economic Freedom">
   <meta name="twitter:description" content="How NEF123123 handles reader privacy, Google AdSense cookies, Google Analytics, third-party links, and POPIA data rights.">
-  <meta name="twitter:image" content="https://www.nef123123.co.za/favicon.png">
+  <meta name="twitter:image" content="https://www.nef123123.co.za/nef123123-social-card.png">
+  <meta name="twitter:image:alt" content="NEF123123 — Navigant Economic Freedom (The Movement Gazette)">
   <title>Privacy Policy — NEF123123 | Navigant Economic Freedom</title>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -55,15 +60,23 @@
     ]
   }
   </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LRM7QXKF2Q"></script>
+  <meta name="google-adsense-account" content="ca-pub-7782426836472981">
   <script>
+    window.NEF_CONSENT_CONFIG = {
+      gaId: 'G-LRM7QXKF2Q',
+      adsenseClient: 'ca-pub-7782426836472981'
+    };
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-LRM7QXKF2Q');
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      wait_for_update: 500
+    });
   </script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7782426836472981" crossorigin="anonymous"></script>
+  <script defer src="/consent-manager.js" data-ga-id="G-LRM7QXKF2Q" data-adsense-client="ca-pub-7782426836472981"></script>
 </head>
 <body>
   <div class="utility-bar">
@@ -135,43 +148,56 @@
           </div>
 
           <div class="news-article-body">
-            <p>NEF123123 (Navigant Economic Freedom) respects the privacy of every reader visiting <strong>https://www.nef123123.co.za/</strong>. This Privacy Policy explains what information is collected when you browse our website, how advertising and analytics services operate, and how you can manage your choices.</p>
+            <p>NEF123123 (Navigant Economic Freedom) respects the privacy of every reader visiting <strong>https://www.nef123123.co.za/</strong>. This Privacy Policy explains what information may be processed when you browse our website, how our Basic Google Consent Mode v2 controls operate before optional scripts load, and how you can accept, customise, or withdraw consent at any time.</p>
 
             <h2>1. Information We Collect</h2>
             <p>You can browse all public news articles and editorial pages on <strong>www.nef123123.co.za</strong> without creating an account or submitting personal details.</p>
             <ul class="policy-list">
               <li><strong>Direct Correspondence:</strong> If you email <a href="mailto:info@nef123123.co.za">info@nef123123.co.za</a>, we receive your email address and the content of your message solely to respond to your enquiry, editorial submission, or correction request.</li>
-              <li><strong>Newsletter Updates:</strong> Live newsletter subscription storage is currently paused; submitting the homepage form does not store your email address in temporary server storage.</li>
+              <li><strong>Newsletter Briefings (Currently Paused):</strong> Email newsletter subscription storage is currently paused. Submitting the homepage form does not store or transmit your email address to any mailing list or temporary server database. Readers can subscribe without sharing an email address via our <a href="/rss.xml">RSS Feed</a>, <a href="/atom.xml">Atom Feed</a>, or <a href="/feed.json">JSON Feed</a>.</li>
+              <li><strong>Essential Consent Storage:</strong> Your privacy selection (<code>nef123123_consent_v1</code>) is saved locally in your browser via <code>localStorage</code> strictly so the site honours your choice across pages without loading optional scripts.</li>
               <li><strong>Optional Weather Location:</strong> If you click "My location" inside the Live Weather module, your browser asks for your explicit permission to read approximate coordinates strictly to display local weather. NEF123123 does not store your device coordinates on our servers.</li>
-              <li><strong>Standard Server &amp; Usage Logs:</strong> Like most websites, standard technical request data (such as browser type, device viewport, referring page, and aggregate page views) may be processed to maintain site security and reliability.</li>
+              <li><strong>Standard Server &amp; Technical Requests:</strong> Like most websites, standard HTTP request metadata (such as requested URL, browser user agent, and timestamp) may be processed temporarily by hosting infrastructure to maintain security and availability.</li>
             </ul>
 
-            <h2>2. Google AdSense &amp; Advertising Cookies</h2>
-            <p>NEF123123 uses <strong>Google AdSense</strong> to help fund independent digital publishing on <strong>www.nef123123.co.za</strong>:</p>
+            <h2>2. Basic Google Consent Mode v2 &amp; Independent Controls</h2>
+            <p>NEF123123 uses <strong>Basic Google Consent Mode v2</strong> across all pages, including the homepage, policy pages, news archive, and all individual news article URLs:</p>
             <ul class="policy-list">
-              <li>Third-party vendors, including <strong>Google</strong>, use cookies to serve ads based on a visitor's prior visits to this website or other websites on the internet.</li>
-              <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to <strong>www.nef123123.co.za</strong> and/or other sites on the internet.</li>
-              <li>Users may opt out of personalised advertising at any time by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you may opt out of some third-party vendors' uses of cookies for personalised advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
-              <li>For further details on how Google uses information from sites that use its services, visit <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google's Privacy &amp; Terms for Partner Sites</a>.</li>
+              <li><strong>Zero Pre-Consent Requests:</strong> Until you make a choice—or whenever you choose <strong>Essential Only</strong>—all optional consent signals (<code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code>) default to <code>denied</code>, and neither Google Analytics nor Google AdSense scripts are requested from Google servers.</li>
+              <li><strong>Independent Category Choices:</strong> Analytics consent and Advertising consent operate independently. You may allow <strong>Analytics Only</strong>, <strong>Advertising Only</strong>, <strong>Accept All</strong>, or <strong>Essential Only</strong> using the banner or the <strong>Privacy &amp; Cookie Settings</strong> button in any page footer.</li>
             </ul>
 
-            <h2>3. Google Analytics</h2>
-            <p>We use <strong>Google Analytics</strong> to understand aggregate readership trends—such as which articles and sections are most useful to readers—so we can improve navigation and editorial coverage. Google Analytics uses cookies to measure traffic anonymously. You can disable cookies in your browser settings or use the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.</p>
+            <h2>3. Google AdSense &amp; Advertising Cookies (Publisher ID: ca-pub-7782426836472981)</h2>
+            <p>When you opt in to <strong>Advertising</strong> consent, NEF123123 loads <strong>Google AdSense</strong> (<code>ca-pub-7782426836472981</code>) to help fund independent digital publishing on <strong>www.nef123123.co.za</strong>:</p>
+            <ul class="policy-list">
+              <li>Third-party vendors, including <strong>Google</strong>, may set and read advertising cookies to serve ads based on a visitor's prior visits to this website or other websites when advertising consent is granted.</li>
+              <li>If Advertising consent is denied or Essential Only is active, the Google AdSense script is not loaded and AdSense cookies are not initiated by this site.</li>
+              <li>You may also manage Google ad personalisation across the web via <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>, and review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google's Privacy &amp; Terms for Partner Sites</a>.</li>
+            </ul>
 
-            <h2>4. Affiliate &amp; Third-Party External Links</h2>
-            <p>Our website contains clearly disclosed sponsored placements and partner links (including Amazon and Shopify partner storefronts) as well as links to external news, social media, and public data sources. When you click an external link and leave <strong>www.nef123123.co.za</strong>, those third-party services operate under their own privacy policies and cookie practices. NEF123123 does not control third-party websites.</p>
+            <h2>4. Google Analytics (Measurement ID: G-LRM7QXKF2Q)</h2>
+            <p>When you opt in to <strong>Analytics</strong> consent, NEF123123 loads <strong>Google Analytics 4</strong> (<code>G-LRM7QXKF2Q</code>) to measure aggregate readership trends and understand which reports are most useful to readers. If you leave Analytics off (including under <strong>Essential Only</strong> or <strong>Advertising Only</strong>), the Google tag script is not loaded and <code>window['ga-disable-G-LRM7QXKF2Q']</code> remains enabled.</p>
 
-            <h2>5. Managing Cookies</h2>
-            <p>Most web browsers allow you to view, block, or delete cookies through browser preferences. Blocking cookies will not prevent you from reading NEF123123 news articles, though certain third-party ad or preference features may behave differently.</p>
+            <h2>5. Commercial Affiliate &amp; Partner Disclosures</h2>
+            <p>Our Sponsored Placements &amp; Partner Storefronts section displays clearly labelled commercial links, including Amazon Associates product links (<code>tag=nef123123-20</code>) and Shopify partner storefronts. Qualifying purchases through these links may earn NEF123123 a referral commission at no additional cost to readers. Commercial relationships do not influence editorial coverage. Clicking external merchant or social links takes you to third-party sites governed by their own privacy policies.</p>
 
-            <h2>6. South African POPIA Rights &amp; Contact</h2>
-            <p>In accordance with South Africa's <strong>Protection of Personal Information Act (POPIA)</strong>, you may request access to, correction of, or deletion of any personal correspondence you have sent directly to NEF123123. To submit a privacy enquiry or request, please email <a href="mailto:info@nef123123.co.za">info@nef123123.co.za</a>.</p>
+            <h2>6. Changing or Withdrawing Consent</h2>
+            <p>You can change or withdraw your consent at any time by clicking <strong>Privacy &amp; Cookie Settings</strong> in the footer of any page (or the button below):</p>
+            <ul class="policy-list">
+              <li><strong>How Withdrawal Stops Future Tracking:</strong> Selecting <strong>Essential Only</strong> (or unchecking a category and saving) immediately updates Google Consent Mode signals to <code>denied</code>, sets <code>window['ga-disable-G-LRM7QXKF2Q'] = true</code>, updates your saved preference in <code>localStorage</code> so disabled scripts will not load on future page views, and expires accessible first-party Google cookies set on this domain (such as <code>_ga</code>, <code>_ga_*</code>, <code>_gid</code>, <code>_gat</code>, and <code>_gcl_au</code>).</li>
+              <li><strong>Important Limitation:</strong> Withdrawing consent stops further analytics and advertising script loading and first-party measurement going forward, but it does not reverse, erase, or recall telemetry or impressions already transmitted to Google while consent was previously active.</li>
+              <li><strong>Third-Party Cookies:</strong> Browser security rules prevent website JavaScript from deleting cookies stored directly on Google's own domains (<code>.google.com</code> or <code>doubleclick.net</code>). To remove those cookies, clear site/third-party cookies in your browser settings or adjust <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+            </ul>
 
-            <h2>7. Updates to This Policy</h2>
-            <p>We may update this Privacy Policy when website features, legal requirements, or third-party services change. Any revisions will be published on this page.</p>
+            <h2>7. South African POPIA Rights &amp; Contact</h2>
+            <p>In accordance with South Africa's <strong>Protection of Personal Information Act (POPIA)</strong>, you may request access to, correction of, or deletion of personal correspondence you have sent directly to NEF123123, or raise any privacy question. Please email <a href="mailto:info@nef123123.co.za">info@nef123123.co.za</a>.</p>
+
+            <h2>8. Updates to This Policy</h2>
+            <p>We update this Privacy Policy whenever website practices, consent controls, or legal requirements change. Any revisions are published directly on this page.</p>
           </div>
 
           <div class="news-article-actions">
+            <button type="button" class="news-article-btn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
             <a class="news-article-btn news-article-btn-secondary" href="/terms">Read Terms &amp; Conditions</a>
             <a class="news-article-btn news-article-btn-secondary" href="/contact">Contact Us</a>
           </div>
@@ -252,6 +278,7 @@
       <div class="wrap">
         <span>© <span id="year"></span> NEF123123 — Navigant Economic Freedom</span>
         <span>OFFICIAL DOMAIN: WWW.NEF123123.CO.ZA</span>
+        <button type="button" class="footer-consent-btn" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; Cookie Settings</button>
         <a href="/">Back to homepage ↑</a>
       </div>
     </div>
