@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-02",
-  "updatedAt": "2026-12-02T08:51:11.876Z",
-  "nextDailyUpdateAt": "2026-12-03T04:00:00.000Z",
+  "dayKey": "2026-12-04",
+  "updatedAt": "2026-12-04T04:55:07.348Z",
+  "nextDailyUpdateAt": "2026-12-05T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,77 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 9,
-    "high": 15,
+    "critical": 10,
+    "high": 14,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 61,
+    "excludedNonPriority": 50,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-03-the-really-good-ones-know-coach-rocco-meiring-praises-pieter-coetzes-record-breaking-swim/",
+      "slug": null,
+      "title": "DEBUT SPLASH: ‘The really good ones know’ — coach Rocco Meiring praises Pieter Coetzé’s record-breaking swim",
+      "summary": "South African backstroke star Pieter Coetzé became the first man to break the 48-second barrier in the 100m backstroke, setting a new world record at the world short-course championships in Beijing.",
+      "paragraphs": [
+        "South African backstroke star Pieter Coetzé became the first man to break the 48-second barrier in the 100m backstroke, setting a new world record at the world short-course championships in Beijing."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-03-the-really-good-ones-know-coach-rocco-meiring-praises-pieter-coetzes-record-breaking-swim/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-03-the-really-good-ones-know-coach-rocco-meiring-praises-pieter-coetzes-record-breaking-swim/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-03T15:59:44.000Z",
+      "updatedAt": "2026-12-03T15:59:44.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Odf8zcy_2Cn5hT4g2Nd7H2dpFFg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/SwimmingCoetzeWR7_295719.jpg",
+      "imageAlt": "DEBUT SPLASH: ‘The really good ones know’ — coach Rocco Meiring praises Pieter Coetzé’s record-breaking swim",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1371
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/trial-within-a-trial-battle-over-key-evidence-delays-r54m-phahlane-corruption-case/",
+      "slug": null,
+      "title": "Trial within a trial: Battle over key evidence delays R54m Phahlane corruption case",
+      "summary": "The State is expected to oppose a Section 342A application filed by businessman, Inbanathan Naidoo.",
+      "paragraphs": [
+        "The State is expected to oppose a Section 342A application filed by businessman, Inbanathan Naidoo."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/trial-within-a-trial-battle-over-key-evidence-delays-r54m-phahlane-corruption-case/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/trial-within-a-trial-battle-over-key-evidence-delays-r54m-phahlane-corruption-case/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-03T02:51:22.000Z",
+      "updatedAt": "2026-12-03T02:51:22.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Khomotso-Phahlane-national-police-commissioner-ad-hoc-committee.jpg",
+      "imageAlt": "Trial within a trial: Battle over key evidence delays R54m Phahlane corruption case",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1351
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-3-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Warm to hot, with severe storms and flooding in five provinces",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Thursday, 3 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Thursday, 3 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-3-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-3-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-02T14:48:31.000Z",
+      "updatedAt": "2026-12-02T14:48:31.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-3-December-2026.jpg",
+      "imageAlt": "Weather alert: Warm to hot, with severe storms and flooding in five provinces",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1333
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/",
       "slug": null,
@@ -42,28 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1390
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/",
-      "slug": null,
-      "title": "HEALTH EMERGENCY OP-ED: While COP fails, here’s how the WHO can act on the climate crisis",
-      "summary": "As traditional COP consensus structures fail to match the crisis’s urgency, framing climate change as a Public Health Emergency of International Concern through the World Health Organization could offer a binding, equit…",
-      "paragraphs": [
-        "As traditional COP consensus structures fail to match the crisis’s urgency, framing climate change as a Public Health Emergency of International Concern through the World Health Organization could offer a binding, equit…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-01-while-cop-fails-heres-how-the-who-can-act-on-the-climate-crisis/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-01T22:12:25.000Z",
-      "updatedAt": "2026-12-01T22:12:25.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/YK00VymIOwm1yxwLS104Wv2Fen0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Oped-COP-whocanact_560590.jpg",
-      "imageAlt": "HEALTH EMERGENCY OP-ED: While COP fails, here’s how the WHO can act on the climate crisis",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1374
+      "trendingScore": 1324
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/",
@@ -84,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1349
+      "trendingScore": 1283
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-1-december-2026/",
@@ -105,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1327
+      "trendingScore": 1261
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/actionsa-has-a-narrow-window-to-prove-it-can-deliver-say-analysts/",
@@ -126,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1314
+      "trendingScore": 1248
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/help-literally-invisible-another-or-tambo-blackout-leaves-passengers-stranded/",
@@ -147,28 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1207
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/molefe-singh-gama-transnet-corruption-court-roll/",
-      "slug": null,
-      "title": "Molefe, Singh and Gama fail in bid to have Transnet corruption case struck off the roll",
-      "summary": "The accused argued that the case had been on the court roll for four years without progressing to trial.",
-      "paragraphs": [
-        "The accused argued that the case had been on the court roll for four years without progressing to trial."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/molefe-singh-gama-transnet-corruption-court-roll/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/molefe-singh-gama-transnet-corruption-court-roll/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-11-26T10:20:13.000Z",
-      "updatedAt": "2026-11-26T10:20:13.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Transnet-corrupton-Brian-Molefe-Anoj-Singh-Siyabonga-Gama.jpg",
-      "imageAlt": "Molefe, Singh and Gama fail in bid to have Transnet corruption case struck off the roll",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1176
+      "trendingScore": 1141
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -218,20 +239,20 @@
       "trendingScore": 1045
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/malema-a-sore-loser-eff-leader-calls-for-re-elections/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-wins-bid-host-98th-interpol-general-assembly-cape-town-2030/",
       "slug": null,
-      "title": "Malema a sore loser? EFF leader calls for re-elections",
-      "summary": "Malema's party performed poorly in the 2026 local government elections.",
+      "title": "SA wins bid to host 98th Interpol General Assembly in Cape Town in 2030",
+      "summary": "It marks a significant vote of confidence in South Africa's law enforcement capabilities and global standing.",
       "paragraphs": [
-        "Malema's party performed poorly in the 2026 local government elections."
+        "It marks a significant vote of confidence in South Africa's law enforcement capabilities and global standing."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/malema-a-sore-loser-eff-leader-calls-for-re-elections/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/malema-a-sore-loser-eff-leader-calls-for-re-elections/",
+      "url": "https://www.citizen.co.za/news/south-africa/sa-wins-bid-host-98th-interpol-general-assembly-cape-town-2030/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-wins-bid-host-98th-interpol-general-assembly-cape-town-2030/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-02T08:09:45.000Z",
-      "updatedAt": "2026-12-02T08:09:45.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Julius-Malema-2.jpg",
-      "imageAlt": "Malema a sore loser? EFF leader calls for re-elections",
+      "publishedAt": "2026-12-04T04:02:25.000Z",
+      "updatedAt": "2026-12-04T04:02:25.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Deputy-Police-Minister-Dr-Polly-Boshielo.jpg",
+      "imageAlt": "SA wins bid to host 98th Interpol General Assembly in Cape Town in 2030",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
@@ -239,130 +260,109 @@
       "trendingScore": 889
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-02-us-house-approves-bill-to-force-release-of-more-epstein-files/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/hawks-nab-suspects-million-fraud-eastern-cape/",
       "slug": null,
-      "title": "US House approves bill to force release of more Epstein files",
-      "summary": "WASHINGTON, Dec 1 (Reuters) - The US House of Representatives passed legislation on Tuesday to compel the release of more files related to the late convicted sex offender Jeffrey Epstein, renewing a fight that has dogge…",
+      "title": "Hawks nab two suspects for R1.6 million fraud in Eastern Cape",
+      "summary": "The investigation uncovered that the fraudulent nature of the transactions consequently exposed the business to substantial financial prejudice.",
       "paragraphs": [
-        "WASHINGTON, Dec 1 (Reuters) - The US House of Representatives passed legislation on Tuesday to compel the release of more files related to the late convicted sex offender Jeffrey Epstein, renewing a fight that has dogge…"
+        "The investigation uncovered that the fraudulent nature of the transactions consequently exposed the business to substantial financial prejudice."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-02-us-house-approves-bill-to-force-release-of-more-epstein-files/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-02-us-house-approves-bill-to-force-release-of-more-epstein-files/",
+      "url": "https://www.citizen.co.za/news/south-africa/courts/hawks-nab-suspects-million-fraud-eastern-cape/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/hawks-nab-suspects-million-fraud-eastern-cape/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-02T04:42:19.000Z",
-      "updatedAt": "2026-12-02T04:42:19.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yRrxTNdKUSmS9CwqKxYoS_8lkwI=/800x0/smart/filters:strip_exif()/file/attachments/3001/14056524_600828.jpg",
-      "imageAlt": "US House approves bill to force release of more Epstein files",
+      "publishedAt": "2026-12-04T02:51:02.000Z",
+      "updatedAt": "2026-12-04T02:51:02.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Fraud.jpg",
+      "imageAlt": "Hawks nab two suspects for R1.6 million fraud in Eastern Cape",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 887
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-01-hill-lewis-sets-his-sights-on-the-union-buildings/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/ramaphosa-fires-back-da-anc-wont-be-lame-ducks-over-gnu-threat/",
       "slug": null,
-      "title": "2029 ELECTIONS: Hill-Lewis sets his sights on the Union Buildings",
-      "summary": "With the electoral gap between the ANC and the DA narrowing to 900,000 votes, Geordin Hill-Lewis has set his sights on making the DA South Africa’s biggest party and himself a contender for the presidency.",
+      "title": "Ramaphosa fires back at DA: ANC won’t be ‘lame ducks’ over GNU threat",
+      "summary": "The DA said it was undertaking a 'careful consideration' of its continued participation in the Government of National Unity.",
       "paragraphs": [
-        "With the electoral gap between the ANC and the DA narrowing to 900,000 votes, Geordin Hill-Lewis has set his sights on making the DA South Africa’s biggest party and himself a contender for the presidency."
+        "The DA said it was undertaking a 'careful consideration' of its continued participation in the Government of National Unity."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-01-hill-lewis-sets-his-sights-on-the-union-buildings/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-01-hill-lewis-sets-his-sights-on-the-union-buildings/",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/ramaphosa-fires-back-da-anc-wont-be-lame-ducks-over-gnu-threat/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/ramaphosa-fires-back-da-anc-wont-be-lame-ducks-over-gnu-threat/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-01T22:22:04.000Z",
-      "updatedAt": "2026-12-01T22:22:04.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/wcrrRx3mVqbuTyMH0UBhAH5t2dc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Fer-GHL-prez6_989906.jpg",
-      "imageAlt": "2029 ELECTIONS: Hill-Lewis sets his sights on the Union Buildings",
+      "publishedAt": "2026-12-04T02:30:38.000Z",
+      "updatedAt": "2026-12-04T02:30:38.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cyril-Ramaphosa-2.jpg",
+      "imageAlt": "Ramaphosa fires back at DA: ANC won’t be ‘lame ducks’ over GNU threat",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 886
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-01-anc-actionsa-tensions-surface-with-no-signed-coalition-agreement-in-joburg-tshwane/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/muvhango-creator-duma-ka-ndlovu-co-accused-abandon-bid-relax-bail-conditions/",
       "slug": null,
-      "title": "LOCAL ELECTIONS 2026: ANC-ActionSA tensions surface with no signed coalition agreement in Joburg, Tshwane",
-      "summary": "The coalitions in Johannesburg and Tshwane are yet to sign an official agreement, let alone finalise service delivery plans.&nbsp;",
+      "title": "Muvhango creator Duma ka Ndlovu and co-accused abandon bid to relax bail conditions",
+      "summary": "They are facing 12 counts of fraud, tax evasion and violations of the Tax Administration Act involving an estimated R26 million.",
       "paragraphs": [
-        "The coalitions in Johannesburg and Tshwane are yet to sign an official agreement, let alone finalise service delivery plans.&nbsp;"
+        "They are facing 12 counts of fraud, tax evasion and violations of the Tax Administration Act involving an estimated R26 million."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-01-anc-actionsa-tensions-surface-with-no-signed-coalition-agreement-in-joburg-tshwane/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-01-anc-actionsa-tensions-surface-with-no-signed-coalition-agreement-in-joburg-tshwane/",
+      "url": "https://www.citizen.co.za/news/south-africa/courts/muvhango-creator-duma-ka-ndlovu-co-accused-abandon-bid-relax-bail-conditions/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/muvhango-creator-duma-ka-ndlovu-co-accused-abandon-bid-relax-bail-conditions/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-01T22:09:09.000Z",
-      "updatedAt": "2026-12-01T22:09:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/D8VE9dIGjNKasHf-kIAGNS7inLI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tumi-Nasiphi-MMCs_496163.jpg",
-      "imageAlt": "LOCAL ELECTIONS 2026: ANC-ActionSA tensions surface with no signed coalition agreement in Joburg, Tshwane",
+      "publishedAt": "2026-12-04T01:37:49.000Z",
+      "updatedAt": "2026-12-04T01:37:49.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Duma-Kandlovu-court-appearance.jpg",
+      "imageAlt": "Muvhango creator Duma ka Ndlovu and co-accused abandon bid to relax bail conditions",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 885
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-01-sahrc-heads-to-court-because-child-support-grant-still-below-food-poverty-line/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/trio-jailed-25-years-anc-councillors-murder-ifp-councillor-shooting/",
       "slug": null,
-      "title": "CHILD GRANT CRISIS: SAHRC heads to court over child support grant still below food poverty line",
-      "summary": "The R580 child support grant is meant to help families care for their children, but the SAHRC says it falls short of even the most basic nutritional needs. Now, it wants the courts to hold government accountable.",
+      "title": "Trio jailed for 25 years for ANC councillor’s murder, IFP councillor shooting in KZN",
+      "summary": "The political figures were travelling together when a group of suspects opened fire on their vehicle in Umlazi.",
       "paragraphs": [
-        "The R580 child support grant is meant to help families care for their children, but the SAHRC says it falls short of even the most basic nutritional needs. Now, it wants the courts to hold government accountable."
+        "The political figures were travelling together when a group of suspects opened fire on their vehicle in Umlazi."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-01-sahrc-heads-to-court-because-child-support-grant-still-below-food-poverty-line/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-01-sahrc-heads-to-court-because-child-support-grant-still-below-food-poverty-line/",
+      "url": "https://www.citizen.co.za/news/south-africa/courts/trio-jailed-25-years-anc-councillors-murder-ifp-councillor-shooting/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/trio-jailed-25-years-anc-councillors-murder-ifp-councillor-shooting/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-01T21:51:04.000Z",
-      "updatedAt": "2026-12-01T21:51:04.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/37b7VSq5gt7sRKc7XdfMcP9ASdQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Kyran-Buckets2_688319.jpg",
-      "imageAlt": "CHILD GRANT CRISIS: SAHRC heads to court over child support grant still below food poverty line",
+      "publishedAt": "2026-12-04T01:18:38.000Z",
+      "updatedAt": "2026-12-04T01:18:38.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Prison-scaled-2.webp",
+      "imageAlt": "Trio jailed for 25 years for ANC councillor’s murder, IFP councillor shooting in KZN",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 873
+      "trendingScore": 885
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-01-watch-expert-says-climate-finance-is-dead-in-the-water-post-cop31/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-03-the-effs-ngqisha-is-scared-nelson-mandela-bay-mayor-retief-odendaal/",
       "slug": null,
-      "title": "Watch – Expert says climate finance is ‘dead in the water’ post-COP31",
-      "summary": "Live dispatch from Daily Maverick Wire.",
+      "title": "UNCOOPERATIVE GOVERNANCE: ‘The EFF’s Ngqisha is scared’ — Nelson Mandela Bay mayor Retief Odendaal",
+      "summary": "Nelson Mandela Bay mayor Retief Odendaal says he will investigate alleged financial misconduct under the previous administration and hold those responsible to account. But his decision to take control of the finance por…",
       "paragraphs": [
-        "Live dispatch from Daily Maverick Wire."
+        "Nelson Mandela Bay mayor Retief Odendaal says he will investigate alleged financial misconduct under the previous administration and hold those responsible to account. But his decision to take control of the finance por…"
       ],
-      "url": "https://www.dailymaverick.co.za/video/2026-12-01-watch-expert-says-climate-finance-is-dead-in-the-water-post-cop31/",
-      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-01-watch-expert-says-climate-finance-is-dead-in-the-water-post-cop31/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-03-the-effs-ngqisha-is-scared-nelson-mandela-bay-mayor-retief-odendaal/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-03-the-effs-ngqisha-is-scared-nelson-mandela-bay-mayor-retief-odendaal/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-01T19:46:45.000Z",
-      "updatedAt": "2026-12-01T19:46:45.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/ej3Dn2GH8iCD74iCV-EIcb1-RdA=/800x0/smart/filters:strip_exif()/file/attachments/3001/Powerchat-BEYONDTHELEAD5_219768.png",
-      "imageAlt": "Watch – Expert says climate finance is ‘dead in the water’ post-COP31",
+      "publishedAt": "2026-12-03T22:14:06.000Z",
+      "updatedAt": "2026-12-03T22:14:06.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/-w1_rBok46hkezbifOn-xKGXb5Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Andisa-MaycoMain_476296.jpg",
+      "imageAlt": "UNCOOPERATIVE GOVERNANCE: ‘The EFF’s Ngqisha is scared’ — Nelson Mandela Bay mayor Retief Odendaal",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 870
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-01-nsfas-to-leave-r2m-a-month-cape-town-offices-with-no-new-home-secured/",
-      "slug": null,
-      "title": "STUDENT FUNDING: NSFAS to leave R2m-a-month Cape Town offices with no new home secured",
-      "summary": "Parliament says ‘someone must be held accountable’ for placing NSFAS at the expensive Swift office in Cape Town. NSFAS is set to exit the R2-million-per-month offices in January 2027, and has yet to confirm its new prem…",
-      "paragraphs": [
-        "Parliament says ‘someone must be held accountable’ for placing NSFAS at the expensive Swift office in Cape Town. NSFAS is set to exit the R2-million-per-month offices in January 2027, and has yet to confirm its new prem…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-01-nsfas-to-leave-r2m-a-month-cape-town-offices-with-no-new-home-secured/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-01-nsfas-to-leave-r2m-a-month-cape-town-offices-with-no-new-home-secured/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-01T19:42:18.000Z",
-      "updatedAt": "2026-12-01T19:42:18.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/U5BJhyfcLD6r9N7wRQJ2htMd3S0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Siya-NSFAS-Offices1_410469.jpg",
-      "imageAlt": "STUDENT FUNDING: NSFAS to leave R2m-a-month Cape Town offices with no new home secured",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 880
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
