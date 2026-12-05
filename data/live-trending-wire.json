@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-04",
-  "updatedAt": "2026-12-04T04:55:07.348Z",
-  "nextDailyUpdateAt": "2026-12-05T04:00:00.000Z",
+  "dayKey": "2026-12-05",
+  "updatedAt": "2026-12-05T12:48:52.747Z",
+  "nextDailyUpdateAt": "2026-12-06T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -24,25 +24,46 @@
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-03-the-really-good-ones-know-coach-rocco-meiring-praises-pieter-coetzes-record-breaking-swim/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
       "slug": null,
-      "title": "DEBUT SPLASH: ‘The really good ones know’ — coach Rocco Meiring praises Pieter Coetzé’s record-breaking swim",
-      "summary": "South African backstroke star Pieter Coetzé became the first man to break the 48-second barrier in the 100m backstroke, setting a new world record at the world short-course championships in Beijing.",
+      "title": "DIGITAL DIVIDES: Geordin Hill-Lewis holds the key to South Africa’s data centre future",
+      "summary": "In a strange turn of events, South Africa has gone from persistent and embarrassing load shedding to a relative abundance of electricity, which creates fertile soil for data centres to flourish.",
       "paragraphs": [
-        "South African backstroke star Pieter Coetzé became the first man to break the 48-second barrier in the 100m backstroke, setting a new world record at the world short-course championships in Beijing."
+        "In a strange turn of events, South Africa has gone from persistent and embarrassing load shedding to a relative abundance of electricity, which creates fertile soil for data centres to flourish."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-03-the-really-good-ones-know-coach-rocco-meiring-praises-pieter-coetzes-record-breaking-swim/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-03-the-really-good-ones-know-coach-rocco-meiring-praises-pieter-coetzes-record-breaking-swim/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-03T15:59:44.000Z",
-      "updatedAt": "2026-12-03T15:59:44.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Odf8zcy_2Cn5hT4g2Nd7H2dpFFg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/SwimmingCoetzeWR7_295719.jpg",
-      "imageAlt": "DEBUT SPLASH: ‘The really good ones know’ — coach Rocco Meiring praises Pieter Coetzé’s record-breaking swim",
+      "publishedAt": "2026-12-05T07:19:19.000Z",
+      "updatedAt": "2026-12-05T07:19:19.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/ptUrBllJjJk6Vmht-Ocmyg3nBqE=/800x0/smart/filters:strip_exif()/file/attachments/3001/01Lewisdata_210444.jpg",
+      "imageAlt": "DIGITAL DIVIDES: Geordin Hill-Lewis holds the key to South Africa’s data centre future",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1371
+      "trendingScore": 1382
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
+      "slug": null,
+      "title": "Phahlane corruption trial postponed to July 2027 as court dismisses bid to probe delays",
+      "summary": "The state has until January to provide documents needed for a legal challenge involving evidence in the R54 million case.",
+      "paragraphs": [
+        "The state has until January to provide documents needed for a legal challenge involving evidence in the R54 million case."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-04T19:33:35.000Z",
+      "updatedAt": "2026-12-04T19:33:35.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Khomotso-Phahlane-corruption-trial-Saps-Crime-Intelligence-1200x800-1.jpg",
+      "imageAlt": "Phahlane corruption trial postponed to July 2027 as court dismisses bid to probe delays",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1364
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/trial-within-a-trial-battle-over-key-evidence-delays-r54m-phahlane-corruption-case/",
@@ -63,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1351
+      "trendingScore": 1303
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-3-december-2026/",
@@ -84,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1333
+      "trendingScore": 1285
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/",
@@ -105,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1324
+      "trendingScore": 1276
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1283
+      "trendingScore": 1235
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-1-december-2026/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1261
+      "trendingScore": 1213
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/actionsa-has-a-narrow-window-to-prove-it-can-deliver-say-analysts/",
@@ -168,28 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1248
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/help-literally-invisible-another-or-tambo-blackout-leaves-passengers-stranded/",
-      "slug": null,
-      "title": "Help ‘literally invisible’: Passengers fuming after another OR Tambo blackout leaves travellers stranded",
-      "summary": "Eskom said it wasn't a fault on their lines.",
-      "paragraphs": [
-        "Eskom said it wasn't a fault on their lines."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/help-literally-invisible-another-or-tambo-blackout-leaves-passengers-stranded/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/help-literally-invisible-another-or-tambo-blackout-leaves-passengers-stranded/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-11-27T06:55:20.000Z",
-      "updatedAt": "2026-11-27T06:55:20.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/ORTambo_checkin_hall_crowd_15x10-2500x1667.jpg",
-      "imageAlt": "Help ‘literally invisible’: Passengers fuming after another OR Tambo blackout leaves travellers stranded",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1141
+      "trendingScore": 1200
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -239,130 +239,130 @@
       "trendingScore": 1045
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-wins-bid-host-98th-interpol-general-assembly-cape-town-2030/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
       "slug": null,
-      "title": "SA wins bid to host 98th Interpol General Assembly in Cape Town in 2030",
-      "summary": "It marks a significant vote of confidence in South Africa's law enforcement capabilities and global standing.",
+      "title": "ANC ‘hopeful EFF will come back to their senses’, warns deputy mayor may be at risk",
+      "summary": "ANC Tshwane regional secretary says it would be 'confusing' if EFF deputy mayor stayed on in her position.",
       "paragraphs": [
-        "It marks a significant vote of confidence in South Africa's law enforcement capabilities and global standing."
+        "ANC Tshwane regional secretary says it would be 'confusing' if EFF deputy mayor stayed on in her position."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/sa-wins-bid-host-98th-interpol-general-assembly-cape-town-2030/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-wins-bid-host-98th-interpol-general-assembly-cape-town-2030/",
+      "url": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-04T04:02:25.000Z",
-      "updatedAt": "2026-12-04T04:02:25.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Deputy-Police-Minister-Dr-Polly-Boshielo.jpg",
-      "imageAlt": "SA wins bid to host 98th Interpol General Assembly in Cape Town in 2030",
+      "publishedAt": "2026-12-05T07:10:25.000Z",
+      "updatedAt": "2026-12-05T07:10:25.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2024/05/Omphile-Maotwe.jpg",
+      "imageAlt": "ANC ‘hopeful EFF will come back to their senses’, warns deputy mayor may be at risk",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 882
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/hawks-nab-suspects-million-fraud-eastern-cape/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/new-mayor-dagma-mamanyoha-must-deal-with-these-two-major-issues-in-mopani/",
       "slug": null,
-      "title": "Hawks nab two suspects for R1.6 million fraud in Eastern Cape",
-      "summary": "The investigation uncovered that the fraudulent nature of the transactions consequently exposed the business to substantial financial prejudice.",
+      "title": "New mayor Dagma Mamanyoha must tackle two major issues in Mopani",
+      "summary": "Mamanyoha denied claims that cadres were deployed to positions of power in government based on the language they speak, their region of origin, or tribe.",
       "paragraphs": [
-        "The investigation uncovered that the fraudulent nature of the transactions consequently exposed the business to substantial financial prejudice."
+        "Mamanyoha denied claims that cadres were deployed to positions of power in government based on the language they speak, their region of origin, or tribe."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/hawks-nab-suspects-million-fraud-eastern-cape/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/hawks-nab-suspects-million-fraud-eastern-cape/",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/new-mayor-dagma-mamanyoha-must-deal-with-these-two-major-issues-in-mopani/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/new-mayor-dagma-mamanyoha-must-deal-with-these-two-major-issues-in-mopani/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-04T02:51:02.000Z",
-      "updatedAt": "2026-12-04T02:51:02.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Fraud.jpg",
-      "imageAlt": "Hawks nab two suspects for R1.6 million fraud in Eastern Cape",
+      "publishedAt": "2026-12-05T06:00:00.000Z",
+      "updatedAt": "2026-12-05T06:00:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mopani-mayor-Dagma-Mamanyoha.jpg",
+      "imageAlt": "New mayor Dagma Mamanyoha must tackle two major issues in Mopani",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 887
+      "trendingScore": 880
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/ramaphosa-fires-back-da-anc-wont-be-lame-ducks-over-gnu-threat/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
       "slug": null,
-      "title": "Ramaphosa fires back at DA: ANC won’t be ‘lame ducks’ over GNU threat",
-      "summary": "The DA said it was undertaking a 'careful consideration' of its continued participation in the Government of National Unity.",
+      "title": "‘No governing alone through the back door’: What EFF’s withdrawal from Tshwane coalition means for its future",
+      "summary": "The majority is now not in the ruling coalition. So for it to pass any resolution, it would need smaller parties to back it completely and the EFF to support it.",
       "paragraphs": [
-        "The DA said it was undertaking a 'careful consideration' of its continued participation in the Government of National Unity."
+        "The majority is now not in the ruling coalition. So for it to pass any resolution, it would need smaller parties to back it completely and the EFF to support it."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/ramaphosa-fires-back-da-anc-wont-be-lame-ducks-over-gnu-threat/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/ramaphosa-fires-back-da-anc-wont-be-lame-ducks-over-gnu-threat/",
+      "url": "https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-04T02:30:38.000Z",
-      "updatedAt": "2026-12-04T02:30:38.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cyril-Ramaphosa-2.jpg",
-      "imageAlt": "Ramaphosa fires back at DA: ANC won’t be ‘lame ducks’ over GNU threat",
+      "publishedAt": "2026-12-05T05:37:57.000Z",
+      "updatedAt": "2026-12-05T05:37:57.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Tshwane-council-coalition.jpg",
+      "imageAlt": "‘No governing alone through the back door’: What EFF’s withdrawal from Tshwane coalition means for its future",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 886
+      "trendingScore": 879
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/muvhango-creator-duma-ka-ndlovu-co-accused-abandon-bid-relax-bail-conditions/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-04-eff-withdraws-from-tshwane-coalition-blaming-ancs-attempt-to-control-the-city/",
       "slug": null,
-      "title": "Muvhango creator Duma ka Ndlovu and co-accused abandon bid to relax bail conditions",
-      "summary": "They are facing 12 counts of fraud, tax evasion and violations of the Tax Administration Act involving an estimated R26 million.",
+      "title": "LOCAL ELECTIONS 2026: EFF withdraws from Tshwane coalition, blaming ANC’s attempt to ‘control the city’",
+      "summary": "The EFF has pulled out of the coalition government in the City of Tshwane, hours after mayor Dr Nasiphi Moya announced eight of 11 members of her mayoral committee, while downplaying tensions.",
       "paragraphs": [
-        "They are facing 12 counts of fraud, tax evasion and violations of the Tax Administration Act involving an estimated R26 million."
+        "The EFF has pulled out of the coalition government in the City of Tshwane, hours after mayor Dr Nasiphi Moya announced eight of 11 members of her mayoral committee, while downplaying tensions."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/muvhango-creator-duma-ka-ndlovu-co-accused-abandon-bid-relax-bail-conditions/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/muvhango-creator-duma-ka-ndlovu-co-accused-abandon-bid-relax-bail-conditions/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-04-eff-withdraws-from-tshwane-coalition-blaming-ancs-attempt-to-control-the-city/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-04-eff-withdraws-from-tshwane-coalition-blaming-ancs-attempt-to-control-the-city/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-04T01:37:49.000Z",
-      "updatedAt": "2026-12-04T01:37:49.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Duma-Kandlovu-court-appearance.jpg",
-      "imageAlt": "Muvhango creator Duma ka Ndlovu and co-accused abandon bid to relax bail conditions",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 885
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/trio-jailed-25-years-anc-councillors-murder-ifp-councillor-shooting/",
-      "slug": null,
-      "title": "Trio jailed for 25 years for ANC councillor’s murder, IFP councillor shooting in KZN",
-      "summary": "The political figures were travelling together when a group of suspects opened fire on their vehicle in Umlazi.",
-      "paragraphs": [
-        "The political figures were travelling together when a group of suspects opened fire on their vehicle in Umlazi."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/trio-jailed-25-years-anc-councillors-murder-ifp-councillor-shooting/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/trio-jailed-25-years-anc-councillors-murder-ifp-councillor-shooting/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-04T01:18:38.000Z",
-      "updatedAt": "2026-12-04T01:18:38.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Prison-scaled-2.webp",
-      "imageAlt": "Trio jailed for 25 years for ANC councillor’s murder, IFP councillor shooting in KZN",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 885
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-03-the-effs-ngqisha-is-scared-nelson-mandela-bay-mayor-retief-odendaal/",
-      "slug": null,
-      "title": "UNCOOPERATIVE GOVERNANCE: ‘The EFF’s Ngqisha is scared’ — Nelson Mandela Bay mayor Retief Odendaal",
-      "summary": "Nelson Mandela Bay mayor Retief Odendaal says he will investigate alleged financial misconduct under the previous administration and hold those responsible to account. But his decision to take control of the finance por…",
-      "paragraphs": [
-        "Nelson Mandela Bay mayor Retief Odendaal says he will investigate alleged financial misconduct under the previous administration and hold those responsible to account. But his decision to take control of the finance por…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-03-the-effs-ngqisha-is-scared-nelson-mandela-bay-mayor-retief-odendaal/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-03-the-effs-ngqisha-is-scared-nelson-mandela-bay-mayor-retief-odendaal/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-03T22:14:06.000Z",
-      "updatedAt": "2026-12-03T22:14:06.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/-w1_rBok46hkezbifOn-xKGXb5Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Andisa-MaycoMain_476296.jpg",
-      "imageAlt": "UNCOOPERATIVE GOVERNANCE: ‘The EFF’s Ngqisha is scared’ — Nelson Mandela Bay mayor Retief Odendaal",
+      "publishedAt": "2026-12-04T18:22:03.000Z",
+      "updatedAt": "2026-12-04T18:22:03.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Z6pSTDO7ZC32FE3AD2gIvY-6ZpA=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tumi-Ekurhuleni-council05_353816.jpeg",
+      "imageAlt": "LOCAL ELECTIONS 2026: EFF withdraws from Tshwane coalition, blaming ANC’s attempt to ‘control the city’",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 862
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/",
+      "slug": null,
+      "title": "CHEMICAL LEGAL BATTLE: UPL ‘suits’ back in court over 2021 Cornubia chemical inferno",
+      "summary": "Three directors of the UPL agrochemical company again stood in the dock in the Durban Regional Court on 4 December facing three criminal charges relating to widespread chemical pollution of the environment following the…",
+      "paragraphs": [
+        "Three directors of the UPL agrochemical company again stood in the dock in the Durban Regional Court on 4 December facing three criminal charges relating to widespread chemical pollution of the environment following the…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-04T13:25:55.000Z",
+      "updatedAt": "2026-12-04T13:25:55.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/LtP0xV4rvOaOce9cT6Xo8PAuB5E=/800x0/smart/filters:strip_exif()/file/attachments/orphans/tonyuplcourt2picshiraazmohamed_209688.jpg",
+      "imageAlt": "CHEMICAL LEGAL BATTLE: UPL ‘suits’ back in court over 2021 Cornubia chemical inferno",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 855
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-04-watch-geordin-hill-lewis-predicts-a-motion-to-dissolve-parliament-by-june-2027/",
+      "slug": null,
+      "title": "Watch — Geordin Hill-Lewis predicts a motion to dissolve Parliament by June 2027",
+      "summary": "Live dispatch from Daily Maverick Wire.",
+      "paragraphs": [
+        "Live dispatch from Daily Maverick Wire."
+      ],
+      "url": "https://www.dailymaverick.co.za/video/2026-12-04-watch-geordin-hill-lewis-predicts-a-motion-to-dissolve-parliament-by-june-2027/",
+      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-04-watch-geordin-hill-lewis-predicts-a-motion-to-dissolve-parliament-by-june-2027/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-04T11:50:55.000Z",
+      "updatedAt": "2026-12-04T11:50:55.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/v6Zckhcvt1Y3_wCCfSTzeMkGFdE=/800x0/smart/filters:strip_exif()/file/attachments/3001/IMG-20261203-WA00471_312908.jpg",
+      "imageAlt": "Watch — Geordin Hill-Lewis predicts a motion to dissolve Parliament by June 2027",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 853
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
