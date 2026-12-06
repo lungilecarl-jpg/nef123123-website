@@ -1,13 +1,28 @@
 {
   "sourceUrl": "https://link.amazon/B0fHX002w",
-  "resolvedUrl": "https://www.amazon.com/gp/goldbox?linkCode=sl2&tag=nef123123-20&linkId=5fa95de19b839541cb797853478037d4&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-5975a377307e23b5&btn_type=ss&btn_ref=srctok-5975a377307e23b5",
+  "resolvedUrl": "https://www.amazon.com/gp/goldbox?linkCode=sl2&tag=nef123123-20&linkId=5fa95de19b839541cb797853478037d4&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-303437e589707a23&btn_type=ss&btn_ref=srctok-303437e589707a23",
   "affiliateTag": "nef123123-20",
-  "updatedAt": "2026-12-05T12:48:52.747Z",
+  "updatedAt": "2026-12-06T12:47:15.492Z",
   "hasLatestProducts": true,
   "liveFetched": true,
   "staleFallback": false,
   "count": 12,
   "items": [
+    {
+      "asin": "B0C5DPSW5Y",
+      "title": "Amazon Echo Show 15, Full HD 15.6\" kitchen hub for home…",
+      "fullTitle": "Amazon Echo Show 15, Full HD 15.6\" kitchen hub for home organization, with built-in Fire TV, Designed for Alexa+",
+      "description": "34% off · Limited time deal — Amazon Echo Show 15, Full HD 15.6\" kitchen hub for home organization, with built-in Fire TV, Designed…",
+      "url": "https://www.amazon.com/dp/B0C5DPSW5Y?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61xQl81iYQL._AC_SR480,440_.jpg",
+      "imageAlt": "Amazon Echo Show 15, Full HD 15.6\" kitchen hub for home…",
+      "badgeLabel": "34% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 34% OFF",
+      "priceLabel": "34% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 1
+    },
     {
       "asin": "B0HDVVDGZW",
       "title": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat…",
@@ -21,7 +36,7 @@
       "brandBadge": "AMAZON · 23% OFF",
       "priceLabel": "23% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 1
+      "rank": 2
     },
     {
       "asin": "B00005UP2K",
@@ -36,67 +51,7 @@
       "brandBadge": "AMAZON · 30% OFF",
       "priceLabel": "30% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 2
-    },
-    {
-      "asin": "B0DSJW8SFG",
-      "title": "Ninja Creami Scoop & Swirl 13-in-1 Ice Cream and Soft Serve Maker…",
-      "fullTitle": "Ninja Creami Scoop & Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream and soft serve at a button touch, scooped or swirled.",
-      "description": "Ninja Creami Scoop and Swirl turns almost anything into ice cream and soft serve at a button touch, scooped or swirled.",
-      "url": "https://www.amazon.com/dp/B0DSJW8SFG?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71yWhWhjgKL._AC_SR480,440_.jpg",
-      "imageAlt": "Ninja Creami Scoop & Swirl 13-in-1 Ice Cream and Soft Serve Maker…",
-      "badgeLabel": "21% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 21% OFF",
-      "priceLabel": "21% off · Ends in",
-      "ctaLabel": "View on Amazon",
       "rank": 3
-    },
-    {
-      "asin": "B0FLG6D6Z3",
-      "title": "Ninja Crispi Pro Glass Air Fryer, 6-in-1, Cyberspace, AS101CY",
-      "fullTitle": "Ninja Crispi Pro Glass Air Fryer, 6-in-1, Cyberspace, AS101CY | Max crisp, air fry, bake, roast, recrisp, dehydrate, 1800W, 450F max, 6Qt, 2.5Qt Glassware",
-      "description": "Max crisp, air fry, bake, roast, recrisp, dehydrate, 1800W, 450F max, 6Qt, 2.5Qt Glassware",
-      "url": "https://www.amazon.com/dp/B0FLG6D6Z3?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/81+8f3u4z3L._AC_SR480,440_.jpg",
-      "imageAlt": "Ninja Crispi Pro Glass Air Fryer, 6-in-1, Cyberspace, AS101CY",
-      "badgeLabel": "17% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 17% OFF",
-      "priceLabel": "17% off · Ends in",
-      "ctaLabel": "View on Amazon",
-      "rank": 4
-    },
-    {
-      "asin": "B003OXNBYC",
-      "title": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS…",
-      "fullTitle": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS, Onyx Black | 10 Speeds, Durable Metal construction, 59 Touchpoints for Thorough Mixing, Compatible with KitchenAid Attachments",
-      "description": "10 Speeds, Durable Metal construction, 59 Touchpoints for Thorough Mixing, Compatible with KitchenAid Attachments",
-      "url": "https://www.amazon.com/dp/B003OXNBYC?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71FZXTdxztL._AC_SR480,440_.jpg",
-      "imageAlt": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS…",
-      "badgeLabel": "30% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 30% OFF",
-      "priceLabel": "30% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
-      "rank": 5
-    },
-    {
-      "asin": "B0D45PK5V4",
-      "title": "Ninja® Luxe Café Premier 3-in-1 Espresso Machine, Stainless Steel…",
-      "fullTitle": "Ninja® Luxe Café Premier 3-in-1 Espresso Machine, Stainless Steel, ES601 | Guided Barista Assist Technology for consistent results, dual froth system for hot or cold microfoam",
-      "description": "Guided Barista Assist Technology for consistent results, dual froth system for hot or cold microfoam",
-      "url": "https://www.amazon.com/dp/B0D45PK5V4?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61D9GtphxuL._AC_SR480,440_.jpg",
-      "imageAlt": "Ninja® Luxe Café Premier 3-in-1 Espresso Machine, Stainless Steel…",
-      "badgeLabel": "17% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 17% OFF",
-      "priceLabel": "17% off · Ends in",
-      "ctaLabel": "View on Amazon",
-      "rank": 6
     },
     {
       "asin": "B0GWMM4RSY",
@@ -111,7 +66,7 @@
       "brandBadge": "AMAZON · 10% OFF",
       "priceLabel": "10% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 7
+      "rank": 4
     },
     {
       "asin": "B09ZBF3856",
@@ -126,37 +81,37 @@
       "brandBadge": "AMAZON · 20% OFF",
       "priceLabel": "20% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 8
+      "rank": 5
     },
     {
-      "asin": "B0DM7111MD",
-      "title": "Graco EasyTurn 360 2-in-1 Rotating Convertible Car Seat, Solae",
-      "fullTitle": "Graco EasyTurn 360 2-in-1 Rotating Convertible Car Seat, Solae | 360° Rotation in Both Modes of Use: Rear & Forward-Facing; Easy SnugLock Installation; Slim, Space-Saving Design",
-      "description": "360° Rotation in Both Modes of Use: Rear & Forward-Facing; Easy SnugLock Installation; Slim, Space-Saving Design",
-      "url": "https://www.amazon.com/dp/B0DM7111MD?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/81MzsxOZpLL._AC_SR480,440_.jpg",
-      "imageAlt": "Graco EasyTurn 360 2-in-1 Rotating Convertible Car Seat, Solae",
-      "badgeLabel": "20% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 20% OFF",
-      "priceLabel": "20% off · Ends in",
-      "ctaLabel": "View on Amazon",
-      "rank": 9
-    },
-    {
-      "asin": "B08XLDWJYV",
-      "title": "Caraway 12-Piece Non-Stick Ceramic Cookware Set",
-      "fullTitle": "Caraway 12-Piece Non-Stick Ceramic Cookware Set | Pots, Pans, Lids and Kitchen Storage, PFAS and PFOA Free, Oven Safe Pan Set and Compatible with All Stovetops, Sage",
-      "description": "Pots, Pans, Lids and Kitchen Storage, PFAS and PFOA Free, Oven Safe Pan Set and Compatible with All Stovetops, Sage",
-      "url": "https://www.amazon.com/dp/B08XLDWJYV?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71GtFu5gqNL._AC_SR480,440_.jpg",
-      "imageAlt": "Caraway 12-Piece Non-Stick Ceramic Cookware Set",
+      "asin": "B0HDW41TZ7",
+      "title": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No…",
+      "fullTitle": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No Heat Damage, No hot Plates, All Hair Types",
+      "description": "20% off · Limited time deal — Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No Heat Damage, No hot Plates, All Hair Types",
+      "url": "https://www.amazon.com/dp/B0HDW41TZ7?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/51tI9SC0osL._AC_SR480,440_.jpg",
+      "imageAlt": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No…",
       "badgeLabel": "20% off",
       "badgeMessage": "Limited time deal",
       "brandBadge": "AMAZON · 20% OFF",
       "priceLabel": "20% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 10
+      "rank": 6
+    },
+    {
+      "asin": "B003OXNBYC",
+      "title": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS…",
+      "fullTitle": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS, Onyx Black | 10 Speeds, Durable Metal construction, 59 Touchpoints for Thorough Mixing, Compatible with KitchenAid Attachments",
+      "description": "10 Speeds, Durable Metal construction, 59 Touchpoints for Thorough Mixing, Compatible with KitchenAid Attachments",
+      "url": "https://www.amazon.com/dp/B003OXNBYC?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/71FZXTdxztL._AC_SR480,440_.jpg",
+      "imageAlt": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS…",
+      "badgeLabel": "30% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 30% OFF",
+      "priceLabel": "30% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 7
     },
     {
       "asin": "B0002E4Z8M",
@@ -171,7 +126,22 @@
       "brandBadge": "AMAZON · 16% OFF",
       "priceLabel": "16% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 11
+      "rank": 8
+    },
+    {
+      "asin": "B0FDB4FX12",
+      "title": "Korser 108\" L-Shaped Modular Sectional Sofa with Chaise, Boneless…",
+      "fullTitle": "Korser 108\" L-Shaped Modular Sectional Sofa with Chaise, Boneless Comfy Corduroy Fluffy Couch with Deep Seat and Side Pockets, Flexible Module Combination for Living Room, No Assembly, Side Pockets",
+      "description": "10% off · Limited time deal — Korser 108\" L-Shaped Modular Sectional Sofa with Chaise, Boneless Comfy Corduroy Fluffy Couch with Deep…",
+      "url": "https://www.amazon.com/dp/B0FDB4FX12?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/81Hc0OicSJL._AC_SR480,440_.jpg",
+      "imageAlt": "Korser 108\" L-Shaped Modular Sectional Sofa with Chaise, Boneless…",
+      "badgeLabel": "10% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 10% OFF",
+      "priceLabel": "10% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 9
     },
     {
       "asin": "B0DFNFX2K7",
@@ -185,6 +155,36 @@
       "badgeMessage": "Limited time deal",
       "brandBadge": "AMAZON · 17% OFF",
       "priceLabel": "17% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 10
+    },
+    {
+      "asin": "B08XLDWJYV",
+      "title": "Caraway 12-Piece Non-Stick Ceramic Cookware Set",
+      "fullTitle": "Caraway 12-Piece Non-Stick Ceramic Cookware Set | Pots, Pans, Lids and Kitchen Storage, PFAS and PFOA Free, Oven Safe Pan Set and Compatible with All Stovetops, Sage",
+      "description": "Pots, Pans, Lids and Kitchen Storage, PFAS and PFOA Free, Oven Safe Pan Set and Compatible with All Stovetops, Sage",
+      "url": "https://www.amazon.com/dp/B08XLDWJYV?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/71GtFu5gqNL._AC_SR480,440_.jpg",
+      "imageAlt": "Caraway 12-Piece Non-Stick Ceramic Cookware Set",
+      "badgeLabel": "20% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 20% OFF",
+      "priceLabel": "20% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 11
+    },
+    {
+      "asin": "B0FKSTQQPN",
+      "title": "Plawdlik Folding Adirondack Chair Set of 4, SGS Tested, Wooden…",
+      "fullTitle": "Plawdlik Folding Adirondack Chair Set of 4, SGS Tested, Wooden Textured with Cup Holder, Heavy All-Weather HDPE Comfortable Set Poolside Backyard Lawn,Red",
+      "description": "10% off · Limited time deal — Plawdlik Folding Adirondack Chair Set of 4, SGS Tested, Wooden Textured with Cup Holder, Heavy…",
+      "url": "https://www.amazon.com/dp/B0FKSTQQPN?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/81PwlGh2T+L._AC_SR480,440_.jpg",
+      "imageAlt": "Plawdlik Folding Adirondack Chair Set of 4, SGS Tested, Wooden…",
+      "badgeLabel": "10% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 10% OFF",
+      "priceLabel": "10% off · Limited time deal",
       "ctaLabel": "View on Amazon",
       "rank": 12
     }

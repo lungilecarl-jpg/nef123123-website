@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-05",
-  "updatedAt": "2026-12-05T12:48:52.747Z",
-  "nextDailyUpdateAt": "2026-12-06T04:00:00.000Z",
+  "dayKey": "2026-12-06",
+  "updatedAt": "2026-12-06T12:47:15.492Z",
+  "nextDailyUpdateAt": "2026-12-07T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,35 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 10,
-    "high": 14,
+    "critical": 11,
+    "high": 13,
     "intelligenceDesk": 10,
     "breakingWire": 14,
     "excludedNonPriority": 50,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-06-an-early-election-is-a-terrible-idea-sa-cant-afford-more-political-chaos/",
+      "slug": null,
+      "title": "THE LOWLY NEWSPAPERMAN: An early election is a terrible idea — SA can’t afford more political chaos",
+      "summary": "Amid the deepening rancour from the outcomes of the 2026 elections, calls for a mid-term vote and a motion of no confidence against the Cabinet and the President threaten to unravel the Government of National Unity and…",
+      "paragraphs": [
+        "Amid the deepening rancour from the outcomes of the 2026 elections, calls for a mid-term vote and a motion of no confidence against the Cabinet and the President threaten to unravel the Government of National Unity and…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-06-an-early-election-is-a-terrible-idea-sa-cant-afford-more-political-chaos/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-06-an-early-election-is-a-terrible-idea-sa-cant-afford-more-political-chaos/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-06T08:13:15.000Z",
+      "updatedAt": "2026-12-06T08:13:15.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/VC3IbmZm19dSzaILpoqDk7WWTvE=/800x0/smart/filters:strip_exif()/file/attachments/3001/Mondli-GNU-turmoil_262094.jpg",
+      "imageAlt": "THE LOWLY NEWSPAPERMAN: An early election is a terrible idea — SA can’t afford more political chaos",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1383
+    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
       "slug": null,
@@ -42,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1382
+      "trendingScore": 1346
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
@@ -63,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1364
+      "trendingScore": 1328
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/trial-within-a-trial-battle-over-key-evidence-delays-r54m-phahlane-corruption-case/",
@@ -84,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1303
+      "trendingScore": 1267
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-3-december-2026/",
@@ -105,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1285
+      "trendingScore": 1249
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1276
+      "trendingScore": 1240
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1235
+      "trendingScore": 1199
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-1-december-2026/",
@@ -168,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1213
+      "trendingScore": 1177
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/actionsa-has-a-narrow-window-to-prove-it-can-deliver-say-analysts/",
@@ -189,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1200
+      "trendingScore": 1164
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -239,41 +260,20 @@
       "trendingScore": 1045
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/sacp-accuses-anc-of-giving-up-after-it-formed-coalition-with-da-in-polokwane/",
       "slug": null,
-      "title": "ANC ‘hopeful EFF will come back to their senses’, warns deputy mayor may be at risk",
-      "summary": "ANC Tshwane regional secretary says it would be 'confusing' if EFF deputy mayor stayed on in her position.",
+      "title": "SACP accuses ANC of giving up after it formed coalition with DA in Polokwane",
+      "summary": "The SACP is unhappy that the DA was handed the land and finance portfolios in Polokwane.",
       "paragraphs": [
-        "ANC Tshwane regional secretary says it would be 'confusing' if EFF deputy mayor stayed on in her position."
+        "The SACP is unhappy that the DA was handed the land and finance portfolios in Polokwane."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/anc-hopeful-eff-will-come-back-to-their-senses-warns-deputy-mayor-may-be-at-risk/",
+      "url": "https://www.citizen.co.za/news/south-africa/elections/sacp-accuses-anc-of-giving-up-after-it-formed-coalition-with-da-in-polokwane/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/sacp-accuses-anc-of-giving-up-after-it-formed-coalition-with-da-in-polokwane/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-05T07:10:25.000Z",
-      "updatedAt": "2026-12-05T07:10:25.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2024/05/Omphile-Maotwe.jpg",
-      "imageAlt": "ANC ‘hopeful EFF will come back to their senses’, warns deputy mayor may be at risk",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 882
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/new-mayor-dagma-mamanyoha-must-deal-with-these-two-major-issues-in-mopani/",
-      "slug": null,
-      "title": "New mayor Dagma Mamanyoha must tackle two major issues in Mopani",
-      "summary": "Mamanyoha denied claims that cadres were deployed to positions of power in government based on the language they speak, their region of origin, or tribe.",
-      "paragraphs": [
-        "Mamanyoha denied claims that cadres were deployed to positions of power in government based on the language they speak, their region of origin, or tribe."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/new-mayor-dagma-mamanyoha-must-deal-with-these-two-major-issues-in-mopani/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/new-mayor-dagma-mamanyoha-must-deal-with-these-two-major-issues-in-mopani/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-05T06:00:00.000Z",
-      "updatedAt": "2026-12-05T06:00:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mopani-mayor-Dagma-Mamanyoha.jpg",
-      "imageAlt": "New mayor Dagma Mamanyoha must tackle two major issues in Mopani",
+      "publishedAt": "2026-12-06T06:00:00.000Z",
+      "updatedAt": "2026-12-06T06:00:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Polokwane-mayor-John-Mpe.jpg",
+      "imageAlt": "SACP accuses ANC of giving up after it formed coalition with DA in Polokwane",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
@@ -281,88 +281,88 @@
       "trendingScore": 880
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
       "slug": null,
-      "title": "‘No governing alone through the back door’: What EFF’s withdrawal from Tshwane coalition means for its future",
-      "summary": "The majority is now not in the ruling coalition. So for it to pass any resolution, it would need smaller parties to back it completely and the EFF to support it.",
+      "title": "Freedom Front Plus says it’s not willing to save ANC-ActionSA Tshwane coalition",
+      "summary": "The coalition was dealt a blow on Friday when the EFF announced it had withdrawn from it amid a fight over the finance portfolio.",
       "paragraphs": [
-        "The majority is now not in the ruling coalition. So for it to pass any resolution, it would need smaller parties to back it completely and the EFF to support it."
+        "The coalition was dealt a blow on Friday when the EFF announced it had withdrawn from it amid a fight over the finance portfolio."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/no-one-must-attempt-to-govern-alone-through-the-back-door-eff-defiant-as-they-leave-tshwane-coalition/",
+      "url": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-05T05:37:57.000Z",
-      "updatedAt": "2026-12-05T05:37:57.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Tshwane-council-coalition.jpg",
-      "imageAlt": "‘No governing alone through the back door’: What EFF’s withdrawal from Tshwane coalition means for its future",
+      "publishedAt": "2026-12-06T05:58:15.000Z",
+      "updatedAt": "2026-12-06T05:58:15.000Z",
+      "imageUrl": "https://www.citizen.co.za/wp-content/uploads/2026/09/Corne-Mulder-DA-coalition.jpg",
+      "imageAlt": "Freedom Front Plus says it’s not willing to save ANC-ActionSA Tshwane coalition",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 880
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-04-eff-withdraws-from-tshwane-coalition-blaming-ancs-attempt-to-control-the-city/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/manamela-admits-delays-in-r650m-disability-skills-programme/",
       "slug": null,
-      "title": "LOCAL ELECTIONS 2026: EFF withdraws from Tshwane coalition, blaming ANC’s attempt to ‘control the city’",
-      "summary": "The EFF has pulled out of the coalition government in the City of Tshwane, hours after mayor Dr Nasiphi Moya announced eight of 11 members of her mayoral committee, while downplaying tensions.",
+      "title": "Manamela admits delays in R650m disability skills programme",
+      "summary": "The minister warned that training opportunities would mean little if graduates could not access employment",
       "paragraphs": [
-        "The EFF has pulled out of the coalition government in the City of Tshwane, hours after mayor Dr Nasiphi Moya announced eight of 11 members of her mayoral committee, while downplaying tensions."
+        "The minister warned that training opportunities would mean little if graduates could not access employment"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-04-eff-withdraws-from-tshwane-coalition-blaming-ancs-attempt-to-control-the-city/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-04-eff-withdraws-from-tshwane-coalition-blaming-ancs-attempt-to-control-the-city/",
+      "url": "https://www.citizen.co.za/news/south-africa/education/manamela-admits-delays-in-r650m-disability-skills-programme/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/manamela-admits-delays-in-r650m-disability-skills-programme/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-04T18:22:03.000Z",
-      "updatedAt": "2026-12-04T18:22:03.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Z6pSTDO7ZC32FE3AD2gIvY-6ZpA=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tumi-Ekurhuleni-council05_353816.jpeg",
-      "imageAlt": "LOCAL ELECTIONS 2026: EFF withdraws from Tshwane coalition, blaming ANC’s attempt to ‘control the city’",
+      "publishedAt": "2026-12-05T14:30:13.000Z",
+      "updatedAt": "2026-12-05T14:30:13.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/manamela-1200x801-1.jpg",
+      "imageAlt": "Manamela admits delays in R650m disability skills programme",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 862
+      "trendingScore": 857
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mk-party-denies-intentions-to-leave-actionsa-anc-coalition-in-gauteng/",
       "slug": null,
-      "title": "CHEMICAL LEGAL BATTLE: UPL ‘suits’ back in court over 2021 Cornubia chemical inferno",
-      "summary": "Three directors of the UPL agrochemical company again stood in the dock in the Durban Regional Court on 4 December facing three criminal charges relating to widespread chemical pollution of the environment following the…",
+      "title": "MK Party denies intentions to leave ActionSA-ANC coalition in Gauteng",
+      "summary": "There a number of reports on problems with the Gauteng metro coalitions.",
       "paragraphs": [
-        "Three directors of the UPL agrochemical company again stood in the dock in the Durban Regional Court on 4 December facing three criminal charges relating to widespread chemical pollution of the environment following the…"
+        "There a number of reports on problems with the Gauteng metro coalitions."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-04-upl-suits-back-in-court-over-2021-cornubia-chemical-inferno/",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/mk-party-denies-intentions-to-leave-actionsa-anc-coalition-in-gauteng/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mk-party-denies-intentions-to-leave-actionsa-anc-coalition-in-gauteng/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-04T13:25:55.000Z",
-      "updatedAt": "2026-12-04T13:25:55.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/LtP0xV4rvOaOce9cT6Xo8PAuB5E=/800x0/smart/filters:strip_exif()/file/attachments/orphans/tonyuplcourt2picshiraazmohamed_209688.jpg",
-      "imageAlt": "CHEMICAL LEGAL BATTLE: UPL ‘suits’ back in court over 2021 Cornubia chemical inferno",
+      "publishedAt": "2026-12-05T14:12:15.000Z",
+      "updatedAt": "2026-12-05T14:12:15.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/MK-LOGO.jpg",
+      "imageAlt": "MK Party denies intentions to leave ActionSA-ANC coalition in Gauteng",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 856
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/good-party-says-controversial-cape-town-housing-project-is-diabolical/",
+      "slug": null,
+      "title": "GOOD party says controversial Cape Town housing project is diabolical",
+      "summary": "The city of Cape Town is being accused of violating the dignity of the poor.",
+      "paragraphs": [
+        "The city of Cape Town is being accused of violating the dignity of the poor."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/good-party-says-controversial-cape-town-housing-project-is-diabolical/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/good-party-says-controversial-cape-town-housing-project-is-diabolical/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-05T13:09:37.000Z",
+      "updatedAt": "2026-12-05T13:09:37.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/City-of-Cape-Town.jpg",
+      "imageAlt": "GOOD party says controversial Cape Town housing project is diabolical",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
       "trendingScore": 855
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-04-watch-geordin-hill-lewis-predicts-a-motion-to-dissolve-parliament-by-june-2027/",
-      "slug": null,
-      "title": "Watch — Geordin Hill-Lewis predicts a motion to dissolve Parliament by June 2027",
-      "summary": "Live dispatch from Daily Maverick Wire.",
-      "paragraphs": [
-        "Live dispatch from Daily Maverick Wire."
-      ],
-      "url": "https://www.dailymaverick.co.za/video/2026-12-04-watch-geordin-hill-lewis-predicts-a-motion-to-dissolve-parliament-by-june-2027/",
-      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-04-watch-geordin-hill-lewis-predicts-a-motion-to-dissolve-parliament-by-june-2027/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-04T11:50:55.000Z",
-      "updatedAt": "2026-12-04T11:50:55.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/v6Zckhcvt1Y3_wCCfSTzeMkGFdE=/800x0/smart/filters:strip_exif()/file/attachments/3001/IMG-20261203-WA00471_312908.jpg",
-      "imageAlt": "Watch — Geordin Hill-Lewis predicts a motion to dissolve Parliament by June 2027",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 853
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
