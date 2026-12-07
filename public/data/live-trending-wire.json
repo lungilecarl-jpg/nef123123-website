@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-06",
-  "updatedAt": "2026-12-06T12:47:15.492Z",
-  "nextDailyUpdateAt": "2026-12-07T04:00:00.000Z",
+  "dayKey": "2026-12-07",
+  "updatedAt": "2026-12-07T14:29:39.745Z",
+  "nextDailyUpdateAt": "2026-12-08T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,55 +15,76 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 11,
-    "high": 13,
+    "critical": 9,
+    "high": 15,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 50,
+    "excludedNonPriority": 43,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-06-an-early-election-is-a-terrible-idea-sa-cant-afford-more-political-chaos/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-07-french-billionaire-vincent-bollore-stands-trial-on-corruption-charges/",
       "slug": null,
-      "title": "THE LOWLY NEWSPAPERMAN: An early election is a terrible idea — SA can’t afford more political chaos",
-      "summary": "Amid the deepening rancour from the outcomes of the 2026 elections, calls for a mid-term vote and a motion of no confidence against the Cabinet and the President threaten to unravel the Government of National Unity and…",
+      "title": "French billionaire Vincent Bollore stands trial on corruption charges",
+      "summary": "French media tycoon Vincent Bollore will stand trial in Paris on Monday, alongside two former Bollore group executives, on corruption and breach of trust charges related to election campaigns in Togo ‌and Guinea between…",
       "paragraphs": [
-        "Amid the deepening rancour from the outcomes of the 2026 elections, calls for a mid-term vote and a motion of no confidence against the Cabinet and the President threaten to unravel the Government of National Unity and…"
+        "French media tycoon Vincent Bollore will stand trial in Paris on Monday, alongside two former Bollore group executives, on corruption and breach of trust charges related to election campaigns in Togo ‌and Guinea between…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-06-an-early-election-is-a-terrible-idea-sa-cant-afford-more-political-chaos/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-06-an-early-election-is-a-terrible-idea-sa-cant-afford-more-political-chaos/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-07-french-billionaire-vincent-bollore-stands-trial-on-corruption-charges/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-07-french-billionaire-vincent-bollore-stands-trial-on-corruption-charges/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-06T08:13:15.000Z",
-      "updatedAt": "2026-12-06T08:13:15.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/VC3IbmZm19dSzaILpoqDk7WWTvE=/800x0/smart/filters:strip_exif()/file/attachments/3001/Mondli-GNU-turmoil_262094.jpg",
-      "imageAlt": "THE LOWLY NEWSPAPERMAN: An early election is a terrible idea — SA can’t afford more political chaos",
+      "publishedAt": "2026-12-07T11:06:19.000Z",
+      "updatedAt": "2026-12-07T11:06:19.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/qR_NINT4rgKswRB1RSCnLu0TlRM=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2025/10/13406787.jpg",
+      "imageAlt": "French billionaire Vincent Bollore stands trial on corruption charges",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1383
+      "trendingScore": 1385
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-07-what-the-easyequities-breach-exposes-about-building-at-ai-speed/",
       "slug": null,
-      "title": "DIGITAL DIVIDES: Geordin Hill-Lewis holds the key to South Africa’s data centre future",
-      "summary": "In a strange turn of events, South Africa has gone from persistent and embarrassing load shedding to a relative abundance of electricity, which creates fertile soil for data centres to flourish.",
+      "title": "Cyber defence: What the EasyEquities breach exposes about building at AI speed",
+      "summary": "The EasyEquities breach exposes a widening gap between AI-powered attacks and human-led cyber defence, highlighting the urgent need for stronger resilience, governance and investor protection.",
       "paragraphs": [
-        "In a strange turn of events, South Africa has gone from persistent and embarrassing load shedding to a relative abundance of electricity, which creates fertile soil for data centres to flourish."
+        "The EasyEquities breach exposes a widening gap between AI-powered attacks and human-led cyber defence, highlighting the urgent need for stronger resilience, governance and investor protection."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-05-geordin-hill-lewis-holds-the-key-to-south-africas-data-centre-future/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-07-what-the-easyequities-breach-exposes-about-building-at-ai-speed/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-07-what-the-easyequities-breach-exposes-about-building-at-ai-speed/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-05T07:19:19.000Z",
-      "updatedAt": "2026-12-05T07:19:19.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/ptUrBllJjJk6Vmht-Ocmyg3nBqE=/800x0/smart/filters:strip_exif()/file/attachments/3001/01Lewisdata_210444.jpg",
-      "imageAlt": "DIGITAL DIVIDES: Geordin Hill-Lewis holds the key to South Africa’s data centre future",
+      "publishedAt": "2026-12-07T00:50:52.000Z",
+      "updatedAt": "2026-12-07T00:50:52.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Kmuv4iVogSbR04q4GkOSjohMlp4=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/11/iStock-913219882.jpg",
+      "imageAlt": "Cyber defence: What the EasyEquities breach exposes about building at AI speed",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1346
+      "trendingScore": 1370
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-06-mitchells-plain-cpf-collapse-leaves-residents-without-elected-voice-as-gang-violence-persists/",
+      "slug": null,
+      "title": "CAPE FLATS CRISIS: Mitchells Plain CPF collapse leaves residents without elected voice as gang violence persists",
+      "summary": "As gang violence continues to threaten vulnerable Cape Flats residents, Mitchells Plain has been left without a functioning community police forum – a critical link between them and the police.",
+      "paragraphs": [
+        "As gang violence continues to threaten vulnerable Cape Flats residents, Mitchells Plain has been left without a functioning community police forum – a critical link between them and the police."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-06-mitchells-plain-cpf-collapse-leaves-residents-without-elected-voice-as-gang-violence-persists/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-06-mitchells-plain-cpf-collapse-leaves-residents-without-elected-voice-as-gang-violence-persists/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-06T21:11:02.000Z",
+      "updatedAt": "2026-12-06T21:11:02.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/0AqOAPpku-VbjA8KIjVeXvf14f0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-MitchellsPlain-CPF-resigns6_739586.jpg",
+      "imageAlt": "CAPE FLATS CRISIS: Mitchells Plain CPF collapse leaves residents without elected voice as gang violence persists",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1364
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
@@ -84,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1328
+      "trendingScore": 1290
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/trial-within-a-trial-battle-over-key-evidence-delays-r54m-phahlane-corruption-case/",
@@ -105,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1267
+      "trendingScore": 1229
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-3-december-2026/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1249
+      "trendingScore": 1210
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-heat-alert-pretoria-hit-36c-as-scorching-temperatures-grip-province/",
@@ -147,70 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1240
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/",
-      "slug": null,
-      "title": "River of rubbish piles up along Jukskei in Alexandra, probe finds",
-      "summary": "Urgent action is needed to address large-scale illegal waste dumping along the Jukskei River in Alexandra.",
-      "paragraphs": [
-        "Urgent action is needed to address large-scale illegal waste dumping along the Jukskei River in Alexandra."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/river-of-rubbish-piles-up-along-jukskei-in-alexandra-probe-finds/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-01T05:30:00.000Z",
-      "updatedAt": "2026-12-01T05:30:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/River-of-rubbish-piles-up-along-Jukskei-in-Alexandra-probe-finds.jpg",
-      "imageAlt": "River of rubbish piles up along Jukskei in Alexandra, probe finds",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1199
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-1-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Warm to hot with fire danger in six provinces",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 1 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 1 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-1-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-1-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-11-30T14:49:47.000Z",
-      "updatedAt": "2026-11-30T14:49:47.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Weather-forecast-1-December-2026.jpg",
-      "imageAlt": "Weather alert: Warm to hot with fire danger in six provinces",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1177
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/actionsa-has-a-narrow-window-to-prove-it-can-deliver-say-analysts/",
-      "slug": null,
-      "title": "ActionSA has a narrow window to prove it can deliver, say analysts",
-      "summary": "Political analyst Daniel Silke said it was critical for ActionSA and Mashaba to make a difference in Gauteng.",
-      "paragraphs": [
-        "Political analyst Daniel Silke said it was critical for ActionSA and Mashaba to make a difference in Gauteng."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/actionsa-has-a-narrow-window-to-prove-it-can-deliver-say-analysts/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/actionsa-has-a-narrow-window-to-prove-it-can-deliver-say-analysts/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-11-30T06:01:00.000Z",
-      "updatedAt": "2026-11-30T06:01:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Herman-Mashaba-1.jpg",
-      "imageAlt": "ActionSA has a narrow window to prove it can deliver, say analysts",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1164
+      "trendingScore": 1201
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -260,109 +218,151 @@
       "trendingScore": 1045
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/sacp-accuses-anc-of-giving-up-after-it-formed-coalition-with-da-in-polokwane/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-07-childrens-rights-on-hold-as-eastern-cape-education-department-misses-deadline-in-underspending-case/",
       "slug": null,
-      "title": "SACP accuses ANC of giving up after it formed coalition with DA in Polokwane",
-      "summary": "The SACP is unhappy that the DA was handed the land and finance portfolios in Polokwane.",
+      "title": "GROUNDUP : Children’s rights ‘on hold’ as Eastern Cape education department misses deadline in underspending case",
+      "summary": "No-fee schools may only get 57% of the national target next year, as the lawyer for the schools taking the department to court accuses the department and its counsel of delaying tactics.",
       "paragraphs": [
-        "The SACP is unhappy that the DA was handed the land and finance portfolios in Polokwane."
+        "No-fee schools may only get 57% of the national target next year, as the lawyer for the schools taking the department to court accuses the department and its counsel of delaying tactics."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/elections/sacp-accuses-anc-of-giving-up-after-it-formed-coalition-with-da-in-polokwane/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/sacp-accuses-anc-of-giving-up-after-it-formed-coalition-with-da-in-polokwane/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-07-childrens-rights-on-hold-as-eastern-cape-education-department-misses-deadline-in-underspending-case/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-07-childrens-rights-on-hold-as-eastern-cape-education-department-misses-deadline-in-underspending-case/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-06T06:00:00.000Z",
-      "updatedAt": "2026-12-06T06:00:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Polokwane-mayor-John-Mpe.jpg",
-      "imageAlt": "SACP accuses ANC of giving up after it formed coalition with DA in Polokwane",
+      "publishedAt": "2026-12-07T13:33:20.000Z",
+      "updatedAt": "2026-12-07T13:33:20.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/THF59IL2PGgtV-DvL47S7M5dUxg=/800x0/smart/filters:strip_exif()/file/attachments/3001/GroundUp-EC-schoolspending_915601.jpeg",
+      "imageAlt": "GROUNDUP : Children’s rights ‘on hold’ as Eastern Cape education department misses deadline in underspending case",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
+      "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 889
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-07-commission-says-manchester-city-officials-misled-inquiry-into-club-finances/",
       "slug": null,
-      "title": "Freedom Front Plus says it’s not willing to save ANC-ActionSA Tshwane coalition",
-      "summary": "The coalition was dealt a blow on Friday when the EFF announced it had withdrawn from it amid a fight over the finance portfolio.",
+      "title": "PREMIER LEAGUE: Commission says Manchester City officials misled inquiry into club finances",
+      "summary": "A Premier League ruling says Manchester City executives misled investigators over a disguised funding scheme that overstated revenue by more than £830-m (R18.775-bn).",
       "paragraphs": [
-        "The coalition was dealt a blow on Friday when the EFF announced it had withdrawn from it amid a fight over the finance portfolio."
+        "A Premier League ruling says Manchester City executives misled investigators over a disguised funding scheme that overstated revenue by more than £830-m (R18.775-bn)."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/elections/freedom-front-plus-says-its-not-willing-to-save-anc-anc-actionsa-tshwane-coalition/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-07-commission-says-manchester-city-officials-misled-inquiry-into-club-finances/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-07-commission-says-manchester-city-officials-misled-inquiry-into-club-finances/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-06T05:58:15.000Z",
-      "updatedAt": "2026-12-06T05:58:15.000Z",
-      "imageUrl": "https://www.citizen.co.za/wp-content/uploads/2026/09/Corne-Mulder-DA-coalition.jpg",
-      "imageAlt": "Freedom Front Plus says it’s not willing to save ANC-ActionSA Tshwane coalition",
+      "publishedAt": "2026-12-07T13:04:22.000Z",
+      "updatedAt": "2026-12-07T13:04:22.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/TFDd_p5YH548WYIVdXqS_Cv_bwE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Soccer-Cityguilty5_866890.jpg",
+      "imageAlt": "PREMIER LEAGUE: Commission says Manchester City officials misled inquiry into club finances",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
+      "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 888
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/manamela-admits-delays-in-r650m-disability-skills-programme/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/johannesburg-r14-billion-eight-days-funds-bank-mashaba-rescue-plan/",
       "slug": null,
-      "title": "Manamela admits delays in R650m disability skills programme",
-      "summary": "The minister warned that training opportunities would mean little if graduates could not access employment",
+      "title": "Joburg is R14bn in debt with eight days’ funds in the bank – Here’s Mashaba’s rescue plan",
+      "summary": "Johannesburg mayor Herman Mashaba said it will take 25 years to address the city's infrastructure backlog",
       "paragraphs": [
-        "The minister warned that training opportunities would mean little if graduates could not access employment"
+        "Johannesburg mayor Herman Mashaba said it will take 25 years to address the city's infrastructure backlog"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/education/manamela-admits-delays-in-r650m-disability-skills-programme/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/manamela-admits-delays-in-r650m-disability-skills-programme/",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/johannesburg-r14-billion-eight-days-funds-bank-mashaba-rescue-plan/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/johannesburg-r14-billion-eight-days-funds-bank-mashaba-rescue-plan/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-05T14:30:13.000Z",
-      "updatedAt": "2026-12-05T14:30:13.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/manamela-1200x801-1.jpg",
-      "imageAlt": "Manamela admits delays in R650m disability skills programme",
+      "publishedAt": "2026-12-07T12:24:09.000Z",
+      "updatedAt": "2026-12-07T12:24:09.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Herman-Mashaba-Joburg-rescue-plan.jpg",
+      "imageAlt": "Joburg is R14bn in debt with eight days’ funds in the bank – Here’s Mashaba’s rescue plan",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 887
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mk-party-denies-intentions-to-leave-actionsa-anc-coalition-in-gauteng/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-schools-warned-against-withholding-report-cards-over-unpaid-fees/",
       "slug": null,
-      "title": "MK Party denies intentions to leave ActionSA-ANC coalition in Gauteng",
-      "summary": "There a number of reports on problems with the Gauteng metro coalitions.",
+      "title": "Gauteng schools warned against withholding report cards over unpaid fees",
+      "summary": "The department urged all schools across Gauteng to comply with the applicable legislation and assessment regulations.",
       "paragraphs": [
-        "There a number of reports on problems with the Gauteng metro coalitions."
+        "The department urged all schools across Gauteng to comply with the applicable legislation and assessment regulations."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/mk-party-denies-intentions-to-leave-actionsa-anc-coalition-in-gauteng/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mk-party-denies-intentions-to-leave-actionsa-anc-coalition-in-gauteng/",
+      "url": "https://www.citizen.co.za/news/south-africa/education/gauteng-schools-warned-against-withholding-report-cards-over-unpaid-fees/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/gauteng-schools-warned-against-withholding-report-cards-over-unpaid-fees/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-05T14:12:15.000Z",
-      "updatedAt": "2026-12-05T14:12:15.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/MK-LOGO.jpg",
-      "imageAlt": "MK Party denies intentions to leave ActionSA-ANC coalition in Gauteng",
+      "publishedAt": "2026-12-07T12:22:49.000Z",
+      "updatedAt": "2026-12-07T12:22:49.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/reportcard.jpg",
+      "imageAlt": "Gauteng schools warned against withholding report cards over unpaid fees",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 887
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/good-party-says-controversial-cape-town-housing-project-is-diabolical/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bafana-mahungela-sentencing-kirsten-kluyts-murder/",
       "slug": null,
-      "title": "GOOD party says controversial Cape Town housing project is diabolical",
-      "summary": "The city of Cape Town is being accused of violating the dignity of the poor.",
+      "title": "‘Why must I be remorseful for something I didn’t do?’ Kirsten Kluyts’ killer tells court",
+      "summary": "Bafana Mahungela left the question of his punishment in God's hands.",
       "paragraphs": [
-        "The city of Cape Town is being accused of violating the dignity of the poor."
+        "Bafana Mahungela left the question of his punishment in God's hands."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/good-party-says-controversial-cape-town-housing-project-is-diabolical/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/good-party-says-controversial-cape-town-housing-project-is-diabolical/",
+      "url": "https://www.citizen.co.za/news/south-africa/courts/bafana-mahungela-sentencing-kirsten-kluyts-murder/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/bafana-mahungela-sentencing-kirsten-kluyts-murder/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-05T13:09:37.000Z",
-      "updatedAt": "2026-12-05T13:09:37.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/City-of-Cape-Town.jpg",
-      "imageAlt": "GOOD party says controversial Cape Town housing project is diabolical",
+      "publishedAt": "2026-12-07T11:38:08.000Z",
+      "updatedAt": "2026-12-07T11:38:08.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Bafana-Mahungela-sentencing-Kirsten-Kluyts-murder-trial.jpg",
+      "imageAlt": "‘Why must I be remorseful for something I didn’t do?’ Kirsten Kluyts’ killer tells court",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 855
+      "trendingScore": 886
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-07-romanian-energy-minister-quits-after-less-than-two-months-in-office/",
+      "slug": null,
+      "title": "Romanian energy minister quits after less than two months in office",
+      "summary": "Romania’s Energy Minister Dumitru Chisalita resigned his post on Sunday, citing personal reasons and a belief that the ministry must be independent and autonomous in decision making, less than two months since the minor…",
+      "paragraphs": [
+        "Romania’s Energy Minister Dumitru Chisalita resigned his post on Sunday, citing personal reasons and a belief that the ministry must be independent and autonomous in decision making, less than two months since the minor…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-07-romanian-energy-minister-quits-after-less-than-two-months-in-office/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-07-romanian-energy-minister-quits-after-less-than-two-months-in-office/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-07T11:07:31.000Z",
+      "updatedAt": "2026-12-07T11:07:31.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/QOyThO3fCDw7sjAN0Ei-ZX_WRoE=/800x0/smart/filters:strip_exif()/file/attachments/2998/141841231_219950.jpg",
+      "imageAlt": "Romanian energy minister quits after less than two months in office",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 885
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-07-norway-government-in-last-minute-budget-talks-to-avert-collapse/",
+      "slug": null,
+      "title": "Norway government in last-minute budget talks to avert collapse",
+      "summary": "Norway’s minority Labour government held last-minute negotiations with centre-left parties early on Monday over the 2027 fiscal budget, hoping to break a deadlock and avert the collapse for Prime Minister Jonas Gahr Sto…",
+      "paragraphs": [
+        "Norway’s minority Labour government held last-minute negotiations with centre-left parties early on Monday over the 2027 fiscal budget, hoping to break a deadlock and avert the collapse for Prime Minister Jonas Gahr Sto…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-07-norway-government-in-last-minute-budget-talks-to-avert-collapse/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-07-norway-government-in-last-minute-budget-talks-to-avert-collapse/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-07T11:06:57.000Z",
+      "updatedAt": "2026-12-07T11:06:57.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Po648gva8YeeV3riLli9U9iIORM=/800x0/smart/filters:strip_exif()/file/attachments/2984/2233638743_132529_0e2b8bc82eb4c4621ebbd5cdc7de86e0.jpg",
+      "imageAlt": "Norway government in last-minute budget talks to avert collapse",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 885
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
