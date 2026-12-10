@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-09",
-  "updatedAt": "2026-12-09T17:32:24.340Z",
-  "nextDailyUpdateAt": "2026-12-10T04:00:00.000Z",
+  "dayKey": "2026-12-10",
+  "updatedAt": "2026-12-10T19:05:11.551Z",
+  "nextDailyUpdateAt": "2026-12-11T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,76 +15,118 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 12,
-    "high": 12,
+    "critical": 11,
+    "high": 13,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 52,
+    "excludedNonPriority": 54,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-destroy-their-system-man-disrupts-madlanga-commission-forced-out-while-shouting/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-10-tracing-joburgs-history-through-the-lens-of-its-mayors/",
       "slug": null,
-      "title": "NEWSFLASH: ‘Destroy their system’ — man disrupts Madlanga Commission, forced out while shouting",
-      "summary": "South Africa’s former prosecutions boss, Shamila Batohi, was testifying at the Madlanga Commission of Inquiry for the first time on Wednesday, 9 December 2026, when a man suddenly walked into the room, yelling. The ensu…",
+      "title": "POLITICAL HISTORY: Tracing Joburg's history through the lens of its mayors",
+      "summary": "Johannesburg’s Mayors: 140 Years of Making and Breaking the City is a new book examining the good and bad years of the city through its leaders.",
       "paragraphs": [
-        "South Africa’s former prosecutions boss, Shamila Batohi, was testifying at the Madlanga Commission of Inquiry for the first time on Wednesday, 9 December 2026, when a man suddenly walked into the room, yelling. The ensu…"
+        "Johannesburg’s Mayors: 140 Years of Making and Breaking the City is a new book examining the good and bad years of the city through its leaders."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-destroy-their-system-man-disrupts-madlanga-commission-forced-out-while-shouting/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-destroy-their-system-man-disrupts-madlanga-commission-forced-out-while-shouting/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-10-tracing-joburgs-history-through-the-lens-of-its-mayors/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-10-tracing-joburgs-history-through-the-lens-of-its-mayors/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-09T15:22:08.000Z",
-      "updatedAt": "2026-12-09T15:22:08.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/F5OHsObGP7SdkEugfWkR5m1jFrQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/madlanga-intruder-caryn3_929599.jpg",
-      "imageAlt": "NEWSFLASH: ‘Destroy their system’ — man disrupts Madlanga Commission, forced out while shouting",
+      "publishedAt": "2026-12-10T16:30:00.000Z",
+      "updatedAt": "2026-12-10T16:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/YndLIHlr7TjtVzHxVkQ9Ixp0J5U=/800x0/smart/filters:strip_exif()/file/attachments/3001/39file-20261123-62-80sby6_599100.jpg",
+      "imageAlt": "POLITICAL HISTORY: Tracing Joburg's history through the lens of its mayors",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1387
+      "trendingScore": 1386
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-voices-silenced-lives-extinguished-what-anti-corruption-reforms-fail-to-address/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
       "slug": null,
-      "title": "ENTRENCHED GRAFT OP-ED: Voices silenced, lives extinguished — what anti-corruption reforms fail to address",
-      "summary": "Corruption is fundamentally about unequal power. It enables wealthy, well-connected or politically dominant groups to bend and evade rules and or use legal institutions to protect gains. Political scientist Francis Fuku…",
+      "title": "Truck looting puts SA’s road freight industry on alert",
+      "summary": "Drivers face intimidation and robbery as crowds descend on overturned and stranded trucks to steal valuable cargo.",
       "paragraphs": [
-        "Corruption is fundamentally about unequal power. It enables wealthy, well-connected or politically dominant groups to bend and evade rules and or use legal institutions to protect gains. Political scientist Francis Fuku…"
+        "Drivers face intimidation and robbery as crowds descend on overturned and stranded trucks to steal valuable cargo."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-voices-silenced-lives-extinguished-what-anti-corruption-reforms-fail-to-address/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-voices-silenced-lives-extinguished-what-anti-corruption-reforms-fail-to-address/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-09T11:25:06.000Z",
-      "updatedAt": "2026-12-09T11:25:06.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/fKN55hifLtdUXzYn6aDUyBNaxhg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Oped-anti-corruptionreforms6_673766.jpg",
-      "imageAlt": "ENTRENCHED GRAFT OP-ED: Voices silenced, lives extinguished — what anti-corruption reforms fail to address",
+      "publishedAt": "2026-12-10T06:30:00.000Z",
+      "updatedAt": "2026-12-10T06:30:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Truck-looting.jpg",
+      "imageAlt": "Truck looting puts SA’s road freight industry on alert",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1381
+      "trendingScore": 1371
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-south-koreas-ruling-party-moves-to-impeach-top-judge-over-martial-law-fallout/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-10-horses-put-down-after-breaking-legs-in-traditional-race-revive-scrutiny-of-welfare/",
       "slug": null,
-      "title": "South Korea’s ruling party moves to impeach top judge over martial law fallout",
-      "summary": "South Korea’s ruling Democratic Party (DP) moved on Wednesday to impeach Supreme Court Chief Justice Cho Hee-dae, escalating a long-running feud over the judiciary’s handling of cases linked to former President Yoon Suk…",
+      "title": "SEALED FATES: Horses put down after breaking legs in traditional race revive scrutiny of welfare",
+      "summary": "A Thoroughbred racehorse can retire on paper and still be made to run. Two deaths in the Eastern Cape have brought the welfare of horses on the traditional racing circuit back into focus.",
       "paragraphs": [
-        "South Korea’s ruling Democratic Party (DP) moved on Wednesday to impeach Supreme Court Chief Justice Cho Hee-dae, escalating a long-running feud over the judiciary’s handling of cases linked to former President Yoon Suk…"
+        "A Thoroughbred racehorse can retire on paper and still be made to run. Two deaths in the Eastern Cape have brought the welfare of horses on the traditional racing circuit back into focus."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-south-koreas-ruling-party-moves-to-impeach-top-judge-over-martial-law-fallout/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-south-koreas-ruling-party-moves-to-impeach-top-judge-over-martial-law-fallout/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-10-horses-put-down-after-breaking-legs-in-traditional-race-revive-scrutiny-of-welfare/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-10-horses-put-down-after-breaking-legs-in-traditional-race-revive-scrutiny-of-welfare/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-09T08:57:02.000Z",
-      "updatedAt": "2026-12-09T08:57:02.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/7qCWkYRTlKW_PtN-fpPJsLvwq1k=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2024/12/12665248.jpg",
-      "imageAlt": "South Korea’s ruling party moves to impeach top judge over martial law fallout",
+      "publishedAt": "2026-12-10T05:30:00.000Z",
+      "updatedAt": "2026-12-10T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/z-F3fD5PKXoFsAn6LQ558pGZVDk=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Don-HorseRace4_608653.jpg",
+      "imageAlt": "SEALED FATES: Horses put down after breaking legs in traditional race revive scrutiny of welfare",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1377
+      "trendingScore": 1370
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-whats-going-on-minister-macpherson-wheres-the-cape-town-land-release-you-promised/",
+      "slug": null,
+      "title": "HOUSING CRISIS OP-ED: What’s going on, Minister Macpherson? Where’s the Cape Town land release you promised?",
+      "summary": "Lack of intergovernmental cooperation and political will are holding back the release of well-located public and military land in Cape Town for social and affordable housing. There is an urgent need for all three sphere…",
+      "paragraphs": [
+        "Lack of intergovernmental cooperation and political will are holding back the release of well-located public and military land in Cape Town for social and affordable housing. There is an urgent need for all three sphere…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-09-whats-going-on-minister-macpherson-wheres-the-cape-town-land-release-you-promised/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-whats-going-on-minister-macpherson-wheres-the-cape-town-land-release-you-promised/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-09T23:57:08.000Z",
+      "updatedAt": "2026-12-09T23:57:08.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/kOSadpj_de6iOQ1sC2pXYr5YdF4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/oped-tyhali-housing7_725246.jpg",
+      "imageAlt": "HOUSING CRISIS OP-ED: What’s going on, Minister Macpherson? Where’s the Cape Town land release you promised?",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1361
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
+      "slug": null,
+      "title": "In case you missed it: Kluyts killer’s dad to appeal | Man disrupts Madlanga commission | Stick banned for two games",
+      "summary": "Catch up on the biggest stories this Wednesday, 9 December 2026, in our simple daily news update.",
+      "paragraphs": [
+        "Catch up on the biggest stories this Wednesday, 9 December 2026, in our simple daily news update."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-09T18:00:00.000Z",
+      "updatedAt": "2026-12-09T18:00:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ICYMI-9-Dec-2026.jpg",
+      "imageAlt": "In case you missed it: Kluyts killer’s dad to appeal | Man disrupts Madlanga commission | Stick banned for two games",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1352
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
@@ -105,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1371
+      "trendingScore": 1333
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
@@ -126,49 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1371
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-08-ai-traffic-is-breaking-the-internet-highway-and-the-fix-isnt-cheap/",
-      "slug": null,
-      "title": "Wither the Web: AI traffic is breaking the internet highway — and the fix isn’t cheap",
-      "summary": "A downside of the agentic AI age is that we are quick to forget that the internet is still just a bunch of computers connected by cables and radio waves through routers and receivers. It’s those physical bones that are…",
-      "paragraphs": [
-        "A downside of the agentic AI age is that we are quick to forget that the internet is still just a bunch of computers connected by cables and radio waves through routers and receivers. It’s those physical bones that are…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-08-ai-traffic-is-breaking-the-internet-highway-and-the-fix-isnt-cheap/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-08-ai-traffic-is-breaking-the-internet-highway-and-the-fix-isnt-cheap/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-08T22:22:23.000Z",
-      "updatedAt": "2026-12-08T22:22:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/dRYZLQ-To-Vab7k2eHt4TrSqd3w=/800x0/smart/filters:strip_exif()/file/attachments/orphans/BMinternetinfrastructure_980447.jpg",
-      "imageAlt": "Wither the Web: AI traffic is breaking the internet highway — and the fix isn’t cheap",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1361
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-08-looming-heat-deaths-demand-radical-action-heres-how-to-curb-climate-harms/",
-      "slug": null,
-      "title": "SPOTLIGHT: Looming heat deaths demand radical action — here’s how to curb climate harms",
-      "summary": "Climate change is a health emergency, and adequate and appropriate action can save lives and prevent ever-increasing harms. What we need are public health mechanisms to tackle climate change more radically than before.",
-      "paragraphs": [
-        "Climate change is a health emergency, and adequate and appropriate action can save lives and prevent ever-increasing harms. What we need are public health mechanisms to tackle climate change more radically than before."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-08-looming-heat-deaths-demand-radical-action-heres-how-to-curb-climate-harms/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-08-looming-heat-deaths-demand-radical-action-heres-how-to-curb-climate-harms/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-08T19:30:00.000Z",
-      "updatedAt": "2026-12-08T19:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/x4coZeXSWBFZeo7VkqmzLQ_Bxkw=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Spotlight-heatdeaths_751312.jpg",
-      "imageAlt": "SPOTLIGHT: Looming heat deaths demand radical action — here’s how to curb climate harms",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1357
+      "trendingScore": 1332
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
@@ -189,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1356
+      "trendingScore": 1317
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
@@ -210,28 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1351
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
-      "slug": null,
-      "title": "Phahlane corruption trial postponed to July 2027 as court dismisses bid to probe delays",
-      "summary": "The state has until January to provide documents needed for a legal challenge involving evidence in the R54 million case.",
-      "paragraphs": [
-        "The state has until January to provide documents needed for a legal challenge involving evidence in the R54 million case."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/phahlane-corruption-trial-postponed-july-2027/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-04T19:33:35.000Z",
-      "updatedAt": "2026-12-04T19:33:35.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Khomotso-Phahlane-corruption-trial-Saps-Crime-Intelligence-1200x800-1.jpg",
-      "imageAlt": "Phahlane corruption trial postponed to July 2027 as court dismisses bid to probe delays",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1213
+      "trendingScore": 1313
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -281,88 +260,109 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-20-questions-with-koena-mashale/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-10-the-day-the-constitution-came-to-sharpeville-an-iconic-moment-remembered/",
       "slug": null,
-      "title": "20 Questions: 20 Questions with Koena Mashale",
-      "summary": "Born in Pretoria and raised in Medigen, Limpopo, Koena previously covered stories for the Sowetan before joining Daily Maverick as a business reporter. She holds a diploma and advanced diploma in journalism from Tshwane…",
+      "title": "CONSTITUTION @ 30: The day the Constitution came to Sharpeville — an ‘iconic moment’ remembered",
+      "summary": "On the 30th anniversary of South Africa’s Constitution, former Lekoa-Vaal mayor Yunus Chamda reflects on organising the historic 1996 Sharpeville signing ceremony with Nelson Mandela, setting the record straight on a vi…",
       "paragraphs": [
-        "Born in Pretoria and raised in Medigen, Limpopo, Koena previously covered stories for the Sowetan before joining Daily Maverick as a business reporter. She holds a diploma and advanced diploma in journalism from Tshwane…"
+        "On the 30th anniversary of South Africa’s Constitution, former Lekoa-Vaal mayor Yunus Chamda reflects on organising the historic 1996 Sharpeville signing ceremony with Nelson Mandela, setting the record straight on a vi…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-20-questions-with-koena-mashale/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-20-questions-with-koena-mashale/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-10-the-day-the-constitution-came-to-sharpeville-an-iconic-moment-remembered/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-10-the-day-the-constitution-came-to-sharpeville-an-iconic-moment-remembered/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-09T13:15:44.000Z",
-      "updatedAt": "2026-12-09T13:15:44.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/GdZ9F3U8jrOxcjH8VCBPqyYJePY=/800x0/smart/filters:strip_exif()/file/attachments/3001/KoenaMashale_20questionsMaverickInsider_708831.jpg",
-      "imageAlt": "20 Questions: 20 Questions with Koena Mashale",
+      "publishedAt": "2026-12-10T16:30:00.000Z",
+      "updatedAt": "2026-12-10T16:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/-nprTKuxBHhbGFGcMpYoaf5B5Zo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Constitution-30years1_733106.jpg",
+      "imageAlt": "CONSTITUTION @ 30: The day the Constitution came to Sharpeville — an ‘iconic moment’ remembered",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 886
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/unregistered-weight-loss-medicines-worth-millions-seized-in-tshwane/",
+      "slug": null,
+      "title": "Unregistered weight-loss medicines worth millions seized in Tshwane",
+      "summary": "Complaints received by Sahpra reportedly include a fatality allegedly linked to the unregistered medication.",
+      "paragraphs": [
+        "Complaints received by Sahpra reportedly include a fatality allegedly linked to the unregistered medication."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/unregistered-weight-loss-medicines-worth-millions-seized-in-tshwane/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/unregistered-weight-loss-medicines-worth-millions-seized-in-tshwane/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-10T15:07:06.000Z",
+      "updatedAt": "2026-12-10T15:07:06.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Unregistered-weight-loss-medicines-worth-millions-seized-in-Tshwane.jpeg",
+      "imageAlt": "Unregistered weight-loss medicines worth millions seized in Tshwane",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
       "trendingScore": 884
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/durban-deploys-1-500-police-officers-as-city-braces-for-1-2-million-visitors/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/dip-into-summer-all-23-durban-beaches-open-for-swimming/",
       "slug": null,
-      "title": "Durban deploys 1 500 police officers as city braces for 1.2 million visitors",
-      "summary": "The municipality will also increase the frequency of water quality testing at bathing beaches.",
+      "title": "Dip into summer! All 23 Durban beaches open for swimming",
+      "summary": "The municipality urged beachgoers to follow safety rules and swim only in designated areas.",
       "paragraphs": [
-        "The municipality will also increase the frequency of water quality testing at bathing beaches."
+        "The municipality urged beachgoers to follow safety rules and swim only in designated areas."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/durban-deploys-1-500-police-officers-as-city-braces-for-1-2-million-visitors/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/durban-deploys-1-500-police-officers-as-city-braces-for-1-2-million-visitors/",
+      "url": "https://www.citizen.co.za/news/south-africa/dip-into-summer-all-23-durban-beaches-open-for-swimming/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/dip-into-summer-all-23-durban-beaches-open-for-swimming/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-09T12:18:51.000Z",
-      "updatedAt": "2026-12-09T12:18:51.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ethekwini-mayor.jpeg",
-      "imageAlt": "Durban deploys 1 500 police officers as city braces for 1.2 million visitors",
+      "publishedAt": "2026-12-10T13:03:28.000Z",
+      "updatedAt": "2026-12-10T13:03:28.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Durban-Beaches-1-1200x800-1.jpg",
+      "imageAlt": "Dip into summer! All 23 Durban beaches open for swimming",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 882
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-its-dezemba-mashaba-is-mayor-again-and-the-gbv-plan-is-still-unfunded/",
-      "slug": null,
-      "title": "POLITICALLY AWEH: It’s Dezemba — Mashaba is mayor again, and the GBV plan is still unfunded",
-      "summary": "It’s Dezemba and South Africa’s politicians are already in the festive spirit: dancing in AI videos, jumping into bed with old enemies and handing out year-end bonuses. In the last Weekly Aweh before we go on holiday, K…",
-      "paragraphs": [
-        "It’s Dezemba and South Africa’s politicians are already in the festive spirit: dancing in AI videos, jumping into bed with old enemies and handing out year-end bonuses. In the last Weekly Aweh before we go on holiday, K…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-its-dezemba-mashaba-is-mayor-again-and-the-gbv-plan-is-still-unfunded/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-its-dezemba-mashaba-is-mayor-again-and-the-gbv-plan-is-still-unfunded/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-09T11:30:00.000Z",
-      "updatedAt": "2026-12-09T11:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/JQ9ZLn9G7cXcY9NiYA3yoZJATcs=/800x0/smart/filters:strip_exif()/file/attachments/3001/PolitcallyAweh2026_MissSA_YouTubeThumbail_651186.png",
-      "imageAlt": "POLITICALLY AWEH: It’s Dezemba — Mashaba is mayor again, and the GBV plan is still unfunded",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
       "priority": "high",
       "trendingScore": 881
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/merry-christmas-brown-mogotsi-tells-magistrate-case-postponed-january/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/thunder-and-heat-what-gauteng-residents-can-expect-this-weekend/",
       "slug": null,
-      "title": "Brown Mogotsi wishes magistrate a ‘merry Christmas’ as case postponed to next year",
-      "summary": "Whether Mogotsi will spend Christmas Day with family remains to be seen.",
+      "title": "Thunder and heat! What Gauteng residents can expect this weekend",
+      "summary": "Pretoria and Johannesburg are expected to experience afternoon showers and thundershowers over the weekend.",
       "paragraphs": [
-        "Whether Mogotsi will spend Christmas Day with family remains to be seen."
+        "Pretoria and Johannesburg are expected to experience afternoon showers and thundershowers over the weekend."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/merry-christmas-brown-mogotsi-tells-magistrate-case-postponed-january/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/merry-christmas-brown-mogotsi-tells-magistrate-case-postponed-january/",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/thunder-and-heat-what-gauteng-residents-can-expect-this-weekend/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/thunder-and-heat-what-gauteng-residents-can-expect-this-weekend/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-09T10:48:36.000Z",
-      "updatedAt": "2026-12-09T10:48:36.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Oupa-Brown-Mogotsi.jpg",
-      "imageAlt": "Brown Mogotsi wishes magistrate a ‘merry Christmas’ as case postponed to next year",
+      "publishedAt": "2026-12-10T11:47:26.000Z",
+      "updatedAt": "2026-12-10T11:47:26.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Heatwave-Thunderstorm-2-1-1200x800-1.jpg",
+      "imageAlt": "Thunder and heat! What Gauteng residents can expect this weekend",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 879
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/no-pay-no-peace-minister-fumes-over-sacssp-salary-crisis/",
+      "slug": null,
+      "title": "No pay, no peace: Minister fumes over social workers’ salary crisis",
+      "summary": "The ministry warned that the council's administrative and financial problems could no longer be dealt with internally if they affected its statutory responsibilities.",
+      "paragraphs": [
+        "The ministry warned that the council's administrative and financial problems could no longer be dealt with internally if they affected its statutory responsibilities."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/no-pay-no-peace-minister-fumes-over-sacssp-salary-crisis/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/no-pay-no-peace-minister-fumes-over-sacssp-salary-crisis/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-10T10:29:59.000Z",
+      "updatedAt": "2026-12-10T10:29:59.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Dina-Pule-1200x800-2.jpg",
+      "imageAlt": "No pay, no peace: Minister fumes over social workers’ salary crisis",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 877
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
