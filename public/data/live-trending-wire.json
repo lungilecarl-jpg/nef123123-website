@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-10",
-  "updatedAt": "2026-12-10T19:05:11.551Z",
-  "nextDailyUpdateAt": "2026-12-11T04:00:00.000Z",
+  "dayKey": "2026-12-11",
+  "updatedAt": "2026-12-11T20:20:12.445Z",
+  "nextDailyUpdateAt": "2026-12-12T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,34 +15,97 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 11,
-    "high": 13,
+    "critical": 12,
+    "high": 12,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 54,
+    "excludedNonPriority": 58,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-10-tracing-joburgs-history-through-the-lens-of-its-mayors/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-new-idac-boss-in-2027-it-is-a-priority-says-npa-boss-mothibi/",
       "slug": null,
-      "title": "POLITICAL HISTORY: Tracing Joburg's history through the lens of its mayors",
-      "summary": "Johannesburg’s Mayors: 140 Years of Making and Breaking the City is a new book examining the good and bad years of the city through its leaders.",
+      "title": "PUBLIC PROSECUTIONS: New Idac boss in 2027? It is a priority says NPA boss Mothibi",
+      "summary": "Ensuring the Investigating Directorate Against Corruption has a permanently appointed head is a priority for 2027 for institutional stability, said National Director of Public Prosecutions Andy Mothibi. “It really is a…",
       "paragraphs": [
-        "Johannesburg’s Mayors: 140 Years of Making and Breaking the City is a new book examining the good and bad years of the city through its leaders."
+        "Ensuring the Investigating Directorate Against Corruption has a permanently appointed head is a priority for 2027 for institutional stability, said National Director of Public Prosecutions Andy Mothibi. “It really is a…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-10-tracing-joburgs-history-through-the-lens-of-its-mayors/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-10-tracing-joburgs-history-through-the-lens-of-its-mayors/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-11-new-idac-boss-in-2027-it-is-a-priority-says-npa-boss-mothibi/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-new-idac-boss-in-2027-it-is-a-priority-says-npa-boss-mothibi/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-10T16:30:00.000Z",
-      "updatedAt": "2026-12-10T16:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/YndLIHlr7TjtVzHxVkQ9Ixp0J5U=/800x0/smart/filters:strip_exif()/file/attachments/3001/39file-20261123-62-80sby6_599100.jpg",
-      "imageAlt": "POLITICAL HISTORY: Tracing Joburg's history through the lens of its mayors",
+      "publishedAt": "2026-12-11T17:55:33.000Z",
+      "updatedAt": "2026-12-11T17:55:33.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/91wyP7C1z1WX-l3rkoiD2fLLk7s=/800x0/smart/filters:strip_exif()/file/attachments/orphans/0000270728_677022.jpg",
+      "imageAlt": "PUBLIC PROSECUTIONS: New Idac boss in 2027? It is a priority says NPA boss Mothibi",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
       "trendingScore": 1386
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
+      "slug": null,
+      "title": "MADLANGA COMMISSION: Intelligence watchdog Fazel’s probe could’ve negatively affected operatives’ lives – Ntshavheni",
+      "summary": "Minister in the Presidency Khumbudzo Ntshavheni has detailed how a rift developed between intelligence watchdog Imtiaz Fazel and investigators pursuing some of South Africa’s chief organised crime suspects. She also sai…",
+      "paragraphs": [
+        "Minister in the Presidency Khumbudzo Ntshavheni has detailed how a rift developed between intelligence watchdog Imtiaz Fazel and investigators pursuing some of South Africa’s chief organised crime suspects. She also sai…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T15:27:53.000Z",
+      "updatedAt": "2026-12-11T15:27:53.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/3vtW8-dv9GokIuqMQEwz7auMIuI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/ntshavheni-caryn-madlangaMain_176474.jpg",
+      "imageAlt": "MADLANGA COMMISSION: Intelligence watchdog Fazel’s probe could’ve negatively affected operatives’ lives – Ntshavheni",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1383
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
+      "slug": null,
+      "title": "Cape Town weekend forecast: Will the rain spoil your plans?",
+      "summary": "The weekend forecast comes as the weather service urges beachgoers to stay alert to coastal hazards during the festive season.",
+      "paragraphs": [
+        "The weekend forecast comes as the weather service urges beachgoers to stay alert to coastal hazards during the festive season."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T11:00:39.000Z",
+      "updatedAt": "2026-12-11T11:00:39.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/light-rain.jpg",
+      "imageAlt": "Cape Town weekend forecast: Will the rain spoil your plans?",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1376
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-antarctica-on-trial-what-cape-towns-ecocide-finding-could-mean-for-polar-governance/",
+      "slug": null,
+      "title": "RIGHTS OF NATURE TRIBUNAL: Antarctica on trial — what Cape Town’s ‘ecocide’ finding could mean for polar governance",
+      "summary": "An international ‘rights of nature’ tribunal sitting in Cape Town, led by lawyers and activists who won the titanic fight against Shell’s seismic surveys in the Constitutional Court, has slammed Southern Ocean krill fis…",
+      "paragraphs": [
+        "An international ‘rights of nature’ tribunal sitting in Cape Town, led by lawyers and activists who won the titanic fight against Shell’s seismic surveys in the Constitutional Court, has slammed Southern Ocean krill fis…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-11-antarctica-on-trial-what-cape-towns-ecocide-finding-could-mean-for-polar-governance/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-antarctica-on-trial-what-cape-towns-ecocide-finding-could-mean-for-polar-governance/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T00:46:32.000Z",
+      "updatedAt": "2026-12-11T00:46:32.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/8dlMPgJYMq1HHzIHa3iZcazWXE8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/ME-Tiara-RightsTribunal6_627569.jpg",
+      "imageAlt": "RIGHTS OF NATURE TRIBUNAL: Antarctica on trial — what Cape Town’s ‘ecocide’ finding could mean for polar governance",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1361
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
@@ -63,49 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1371
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-10-horses-put-down-after-breaking-legs-in-traditional-race-revive-scrutiny-of-welfare/",
-      "slug": null,
-      "title": "SEALED FATES: Horses put down after breaking legs in traditional race revive scrutiny of welfare",
-      "summary": "A Thoroughbred racehorse can retire on paper and still be made to run. Two deaths in the Eastern Cape have brought the welfare of horses on the traditional racing circuit back into focus.",
-      "paragraphs": [
-        "A Thoroughbred racehorse can retire on paper and still be made to run. Two deaths in the Eastern Cape have brought the welfare of horses on the traditional racing circuit back into focus."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-10-horses-put-down-after-breaking-legs-in-traditional-race-revive-scrutiny-of-welfare/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-10-horses-put-down-after-breaking-legs-in-traditional-race-revive-scrutiny-of-welfare/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-10T05:30:00.000Z",
-      "updatedAt": "2026-12-10T05:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/z-F3fD5PKXoFsAn6LQ558pGZVDk=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Don-HorseRace4_608653.jpg",
-      "imageAlt": "SEALED FATES: Horses put down after breaking legs in traditional race revive scrutiny of welfare",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1370
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-09-whats-going-on-minister-macpherson-wheres-the-cape-town-land-release-you-promised/",
-      "slug": null,
-      "title": "HOUSING CRISIS OP-ED: What’s going on, Minister Macpherson? Where’s the Cape Town land release you promised?",
-      "summary": "Lack of intergovernmental cooperation and political will are holding back the release of well-located public and military land in Cape Town for social and affordable housing. There is an urgent need for all three sphere…",
-      "paragraphs": [
-        "Lack of intergovernmental cooperation and political will are holding back the release of well-located public and military land in Cape Town for social and affordable housing. There is an urgent need for all three sphere…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-09-whats-going-on-minister-macpherson-wheres-the-cape-town-land-release-you-promised/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-09-whats-going-on-minister-macpherson-wheres-the-cape-town-land-release-you-promised/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-09T23:57:08.000Z",
-      "updatedAt": "2026-12-09T23:57:08.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/kOSadpj_de6iOQ1sC2pXYr5YdF4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/oped-tyhali-housing7_725246.jpg",
-      "imageAlt": "HOUSING CRISIS OP-ED: What’s going on, Minister Macpherson? Where’s the Cape Town land release you promised?",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1361
+      "trendingScore": 1333
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1352
+      "trendingScore": 1314
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1333
+      "trendingScore": 1295
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
@@ -168,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1332
+      "trendingScore": 1294
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
@@ -189,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1317
+      "trendingScore": 1280
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
@@ -210,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1313
+      "trendingScore": 1275
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -260,109 +281,88 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-10-the-day-the-constitution-came-to-sharpeville-an-iconic-moment-remembered/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-chiefs-and-pirates-clash-in-mega-knockout-cup-final/",
       "slug": null,
-      "title": "CONSTITUTION @ 30: The day the Constitution came to Sharpeville — an ‘iconic moment’ remembered",
-      "summary": "On the 30th anniversary of South Africa’s Constitution, former Lekoa-Vaal mayor Yunus Chamda reflects on organising the historic 1996 Sharpeville signing ceremony with Nelson Mandela, setting the record straight on a vi…",
+      "title": "Chiefs and Pirates clash in mega Knockout Cup final",
+      "summary": "Orlando Pirates and Kaizer Chiefs meet in a sold-out Carling Knockout final at Moses Mabhida Stadium in Durban on Saturday at 3:30pm, with R6.85-million, a trophy and Soweto Derby bragging rights at stake.",
       "paragraphs": [
-        "On the 30th anniversary of South Africa’s Constitution, former Lekoa-Vaal mayor Yunus Chamda reflects on organising the historic 1996 Sharpeville signing ceremony with Nelson Mandela, setting the record straight on a vi…"
+        "Orlando Pirates and Kaizer Chiefs meet in a sold-out Carling Knockout final at Moses Mabhida Stadium in Durban on Saturday at 3:30pm, with R6.85-million, a trophy and Soweto Derby bragging rights at stake."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-10-the-day-the-constitution-came-to-sharpeville-an-iconic-moment-remembered/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-10-the-day-the-constitution-came-to-sharpeville-an-iconic-moment-remembered/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-11-chiefs-and-pirates-clash-in-mega-knockout-cup-final/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-chiefs-and-pirates-clash-in-mega-knockout-cup-final/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-10T16:30:00.000Z",
-      "updatedAt": "2026-12-10T16:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/-nprTKuxBHhbGFGcMpYoaf5B5Zo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Constitution-30years1_733106.jpg",
-      "imageAlt": "CONSTITUTION @ 30: The day the Constitution came to Sharpeville — an ‘iconic moment’ remembered",
+      "publishedAt": "2026-12-11T15:01:10.000Z",
+      "updatedAt": "2026-12-11T15:01:10.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/DQouaXTHmgb7YVcOUtJRnSN12Ww=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Soccer-ChiefsvsPiratesKnockout4_910094.jpg",
+      "imageAlt": "Chiefs and Pirates clash in mega Knockout Cup final",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 886
+      "trendingScore": 882
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/unregistered-weight-loss-medicines-worth-millions-seized-in-tshwane/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/eastern-cape-faces-r989m-shortfall-for-disaster-hit-school-repairs/",
       "slug": null,
-      "title": "Unregistered weight-loss medicines worth millions seized in Tshwane",
-      "summary": "Complaints received by Sahpra reportedly include a fatality allegedly linked to the unregistered medication.",
+      "title": "Eastern Cape faces R989m shortfall for disaster-hit school repairs",
+      "summary": "Meanwhile, the department reported that 114 matric candidates experienced pregnancy-related challenges during the 2026 NSC examinations",
       "paragraphs": [
-        "Complaints received by Sahpra reportedly include a fatality allegedly linked to the unregistered medication."
+        "Meanwhile, the department reported that 114 matric candidates experienced pregnancy-related challenges during the 2026 NSC examinations"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/unregistered-weight-loss-medicines-worth-millions-seized-in-tshwane/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/unregistered-weight-loss-medicines-worth-millions-seized-in-tshwane/",
+      "url": "https://www.citizen.co.za/news/south-africa/education/eastern-cape-faces-r989m-shortfall-for-disaster-hit-school-repairs/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/eastern-cape-faces-r989m-shortfall-for-disaster-hit-school-repairs/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-10T15:07:06.000Z",
-      "updatedAt": "2026-12-10T15:07:06.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Unregistered-weight-loss-medicines-worth-millions-seized-in-Tshwane.jpeg",
-      "imageAlt": "Unregistered weight-loss medicines worth millions seized in Tshwane",
+      "publishedAt": "2026-12-11T12:13:18.000Z",
+      "updatedAt": "2026-12-11T12:13:18.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Fundile-Gade-.jpeg",
+      "imageAlt": "Eastern Cape faces R989m shortfall for disaster-hit school repairs",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 878
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/dip-into-summer-all-23-durban-beaches-open-for-swimming/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-students-sip-nectar-of-success-with-sluk-fighting-waste-and-empowering-women/",
       "slug": null,
-      "title": "Dip into summer! All 23 Durban beaches open for swimming",
-      "summary": "The municipality urged beachgoers to follow safety rules and swim only in designated areas.",
+      "title": "Food Justice: Students sip nectar of success with Sluk, fighting waste and empowering women",
+      "summary": "Six UCT students have won the university’s Genesis Award for their small business, Sluk. The start-up addresses the challenges of unemployment and food waste, employing women in early childhood development centres to tu…",
       "paragraphs": [
-        "The municipality urged beachgoers to follow safety rules and swim only in designated areas."
+        "Six UCT students have won the university’s Genesis Award for their small business, Sluk. The start-up addresses the challenges of unemployment and food waste, employing women in early childhood development centres to tu…"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/dip-into-summer-all-23-durban-beaches-open-for-swimming/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/dip-into-summer-all-23-durban-beaches-open-for-swimming/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-11-students-sip-nectar-of-success-with-sluk-fighting-waste-and-empowering-women/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-students-sip-nectar-of-success-with-sluk-fighting-waste-and-empowering-women/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-10T13:03:28.000Z",
-      "updatedAt": "2026-12-10T13:03:28.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Durban-Beaches-1-1200x800-1.jpg",
-      "imageAlt": "Dip into summer! All 23 Durban beaches open for swimming",
+      "publishedAt": "2026-12-11T10:55:46.000Z",
+      "updatedAt": "2026-12-11T10:55:46.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/GA2YdleG1OZtwe1WnAS0vPA5-Fc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Iman-Sluk4_852178.jpg",
+      "imageAlt": "Food Justice: Students sip nectar of success with Sluk, fighting waste and empowering women",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
+      "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 876
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/thunder-and-heat-what-gauteng-residents-can-expect-this-weekend/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-record-week-for-sas-interprovincial-schools-water-polo-tournament/",
       "slug": null,
-      "title": "Thunder and heat! What Gauteng residents can expect this weekend",
-      "summary": "Pretoria and Johannesburg are expected to experience afternoon showers and thundershowers over the weekend.",
+      "title": "NEXT-WAVE SPLASH: Record week for SA’s interprovincial schools water polo tournament",
+      "summary": "In ‘the biggest IPT yet’, more than 1,900 boys and girls from under-13 to under-19, played in the Schools Water Polo South Africa Inter-Provincial Tournament in Cape Town in December, boosting tourism coffers and South…",
       "paragraphs": [
-        "Pretoria and Johannesburg are expected to experience afternoon showers and thundershowers over the weekend."
+        "In ‘the biggest IPT yet’, more than 1,900 boys and girls from under-13 to under-19, played in the Schools Water Polo South Africa Inter-Provincial Tournament in Cape Town in December, boosting tourism coffers and South…"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/thunder-and-heat-what-gauteng-residents-can-expect-this-weekend/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/thunder-and-heat-what-gauteng-residents-can-expect-this-weekend/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-11-record-week-for-sas-interprovincial-schools-water-polo-tournament/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-record-week-for-sas-interprovincial-schools-water-polo-tournament/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-10T11:47:26.000Z",
-      "updatedAt": "2026-12-10T11:47:26.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Heatwave-Thunderstorm-2-1-1200x800-1.jpg",
-      "imageAlt": "Thunder and heat! What Gauteng residents can expect this weekend",
+      "publishedAt": "2026-12-11T10:27:18.000Z",
+      "updatedAt": "2026-12-11T10:27:18.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ze-X3Zj27XXJj55VVY1GbnJs8m8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/WaterPolo-IPTsuccess2_396670.jpg",
+      "imageAlt": "NEXT-WAVE SPLASH: Record week for SA’s interprovincial schools water polo tournament",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
+      "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 879
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/no-pay-no-peace-minister-fumes-over-sacssp-salary-crisis/",
-      "slug": null,
-      "title": "No pay, no peace: Minister fumes over social workers’ salary crisis",
-      "summary": "The ministry warned that the council's administrative and financial problems could no longer be dealt with internally if they affected its statutory responsibilities.",
-      "paragraphs": [
-        "The ministry warned that the council's administrative and financial problems could no longer be dealt with internally if they affected its statutory responsibilities."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/no-pay-no-peace-minister-fumes-over-sacssp-salary-crisis/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/no-pay-no-peace-minister-fumes-over-sacssp-salary-crisis/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-10T10:29:59.000Z",
-      "updatedAt": "2026-12-10T10:29:59.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Dina-Pule-1200x800-2.jpg",
-      "imageAlt": "No pay, no peace: Minister fumes over social workers’ salary crisis",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 877
+      "trendingScore": 875
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
