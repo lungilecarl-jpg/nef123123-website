@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-11",
-  "updatedAt": "2026-12-11T20:20:12.445Z",
-  "nextDailyUpdateAt": "2026-12-12T04:00:00.000Z",
+  "dayKey": "2026-12-12",
+  "updatedAt": "2026-12-12T19:08:53.561Z",
+  "nextDailyUpdateAt": "2026-12-13T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -42,7 +42,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1386
+      "trendingScore": 1352
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
@@ -63,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1383
+      "trendingScore": 1348
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -84,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1376
+      "trendingScore": 1342
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-antarctica-on-trial-what-cape-towns-ecocide-finding-could-mean-for-polar-governance/",
@@ -105,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1361
+      "trendingScore": 1326
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
@@ -126,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1333
+      "trendingScore": 1299
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
@@ -147,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1314
+      "trendingScore": 1280
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
@@ -168,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1295
+      "trendingScore": 1261
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
@@ -189,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1294
+      "trendingScore": 1260
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
@@ -210,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1280
+      "trendingScore": 1245
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
@@ -231,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1275
+      "trendingScore": 1241
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -281,6 +281,48 @@
       "trendingScore": 1045
     },
     {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-parties-johannesburg-governing-coalition-salary-increases/",
+      "slug": null,
+      "title": "Here’s how parties in Johannesburg’s governing coalition justified their salary increases",
+      "summary": "The ANC, MK party and ActionSA voted in favour of salary increases, while the DA, EFF and Patriotic Alliance were among those who voted against.",
+      "paragraphs": [
+        "The ANC, MK party and ActionSA voted in favour of salary increases, while the DA, EFF and Patriotic Alliance were among those who voted against."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/how-parties-johannesburg-governing-coalition-salary-increases/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/how-parties-johannesburg-governing-coalition-salary-increases/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-12T11:26:30.000Z",
+      "updatedAt": "2026-12-12T11:26:30.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Johannesburg-council.jpg",
+      "imageAlt": "Here’s how parties in Johannesburg’s governing coalition justified their salary increases",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 878
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/murder-case-opened-after-females-decomposing-body-found-in-limpopo/",
+      "slug": null,
+      "title": "Murder case opened after female’s decomposing body found in Limpopo",
+      "summary": "The woman was last seen on 5 December, with a neighbour reporting a smell coming from her home.",
+      "paragraphs": [
+        "The woman was last seen on 5 December, with a neighbour reporting a smell coming from her home."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/murder-case-opened-after-females-decomposing-body-found-in-limpopo/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/murder-case-opened-after-females-decomposing-body-found-in-limpopo/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-12T07:32:22.000Z",
+      "updatedAt": "2026-12-12T07:32:22.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Police-5.jpg",
+      "imageAlt": "Murder case opened after female’s decomposing body found in Limpopo",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 873
+    },
+    {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-chiefs-and-pirates-clash-in-mega-knockout-cup-final/",
       "slug": null,
       "title": "Chiefs and Pirates clash in mega Knockout Cup final",
@@ -299,7 +341,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 848
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/eastern-cape-faces-r989m-shortfall-for-disaster-hit-school-repairs/",
@@ -320,49 +362,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 878
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-students-sip-nectar-of-success-with-sluk-fighting-waste-and-empowering-women/",
-      "slug": null,
-      "title": "Food Justice: Students sip nectar of success with Sluk, fighting waste and empowering women",
-      "summary": "Six UCT students have won the university’s Genesis Award for their small business, Sluk. The start-up addresses the challenges of unemployment and food waste, employing women in early childhood development centres to tu…",
-      "paragraphs": [
-        "Six UCT students have won the university’s Genesis Award for their small business, Sluk. The start-up addresses the challenges of unemployment and food waste, employing women in early childhood development centres to tu…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-11-students-sip-nectar-of-success-with-sluk-fighting-waste-and-empowering-women/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-students-sip-nectar-of-success-with-sluk-fighting-waste-and-empowering-women/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-11T10:55:46.000Z",
-      "updatedAt": "2026-12-11T10:55:46.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/GA2YdleG1OZtwe1WnAS0vPA5-Fc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Iman-Sluk4_852178.jpg",
-      "imageAlt": "Food Justice: Students sip nectar of success with Sluk, fighting waste and empowering women",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 876
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-record-week-for-sas-interprovincial-schools-water-polo-tournament/",
-      "slug": null,
-      "title": "NEXT-WAVE SPLASH: Record week for SA’s interprovincial schools water polo tournament",
-      "summary": "In ‘the biggest IPT yet’, more than 1,900 boys and girls from under-13 to under-19, played in the Schools Water Polo South Africa Inter-Provincial Tournament in Cape Town in December, boosting tourism coffers and South…",
-      "paragraphs": [
-        "In ‘the biggest IPT yet’, more than 1,900 boys and girls from under-13 to under-19, played in the Schools Water Polo South Africa Inter-Provincial Tournament in Cape Town in December, boosting tourism coffers and South…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-11-record-week-for-sas-interprovincial-schools-water-polo-tournament/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-record-week-for-sas-interprovincial-schools-water-polo-tournament/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-11T10:27:18.000Z",
-      "updatedAt": "2026-12-11T10:27:18.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ze-X3Zj27XXJj55VVY1GbnJs8m8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/WaterPolo-IPTsuccess2_396670.jpg",
-      "imageAlt": "NEXT-WAVE SPLASH: Record week for SA’s interprovincial schools water polo tournament",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 875
+      "trendingScore": 844
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
