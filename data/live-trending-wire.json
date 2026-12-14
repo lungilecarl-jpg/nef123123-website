@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-13",
-  "updatedAt": "2026-12-13T18:42:48.370Z",
-  "nextDailyUpdateAt": "2026-12-14T04:00:00.000Z",
+  "dayKey": "2026-12-14",
+  "updatedAt": "2026-12-14T20:15:46.202Z",
+  "nextDailyUpdateAt": "2026-12-15T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,55 +15,76 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 11,
-    "high": 13,
+    "critical": 12,
+    "high": 12,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 55,
+    "excludedNonPriority": 51,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-new-idac-boss-in-2027-it-is-a-priority-says-npa-boss-mothibi/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-nelson-mandela-bay-coalition-puts-kariega-at-the-heart-of-its-first-100-days/",
       "slug": null,
-      "title": "PUBLIC PROSECUTIONS: New Idac boss in 2027? It is a priority says NPA boss Mothibi",
-      "summary": "Ensuring the Investigating Directorate Against Corruption has a permanently appointed head is a priority for 2027 for institutional stability, said National Director of Public Prosecutions Andy Mothibi. “It really is a…",
+      "title": "URGENT PRIORITIES: Nelson Mandela Bay coalition puts Kariega at the heart of its first 100 days",
+      "summary": "The Bay’s new coalition has promised to channel more resources to Kariega, KwaNobuhle and Despatch, which have been neglected for years, suffering from long-standing and unattended service delivery issues.",
       "paragraphs": [
-        "Ensuring the Investigating Directorate Against Corruption has a permanently appointed head is a priority for 2027 for institutional stability, said National Director of Public Prosecutions Andy Mothibi. “It really is a…"
+        "The Bay’s new coalition has promised to channel more resources to Kariega, KwaNobuhle and Despatch, which have been neglected for years, suffering from long-standing and unattended service delivery issues."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-11-new-idac-boss-in-2027-it-is-a-priority-says-npa-boss-mothibi/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-new-idac-boss-in-2027-it-is-a-priority-says-npa-boss-mothibi/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-nelson-mandela-bay-coalition-puts-kariega-at-the-heart-of-its-first-100-days/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-nelson-mandela-bay-coalition-puts-kariega-at-the-heart-of-its-first-100-days/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-11T17:55:33.000Z",
-      "updatedAt": "2026-12-11T17:55:33.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/91wyP7C1z1WX-l3rkoiD2fLLk7s=/800x0/smart/filters:strip_exif()/file/attachments/orphans/0000270728_677022.jpg",
-      "imageAlt": "PUBLIC PROSECUTIONS: New Idac boss in 2027? It is a priority says NPA boss Mothibi",
+      "publishedAt": "2026-12-14T19:55:18.000Z",
+      "updatedAt": "2026-12-14T19:55:18.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/TI50zh6d5_4phge22muztUhws6w=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Andisa-AgreementMain_845605.jpg",
+      "imageAlt": "URGENT PRIORITIES: Nelson Mandela Bay coalition puts Kariega at the heart of its first 100 days",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1317
+      "trendingScore": 1389
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
       "slug": null,
-      "title": "MADLANGA COMMISSION: Intelligence watchdog Fazel’s probe could’ve negatively affected operatives’ lives – Ntshavheni",
-      "summary": "Minister in the Presidency Khumbudzo Ntshavheni has detailed how a rift developed between intelligence watchdog Imtiaz Fazel and investigators pursuing some of South Africa’s chief organised crime suspects. She also sai…",
+      "title": "Weather alert: Extreme heat in WC with warm to hot conditions and scattered showers",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 15 December 2026.",
       "paragraphs": [
-        "Minister in the Presidency Khumbudzo Ntshavheni has detailed how a rift developed between intelligence watchdog Imtiaz Fazel and investigators pursuing some of South Africa’s chief organised crime suspects. She also sai…"
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 15 December 2026."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-11-intelligence-watchdog-fazels-probe-couldve-negatively-affected-operatives-lives-ntshavheni/",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-11T15:27:53.000Z",
-      "updatedAt": "2026-12-11T15:27:53.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/3vtW8-dv9GokIuqMQEwz7auMIuI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/ntshavheni-caryn-madlangaMain_176474.jpg",
-      "imageAlt": "MADLANGA COMMISSION: Intelligence watchdog Fazel’s probe could’ve negatively affected operatives’ lives – Ntshavheni",
+      "publishedAt": "2026-12-14T14:51:34.000Z",
+      "updatedAt": "2026-12-14T14:51:34.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-15-December-2026.jpg",
+      "imageAlt": "Weather alert: Extreme heat in WC with warm to hot conditions and scattered showers",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1313
+      "trendingScore": 1382
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
+      "slug": null,
+      "title": "Stuart Scharnick nabbed for posing as police officer in North West",
+      "summary": "Scharnick's previous arrest dates back to August, when he was taken into custody outside the Madlanga commission.",
+      "paragraphs": [
+        "Scharnick's previous arrest dates back to August, when he was taken into custody outside the Madlanga commission."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-14T09:23:57.000Z",
+      "updatedAt": "2026-12-14T09:23:57.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Saps-arrest-Sibiyas-ally-Scharnick-outside-Madlanga-commission-after-clash-with-journalist-ICYMI-20-August-2026.webp",
+      "imageAlt": "Stuart Scharnick nabbed for posing as police officer in North West",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1374
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -84,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1306
+      "trendingScore": 1268
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
@@ -105,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1264
+      "trendingScore": 1225
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1245
+      "trendingScore": 1207
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1226
+      "trendingScore": 1187
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
@@ -168,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1225
+      "trendingScore": 1187
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
@@ -189,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1210
+      "trendingScore": 1172
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
@@ -210,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1205
+      "trendingScore": 1167
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -260,109 +281,88 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-13-ambassador-roelf-meyers-non-paper-sparks-controversy-confusion/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-march-and-march-encampment-turns-durban-refugee-office-into-no-go-zone-for-migrants/",
       "slug": null,
-      "title": "‘SCOPING NOTE’ FURORE: Ambassador Roelf Meyer’s ‘non-paper’ sparks controversy, confusion",
-      "summary": "While Roelf Meyer said the offer of generous concessions to the US was not a formal trade offer but merely intended to ‘test ideas’, International Relations and Cooperation Minister Ronald Lamola has distanced the count…",
+      "title": "XENOBAROMETER: March and March encampment turns Durban refugee office into ‘no-go’ zone for migrants",
+      "summary": "Despite a high court interdict, March and March supporters remain encamped outside Durban’s Home Affairs refugee office, allegedly assaulting migrants and blocking access to essential asylum services.&nbsp;",
       "paragraphs": [
-        "While Roelf Meyer said the offer of generous concessions to the US was not a formal trade offer but merely intended to ‘test ideas’, International Relations and Cooperation Minister Ronald Lamola has distanced the count…"
+        "Despite a high court interdict, March and March supporters remain encamped outside Durban’s Home Affairs refugee office, allegedly assaulting migrants and blocking access to essential asylum services.&nbsp;"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-13-ambassador-roelf-meyers-non-paper-sparks-controversy-confusion/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-13-ambassador-roelf-meyers-non-paper-sparks-controversy-confusion/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-march-and-march-encampment-turns-durban-refugee-office-into-no-go-zone-for-migrants/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-march-and-march-encampment-turns-durban-refugee-office-into-no-go-zone-for-migrants/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-13T15:20:33.000Z",
-      "updatedAt": "2026-12-13T15:20:33.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Eg1XWv87mSLpym9SeSW0O0rcjJ4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/peterfab-Meyer-G201_723103.jpg",
-      "imageAlt": "‘SCOPING NOTE’ FURORE: Ambassador Roelf Meyer’s ‘non-paper’ sparks controversy, confusion",
+      "publishedAt": "2026-12-14T20:30:19.000Z",
+      "updatedAt": "2026-12-14T20:30:19.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/8W0QoOg14e1xgSgK043eJJ_8yLI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/XenoBarometer-MarchandMarchMAIN_161396.jpg",
+      "imageAlt": "XENOBAROMETER: March and March encampment turns Durban refugee office into ‘no-go’ zone for migrants",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 890
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/severe-thunderstorm-warning-for-limpopo-and-mpumalanga-lowveld-on-monday/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-lots-of-welcome-flags-but-still-no-blue-flags-for-durban/",
       "slug": null,
-      "title": "Severe thunderstorm warning for Limpopo and Mpumalanga Lowveld on Monday",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 14 December 2026.",
+      "title": "STATE OF OUR BEACHES: Lots of welcome flags, but still no Blue Flags for Durban",
+      "summary": "As Durban welcomes visitors for the festive holiday season, its Golden Mile remains entirely without Blue Flag status for a fifth consecutive year. An investigation into municipal water quality reveals stark contrasts w…",
       "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region on 14 December 2026."
+        "As Durban welcomes visitors for the festive holiday season, its Golden Mile remains entirely without Blue Flag status for a fifth consecutive year. An investigation into municipal water quality reveals stark contrasts w…"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/severe-thunderstorm-warning-for-limpopo-and-mpumalanga-lowveld-on-monday/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/severe-thunderstorm-warning-for-limpopo-and-mpumalanga-lowveld-on-monday/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-lots-of-welcome-flags-but-still-no-blue-flags-for-durban/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-lots-of-welcome-flags-but-still-no-blue-flags-for-durban/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-13T14:58:18.000Z",
-      "updatedAt": "2026-12-13T14:58:18.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-12.jpg",
-      "imageAlt": "Severe thunderstorm warning for Limpopo and Mpumalanga Lowveld on Monday",
+      "publishedAt": "2026-12-14T20:25:54.000Z",
+      "updatedAt": "2026-12-14T20:25:54.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/ZtvUFbkQFHEMn-Y2Wk6gAXpiaTI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/tonybeaches6_744788.jpg",
+      "imageAlt": "STATE OF OUR BEACHES: Lots of welcome flags, but still no Blue Flags for Durban",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 890
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-transnet-battles-old-ghosts-as-durban-port-delays-persist/",
+      "slug": null,
+      "title": "SHIPSPOTTER: Transnet battles old ghosts as Durban port delays persist",
+      "summary": "Better communication and fresh investment offer hope, but the deeper structural problems remain.",
+      "paragraphs": [
+        "Better communication and fresh investment offer hope, but the deeper structural problems remain."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-transnet-battles-old-ghosts-as-durban-port-delays-persist/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-transnet-battles-old-ghosts-as-durban-port-delays-persist/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-14T19:53:20.000Z",
+      "updatedAt": "2026-12-14T19:53:20.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/0t4WvqrdljLjZ-BRqGKBmvPdqqk=/800x0/smart/filters:strip_exif()/file/attachments/3001/aerial-view-container-cargo-ship-sea_762158.jpg",
+      "imageAlt": "SHIPSPOTTER: Transnet battles old ghosts as Durban port delays persist",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-cape-town-beaches-and-racism-resurfaced-1985-video-shows-problem-hasnt-gone-away/",
+      "slug": null,
+      "title": "GROUNDUP : Cape Town beaches and racism — resurfaced 1985 video shows problem ‘hasn’t gone away’",
+      "summary": "The newly published footage shows what people said when some of the city’s beaches were desegregated 41 years ago.",
+      "paragraphs": [
+        "The newly published footage shows what people said when some of the city’s beaches were desegregated 41 years ago."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-14-cape-town-beaches-and-racism-resurfaced-1985-video-shows-problem-hasnt-gone-away/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-cape-town-beaches-and-racism-resurfaced-1985-video-shows-problem-hasnt-gone-away/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-14T16:34:49.000Z",
+      "updatedAt": "2026-12-14T16:34:49.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/3oQ-JgPzibajLWgbZQNCPzq1hRs=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/06/GettyImages-2659675.jpg",
+      "imageAlt": "GROUNDUP : Cape Town beaches and racism — resurfaced 1985 video shows problem ‘hasn’t gone away’",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
       "priority": "high",
       "trendingScore": 884
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-13-estelles-buckets-keep-hope-on-the-table-in-soweto-and-nyanga-this-christmas/",
-      "slug": null,
-      "title": "NUTRITION CAMPAIGN: ‘Estelle’s Buckets’ keep hope on the table in Soweto and Nyanga this Christmas",
-      "summary": "Daily Maverick went to Nyanga in Cape Town and and Soweto in Johannesburg to see Estelle’s Buckets of Nutrition delivered by SA Harvest on 11 December. These buckets, funded by Daily Maverick readers and ordinary South…",
-      "paragraphs": [
-        "Daily Maverick went to Nyanga in Cape Town and and Soweto in Johannesburg to see Estelle’s Buckets of Nutrition delivered by SA Harvest on 11 December. These buckets, funded by Daily Maverick readers and ordinary South…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-13-estelles-buckets-keep-hope-on-the-table-in-soweto-and-nyanga-this-christmas/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-13-estelles-buckets-keep-hope-on-the-table-in-soweto-and-nyanga-this-christmas/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-13T10:35:31.000Z",
-      "updatedAt": "2026-12-13T10:35:31.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Gkxo4sJlkM5K5vsDcOEaTr83S7k=/800x0/smart/filters:strip_exif()/file/attachments/orphans/MC-EstelleBuckets-Soweto1_501813.jpg",
-      "imageAlt": "NUTRITION CAMPAIGN: ‘Estelle’s Buckets’ keep hope on the table in Soweto and Nyanga this Christmas",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 878
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-13-watch-inside-a-zapiro-cartoon-grand-theft-metro/",
-      "slug": null,
-      "title": "Watch – Inside a Zapiro cartoon: Grand Theft Metro",
-      "summary": "Live dispatch from Daily Maverick Wire.",
-      "paragraphs": [
-        "Live dispatch from Daily Maverick Wire."
-      ],
-      "url": "https://www.dailymaverick.co.za/video/2026-12-13-watch-inside-a-zapiro-cartoon-grand-theft-metro/",
-      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-13-watch-inside-a-zapiro-cartoon-grand-theft-metro/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-13T09:44:49.000Z",
-      "updatedAt": "2026-12-13T09:44:49.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/eegXCemAkUwW6luDq_rvsJk6jao=/800x0/smart/filters:strip_exif()/file/attachments/3001/ZAPIRO10_380001.jpg",
-      "imageAlt": "Watch – Inside a Zapiro cartoon: Grand Theft Metro",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 877
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-13-stop-treating-initiation-deaths-as-cultural-collateral-damage/",
-      "slug": null,
-      "title": "THE LOWLY NEWSPAPERMAN: Stop treating initiation deaths as cultural collateral damage",
-      "summary": "Despite strong legislation, clear policy recommendations and repeated official pledges of ‘zero deaths’, South Africa’s customary initiation seasons continue to claim hundreds of young lives and leave many more permanen…",
-      "paragraphs": [
-        "Despite strong legislation, clear policy recommendations and repeated official pledges of ‘zero deaths’, South Africa’s customary initiation seasons continue to claim hundreds of young lives and leave many more permanen…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-13-stop-treating-initiation-deaths-as-cultural-collateral-damage/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-13-stop-treating-initiation-deaths-as-cultural-collateral-damage/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-13T09:00:00.000Z",
-      "updatedAt": "2026-12-13T09:00:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/43t6v_GPRmrIou6iK0YxwDdfFCo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Mondli-initiatedeaths_968907.jpg",
-      "imageAlt": "THE LOWLY NEWSPAPERMAN: Stop treating initiation deaths as cultural collateral damage",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 875
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
