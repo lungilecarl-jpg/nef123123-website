@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-14",
-  "updatedAt": "2026-12-14T20:15:46.202Z",
-  "nextDailyUpdateAt": "2026-12-15T04:00:00.000Z",
+  "dayKey": "2026-12-16",
+  "updatedAt": "2026-12-15T23:57:45.196Z",
+  "nextDailyUpdateAt": "2026-12-16T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,8 +15,8 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 12,
-    "high": 12,
+    "critical": 15,
+    "high": 9,
     "intelligenceDesk": 10,
     "breakingWire": 14,
     "excludedNonPriority": 51,
@@ -24,25 +24,88 @@
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-nelson-mandela-bay-coalition-puts-kariega-at-the-heart-of-its-first-100-days/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
       "slug": null,
-      "title": "URGENT PRIORITIES: Nelson Mandela Bay coalition puts Kariega at the heart of its first 100 days",
-      "summary": "The Bay’s new coalition has promised to channel more resources to Kariega, KwaNobuhle and Despatch, which have been neglected for years, suffering from long-standing and unattended service delivery issues.",
+      "title": "MADLANGA COMMISSION: Cachalia warns criminal infiltration of SA policing may soon be ‘beyond remedy’",
+      "summary": "The South African Police Service has to be set on a new course. If this doesn’t happen, criminal infiltration will get to the point of ‘beyond remedy,’ acting Police Minister Firoz Cachalia told the Madlanga Commission.",
       "paragraphs": [
-        "The Bay’s new coalition has promised to channel more resources to Kariega, KwaNobuhle and Despatch, which have been neglected for years, suffering from long-standing and unattended service delivery issues."
+        "The South African Police Service has to be set on a new course. If this doesn’t happen, criminal infiltration will get to the point of ‘beyond remedy,’ acting Police Minister Firoz Cachalia told the Madlanga Commission."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-14-nelson-mandela-bay-coalition-puts-kariega-at-the-heart-of-its-first-100-days/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-nelson-mandela-bay-coalition-puts-kariega-at-the-heart-of-its-first-100-days/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-14T19:55:18.000Z",
-      "updatedAt": "2026-12-14T19:55:18.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/TI50zh6d5_4phge22muztUhws6w=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Andisa-AgreementMain_845605.jpg",
-      "imageAlt": "URGENT PRIORITIES: Nelson Mandela Bay coalition puts Kariega at the heart of its first 100 days",
+      "publishedAt": "2026-12-15T20:09:25.000Z",
+      "updatedAt": "2026-12-15T20:09:25.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/LrDWad13M_6jGL9q1XthiWg9TtI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/cachalia-madlanga-carynMain_425614.jpg",
+      "imageAlt": "MADLANGA COMMISSION: Cachalia warns criminal infiltration of SA policing may soon be ‘beyond remedy’",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1389
+      "trendingScore": 1384
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
+      "slug": null,
+      "title": "LAW CHALLENGED: ConCourt rules parts of Sexual Offences Act unconstitutional in landmark rape laws case",
+      "summary": "In a landmark victory for gender-based violence activists, the Constitutional Court has declared key sections of the Criminal Law (Sexual Offences and Related Matters) Act unconstitutional because they failed to crimina…",
+      "paragraphs": [
+        "In a landmark victory for gender-based violence activists, the Constitutional Court has declared key sections of the Criminal Law (Sexual Offences and Related Matters) Act unconstitutional because they failed to crimina…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-15T17:10:33.000Z",
+      "updatedAt": "2026-12-15T17:10:33.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/6Ib8tykO9A0Jd8dDfx4aLkvktNQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tamsin-ConCourt-rape1_156986.jpg",
+      "imageAlt": "LAW CHALLENGED: ConCourt rules parts of Sexual Offences Act unconstitutional in landmark rape laws case",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1380
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
+      "slug": null,
+      "title": "Hawks arrest two in R521m Mopani water project corruption probe",
+      "summary": "The suspects handed themselves over to the investigating team in Johannesburg and Polokwane.",
+      "paragraphs": [
+        "The suspects handed themselves over to the investigating team in Johannesburg and Polokwane."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-15T07:24:38.000Z",
+      "updatedAt": "2026-12-15T07:24:38.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Foreign-national-arrested.jpg",
+      "imageAlt": "Hawks arrest two in R521m Mopani water project corruption probe",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1365
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
+      "slug": null,
+      "title": "Police officers arrested for corruption and extortion in Joburg",
+      "summary": "The three police officers were attached to the Mamelodi East Crime Prevention Unit.",
+      "paragraphs": [
+        "The three police officers were attached to the Mamelodi East Crime Prevention Unit."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-15T04:21:00.000Z",
+      "updatedAt": "2026-12-15T04:21:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Police-Officers.jpg",
+      "imageAlt": "Police officers arrested for corruption and extortion in Joburg",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1361
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -63,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1382
+      "trendingScore": 1340
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -84,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1374
+      "trendingScore": 1332
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -105,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1268
+      "trendingScore": 1227
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
@@ -126,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1225
+      "trendingScore": 1184
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
@@ -147,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1207
+      "trendingScore": 1165
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
@@ -168,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1187
+      "trendingScore": 1146
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
@@ -189,7 +252,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1187
+      "trendingScore": 1145
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
@@ -210,7 +273,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1172
+      "trendingScore": 1130
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
@@ -231,7 +294,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1167
+      "trendingScore": 1125
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -281,88 +344,25 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-march-and-march-encampment-turns-durban-refugee-office-into-no-go-zone-for-migrants/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-tribunal-declares-nsfass-r1669m-head-office-lease-unlawful/",
       "slug": null,
-      "title": "XENOBAROMETER: March and March encampment turns Durban refugee office into ‘no-go’ zone for migrants",
-      "summary": "Despite a high court interdict, March and March supporters remain encamped outside Durban’s Home Affairs refugee office, allegedly assaulting migrants and blocking access to essential asylum services.&nbsp;",
+      "title": "AGE OF ACCOUNTABILITY: Tribunal declares NSFAS’s R166.9m head office lease unlawful",
+      "summary": "Watchdogs and MPs are demanding action against culpable NSFAS officials after the Special Tribunal struck down the scheme’s R166.9m Cape Town office deal for collusion.",
       "paragraphs": [
-        "Despite a high court interdict, March and March supporters remain encamped outside Durban’s Home Affairs refugee office, allegedly assaulting migrants and blocking access to essential asylum services.&nbsp;"
+        "Watchdogs and MPs are demanding action against culpable NSFAS officials after the Special Tribunal struck down the scheme’s R166.9m Cape Town office deal for collusion."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-14-march-and-march-encampment-turns-durban-refugee-office-into-no-go-zone-for-migrants/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-march-and-march-encampment-turns-durban-refugee-office-into-no-go-zone-for-migrants/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-15-tribunal-declares-nsfass-r1669m-head-office-lease-unlawful/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-15-tribunal-declares-nsfass-r1669m-head-office-lease-unlawful/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-14T20:30:19.000Z",
-      "updatedAt": "2026-12-14T20:30:19.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/8W0QoOg14e1xgSgK043eJJ_8yLI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/XenoBarometer-MarchandMarchMAIN_161396.jpg",
-      "imageAlt": "XENOBAROMETER: March and March encampment turns Durban refugee office into ‘no-go’ zone for migrants",
+      "publishedAt": "2026-12-15T21:57:38.000Z",
+      "updatedAt": "2026-12-15T21:57:38.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/wZ7tmC9YxZ0IldTgo1IWj08bHjg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Siya-NSFAS-Swiftoffices1_848269.jpg",
+      "imageAlt": "AGE OF ACCOUNTABILITY: Tribunal declares NSFAS’s R166.9m head office lease unlawful",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 890
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-lots-of-welcome-flags-but-still-no-blue-flags-for-durban/",
-      "slug": null,
-      "title": "STATE OF OUR BEACHES: Lots of welcome flags, but still no Blue Flags for Durban",
-      "summary": "As Durban welcomes visitors for the festive holiday season, its Golden Mile remains entirely without Blue Flag status for a fifth consecutive year. An investigation into municipal water quality reveals stark contrasts w…",
-      "paragraphs": [
-        "As Durban welcomes visitors for the festive holiday season, its Golden Mile remains entirely without Blue Flag status for a fifth consecutive year. An investigation into municipal water quality reveals stark contrasts w…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-14-lots-of-welcome-flags-but-still-no-blue-flags-for-durban/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-lots-of-welcome-flags-but-still-no-blue-flags-for-durban/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-14T20:25:54.000Z",
-      "updatedAt": "2026-12-14T20:25:54.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/ZtvUFbkQFHEMn-Y2Wk6gAXpiaTI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/tonybeaches6_744788.jpg",
-      "imageAlt": "STATE OF OUR BEACHES: Lots of welcome flags, but still no Blue Flags for Durban",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 890
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-transnet-battles-old-ghosts-as-durban-port-delays-persist/",
-      "slug": null,
-      "title": "SHIPSPOTTER: Transnet battles old ghosts as Durban port delays persist",
-      "summary": "Better communication and fresh investment offer hope, but the deeper structural problems remain.",
-      "paragraphs": [
-        "Better communication and fresh investment offer hope, but the deeper structural problems remain."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-14-transnet-battles-old-ghosts-as-durban-port-delays-persist/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-transnet-battles-old-ghosts-as-durban-port-delays-persist/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-14T19:53:20.000Z",
-      "updatedAt": "2026-12-14T19:53:20.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/0t4WvqrdljLjZ-BRqGKBmvPdqqk=/800x0/smart/filters:strip_exif()/file/attachments/3001/aerial-view-container-cargo-ship-sea_762158.jpg",
-      "imageAlt": "SHIPSPOTTER: Transnet battles old ghosts as Durban port delays persist",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 889
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-14-cape-town-beaches-and-racism-resurfaced-1985-video-shows-problem-hasnt-gone-away/",
-      "slug": null,
-      "title": "GROUNDUP : Cape Town beaches and racism — resurfaced 1985 video shows problem ‘hasn’t gone away’",
-      "summary": "The newly published footage shows what people said when some of the city’s beaches were desegregated 41 years ago.",
-      "paragraphs": [
-        "The newly published footage shows what people said when some of the city’s beaches were desegregated 41 years ago."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-14-cape-town-beaches-and-racism-resurfaced-1985-video-shows-problem-hasnt-gone-away/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-14-cape-town-beaches-and-racism-resurfaced-1985-video-shows-problem-hasnt-gone-away/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-14T16:34:49.000Z",
-      "updatedAt": "2026-12-14T16:34:49.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/3oQ-JgPzibajLWgbZQNCPzq1hRs=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/06/GettyImages-2659675.jpg",
-      "imageAlt": "GROUNDUP : Cape Town beaches and racism — resurfaced 1985 video shows problem ‘hasn’t gone away’",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 887
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
