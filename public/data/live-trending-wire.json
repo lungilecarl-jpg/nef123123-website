@@ -3,8 +3,8 @@
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-16",
-  "updatedAt": "2026-12-15T23:57:45.196Z",
-  "nextDailyUpdateAt": "2026-12-16T04:00:00.000Z",
+  "updatedAt": "2026-12-16T14:59:17.301Z",
+  "nextDailyUpdateAt": "2026-12-17T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -24,6 +24,48 @@
   },
   "items": [
     {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
+      "slug": null,
+      "title": "State ordered to pay woman R500 000 after she was attacked by parolee",
+      "summary": "Supreme Court of Appeal ruled that the decision to grant Ivan Botha parole was 'flawed'",
+      "paragraphs": [
+        "Supreme Court of Appeal ruled that the decision to grant Ivan Botha parole was 'flawed'"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-16T09:06:00.000Z",
+      "updatedAt": "2026-12-16T09:06:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/SCA-judgment-parole-woman.jpg",
+      "imageAlt": "State ordered to pay woman R500 000 after she was attacked by parolee",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1381
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
+      "slug": null,
+      "title": "Three social workers arrested for misappropriating funds meant for NPO",
+      "summary": "The suspects are facing charges of fraud, corruption, forgery and money laundering",
+      "paragraphs": [
+        "The suspects are facing charges of fraud, corruption, forgery and money laundering"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-16T07:21:33.000Z",
+      "updatedAt": "2026-12-16T07:21:33.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/social-workers-arrested.jpg",
+      "imageAlt": "Three social workers arrested for misappropriating funds meant for NPO",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1379
+    },
+    {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
       "slug": null,
       "title": "MADLANGA COMMISSION: Cachalia warns criminal infiltration of SA policing may soon be ‘beyond remedy’",
@@ -42,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1384
+      "trendingScore": 1362
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
@@ -63,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1380
+      "trendingScore": 1357
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -84,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1365
+      "trendingScore": 1343
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -105,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1361
+      "trendingScore": 1338
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -126,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1340
+      "trendingScore": 1318
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -147,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1332
+      "trendingScore": 1310
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -168,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1227
+      "trendingScore": 1204
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
@@ -189,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1184
+      "trendingScore": 1161
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
@@ -210,7 +252,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1165
+      "trendingScore": 1143
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
@@ -231,7 +273,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1146
+      "trendingScore": 1123
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
@@ -252,49 +294,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1145
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
-      "slug": null,
-      "title": "Mashatile on municipal debt, Saps shortages and Bronkhorstspruit water crisis",
-      "summary": "Mashatile responded to questions for oral reply in the National Council of Provinces (NCOP) on Tuesday afternoon.",
-      "paragraphs": [
-        "Mashatile responded to questions for oral reply in the National Council of Provinces (NCOP) on Tuesday afternoon."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mashatile-on-municipal-debt-saps-shortages-and-bronkhorstspruit-water-crisis/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-08T18:45:10.000Z",
-      "updatedAt": "2026-12-08T18:45:10.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mashatile-on-municipal-debt-Saps-shortages-and-Bronkhorstspruit-water-crisis.webp",
-      "imageAlt": "Mashatile on municipal debt, Saps shortages and Bronkhorstspruit water crisis",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1130
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Severe thunderstorms and floods in 6 provinces, winds, fire and heatwave",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Wednesday, 9 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Wednesday, 9 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-9-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-08T15:35:15.000Z",
-      "updatedAt": "2026-12-08T15:35:15.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-18.jpg",
-      "imageAlt": "Weather alert: Severe thunderstorms and floods in 6 provinces, winds, fire and heatwave",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1125
+      "trendingScore": 1123
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -344,25 +344,25 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-tribunal-declares-nsfass-r1669m-head-office-lease-unlawful/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-16-joburgs-eskom-debt-jumps-from-r5bn-to-r73bn-as-mashaba-scrambles-to-steady-finances/",
       "slug": null,
-      "title": "AGE OF ACCOUNTABILITY: Tribunal declares NSFAS’s R166.9m head office lease unlawful",
-      "summary": "Watchdogs and MPs are demanding action against culpable NSFAS officials after the Special Tribunal struck down the scheme’s R166.9m Cape Town office deal for collusion.",
+      "title": "COLLECTION DRIVE: Joburg’s Eskom debt jumps from R5bn to R7.3bn as Mashaba scrambles to steady finances",
+      "summary": "After Joburg’s Eskom debt climbed past R7-billion, Mayor Herman Mashaba paid R1-billion and struck a deal with Minister Kgosientsho Ramokgopa to park the remaining R6-billion-plus arrears until end-January – while rampi…",
       "paragraphs": [
-        "Watchdogs and MPs are demanding action against culpable NSFAS officials after the Special Tribunal struck down the scheme’s R166.9m Cape Town office deal for collusion."
+        "After Joburg’s Eskom debt climbed past R7-billion, Mayor Herman Mashaba paid R1-billion and struck a deal with Minister Kgosientsho Ramokgopa to park the remaining R6-billion-plus arrears until end-January – while rampi…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-15-tribunal-declares-nsfass-r1669m-head-office-lease-unlawful/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-15-tribunal-declares-nsfass-r1669m-head-office-lease-unlawful/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-16-joburgs-eskom-debt-jumps-from-r5bn-to-r73bn-as-mashaba-scrambles-to-steady-finances/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-16-joburgs-eskom-debt-jumps-from-r5bn-to-r73bn-as-mashaba-scrambles-to-steady-finances/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-15T21:57:38.000Z",
-      "updatedAt": "2026-12-15T21:57:38.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/wZ7tmC9YxZ0IldTgo1IWj08bHjg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Siya-NSFAS-Swiftoffices1_848269.jpg",
-      "imageAlt": "AGE OF ACCOUNTABILITY: Tribunal declares NSFAS’s R166.9m head office lease unlawful",
+      "publishedAt": "2026-12-16T14:58:31.000Z",
+      "updatedAt": "2026-12-16T14:58:31.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/dXZNhcdT73eyJSRT7RoxEHVXYig=/800x0/smart/filters:strip_exif()/file/attachments/3002/WhatsAppImage2026-12-16at1211451_437979.jpeg",
+      "imageAlt": "COLLECTION DRIVE: Joburg’s Eskom debt jumps from R5bn to R7.3bn as Mashaba scrambles to steady finances",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 887
+      "trendingScore": 890
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",

@@ -1,28 +1,13 @@
 {
   "sourceUrl": "https://link.amazon/B0fHX002w",
-  "resolvedUrl": "https://www.amazon.com/gp/goldbox?linkCode=sl2&tag=nef123123-20&linkId=5fa95de19b839541cb797853478037d4&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-6ada4d89a07c9f43&btn_type=ss&btn_ref=srctok-6ada4d89a07c9f43",
+  "resolvedUrl": "https://www.amazon.com/gp/goldbox?linkCode=sl2&tag=nef123123-20&linkId=5fa95de19b839541cb797853478037d4&language=en_US&ref_=as_li_ss_tl&ascsubtag=srctok-1340efc49b848872&btn_type=ss&btn_ref=srctok-1340efc49b848872",
   "affiliateTag": "nef123123-20",
-  "updatedAt": "2026-12-15T23:57:45.196Z",
+  "updatedAt": "2026-12-16T14:59:17.301Z",
   "hasLatestProducts": true,
   "liveFetched": true,
   "staleFallback": false,
   "count": 12,
   "items": [
-    {
-      "asin": "B0HDVVDGZW",
-      "title": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat…",
-      "fullTitle": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat Damage | Allure Winner, For Straight and Wavy hair, Intelligent Hair Dryer & Styler, Coanda Auto Wrap Curling, Salon Blowout",
-      "description": "Allure Winner, For Straight and Wavy hair, Intelligent Hair Dryer & Styler, Coanda Auto Wrap Curling, Salon Blowout",
-      "url": "https://www.amazon.com/dp/B0HDVVDGZW?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61wqCby5ZzL._AC_SR480,440_.jpg",
-      "imageAlt": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat…",
-      "badgeLabel": "31% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 31% OFF",
-      "priceLabel": "31% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
-      "rank": 1
-    },
     {
       "asin": "B0G615HBG7",
       "title": "Skylight Calendar 2 – 15\" Touchscreen Digital Calendar, Classic…",
@@ -36,7 +21,7 @@
       "brandBadge": "AMAZON · 23% OFF",
       "priceLabel": "23% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 2
+      "rank": 1
     },
     {
       "asin": "B0C5DPSW5Y",
@@ -50,6 +35,21 @@
       "badgeMessage": "Limited time deal",
       "brandBadge": "AMAZON · 34% OFF",
       "priceLabel": "34% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 2
+    },
+    {
+      "asin": "B0HDVVDGZW",
+      "title": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat…",
+      "fullTitle": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat Damage | Allure Winner, For Straight and Wavy hair, Intelligent Hair Dryer & Styler, Coanda Auto Wrap Curling, Salon Blowout",
+      "description": "Allure Winner, For Straight and Wavy hair, Intelligent Hair Dryer & Styler, Coanda Auto Wrap Curling, Salon Blowout",
+      "url": "https://www.amazon.com/dp/B0HDVVDGZW?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61wqCby5ZzL._AC_SR480,440_.jpg",
+      "imageAlt": "Dyson Airwrap i.d. Multi-Styler, 6-in-1, Dryer, Curler, No Heat…",
+      "badgeLabel": "31% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 31% OFF",
+      "priceLabel": "31% off · Limited time deal",
       "ctaLabel": "View on Amazon",
       "rank": 3
     },
@@ -84,21 +84,6 @@
       "rank": 5
     },
     {
-      "asin": "B09ZBF3856",
-      "title": "HexClad 6pc Hybrid Nonstick Frying Pans Set with Lids, 8, 10 & 12\"…",
-      "fullTitle": "HexClad 6pc Hybrid Nonstick Frying Pans Set with Lids, 8, 10 & 12\" Pans | Stay-Cool Handles, Dishwasher and Oven Safe up to 900°F, Compatible with All Cooktops",
-      "description": "Stay-Cool Handles, Dishwasher and Oven Safe up to 900°F, Compatible with All Cooktops",
-      "url": "https://www.amazon.com/dp/B09ZBF3856?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/81C6ld1g0rL._AC_SR480,440_.jpg",
-      "imageAlt": "HexClad 6pc Hybrid Nonstick Frying Pans Set with Lids, 8, 10 & 12\"…",
-      "badgeLabel": "20% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 20% OFF",
-      "priceLabel": "20% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
-      "rank": 6
-    },
-    {
       "asin": "B003OXNBYC",
       "title": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS…",
       "fullTitle": "KitchenAid Classic Series 4.5 Quart Tilt-Head Stand Mixer K45SS, Onyx Black | 10 Speeds, Durable Metal construction, 59 Touchpoints for Thorough Mixing, Compatible with KitchenAid Attachments",
@@ -111,7 +96,7 @@
       "brandBadge": "AMAZON · 30% OFF",
       "priceLabel": "30% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 7
+      "rank": 6
     },
     {
       "asin": "B0F7PS35R2",
@@ -126,37 +111,37 @@
       "brandBadge": "AMAZON · 24% OFF",
       "priceLabel": "24% off · Limited time deal",
       "ctaLabel": "View on Amazon",
+      "rank": 7
+    },
+    {
+      "asin": "B0G37245M5",
+      "title": "Amazon Echo Show 16 (newest model), Kitchen command center and…",
+      "fullTitle": "Amazon Echo Show 16 (newest model), Kitchen command center and productivity hub, Built-in Fire TV and night vision camera, Wall mount included, Designed for Alexa+",
+      "description": "25% off · Limited time deal — Amazon Echo Show 16 (newest model), Kitchen command center and productivity hub, Built-in Fire TV and…",
+      "url": "https://www.amazon.com/dp/B0G37245M5?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61CD7sLOgDL._AC_SR480,440_.jpg",
+      "imageAlt": "Amazon Echo Show 16 (newest model), Kitchen command center and…",
+      "badgeLabel": "25% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 25% OFF",
+      "priceLabel": "25% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
       "rank": 8
     },
     {
-      "asin": "B08XLDWJYV",
-      "title": "Caraway 12-Piece Non-Stick Ceramic Cookware Set",
-      "fullTitle": "Caraway 12-Piece Non-Stick Ceramic Cookware Set | Pots, Pans, Lids and Kitchen Storage, PFAS and PFOA Free, Oven Safe Pan Set and Compatible with All Stovetops, Sage",
-      "description": "Pots, Pans, Lids and Kitchen Storage, PFAS and PFOA Free, Oven Safe Pan Set and Compatible with All Stovetops, Sage",
-      "url": "https://www.amazon.com/dp/B08XLDWJYV?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71GtFu5gqNL._AC_SR480,440_.jpg",
-      "imageAlt": "Caraway 12-Piece Non-Stick Ceramic Cookware Set",
+      "asin": "B09ZBF3856",
+      "title": "HexClad 6pc Hybrid Nonstick Frying Pans Set with Lids, 8, 10 & 12\"…",
+      "fullTitle": "HexClad 6pc Hybrid Nonstick Frying Pans Set with Lids, 8, 10 & 12\" Pans | Stay-Cool Handles, Dishwasher and Oven Safe up to 900°F, Compatible with All Cooktops",
+      "description": "Stay-Cool Handles, Dishwasher and Oven Safe up to 900°F, Compatible with All Cooktops",
+      "url": "https://www.amazon.com/dp/B09ZBF3856?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/81C6ld1g0rL._AC_SR480,440_.jpg",
+      "imageAlt": "HexClad 6pc Hybrid Nonstick Frying Pans Set with Lids, 8, 10 & 12\"…",
       "badgeLabel": "20% off",
       "badgeMessage": "Limited time deal",
       "brandBadge": "AMAZON · 20% OFF",
       "priceLabel": "20% off · Limited time deal",
       "ctaLabel": "View on Amazon",
       "rank": 9
-    },
-    {
-      "asin": "B0HDW41TZ7",
-      "title": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No…",
-      "fullTitle": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No Heat Damage, No hot Plates, All Hair Types",
-      "description": "20% off · Limited time deal — Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No Heat Damage, No hot Plates, All Hair Types",
-      "url": "https://www.amazon.com/dp/B0HDW41TZ7?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/51tI9SC0osL._AC_SR480,440_.jpg",
-      "imageAlt": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No…",
-      "badgeLabel": "20% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 20% OFF",
-      "priceLabel": "20% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
-      "rank": 10
     },
     {
       "asin": "B0FCMNKFFX",
@@ -171,20 +156,35 @@
       "brandBadge": "AMAZON · 25% OFF",
       "priceLabel": "25% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 11
+      "rank": 10
     },
     {
-      "asin": "B0DVQQGMCZ",
-      "title": "Amazon Kindle Scribe 32GB (newest model) — 11” display with front…",
-      "fullTitle": "Amazon Kindle Scribe 32GB (newest model) — 11” display with front light, paper-like feel, and no distractions — Write in notebooks, docs, and books. Pen included - Graphite",
-      "description": "20% off · Limited time deal — Amazon Kindle Scribe 32GB (newest model) — 11” display with front light, paper-like feel, and no…",
-      "url": "https://www.amazon.com/dp/B0DVQQGMCZ?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71jmcZLd25L._AC_SR480,440_.jpg",
-      "imageAlt": "Amazon Kindle Scribe 32GB (newest model) — 11” display with front…",
+      "asin": "B0HDW41TZ7",
+      "title": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No…",
+      "fullTitle": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No Heat Damage, No hot Plates, All Hair Types",
+      "description": "20% off · Limited time deal — Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No Heat Damage, No hot Plates, All Hair Types",
+      "url": "https://www.amazon.com/dp/B0HDW41TZ7?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/51tI9SC0osL._AC_SR480,440_.jpg",
+      "imageAlt": "Dyson Airstrait™ Straightener, Wet to Dry Hair Straightener, No…",
       "badgeLabel": "20% off",
       "badgeMessage": "Limited time deal",
       "brandBadge": "AMAZON · 20% OFF",
       "priceLabel": "20% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 11
+    },
+    {
+      "asin": "B08X2VQP4J",
+      "title": "Jumpzylla Outdoor Trampoline with Net for Kids 8FT 10FT 12FT 14FT…",
+      "fullTitle": "Jumpzylla Outdoor Trampoline with Net for Kids 8FT 10FT 12FT 14FT 15FT 16FT | ASTM-compliant trampoline with enclosure, non-slip ladder, rust-resistant galvanized steel frame, 8FT-16FT for kids & adults",
+      "description": "ASTM-compliant trampoline with enclosure, non-slip ladder, rust-resistant galvanized steel frame, 8FT-16FT for kids & adults",
+      "url": "https://www.amazon.com/dp/B08X2VQP4J?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/71PDVYSengL._AC_SR480,440_.jpg",
+      "imageAlt": "Jumpzylla Outdoor Trampoline with Net for Kids 8FT 10FT 12FT 14FT…",
+      "badgeLabel": "21% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 21% OFF",
+      "priceLabel": "21% off · Limited time deal",
       "ctaLabel": "View on Amazon",
       "rank": 12
     }
