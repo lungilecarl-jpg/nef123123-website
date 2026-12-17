@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-16",
-  "updatedAt": "2026-12-16T14:59:17.301Z",
-  "nextDailyUpdateAt": "2026-12-17T04:00:00.000Z",
+  "dayKey": "2026-12-17",
+  "updatedAt": "2026-12-17T10:43:28.560Z",
+  "nextDailyUpdateAt": "2026-12-18T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,77 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 15,
-    "high": 9,
+    "critical": 13,
+    "high": 11,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 51,
+    "excludedNonPriority": 49,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
+      "slug": null,
+      "title": "‘Shaka Zulu is back’: Madlanga commission disruptor granted bail, barred from hearings",
+      "summary": "He advanced towards the front of the room, where commissioners and evidence leaders were seated.",
+      "paragraphs": [
+        "He advanced towards the front of the room, where commissioners and evidence leaders were seated."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-17T10:41:19.000Z",
+      "updatedAt": "2026-12-17T10:41:19.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Madlanga-commission-intruder-1.webp",
+      "imageAlt": "‘Shaka Zulu is back’: Madlanga commission disruptor granted bail, barred from hearings",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1390
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-ex-marine-accused-of-training-chinese-pilots-extradited-to-us-from-australia/",
+      "slug": null,
+      "title": "Ex-Marine accused of training Chinese pilots extradited to US from Australia",
+      "summary": "A former US Marine Corps pilot has been extradited to the US from Australia, his wife said on Thursday, to face charges of allegedly breaking arms control laws by training Chinese pilots.",
+      "paragraphs": [
+        "A former US Marine Corps pilot has been extradited to the US from Australia, his wife said on Thursday, to face charges of allegedly breaking arms control laws by training Chinese pilots."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-17-ex-marine-accused-of-training-chinese-pilots-extradited-to-us-from-australia/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-ex-marine-accused-of-training-chinese-pilots-extradited-to-us-from-australia/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-17T09:07:38.000Z",
+      "updatedAt": "2026-12-17T09:07:38.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/DJVHunRUTYS1TTV3PSuW2xA8pqw=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/ISS-TodayTrumpAfrica.jpg",
+      "imageAlt": "Ex-Marine accused of training Chinese pilots extradited to US from Australia",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1388
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says/",
+      "slug": null,
+      "title": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says",
+      "summary": "SEOUL/SHANGHAI, Dec 16 (Reuters)&nbsp;-&nbsp;A Chinese court on Wednesday sentenced a former Samsung Electronics engineer who later worked at Chinese memory chipmaker ChangXin Memory Technologies to eight years in priso…",
+      "paragraphs": [
+        "SEOUL/SHANGHAI, Dec 16 (Reuters)&nbsp;-&nbsp;A Chinese court on Wednesday sentenced a former Samsung Electronics engineer who later worked at Chinese memory chipmaker ChangXin Memory Technologies to eight years in priso…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-17-china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-17T04:41:28.000Z",
+      "updatedAt": "2026-12-17T04:41:28.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/6SfOjTgb63GXMpQGOyMdlmod360=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/Computer-chips-generic.jpg",
+      "imageAlt": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1381
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
       "slug": null,
@@ -42,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1381
+      "trendingScore": 1352
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
@@ -63,49 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1379
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
-      "slug": null,
-      "title": "MADLANGA COMMISSION: Cachalia warns criminal infiltration of SA policing may soon be ‘beyond remedy’",
-      "summary": "The South African Police Service has to be set on a new course. If this doesn’t happen, criminal infiltration will get to the point of ‘beyond remedy,’ acting Police Minister Firoz Cachalia told the Madlanga Commission.",
-      "paragraphs": [
-        "The South African Police Service has to be set on a new course. If this doesn’t happen, criminal infiltration will get to the point of ‘beyond remedy,’ acting Police Minister Firoz Cachalia told the Madlanga Commission."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-15-cachalia-warns-criminal-infiltration-of-sa-policing-may-soon-be-beyond-remedy/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-15T20:09:25.000Z",
-      "updatedAt": "2026-12-15T20:09:25.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/LrDWad13M_6jGL9q1XthiWg9TtI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/cachalia-madlanga-carynMain_425614.jpg",
-      "imageAlt": "MADLANGA COMMISSION: Cachalia warns criminal infiltration of SA policing may soon be ‘beyond remedy’",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1362
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
-      "slug": null,
-      "title": "LAW CHALLENGED: ConCourt rules parts of Sexual Offences Act unconstitutional in landmark rape laws case",
-      "summary": "In a landmark victory for gender-based violence activists, the Constitutional Court has declared key sections of the Criminal Law (Sexual Offences and Related Matters) Act unconstitutional because they failed to crimina…",
-      "paragraphs": [
-        "In a landmark victory for gender-based violence activists, the Constitutional Court has declared key sections of the Criminal Law (Sexual Offences and Related Matters) Act unconstitutional because they failed to crimina…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-15-concourt-rules-parts-of-sexual-offences-act-unconstitutional-in-landmark-rape-laws-case/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-15T17:10:33.000Z",
-      "updatedAt": "2026-12-15T17:10:33.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/6Ib8tykO9A0Jd8dDfx4aLkvktNQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tamsin-ConCourt-rape1_156986.jpg",
-      "imageAlt": "LAW CHALLENGED: ConCourt rules parts of Sexual Offences Act unconstitutional in landmark rape laws case",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1357
+      "trendingScore": 1349
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1343
+      "trendingScore": 1313
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1338
+      "trendingScore": 1308
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -168,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1318
+      "trendingScore": 1288
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -189,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1310
+      "trendingScore": 1280
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -210,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1204
+      "trendingScore": 1174
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
@@ -231,70 +252,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1161
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
-      "slug": null,
-      "title": "In case you missed it: Kluyts killer’s dad to appeal | Man disrupts Madlanga commission | Stick banned for two games",
-      "summary": "Catch up on the biggest stories this Wednesday, 9 December 2026, in our simple daily news update.",
-      "paragraphs": [
-        "Catch up on the biggest stories this Wednesday, 9 December 2026, in our simple daily news update."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/in-case-you-missed-it-9-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-09T18:00:00.000Z",
-      "updatedAt": "2026-12-09T18:00:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ICYMI-9-Dec-2026.jpg",
-      "imageAlt": "In case you missed it: Kluyts killer’s dad to appeal | Man disrupts Madlanga commission | Stick banned for two games",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1143
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
-      "slug": null,
-      "title": "March and March files urgent application for the release of Wandile Nsibande",
-      "summary": "March and March argues that Wandile Nsibande had his parole revoked without appearing before the parole board.",
-      "paragraphs": [
-        "March and March argues that Wandile Nsibande had his parole revoked without appearing before the parole board."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/march-and-march-application-release-wandile-nsibande/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-09T05:11:36.000Z",
-      "updatedAt": "2026-12-09T05:11:36.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Courts.jpg",
-      "imageAlt": "March and March files urgent application for the release of Wandile Nsibande",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1123
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
-      "slug": null,
-      "title": "FMD outbreak ‘under control’ as 15 million cattle vaccinated",
-      "summary": "More than 60% of the country's open outbreaks are in the Eastern Cape and KwaZulu-Natal, according to the latest figures.",
-      "paragraphs": [
-        "More than 60% of the country's open outbreaks are in the Eastern Cape and KwaZulu-Natal, according to the latest figures."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/fmd-outbreak-under-control-as-15-million-cattle-vaccinated/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-09T04:40:00.000Z",
-      "updatedAt": "2026-12-09T04:40:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/FMD-outbreak-under-control-as-15-million-cattle-vaccinated.jpg",
-      "imageAlt": "FMD outbreak ‘under control’ as 15 million cattle vaccinated",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1123
+      "trendingScore": 1132
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -344,25 +302,67 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-16-joburgs-eskom-debt-jumps-from-r5bn-to-r73bn-as-mashaba-scrambles-to-steady-finances/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-let-the-people-live-midwife-like-her-mom-answers-every-call-for-help/",
       "slug": null,
-      "title": "COLLECTION DRIVE: Joburg’s Eskom debt jumps from R5bn to R7.3bn as Mashaba scrambles to steady finances",
-      "summary": "After Joburg’s Eskom debt climbed past R7-billion, Mayor Herman Mashaba paid R1-billion and struck a deal with Minister Kgosientsho Ramokgopa to park the remaining R6-billion-plus arrears until end-January – while rampi…",
+      "title": "SPOTLIGHT: ‘Let the people live’ — midwife, like her mom, answers every call for help",
+      "summary": "In the rural North West community of Ganyesa, outside Vryburg, advanced midwife and rural nurse of the year Kelebogile Seeco is available to deal with emergencies relating to pregnancy, labour and birth at all hours, ju…",
       "paragraphs": [
-        "After Joburg’s Eskom debt climbed past R7-billion, Mayor Herman Mashaba paid R1-billion and struck a deal with Minister Kgosientsho Ramokgopa to park the remaining R6-billion-plus arrears until end-January – while rampi…"
+        "In the rural North West community of Ganyesa, outside Vryburg, advanced midwife and rural nurse of the year Kelebogile Seeco is available to deal with emergencies relating to pregnancy, labour and birth at all hours, ju…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-16-joburgs-eskom-debt-jumps-from-r5bn-to-r73bn-as-mashaba-scrambles-to-steady-finances/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-16-joburgs-eskom-debt-jumps-from-r5bn-to-r73bn-as-mashaba-scrambles-to-steady-finances/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-17-let-the-people-live-midwife-like-her-mom-answers-every-call-for-help/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-let-the-people-live-midwife-like-her-mom-answers-every-call-for-help/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-16T14:58:31.000Z",
-      "updatedAt": "2026-12-16T14:58:31.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/dXZNhcdT73eyJSRT7RoxEHVXYig=/800x0/smart/filters:strip_exif()/file/attachments/3002/WhatsAppImage2026-12-16at1211451_437979.jpeg",
-      "imageAlt": "COLLECTION DRIVE: Joburg’s Eskom debt jumps from R5bn to R7.3bn as Mashaba scrambles to steady finances",
+      "publishedAt": "2026-12-17T10:40:37.000Z",
+      "updatedAt": "2026-12-17T10:40:37.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/P_tKXbxiqn3JEAneu1FLm6Iyyos=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Spotlight-midwife-help2_260497_585241.jpg",
+      "imageAlt": "SPOTLIGHT: ‘Let the people live’ — midwife, like her mom, answers every call for help",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
       "trendingScore": 890
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-uks-burnham-to-unveil-sweeping-10-year-plan-to-reshape-britain/",
+      "slug": null,
+      "title": "UK’s Burnham to unveil sweeping 10-year plan to reshape Britain",
+      "summary": "Prime Minister Andy Burnham will unveil a 10-year plan to reshape Britain on Thursday, promising to transform the country’s political direction after a decade of crises and economic stagnation.",
+      "paragraphs": [
+        "Prime Minister Andy Burnham will unveil a 10-year plan to reshape Britain on Thursday, promising to transform the country’s political direction after a decade of crises and economic stagnation."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-17-uks-burnham-to-unveil-sweeping-10-year-plan-to-reshape-britain/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-uks-burnham-to-unveil-sweeping-10-year-plan-to-reshape-britain/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-17T09:30:47.000Z",
+      "updatedAt": "2026-12-17T09:30:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/J4RS6cFXRv9ov7WUh5GqFt7yoeQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-InPictures33s_200474.jpg",
+      "imageAlt": "UK’s Burnham to unveil sweeping 10-year plan to reshape Britain",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 888
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/from-enforcing-law-fleeing-limpopo-traffic-officer-arrested-alleged-bribe/",
+      "slug": null,
+      "title": "From enforcing the law to fleeing it: Limpopo traffic officer arrested over alleged bribe",
+      "summary": "The officer allegedly stopped a truck transporting fireworks worth R300 000 and demanded a bribe to release the vehicle.",
+      "paragraphs": [
+        "The officer allegedly stopped a truck transporting fireworks worth R300 000 and demanded a bribe to release the vehicle."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/from-enforcing-law-fleeing-limpopo-traffic-officer-arrested-alleged-bribe/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/from-enforcing-law-fleeing-limpopo-traffic-officer-arrested-alleged-bribe/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-17T09:20:18.000Z",
+      "updatedAt": "2026-12-17T09:20:18.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/social-workers-arrested-1.jpg",
+      "imageAlt": "From enforcing the law to fleeing it: Limpopo traffic officer arrested over alleged bribe",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 888
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
