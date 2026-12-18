@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-17",
-  "updatedAt": "2026-12-17T10:43:28.560Z",
-  "nextDailyUpdateAt": "2026-12-18T04:00:00.000Z",
+  "dayKey": "2026-12-18",
+  "updatedAt": "2026-12-18T10:13:13.640Z",
+  "nextDailyUpdateAt": "2026-12-19T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,21 +15,42 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 13,
-    "high": 11,
+    "critical": 11,
+    "high": 13,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 49,
+    "excludedNonPriority": 58,
     "duplicatesBlocked": 0
   },
   "items": [
     {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
+      "slug": null,
+      "title": "Here’s why ConCourt allowed ANC candidates to contest elections",
+      "summary": "The party originally lost the case in the Electoral Court, but the Constitutional Court upheld its appeal.",
+      "paragraphs": [
+        "The party originally lost the case in the Electoral Court, but the Constitutional Court upheld its appeal."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-18T09:21:37.000Z",
+      "updatedAt": "2026-12-18T09:21:37.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ANC-F-1.jpg",
+      "imageAlt": "Here’s why ConCourt allowed ANC candidates to contest elections",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1389
+    },
+    {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
       "slug": null,
-      "title": "‘Shaka Zulu is back’: Madlanga commission disruptor granted bail, barred from hearings",
-      "summary": "He advanced towards the front of the room, where commissioners and evidence leaders were seated.",
+      "title": "Madlanga commission disruptor granted bail, barred from hearings",
+      "summary": "Jabulani Charles Nkabinde was arrested after walking towards the commissioners and shouting in IsiZulu during the testimony of former NDPP Shamila Batohi",
       "paragraphs": [
-        "He advanced towards the front of the room, where commissioners and evidence leaders were seated."
+        "Jabulani Charles Nkabinde was arrested after walking towards the commissioners and shouting in IsiZulu during the testimony of former NDPP Shamila Batohi"
       ],
       "url": "https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
       "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -37,54 +58,12 @@
       "publishedAt": "2026-12-17T10:41:19.000Z",
       "updatedAt": "2026-12-17T10:41:19.000Z",
       "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Madlanga-commission-intruder-1.webp",
-      "imageAlt": "‘Shaka Zulu is back’: Madlanga commission disruptor granted bail, barred from hearings",
+      "imageAlt": "Madlanga commission disruptor granted bail, barred from hearings",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1390
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-ex-marine-accused-of-training-chinese-pilots-extradited-to-us-from-australia/",
-      "slug": null,
-      "title": "Ex-Marine accused of training Chinese pilots extradited to US from Australia",
-      "summary": "A former US Marine Corps pilot has been extradited to the US from Australia, his wife said on Thursday, to face charges of allegedly breaking arms control laws by training Chinese pilots.",
-      "paragraphs": [
-        "A former US Marine Corps pilot has been extradited to the US from Australia, his wife said on Thursday, to face charges of allegedly breaking arms control laws by training Chinese pilots."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-17-ex-marine-accused-of-training-chinese-pilots-extradited-to-us-from-australia/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-ex-marine-accused-of-training-chinese-pilots-extradited-to-us-from-australia/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-17T09:07:38.000Z",
-      "updatedAt": "2026-12-17T09:07:38.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/DJVHunRUTYS1TTV3PSuW2xA8pqw=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/ISS-TodayTrumpAfrica.jpg",
-      "imageAlt": "Ex-Marine accused of training Chinese pilots extradited to US from Australia",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1388
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says/",
-      "slug": null,
-      "title": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says",
-      "summary": "SEOUL/SHANGHAI, Dec 16 (Reuters)&nbsp;-&nbsp;A Chinese court on Wednesday sentenced a former Samsung Electronics engineer who later worked at Chinese memory chipmaker ChangXin Memory Technologies to eight years in priso…",
-      "paragraphs": [
-        "SEOUL/SHANGHAI, Dec 16 (Reuters)&nbsp;-&nbsp;A Chinese court on Wednesday sentenced a former Samsung Electronics engineer who later worked at Chinese memory chipmaker ChangXin Memory Technologies to eight years in priso…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-17-china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-china-jails-south-korean-chip-engineer-for-8-years-on-espionage-charges-daughter-says/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-17T04:41:28.000Z",
-      "updatedAt": "2026-12-17T04:41:28.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/6SfOjTgb63GXMpQGOyMdlmod360=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/Computer-chips-generic.jpg",
-      "imageAlt": "China jails South Korean chip engineer for 8 years on espionage charges, daughter says",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1381
+      "trendingScore": 1355
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
@@ -105,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1352
+      "trendingScore": 1316
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
@@ -126,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1349
+      "trendingScore": 1314
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -147,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1313
+      "trendingScore": 1278
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -168,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1308
+      "trendingScore": 1273
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -189,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1288
+      "trendingScore": 1253
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -210,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1280
+      "trendingScore": 1245
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -231,28 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1174
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
-      "slug": null,
-      "title": "Truck looting puts SA’s road freight industry on alert",
-      "summary": "Drivers face intimidation and robbery as crowds descend on overturned and stranded trucks to steal valuable cargo.",
-      "paragraphs": [
-        "Drivers face intimidation and robbery as crowds descend on overturned and stranded trucks to steal valuable cargo."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/truck-looting-puts-sas-road-freight-industry-on-alert/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-10T06:30:00.000Z",
-      "updatedAt": "2026-12-10T06:30:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Truck-looting.jpg",
-      "imageAlt": "Truck looting puts SA’s road freight industry on alert",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1132
+      "trendingScore": 1139
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -302,20 +260,20 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-let-the-people-live-midwife-like-her-mom-answers-every-call-for-help/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-uk-pm-burnham-wants-consensual-path-to-new-400-member-senate/",
       "slug": null,
-      "title": "SPOTLIGHT: ‘Let the people live’ — midwife, like her mom, answers every call for help",
-      "summary": "In the rural North West community of Ganyesa, outside Vryburg, advanced midwife and rural nurse of the year Kelebogile Seeco is available to deal with emergencies relating to pregnancy, labour and birth at all hours, ju…",
+      "title": "UK PM Burnham wants consensual path to new 400-member Senate",
+      "summary": "British Prime Minister Andy Burnham said on Friday he plans to work together with King Charles and political parties to implement his idea for a new elected Senate, which he expects to be about half the size of the curr…",
       "paragraphs": [
-        "In the rural North West community of Ganyesa, outside Vryburg, advanced midwife and rural nurse of the year Kelebogile Seeco is available to deal with emergencies relating to pregnancy, labour and birth at all hours, ju…"
+        "British Prime Minister Andy Burnham said on Friday he plans to work together with King Charles and political parties to implement his idea for a new elected Senate, which he expects to be about half the size of the curr…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-17-let-the-people-live-midwife-like-her-mom-answers-every-call-for-help/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-let-the-people-live-midwife-like-her-mom-answers-every-call-for-help/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-18-uk-pm-burnham-wants-consensual-path-to-new-400-member-senate/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-uk-pm-burnham-wants-consensual-path-to-new-400-member-senate/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-17T10:40:37.000Z",
-      "updatedAt": "2026-12-17T10:40:37.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/P_tKXbxiqn3JEAneu1FLm6Iyyos=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Spotlight-midwife-help2_260497_585241.jpg",
-      "imageAlt": "SPOTLIGHT: ‘Let the people live’ — midwife, like her mom, answers every call for help",
+      "publishedAt": "2026-12-18T10:12:19.000Z",
+      "updatedAt": "2026-12-18T10:12:19.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/F-4uMgaNvNMhesNQv1VvPgtBN9A=/800x0/smart/filters:strip_exif()/file/attachments/3001/14508117_438257.jpg",
+      "imageAlt": "UK PM Burnham wants consensual path to new 400-member Senate",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
@@ -323,46 +281,88 @@
       "trendingScore": 890
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-17-uks-burnham-to-unveil-sweeping-10-year-plan-to-reshape-britain/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-weather-heres-what-to-expect/",
       "slug": null,
-      "title": "UK’s Burnham to unveil sweeping 10-year plan to reshape Britain",
-      "summary": "Prime Minister Andy Burnham will unveil a 10-year plan to reshape Britain on Thursday, promising to transform the country’s political direction after a decade of crises and economic stagnation.",
+      "title": "Cape Town weekend weather: Here’s what to expect",
+      "summary": "Cape Town will see mild, cloudy conditions on Saturday and a chance of light rain on Sunday evening, according to the South African Weather Service.",
       "paragraphs": [
-        "Prime Minister Andy Burnham will unveil a 10-year plan to reshape Britain on Thursday, promising to transform the country’s political direction after a decade of crises and economic stagnation."
+        "Cape Town will see mild, cloudy conditions on Saturday and a chance of light rain on Sunday evening, according to the South African Weather Service."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-17-uks-burnham-to-unveil-sweeping-10-year-plan-to-reshape-britain/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-17-uks-burnham-to-unveil-sweeping-10-year-plan-to-reshape-britain/",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-weather-heres-what-to-expect/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-weather-heres-what-to-expect/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-17T09:30:47.000Z",
-      "updatedAt": "2026-12-17T09:30:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/J4RS6cFXRv9ov7WUh5GqFt7yoeQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-InPictures33s_200474.jpg",
-      "imageAlt": "UK’s Burnham to unveil sweeping 10-year plan to reshape Britain",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 888
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/from-enforcing-law-fleeing-limpopo-traffic-officer-arrested-alleged-bribe/",
-      "slug": null,
-      "title": "From enforcing the law to fleeing it: Limpopo traffic officer arrested over alleged bribe",
-      "summary": "The officer allegedly stopped a truck transporting fireworks worth R300 000 and demanded a bribe to release the vehicle.",
-      "paragraphs": [
-        "The officer allegedly stopped a truck transporting fireworks worth R300 000 and demanded a bribe to release the vehicle."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/from-enforcing-law-fleeing-limpopo-traffic-officer-arrested-alleged-bribe/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/from-enforcing-law-fleeing-limpopo-traffic-officer-arrested-alleged-bribe/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-17T09:20:18.000Z",
-      "updatedAt": "2026-12-17T09:20:18.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/social-workers-arrested-1.jpg",
-      "imageAlt": "From enforcing the law to fleeing it: Limpopo traffic officer arrested over alleged bribe",
+      "publishedAt": "2026-12-18T08:43:34.000Z",
+      "updatedAt": "2026-12-18T08:43:34.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/07/partly-cloudy.jpg",
+      "imageAlt": "Cape Town weekend weather: Here’s what to expect",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
       "trendingScore": 888
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-defying-trump-republican-congress-quickly-overrides-his-epstein-veto/",
+      "slug": null,
+      "title": "Defying Trump, Republican Congress quickly overrides his Epstein veto",
+      "summary": "WASHINGTON, Dec 17 (Reuters)&nbsp;-&nbsp;The Republican-controlled Congress on Thursday quickly overrode President Donald Trump’s veto of legislation that would force his administration to&nbsp;release more files&nbsp;r…",
+      "paragraphs": [
+        "WASHINGTON, Dec 17 (Reuters)&nbsp;-&nbsp;The Republican-controlled Congress on Thursday quickly overrode President Donald Trump’s veto of legislation that would force his administration to&nbsp;release more files&nbsp;r…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-18-defying-trump-republican-congress-quickly-overrides-his-epstein-veto/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-defying-trump-republican-congress-quickly-overrides-his-epstein-veto/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-18T04:58:16.000Z",
+      "updatedAt": "2026-12-18T04:58:16.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/-dDCRHkqap0zxMEHYKhk_rrm4xI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-InPictures15_694603.jpg",
+      "imageAlt": "Defying Trump, Republican Congress quickly overrides his Epstein veto",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 882
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/kidnapping-ordeal-accused-abandons-bail-eastern-cape/",
+      "slug": null,
+      "title": "12-day kidnapping ordeal: Accused abandons bail in Eastern Cape",
+      "summary": "The case stems from the alleged abduction of a 44-year-old man in Butterworth on 12 February 2025.",
+      "paragraphs": [
+        "The case stems from the alleged abduction of a 44-year-old man in Butterworth on 12 February 2025."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/kidnapping-ordeal-accused-abandons-bail-eastern-cape/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/kidnapping-ordeal-accused-abandons-bail-eastern-cape/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-18T04:08:07.000Z",
+      "updatedAt": "2026-12-18T04:08:07.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Jail-1-1-1-1-1.jpg",
+      "imageAlt": "12-day kidnapping ordeal: Accused abandons bail in Eastern Cape",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 881
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/blame-game-over-tshwanes-r531m-security-spend-grows/",
+      "slug": null,
+      "title": "Blame game over Tshwane’s R531m security spend grows",
+      "summary": "The proposed qualification concerns R531 million in security invoices paid by the city, with services it paid for unconfirmed.",
+      "paragraphs": [
+        "The proposed qualification concerns R531 million in security invoices paid by the city, with services it paid for unconfirmed."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/blame-game-over-tshwanes-r531m-security-spend-grows/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/blame-game-over-tshwanes-r531m-security-spend-grows/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-18T03:40:00.000Z",
+      "updatedAt": "2026-12-18T03:40:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Blame-game-over-Tshwanes-R531m-security-spend-grows.jpg",
+      "imageAlt": "Blame game over Tshwane’s R531m security spend grows",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 880
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
