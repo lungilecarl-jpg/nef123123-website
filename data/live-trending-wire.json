@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-18",
-  "updatedAt": "2026-12-18T10:13:13.640Z",
-  "nextDailyUpdateAt": "2026-12-19T04:00:00.000Z",
+  "dayKey": "2026-12-19",
+  "updatedAt": "2026-12-19T09:45:49.594Z",
+  "nextDailyUpdateAt": "2026-12-20T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,35 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 11,
-    "high": 13,
+    "critical": 12,
+    "high": 12,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 58,
+    "excludedNonPriority": 57,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
+      "slug": null,
+      "title": "ConCourt explains why IEC could not disqualify 181 ANC candidates over an online button",
+      "summary": "Two months after ruling that the IEC unlawfully disqualified 181 ANC candidates over an online button that electoral law does not require, the Constitutional Court set out its reasons in a judgment handed down on Friday…",
+      "paragraphs": [
+        "Two months after ruling that the IEC unlawfully disqualified 181 ANC candidates over an online button that electoral law does not require, the Constitutional Court set out its reasons in a judgment handed down on Friday…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-18T19:25:45.000Z",
+      "updatedAt": "2026-12-18T19:25:45.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Z0DU_48mWTqgTX2W0a_EzGunPjg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-ANC-IEC-caseMain_437878.jpg",
+      "imageAlt": "ConCourt explains why IEC could not disqualify 181 ANC candidates over an online button",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1368
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
       "slug": null,
@@ -42,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1389
+      "trendingScore": 1353
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -63,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1355
+      "trendingScore": 1319
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
@@ -84,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1316
+      "trendingScore": 1281
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
@@ -105,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1314
+      "trendingScore": 1278
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1278
+      "trendingScore": 1242
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1273
+      "trendingScore": 1238
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -168,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1253
+      "trendingScore": 1218
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -189,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1245
+      "trendingScore": 1209
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
@@ -210,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1139
+      "trendingScore": 1104
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -260,109 +281,88 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-uk-pm-burnham-wants-consensual-path-to-new-400-member-senate/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
       "slug": null,
-      "title": "UK PM Burnham wants consensual path to new 400-member Senate",
-      "summary": "British Prime Minister Andy Burnham said on Friday he plans to work together with King Charles and political parties to implement his idea for a new elected Senate, which he expects to be about half the size of the curr…",
+      "title": "CASH CRUNCH: Joburg’s cash buffer rises to nearly 14 days after R200m collection drive",
+      "summary": "Johannesburg’s cash buffer has ticked up from eight days to 13.74 after Operation Buya Mthetho banked over R200-million, yet billions in unpaid debt looms.",
       "paragraphs": [
-        "British Prime Minister Andy Burnham said on Friday he plans to work together with King Charles and political parties to implement his idea for a new elected Senate, which he expects to be about half the size of the curr…"
+        "Johannesburg’s cash buffer has ticked up from eight days to 13.74 after Operation Buya Mthetho banked over R200-million, yet billions in unpaid debt looms."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-18-uk-pm-burnham-wants-consensual-path-to-new-400-member-senate/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-uk-pm-burnham-wants-consensual-path-to-new-400-member-senate/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-18T10:12:19.000Z",
-      "updatedAt": "2026-12-18T10:12:19.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/F-4uMgaNvNMhesNQv1VvPgtBN9A=/800x0/smart/filters:strip_exif()/file/attachments/3001/14508117_438257.jpg",
-      "imageAlt": "UK PM Burnham wants consensual path to new 400-member Senate",
+      "publishedAt": "2026-12-18T19:26:46.000Z",
+      "updatedAt": "2026-12-18T19:26:46.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/SyYXVLPYafp-nJrrqp5Q5ZZ9CUI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tumi-Ekurhuleni-council03_727127.jpg",
+      "imageAlt": "CASH CRUNCH: Joburg’s cash buffer rises to nearly 14 days after R200m collection drive",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 890
+      "trendingScore": 869
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-weather-heres-what-to-expect/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
       "slug": null,
-      "title": "Cape Town weekend weather: Here’s what to expect",
-      "summary": "Cape Town will see mild, cloudy conditions on Saturday and a chance of light rain on Sunday evening, according to the South African Weather Service.",
+      "title": "GLOBAL RECOGNITION: Karoo wire-car racers’ homegrown ingenuity speeds all the way to the Emmys",
+      "summary": "A documentary about a wire-car race in a small Northern Cape town has earned South Africa its first International Emmy award in the Sports Documentary category. The people behind the film share the story of how the proj…",
       "paragraphs": [
-        "Cape Town will see mild, cloudy conditions on Saturday and a chance of light rain on Sunday evening, according to the South African Weather Service."
+        "A documentary about a wire-car race in a small Northern Cape town has earned South Africa its first International Emmy award in the Sports Documentary category. The people behind the film share the story of how the proj…"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-weather-heres-what-to-expect/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-weather-heres-what-to-expect/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-18T08:43:34.000Z",
-      "updatedAt": "2026-12-18T08:43:34.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/07/partly-cloudy.jpg",
-      "imageAlt": "Cape Town weekend weather: Here’s what to expect",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 888
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-defying-trump-republican-congress-quickly-overrides-his-epstein-veto/",
-      "slug": null,
-      "title": "Defying Trump, Republican Congress quickly overrides his Epstein veto",
-      "summary": "WASHINGTON, Dec 17 (Reuters)&nbsp;-&nbsp;The Republican-controlled Congress on Thursday quickly overrode President Donald Trump’s veto of legislation that would force his administration to&nbsp;release more files&nbsp;r…",
-      "paragraphs": [
-        "WASHINGTON, Dec 17 (Reuters)&nbsp;-&nbsp;The Republican-controlled Congress on Thursday quickly overrode President Donald Trump’s veto of legislation that would force his administration to&nbsp;release more files&nbsp;r…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-18-defying-trump-republican-congress-quickly-overrides-his-epstein-veto/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-defying-trump-republican-congress-quickly-overrides-his-epstein-veto/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-18T04:58:16.000Z",
-      "updatedAt": "2026-12-18T04:58:16.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/-dDCRHkqap0zxMEHYKhk_rrm4xI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-InPictures15_694603.jpg",
-      "imageAlt": "Defying Trump, Republican Congress quickly overrides his Epstein veto",
+      "publishedAt": "2026-12-18T16:55:21.000Z",
+      "updatedAt": "2026-12-18T16:55:21.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/maJmPb7SQDX4C5uigTLuSc75hJ4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Jade-Kids-wirecars2_946394.jpg",
+      "imageAlt": "GLOBAL RECOGNITION: Karoo wire-car racers’ homegrown ingenuity speeds all the way to the Emmys",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 865
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/kidnapping-ordeal-accused-abandons-bail-eastern-cape/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/shebeshxt-to-remain-behind-bars-as-fifth-bail-application-nears-conclusion/",
       "slug": null,
-      "title": "12-day kidnapping ordeal: Accused abandons bail in Eastern Cape",
-      "summary": "The case stems from the alleged abduction of a 44-year-old man in Butterworth on 12 February 2025.",
+      "title": "Shebeshxt to remain behind bars as fifth bail application nears conclusion",
+      "summary": "Shebeshxt will spend another weekend in custody after the Polokwane Magistrate's Court postponed his fifth bail application for closing arguments.",
       "paragraphs": [
-        "The case stems from the alleged abduction of a 44-year-old man in Butterworth on 12 February 2025."
+        "Shebeshxt will spend another weekend in custody after the Polokwane Magistrate's Court postponed his fifth bail application for closing arguments."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/kidnapping-ordeal-accused-abandons-bail-eastern-cape/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/kidnapping-ordeal-accused-abandons-bail-eastern-cape/",
+      "url": "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/shebeshxt-to-remain-behind-bars-as-fifth-bail-application-nears-conclusion/",
+      "externalUrl": "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/shebeshxt-to-remain-behind-bars-as-fifth-bail-application-nears-conclusion/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-18T04:08:07.000Z",
-      "updatedAt": "2026-12-18T04:08:07.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Jail-1-1-1-1-1.jpg",
-      "imageAlt": "12-day kidnapping ordeal: Accused abandons bail in Eastern Cape",
+      "publishedAt": "2026-12-18T13:43:42.000Z",
+      "updatedAt": "2026-12-18T13:43:42.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ED_519409-2500x1667.jpg",
+      "imageAlt": "Shebeshxt to remain behind bars as fifth bail application nears conclusion",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 860
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/blame-game-over-tshwanes-r531m-security-spend-grows/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-late-school-applications-grade-1-grade-8-open-31-january-2027/",
       "slug": null,
-      "title": "Blame game over Tshwane’s R531m security spend grows",
-      "summary": "The proposed qualification concerns R531 million in security invoices paid by the city, with services it paid for unconfirmed.",
+      "title": "Gauteng late school applications for Grade 1 and Grade 8 open until 31 January 2027",
+      "summary": "Those who skipped the first round must submit new applications.",
       "paragraphs": [
-        "The proposed qualification concerns R531 million in security invoices paid by the city, with services it paid for unconfirmed."
+        "Those who skipped the first round must submit new applications."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/blame-game-over-tshwanes-r531m-security-spend-grows/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/blame-game-over-tshwanes-r531m-security-spend-grows/",
+      "url": "https://www.citizen.co.za/news/south-africa/education/gauteng-late-school-applications-grade-1-grade-8-open-31-january-2027/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/gauteng-late-school-applications-grade-1-grade-8-open-31-january-2027/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-18T03:40:00.000Z",
-      "updatedAt": "2026-12-18T03:40:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Blame-game-over-Tshwanes-R531m-security-spend-grows.jpg",
-      "imageAlt": "Blame game over Tshwane’s R531m security spend grows",
+      "publishedAt": "2026-12-18T11:02:09.000Z",
+      "updatedAt": "2026-12-18T11:02:09.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2025/12/Matome-Chiloane-Gauteng-schools-admissions-1200x800-2.jpg",
+      "imageAlt": "Gauteng late school applications for Grade 1 and Grade 8 open until 31 January 2027",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 856
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
