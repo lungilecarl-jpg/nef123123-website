@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-19",
-  "updatedAt": "2026-12-19T09:45:49.594Z",
-  "nextDailyUpdateAt": "2026-12-20T04:00:00.000Z",
+  "dayKey": "2026-12-20",
+  "updatedAt": "2026-12-20T09:50:52.919Z",
+  "nextDailyUpdateAt": "2026-12-21T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,8 +15,8 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 12,
-    "high": 12,
+    "critical": 11,
+    "high": 13,
     "intelligenceDesk": 10,
     "breakingWire": 14,
     "excludedNonPriority": 57,
@@ -42,7 +42,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1368
+      "trendingScore": 1332
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -63,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1353
+      "trendingScore": 1317
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -84,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1319
+      "trendingScore": 1283
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
@@ -105,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1281
+      "trendingScore": 1245
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
@@ -126,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1278
+      "trendingScore": 1242
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -147,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1242
+      "trendingScore": 1206
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -168,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1238
+      "trendingScore": 1202
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -189,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1218
+      "trendingScore": 1182
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -210,28 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1209
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
-      "slug": null,
-      "title": "Cape Town weekend forecast: Will the rain spoil your plans?",
-      "summary": "The weekend forecast comes as the weather service urges beachgoers to stay alert to coastal hazards during the festive season.",
-      "paragraphs": [
-        "The weekend forecast comes as the weather service urges beachgoers to stay alert to coastal hazards during the festive season."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/cape-town-weekend-forecast-will-the-rain-spoil-your-plans/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-11T11:00:39.000Z",
-      "updatedAt": "2026-12-11T11:00:39.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/light-rain.jpg",
-      "imageAlt": "Cape Town weekend forecast: Will the rain spoil your plans?",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1104
+      "trendingScore": 1173
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -281,6 +260,69 @@
       "trendingScore": 1045
     },
     {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/3-kzn-police-officers-arrested-for-attempted-extortion-of-municipal-manager/",
+      "slug": null,
+      "title": "3 KZN police officers arrested for attempted extortion of municipal manager",
+      "summary": "The police officers showed the municipal manager a fake case docket and demanded R1 million to stop the investigation",
+      "paragraphs": [
+        "The police officers showed the municipal manager a fake case docket and demanded R1 million to stop the investigation"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/3-kzn-police-officers-arrested-for-attempted-extortion-of-municipal-manager/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/3-kzn-police-officers-arrested-for-attempted-extortion-of-municipal-manager/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-20T09:16:24.000Z",
+      "updatedAt": "2026-12-20T09:16:24.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Crime-Scene-police.jpg",
+      "imageAlt": "3 KZN police officers arrested for attempted extortion of municipal manager",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/they-do-not-need-politicians-driving-around-in-luxury-vehicles-emfulenis-latest-tender-scandal/",
+      "slug": null,
+      "title": "‘They do not need politicians driving around in luxury vehicles’: Emfuleni’s latest tender scandal",
+      "summary": "The mayor of Emfuleni says the municipality cannot afford to buy vehicles for politicians.",
+      "paragraphs": [
+        "The mayor of Emfuleni says the municipality cannot afford to buy vehicles for politicians."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/they-do-not-need-politicians-driving-around-in-luxury-vehicles-emfulenis-latest-tender-scandal/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/they-do-not-need-politicians-driving-around-in-luxury-vehicles-emfulenis-latest-tender-scandal/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-19T13:09:51.000Z",
+      "updatedAt": "2026-12-19T13:09:51.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/EMFULENI-SIGN.jpg",
+      "imageAlt": "‘They do not need politicians driving around in luxury vehicles’: Emfuleni’s latest tender scandal",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 859
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-19-nik-rabinowitz-brings-his-mountain-messiah-complex-down-to-earth/",
+      "slug": null,
+      "title": "THE INTERVIEW: Nik Rabinowitz brings his mountain messiah complex down to earth",
+      "summary": "Keith Bain speaks to stand-up comedian Nik Rabinowitz about Mountain Jew, his family-centred semi-anthropological show playing at the Baxter in Cape Town.",
+      "paragraphs": [
+        "Keith Bain speaks to stand-up comedian Nik Rabinowitz about Mountain Jew, his family-centred semi-anthropological show playing at the Baxter in Cape Town."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-19-nik-rabinowitz-brings-his-mountain-messiah-complex-down-to-earth/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-19-nik-rabinowitz-brings-his-mountain-messiah-complex-down-to-earth/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-19T11:30:00.000Z",
+      "updatedAt": "2026-12-19T11:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/x93ceGX7HswomrRc8uAVt_mGILQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/rabinowitz-mountain-jew4_793466.jpg",
+      "imageAlt": "THE INTERVIEW: Nik Rabinowitz brings his mountain messiah complex down to earth",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 856
+    },
+    {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
       "slug": null,
       "title": "CASH CRUNCH: Joburg’s cash buffer rises to nearly 14 days after R200m collection drive",
@@ -299,7 +341,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 832
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
@@ -320,49 +362,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 865
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/shebeshxt-to-remain-behind-bars-as-fifth-bail-application-nears-conclusion/",
-      "slug": null,
-      "title": "Shebeshxt to remain behind bars as fifth bail application nears conclusion",
-      "summary": "Shebeshxt will spend another weekend in custody after the Polokwane Magistrate's Court postponed his fifth bail application for closing arguments.",
-      "paragraphs": [
-        "Shebeshxt will spend another weekend in custody after the Polokwane Magistrate's Court postponed his fifth bail application for closing arguments."
-      ],
-      "url": "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/shebeshxt-to-remain-behind-bars-as-fifth-bail-application-nears-conclusion/",
-      "externalUrl": "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/shebeshxt-to-remain-behind-bars-as-fifth-bail-application-nears-conclusion/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-18T13:43:42.000Z",
-      "updatedAt": "2026-12-18T13:43:42.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ED_519409-2500x1667.jpg",
-      "imageAlt": "Shebeshxt to remain behind bars as fifth bail application nears conclusion",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 860
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-late-school-applications-grade-1-grade-8-open-31-january-2027/",
-      "slug": null,
-      "title": "Gauteng late school applications for Grade 1 and Grade 8 open until 31 January 2027",
-      "summary": "Those who skipped the first round must submit new applications.",
-      "paragraphs": [
-        "Those who skipped the first round must submit new applications."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/education/gauteng-late-school-applications-grade-1-grade-8-open-31-january-2027/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/gauteng-late-school-applications-grade-1-grade-8-open-31-january-2027/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-18T11:02:09.000Z",
-      "updatedAt": "2026-12-18T11:02:09.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2025/12/Matome-Chiloane-Gauteng-schools-admissions-1200x800-2.jpg",
-      "imageAlt": "Gauteng late school applications for Grade 1 and Grade 8 open until 31 January 2027",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 829
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
