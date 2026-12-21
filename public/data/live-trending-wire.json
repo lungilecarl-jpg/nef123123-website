@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-20",
-  "updatedAt": "2026-12-20T09:50:52.919Z",
-  "nextDailyUpdateAt": "2026-12-21T04:00:00.000Z",
+  "dayKey": "2026-12-21",
+  "updatedAt": "2026-12-21T11:24:12.500Z",
+  "nextDailyUpdateAt": "2026-12-22T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,56 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 11,
-    "high": 13,
+    "critical": 13,
+    "high": 11,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 57,
+    "excludedNonPriority": 59,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
+      "slug": null,
+      "title": "POLAR POLITICS: Russian ‘high treason’ — Antarctic scientist’s 14-year sentence, ‘penal colony’ likely",
+      "summary": "Unpublished preliminary minutes reviewed by Daily Maverick reveal that Russia dismissed appeals for a jailed Antarctic scientist as ‘neglect of the real issues’. South Africa is not recorded as backing calls for his rel…",
+      "paragraphs": [
+        "Unpublished preliminary minutes reviewed by Daily Maverick reveal that Russia dismissed appeals for a jailed Antarctic scientist as ‘neglect of the real issues’. South Africa is not recorded as backing calls for his rel…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-21T05:30:00.000Z",
+      "updatedAt": "2026-12-21T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/bbzW8iB1prcwwfa7vJO18N5G6Lk=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/06/Crew-group-shot.jpg",
+      "imageAlt": "POLAR POLITICS: Russian ‘high treason’ — Antarctic scientist’s 14-year sentence, ‘penal colony’ likely",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1381
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
+      "slug": null,
+      "title": "HEAVY WEATHER: Orange Level 5 warning issued for KZN after fierce storm hits eThekwini",
+      "summary": "A severe thunderstorm battered eThekwini, affecting about 350 people and damaging homes. With an Orange Level 5 warning issued for Monday, KZN residents and travellers are urged to stay alert.",
+      "paragraphs": [
+        "A severe thunderstorm battered eThekwini, affecting about 350 people and damaging homes. With an Orange Level 5 warning issued for Monday, KZN residents and travellers are urged to stay alert."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-20T20:19:11.000Z",
+      "updatedAt": "2026-12-20T20:19:11.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/21Aew-38DmrzGET0OCsJpKWmyH4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tamsin-eThekwini-floods1_858674.jpg",
+      "imageAlt": "HEAVY WEATHER: Orange Level 5 warning issued for KZN after fierce storm hits eThekwini",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1367
+    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
       "slug": null,
@@ -42,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1332
+      "trendingScore": 1294
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -63,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1317
+      "trendingScore": 1279
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -84,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1283
+      "trendingScore": 1245
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
@@ -105,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1245
+      "trendingScore": 1207
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
@@ -126,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1242
+      "trendingScore": 1204
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -147,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1206
+      "trendingScore": 1168
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -168,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1202
+      "trendingScore": 1163
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -189,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1182
+      "trendingScore": 1143
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
@@ -210,7 +252,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1173
+      "trendingScore": 1135
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -260,109 +302,67 @@
       "trendingScore": 1045
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/3-kzn-police-officers-arrested-for-attempted-extortion-of-municipal-manager/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-21-detty-december-started-as-a-nigerian-cultural-moment-now-its-spreading-across-the-continent/",
       "slug": null,
-      "title": "3 KZN police officers arrested for attempted extortion of municipal manager",
-      "summary": "The police officers showed the municipal manager a fake case docket and demanded R1 million to stop the investigation",
+      "title": "THE CONVERSATION: Detty December started as a Nigerian cultural moment, now it’s spreading across the continent",
+      "summary": "Detty December has grown from a Nigerian party phenomenon into Africa’s cultural tourism engine, fuelling creative economies from Lagos to Johannesburg.",
       "paragraphs": [
-        "The police officers showed the municipal manager a fake case docket and demanded R1 million to stop the investigation"
+        "Detty December has grown from a Nigerian party phenomenon into Africa’s cultural tourism engine, fuelling creative economies from Lagos to Johannesburg."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/3-kzn-police-officers-arrested-for-attempted-extortion-of-municipal-manager/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/3-kzn-police-officers-arrested-for-attempted-extortion-of-municipal-manager/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-21-detty-december-started-as-a-nigerian-cultural-moment-now-its-spreading-across-the-continent/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-21-detty-december-started-as-a-nigerian-cultural-moment-now-its-spreading-across-the-continent/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-20T09:16:24.000Z",
-      "updatedAt": "2026-12-20T09:16:24.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Crime-Scene-police.jpg",
-      "imageAlt": "3 KZN police officers arrested for attempted extortion of municipal manager",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 889
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/they-do-not-need-politicians-driving-around-in-luxury-vehicles-emfulenis-latest-tender-scandal/",
-      "slug": null,
-      "title": "‘They do not need politicians driving around in luxury vehicles’: Emfuleni’s latest tender scandal",
-      "summary": "The mayor of Emfuleni says the municipality cannot afford to buy vehicles for politicians.",
-      "paragraphs": [
-        "The mayor of Emfuleni says the municipality cannot afford to buy vehicles for politicians."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/they-do-not-need-politicians-driving-around-in-luxury-vehicles-emfulenis-latest-tender-scandal/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/they-do-not-need-politicians-driving-around-in-luxury-vehicles-emfulenis-latest-tender-scandal/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-19T13:09:51.000Z",
-      "updatedAt": "2026-12-19T13:09:51.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/EMFULENI-SIGN.jpg",
-      "imageAlt": "‘They do not need politicians driving around in luxury vehicles’: Emfuleni’s latest tender scandal",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 859
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-19-nik-rabinowitz-brings-his-mountain-messiah-complex-down-to-earth/",
-      "slug": null,
-      "title": "THE INTERVIEW: Nik Rabinowitz brings his mountain messiah complex down to earth",
-      "summary": "Keith Bain speaks to stand-up comedian Nik Rabinowitz about Mountain Jew, his family-centred semi-anthropological show playing at the Baxter in Cape Town.",
-      "paragraphs": [
-        "Keith Bain speaks to stand-up comedian Nik Rabinowitz about Mountain Jew, his family-centred semi-anthropological show playing at the Baxter in Cape Town."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-19-nik-rabinowitz-brings-his-mountain-messiah-complex-down-to-earth/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-19-nik-rabinowitz-brings-his-mountain-messiah-complex-down-to-earth/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-19T11:30:00.000Z",
-      "updatedAt": "2026-12-19T11:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/x93ceGX7HswomrRc8uAVt_mGILQ=/800x0/smart/filters:strip_exif()/file/attachments/orphans/rabinowitz-mountain-jew4_793466.jpg",
-      "imageAlt": "THE INTERVIEW: Nik Rabinowitz brings his mountain messiah complex down to earth",
+      "publishedAt": "2026-12-21T11:26:46.000Z",
+      "updatedAt": "2026-12-21T11:26:46.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/jKaq0rmE8RhEXNgrxfo0P60Tb68=/800x0/smart/filters:strip_exif()/file/attachments/3002/DettyDecembermain_507401.jpeg",
+      "imageAlt": "THE CONVERSATION: Detty December started as a Nigerian cultural moment, now it’s spreading across the continent",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 890
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-empty-plates-and-unspent-millions-eastern-capes-ecd-stalled-nutrition-pilot/",
       "slug": null,
-      "title": "CASH CRUNCH: Joburg’s cash buffer rises to nearly 14 days after R200m collection drive",
-      "summary": "Johannesburg’s cash buffer has ticked up from eight days to 13.74 after Operation Buya Mthetho banked over R200-million, yet billions in unpaid debt looms.",
+      "title": "FOOD FOR THOUGHT: Empty plates and unspent millions — Eastern Cape’s ECD stalled nutrition pilot",
+      "summary": "The Department of Basic Education has dispelled misinformation about National School Nutrition Programme funding and continuation in 2027, while the rollout of the department’s pilot nutrition programme for early childh…",
       "paragraphs": [
-        "Johannesburg’s cash buffer has ticked up from eight days to 13.74 after Operation Buya Mthetho banked over R200-million, yet billions in unpaid debt looms."
+        "The Department of Basic Education has dispelled misinformation about National School Nutrition Programme funding and continuation in 2027, while the rollout of the department’s pilot nutrition programme for early childh…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-joburgs-cash-buffer-rises-to-nearly-14-days-after-r200m-collection-drive/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-20-empty-plates-and-unspent-millions-eastern-capes-ecd-stalled-nutrition-pilot/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-20-empty-plates-and-unspent-millions-eastern-capes-ecd-stalled-nutrition-pilot/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-18T19:26:46.000Z",
-      "updatedAt": "2026-12-18T19:26:46.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/SyYXVLPYafp-nJrrqp5Q5ZZ9CUI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tumi-Ekurhuleni-council03_727127.jpg",
-      "imageAlt": "CASH CRUNCH: Joburg’s cash buffer rises to nearly 14 days after R200m collection drive",
+      "publishedAt": "2026-12-20T20:14:47.000Z",
+      "updatedAt": "2026-12-20T20:14:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/nhpUZPGBKTAHCUtdkx3nKwvfva8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Iman-2027DBENutrition1_893452.jpg",
+      "imageAlt": "FOOD FOR THOUGHT: Empty plates and unspent millions — Eastern Cape’s ECD stalled nutrition pilot",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 832
+      "trendingScore": 867
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-no-lifeguards-at-palmiet-lagoon-as-19-year-old-drowns-after-boat-carrying-five-capsizes/",
       "slug": null,
-      "title": "GLOBAL RECOGNITION: Karoo wire-car racers’ homegrown ingenuity speeds all the way to the Emmys",
-      "summary": "A documentary about a wire-car race in a small Northern Cape town has earned South Africa its first International Emmy award in the Sports Documentary category. The people behind the film share the story of how the proj…",
+      "title": "SEA RESCUE: No lifeguards at Palmiet Lagoon as 19-year-old drowns after boat carrying five capsizes",
+      "summary": "A 19-year-old man believed to be from Delft, Cape Town, has drowned in Palmiet Lagoon, Kleinmond, after a small boat carrying five males capsized on Saturday, 19 December. Four survivors reached the shoreline safely. Th…",
       "paragraphs": [
-        "A documentary about a wire-car race in a small Northern Cape town has earned South Africa its first International Emmy award in the Sports Documentary category. The people behind the film share the story of how the proj…"
+        "A 19-year-old man believed to be from Delft, Cape Town, has drowned in Palmiet Lagoon, Kleinmond, after a small boat carrying five males capsized on Saturday, 19 December. Four survivors reached the shoreline safely. Th…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-karoo-wire-car-racers-homegrown-ingenuity-speeds-all-the-way-to-the-emmys/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-20-no-lifeguards-at-palmiet-lagoon-as-19-year-old-drowns-after-boat-carrying-five-capsizes/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-20-no-lifeguards-at-palmiet-lagoon-as-19-year-old-drowns-after-boat-carrying-five-capsizes/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-18T16:55:21.000Z",
-      "updatedAt": "2026-12-18T16:55:21.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/maJmPb7SQDX4C5uigTLuSc75hJ4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Jade-Kids-wirecars2_946394.jpg",
-      "imageAlt": "GLOBAL RECOGNITION: Karoo wire-car racers’ homegrown ingenuity speeds all the way to the Emmys",
+      "publishedAt": "2026-12-20T13:36:19.000Z",
+      "updatedAt": "2026-12-20T13:36:19.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/4SoHhjFI_vMECm_g02Dnb-MDmnI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tamsin-kleinmond-drowning1_180445.jpg",
+      "imageAlt": "SEA RESCUE: No lifeguards at Palmiet Lagoon as 19-year-old drowns after boat carrying five capsizes",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 857
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
