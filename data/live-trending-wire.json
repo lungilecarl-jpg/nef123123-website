@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-21",
-  "updatedAt": "2026-12-21T11:24:12.500Z",
-  "nextDailyUpdateAt": "2026-12-22T04:00:00.000Z",
+  "dayKey": "2026-12-22",
+  "updatedAt": "2026-12-22T10:56:17.399Z",
+  "nextDailyUpdateAt": "2026-12-23T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -19,10 +19,31 @@
     "high": 11,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 59,
+    "excludedNonPriority": 60,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Warm to hot with storms, fire danger, damaging winds and heatwave",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 22 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 22 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-21T14:35:33.000Z",
+      "updatedAt": "2026-12-21T14:35:33.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-22-December-2026.jpg",
+      "imageAlt": "Weather alert: Warm to hot with storms, fire danger, damaging winds and heatwave",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1359
+    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
       "slug": null,
@@ -42,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1381
+      "trendingScore": 1346
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
@@ -63,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1367
+      "trendingScore": 1332
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
@@ -84,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1294
+      "trendingScore": 1259
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -105,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1279
+      "trendingScore": 1244
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -126,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1245
+      "trendingScore": 1210
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
@@ -147,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1207
+      "trendingScore": 1171
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
@@ -168,7 +189,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1204
+      "trendingScore": 1169
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
@@ -189,7 +210,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1168
+      "trendingScore": 1133
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
@@ -210,7 +231,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1163
+      "trendingScore": 1128
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
@@ -231,28 +252,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1143
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
-      "slug": null,
-      "title": "Stuart Scharnick nabbed for posing as police officer in North West",
-      "summary": "Scharnick's previous arrest dates back to August, when he was taken into custody outside the Madlanga commission.",
-      "paragraphs": [
-        "Scharnick's previous arrest dates back to August, when he was taken into custody outside the Madlanga commission."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/stuart-scharnick-nabbed-posing-police-officer-north-west/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-14T09:23:57.000Z",
-      "updatedAt": "2026-12-14T09:23:57.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Saps-arrest-Sibiyas-ally-Scharnick-outside-Madlanga-commission-after-clash-with-journalist-ICYMI-20-August-2026.webp",
-      "imageAlt": "Stuart Scharnick nabbed for posing as police officer in North West",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1135
+      "trendingScore": 1108
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -302,67 +302,67 @@
       "trendingScore": 1045
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-21-detty-december-started-as-a-nigerian-cultural-moment-now-its-spreading-across-the-continent/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashabas-joburg-revenue-crackdown-backfire-analyst-warns-public-backlash/",
       "slug": null,
-      "title": "THE CONVERSATION: Detty December started as a Nigerian cultural moment, now it’s spreading across the continent",
-      "summary": "Detty December has grown from a Nigerian party phenomenon into Africa’s cultural tourism engine, fuelling creative economies from Lagos to Johannesburg.",
+      "title": "The challenge facing Mashaba’s municipal debt crackdown",
+      "summary": "Mashaba announced on Monday that Johannesburg's cash coverage had improved from eight days to nearly 14",
       "paragraphs": [
-        "Detty December has grown from a Nigerian party phenomenon into Africa’s cultural tourism engine, fuelling creative economies from Lagos to Johannesburg."
+        "Mashaba announced on Monday that Johannesburg's cash coverage had improved from eight days to nearly 14"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-21-detty-december-started-as-a-nigerian-cultural-moment-now-its-spreading-across-the-continent/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-21-detty-december-started-as-a-nigerian-cultural-moment-now-its-spreading-across-the-continent/",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/mashabas-joburg-revenue-crackdown-backfire-analyst-warns-public-backlash/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mashabas-joburg-revenue-crackdown-backfire-analyst-warns-public-backlash/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-21T11:26:46.000Z",
-      "updatedAt": "2026-12-21T11:26:46.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/jKaq0rmE8RhEXNgrxfo0P60Tb68=/800x0/smart/filters:strip_exif()/file/attachments/3002/DettyDecembermain_507401.jpeg",
-      "imageAlt": "THE CONVERSATION: Detty December started as a Nigerian cultural moment, now it’s spreading across the continent",
+      "publishedAt": "2026-12-22T06:46:12.000Z",
+      "updatedAt": "2026-12-22T06:46:12.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mashaba-1-4-1.jpg",
+      "imageAlt": "The challenge facing Mashaba’s municipal debt crackdown",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 890
+      "trendingScore": 884
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-empty-plates-and-unspent-millions-eastern-capes-ecd-stalled-nutrition-pilot/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/",
       "slug": null,
-      "title": "FOOD FOR THOUGHT: Empty plates and unspent millions — Eastern Cape’s ECD stalled nutrition pilot",
-      "summary": "The Department of Basic Education has dispelled misinformation about National School Nutrition Programme funding and continuation in 2027, while the rollout of the department’s pilot nutrition programme for early childh…",
+      "title": "No Christmas miracle for IPHC leader Mike Sandlana as court denies bail",
+      "summary": "Sandlana allegedly tried to bribe Gauteng High Court Judge Portia Phahlane to secure a favourable ruling in a succession battle within the church.",
       "paragraphs": [
-        "The Department of Basic Education has dispelled misinformation about National School Nutrition Programme funding and continuation in 2027, while the rollout of the department’s pilot nutrition programme for early childh…"
+        "Sandlana allegedly tried to bribe Gauteng High Court Judge Portia Phahlane to secure a favourable ruling in a succession battle within the church."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-20-empty-plates-and-unspent-millions-eastern-capes-ecd-stalled-nutrition-pilot/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-20-empty-plates-and-unspent-millions-eastern-capes-ecd-stalled-nutrition-pilot/",
+      "url": "https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-20T20:14:47.000Z",
-      "updatedAt": "2026-12-20T20:14:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/nhpUZPGBKTAHCUtdkx3nKwvfva8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Iman-2027DBENutrition1_893452.jpg",
-      "imageAlt": "FOOD FOR THOUGHT: Empty plates and unspent millions — Eastern Cape’s ECD stalled nutrition pilot",
+      "publishedAt": "2026-12-22T02:22:42.000Z",
+      "updatedAt": "2026-12-22T02:22:42.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mike-Bhekumuzi-Sandlana.jpg",
+      "imageAlt": "No Christmas miracle for IPHC leader Mike Sandlana as court denies bail",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 877
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-no-lifeguards-at-palmiet-lagoon-as-19-year-old-drowns-after-boat-carrying-five-capsizes/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashabas-grip-power-under-threat-analyst-warns-actionsa-overplaying-kingmaker-role/",
       "slug": null,
-      "title": "SEA RESCUE: No lifeguards at Palmiet Lagoon as 19-year-old drowns after boat carrying five capsizes",
-      "summary": "A 19-year-old man believed to be from Delft, Cape Town, has drowned in Palmiet Lagoon, Kleinmond, after a small boat carrying five males capsized on Saturday, 19 December. Four survivors reached the shoreline safely. Th…",
+      "title": "Is ActionSA overplaying its kingmaker role? Analyst weighs in",
+      "summary": "Johannesburg coalition tensions could threaten ActionSA's political influence.",
       "paragraphs": [
-        "A 19-year-old man believed to be from Delft, Cape Town, has drowned in Palmiet Lagoon, Kleinmond, after a small boat carrying five males capsized on Saturday, 19 December. Four survivors reached the shoreline safely. Th…"
+        "Johannesburg coalition tensions could threaten ActionSA's political influence."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-20-no-lifeguards-at-palmiet-lagoon-as-19-year-old-drowns-after-boat-carrying-five-capsizes/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-20-no-lifeguards-at-palmiet-lagoon-as-19-year-old-drowns-after-boat-carrying-five-capsizes/",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/mashabas-grip-power-under-threat-analyst-warns-actionsa-overplaying-kingmaker-role/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mashabas-grip-power-under-threat-analyst-warns-actionsa-overplaying-kingmaker-role/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-20T13:36:19.000Z",
-      "updatedAt": "2026-12-20T13:36:19.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/4SoHhjFI_vMECm_g02Dnb-MDmnI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tamsin-kleinmond-drowning1_180445.jpg",
-      "imageAlt": "SEA RESCUE: No lifeguards at Palmiet Lagoon as 19-year-old drowns after boat carrying five capsizes",
+      "publishedAt": "2026-12-22T01:50:35.000Z",
+      "updatedAt": "2026-12-22T01:50:35.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Herman-Mashaba-.jpg",
+      "imageAlt": "Is ActionSA overplaying its kingmaker role? Analyst weighs in",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 876
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
