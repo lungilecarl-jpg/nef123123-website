@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-22",
-  "updatedAt": "2026-12-22T10:56:17.399Z",
-  "nextDailyUpdateAt": "2026-12-23T04:00:00.000Z",
+  "dayKey": "2026-12-23",
+  "updatedAt": "2026-12-23T11:05:08.782Z",
+  "nextDailyUpdateAt": "2026-12-24T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,56 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 13,
-    "high": 11,
+    "critical": 8,
+    "high": 16,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 60,
+    "excludedNonPriority": 64,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "slug": null,
+      "title": "R600k bribery plot: Lawyer and advocate granted R2k bail",
+      "summary": "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son.",
+      "paragraphs": [
+        "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T02:32:48.000Z",
+      "updatedAt": "2026-12-23T02:32:48.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Court-1200x900-1-3.jpg",
+      "imageAlt": "R600k bribery plot: Lawyer and advocate granted R2k bail",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1377
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Storms in five provinces, heatwave in the interior and cold in Eastern Cape",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Wednesday, 23 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Wednesday, 23 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-22T15:01:07.000Z",
+      "updatedAt": "2026-12-22T15:01:07.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-23-December-2026.jpg",
+      "imageAlt": "Weather alert: Storms in five provinces, heatwave in the interior and cold in Eastern Cape",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1360
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
       "slug": null,
@@ -42,70 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1359
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
-      "slug": null,
-      "title": "POLAR POLITICS: Russian ‘high treason’ — Antarctic scientist’s 14-year sentence, ‘penal colony’ likely",
-      "summary": "Unpublished preliminary minutes reviewed by Daily Maverick reveal that Russia dismissed appeals for a jailed Antarctic scientist as ‘neglect of the real issues’. South Africa is not recorded as backing calls for his rel…",
-      "paragraphs": [
-        "Unpublished preliminary minutes reviewed by Daily Maverick reveal that Russia dismissed appeals for a jailed Antarctic scientist as ‘neglect of the real issues’. South Africa is not recorded as backing calls for his rel…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-21-high-treason-russia-condemns-antarctic-scientist-to-14-years-in-penal-colony/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-21T05:30:00.000Z",
-      "updatedAt": "2026-12-21T05:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/bbzW8iB1prcwwfa7vJO18N5G6Lk=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/06/Crew-group-shot.jpg",
-      "imageAlt": "POLAR POLITICS: Russian ‘high treason’ — Antarctic scientist’s 14-year sentence, ‘penal colony’ likely",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1346
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
-      "slug": null,
-      "title": "HEAVY WEATHER: Orange Level 5 warning issued for KZN after fierce storm hits eThekwini",
-      "summary": "A severe thunderstorm battered eThekwini, affecting about 350 people and damaging homes. With an Orange Level 5 warning issued for Monday, KZN residents and travellers are urged to stay alert.",
-      "paragraphs": [
-        "A severe thunderstorm battered eThekwini, affecting about 350 people and damaging homes. With an Orange Level 5 warning issued for Monday, KZN residents and travellers are urged to stay alert."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-20-orange-level-5-warning-issued-for-kzn-after-fierce-storm-hits-ethekwini/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-20T20:19:11.000Z",
-      "updatedAt": "2026-12-20T20:19:11.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/21Aew-38DmrzGET0OCsJpKWmyH4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Tamsin-eThekwini-floods1_858674.jpg",
-      "imageAlt": "HEAVY WEATHER: Orange Level 5 warning issued for KZN after fierce storm hits eThekwini",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1332
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
-      "slug": null,
-      "title": "ConCourt explains why IEC could not disqualify 181 ANC candidates over an online button",
-      "summary": "Two months after ruling that the IEC unlawfully disqualified 181 ANC candidates over an online button that electoral law does not require, the Constitutional Court set out its reasons in a judgment handed down on Friday…",
-      "paragraphs": [
-        "Two months after ruling that the IEC unlawfully disqualified 181 ANC candidates over an online button that electoral law does not require, the Constitutional Court set out its reasons in a judgment handed down on Friday…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-18-concourt-explains-why-iec-could-not-disqualify-181-anc-candidates-over-an-online-button/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-18T19:25:45.000Z",
-      "updatedAt": "2026-12-18T19:25:45.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Z0DU_48mWTqgTX2W0a_EzGunPjg=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-ANC-IEC-caseMain_437878.jpg",
-      "imageAlt": "ConCourt explains why IEC could not disqualify 181 ANC candidates over an online button",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1259
+      "trendingScore": 1323
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -126,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1244
+      "trendingScore": 1207
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -147,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1210
+      "trendingScore": 1173
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
@@ -168,91 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1171
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
-      "slug": null,
-      "title": "Three social workers arrested for misappropriating funds meant for NPO",
-      "summary": "The suspects are facing charges of fraud, corruption, forgery and money laundering",
-      "paragraphs": [
-        "The suspects are facing charges of fraud, corruption, forgery and money laundering"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-social-workers-arrested-for-misappropriating-funds-meant-for-npo/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-16T07:21:33.000Z",
-      "updatedAt": "2026-12-16T07:21:33.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/social-workers-arrested.jpg",
-      "imageAlt": "Three social workers arrested for misappropriating funds meant for NPO",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1169
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
-      "slug": null,
-      "title": "Hawks arrest two in R521m Mopani water project corruption probe",
-      "summary": "The suspects handed themselves over to the investigating team in Johannesburg and Polokwane.",
-      "paragraphs": [
-        "The suspects handed themselves over to the investigating team in Johannesburg and Polokwane."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/hawks-arrest-two-mopani-water-project-corruption-probe/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-15T07:24:38.000Z",
-      "updatedAt": "2026-12-15T07:24:38.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Foreign-national-arrested.jpg",
-      "imageAlt": "Hawks arrest two in R521m Mopani water project corruption probe",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1133
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
-      "slug": null,
-      "title": "Police officers arrested for corruption and extortion in Joburg",
-      "summary": "The three police officers were attached to the Mamelodi East Crime Prevention Unit.",
-      "paragraphs": [
-        "The three police officers were attached to the Mamelodi East Crime Prevention Unit."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/police-officers-arrested-corruption-extortion-joburg/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-15T04:21:00.000Z",
-      "updatedAt": "2026-12-15T04:21:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Police-Officers.jpg",
-      "imageAlt": "Police officers arrested for corruption and extortion in Joburg",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1128
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Extreme heat in WC with warm to hot conditions and scattered showers",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 15 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 15 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-15-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-14T14:51:34.000Z",
-      "updatedAt": "2026-12-14T14:51:34.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-15-December-2026.jpg",
-      "imageAlt": "Weather alert: Extreme heat in WC with warm to hot conditions and scattered showers",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1108
+      "trendingScore": 1135
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -302,20 +197,83 @@
       "trendingScore": 1045
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashabas-joburg-revenue-crackdown-backfire-analyst-warns-public-backlash/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
       "slug": null,
-      "title": "The challenge facing Mashaba’s municipal debt crackdown",
-      "summary": "Mashaba announced on Monday that Johannesburg's cash coverage had improved from eight days to nearly 14",
+      "title": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand",
+      "summary": "The mass shooting occurred in Toekomsrus in Gauteng.",
       "paragraphs": [
-        "Mashaba announced on Monday that Johannesburg's cash coverage had improved from eight days to nearly 14"
+        "The mass shooting occurred in Toekomsrus in Gauteng."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/mashabas-joburg-revenue-crackdown-backfire-analyst-warns-public-backlash/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mashabas-joburg-revenue-crackdown-backfire-analyst-warns-public-backlash/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-22T06:46:12.000Z",
-      "updatedAt": "2026-12-22T06:46:12.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mashaba-1-4-1.jpg",
-      "imageAlt": "The challenge facing Mashaba’s municipal debt crackdown",
+      "publishedAt": "2026-12-23T09:33:47.000Z",
+      "updatedAt": "2026-12-23T09:33:47.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Illegal-mining-shooting-zama-zamas-Toekomsrus-West-rand.jpg",
+      "imageAlt": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 888
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/if-this-is-xenophobia-encourage-it-mashaba-defiant-over-nigerian-consulate-debt/",
+      "slug": null,
+      "title": "WATCH: Mashaba defiant over xenophobia accusations as he tackles Nigerian Consulate debt",
+      "summary": "Mashaba defended the City of Johannesburg's decision to disconnect the consulate's utilities.",
+      "paragraphs": [
+        "Mashaba defended the City of Johannesburg's decision to disconnect the consulate's utilities."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/if-this-is-xenophobia-encourage-it-mashaba-defiant-over-nigerian-consulate-debt/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/if-this-is-xenophobia-encourage-it-mashaba-defiant-over-nigerian-consulate-debt/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T09:10:11.000Z",
+      "updatedAt": "2026-12-23T09:10:11.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mashaba-1-4-1-1.jpg",
+      "imageAlt": "WATCH: Mashaba defiant over xenophobia accusations as he tackles Nigerian Consulate debt",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 887
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/peter-gagash-nonyane-granted-bail-estate-fraud/",
+      "slug": null,
+      "title": "Former TMPD officer Peter ‘Gagash’ Nonyane granted R100k bail",
+      "summary": "The court has prohibited the former TMPD officer from interfering with state witnesses.",
+      "paragraphs": [
+        "The court has prohibited the former TMPD officer from interfering with state witnesses."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/peter-gagash-nonyane-granted-bail-estate-fraud/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/peter-gagash-nonyane-granted-bail-estate-fraud/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T08:22:45.000Z",
+      "updatedAt": "2026-12-23T08:22:45.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Peter-Gagash-Nonyane-bail-estate-fraud.jpg",
+      "imageAlt": "Former TMPD officer Peter ‘Gagash’ Nonyane granted R100k bail",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 886
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-seize-cash-durban-woman-children/",
+      "slug": null,
+      "title": "Police seize nearly R700k in cash from Durban woman and children",
+      "summary": "Preliminary investigations have revealed that the woman possesses valid documents that permit her to be in the country as a refugee.",
+      "paragraphs": [
+        "Preliminary investigations have revealed that the woman possesses valid documents that permit her to be in the country as a refugee."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/police-seize-cash-durban-woman-children/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/police-seize-cash-durban-woman-children/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T07:16:30.000Z",
+      "updatedAt": "2026-12-23T07:16:30.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-Cash.jpg",
+      "imageAlt": "Police seize nearly R700k in cash from Durban woman and children",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
@@ -323,46 +281,88 @@
       "trendingScore": 884
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/waste-collection-service-in-tshwane-rubbish-residents-say/",
       "slug": null,
-      "title": "No Christmas miracle for IPHC leader Mike Sandlana as court denies bail",
-      "summary": "Sandlana allegedly tried to bribe Gauteng High Court Judge Portia Phahlane to secure a favourable ruling in a succession battle within the church.",
+      "title": "Waste collection service in Tshwane ‘rubbish’, residents say",
+      "summary": "Residents across Region 4 in Centurion continue to experience recurring disruptions to weekly household waste collection.",
       "paragraphs": [
-        "Sandlana allegedly tried to bribe Gauteng High Court Judge Portia Phahlane to secure a favourable ruling in a succession battle within the church."
+        "Residents across Region 4 in Centurion continue to experience recurring disruptions to weekly household waste collection."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/no-christmas-miracle-iphc-leader-mike-sandlana-court-denies-bail/",
+      "url": "https://www.citizen.co.za/news/south-africa/waste-collection-service-in-tshwane-rubbish-residents-say/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/waste-collection-service-in-tshwane-rubbish-residents-say/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-22T02:22:42.000Z",
-      "updatedAt": "2026-12-22T02:22:42.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mike-Bhekumuzi-Sandlana.jpg",
-      "imageAlt": "No Christmas miracle for IPHC leader Mike Sandlana as court denies bail",
+      "publishedAt": "2026-12-23T04:30:00.000Z",
+      "updatedAt": "2026-12-23T04:30:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Waste-collection-service-in-Tshwane-rubbish-residents-say.jpg",
+      "imageAlt": "Waste collection service in Tshwane ‘rubbish’, residents say",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 877
+      "trendingScore": 880
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mashabas-grip-power-under-threat-analyst-warns-actionsa-overplaying-kingmaker-role/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/drug-bust-police-hunt-suspect-fled-foot-mpumalanga/",
       "slug": null,
-      "title": "Is ActionSA overplaying its kingmaker role? Analyst weighs in",
-      "summary": "Johannesburg coalition tensions could threaten ActionSA's political influence.",
+      "title": "R3m drug bust: Police hunt suspect who fled on foot in Mpumalanga",
+      "summary": "The public has been urged not to confront the suspect.",
       "paragraphs": [
-        "Johannesburg coalition tensions could threaten ActionSA's political influence."
+        "The public has been urged not to confront the suspect."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/mashabas-grip-power-under-threat-analyst-warns-actionsa-overplaying-kingmaker-role/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mashabas-grip-power-under-threat-analyst-warns-actionsa-overplaying-kingmaker-role/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/drug-bust-police-hunt-suspect-fled-foot-mpumalanga/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/drug-bust-police-hunt-suspect-fled-foot-mpumalanga/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-22T01:50:35.000Z",
-      "updatedAt": "2026-12-22T01:50:35.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Herman-Mashaba-.jpg",
-      "imageAlt": "Is ActionSA overplaying its kingmaker role? Analyst weighs in",
+      "publishedAt": "2026-12-23T02:54:46.000Z",
+      "updatedAt": "2026-12-23T02:54:46.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mpumalanga-Drug-Bust.jpg",
+      "imageAlt": "R3m drug bust: Police hunt suspect who fled on foot in Mpumalanga",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 876
+      "trendingScore": 878
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/nigeria-snubs-mashaba-after-consulate-utilities-cut-off/",
+      "slug": null,
+      "title": "Nigeria snubs Mashaba after consulate utilities cut off over R8m debt [VIDEO]",
+      "summary": "Mashaba's crackdown on municipal defaulters could trigger fierce public resistance and leave him politically exposed, an analyst has warned.",
+      "paragraphs": [
+        "Mashaba's crackdown on municipal defaulters could trigger fierce public resistance and leave him politically exposed, an analyst has warned."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/nigeria-snubs-mashaba-after-consulate-utilities-cut-off/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/nigeria-snubs-mashaba-after-consulate-utilities-cut-off/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T01:22:51.000Z",
+      "updatedAt": "2026-12-23T01:22:51.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mashaba-1-5.jpg",
+      "imageAlt": "Nigeria snubs Mashaba after consulate utilities cut off over R8m debt [VIDEO]",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 875
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-22-real-test-of-joburgs-revenue-drive-comes-when-january-bills-arrive/",
+      "slug": null,
+      "title": "COLLECTION DRIVE: Real test of Joburg’s revenue drive comes when January bills arrive",
+      "summary": "Joburg’s R900-million festive season revenue drive has lifted cash coverage from eight to 14 days, even as residemts still face outages and throttling. With January’s higher water tariffs about to drop alongside back-to…",
+      "paragraphs": [
+        "Joburg’s R900-million festive season revenue drive has lifted cash coverage from eight to 14 days, even as residemts still face outages and throttling. With January’s higher water tariffs about to drop alongside back-to…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-22-real-test-of-joburgs-revenue-drive-comes-when-january-bills-arrive/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-22-real-test-of-joburgs-revenue-drive-comes-when-january-bills-arrive/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-22T21:02:17.000Z",
+      "updatedAt": "2026-12-22T21:02:17.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/7dyXA-Zuiw39rWNNwh9Keu7eU6c=/800x0/smart/filters:strip_exif()/file/attachments/orphans/JoburgWaterKoenaMashale1_633009.jpg",
+      "imageAlt": "COLLECTION DRIVE: Real test of Joburg’s revenue drive comes when January bills arrive",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 869
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
