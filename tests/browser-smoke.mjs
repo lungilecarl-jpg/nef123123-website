@@ -105,6 +105,9 @@ try {
       assert.equal(await page.locator('#browser-test-no-match').isVisible(),true);
       await page.evaluate(()=>{document.getElementById('browser-test-match').remove();document.getElementById('browser-test-no-match').remove();});
 
+      assert.equal(await page.locator('html').getAttribute('data-portal-motion'),'paused');
+      assert.equal(await page.locator('#portalMotionToggle').isDisabled(),true);
+
       // Shortcuts are deterministic, accessible and open the actual article reader.
       const dot0=page.locator('.hero-dot[data-slide="0"]'), dot1=page.locator('.hero-dot[data-slide="1"]');
       await dot0.click();
@@ -115,6 +118,36 @@ try {
       assert.equal(await dot1.getAttribute('aria-pressed'),'true');
       await dot0.click();
       assert.equal(await page.locator('#heroSlideTitle').innerText(),firstTitle);
+      if (width===390) {
+        // Actual Chromium touch input, not a manufactured click on arrows.
+        const session=await context.newCDPSession(page);
+        try {
+          for (const [surface,indicator] of [
+            ['heroSlideLink','heroSlideTitle'],
+            ['saNewsSlideMediaBtn','saNewsSlideCount'],
+            ['adSlideMediaLink','adSlideCount'],
+          ]) {
+            const target=page.locator('#'+surface);
+            await target.scrollIntoViewIfNeeded();
+            const box=await target.boundingBox();
+            assert.ok(box && box.width>100 && box.height>40,surface+' touch target');
+            const previous=await page.locator('#'+indicator).innerText();
+            const y=Math.round(box.y+box.height*.32);
+            const points=[.78,.65,.49,.34,.20].map(r=>({x:Math.round(box.x+box.width*r),y}));
+            const popupCount=context.pages().length;
+            await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[points[0]]});
+            for (const point of points.slice(1)) {
+              await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point]});
+            }
+            await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+            await page.waitForFunction(({indicator,previous})=>document.getElementById(indicator)?.innerText!==previous,{indicator,previous},{timeout:4000});
+            assert.equal(await page.locator('#articleReaderModal').isVisible(),false,surface+' swipe opened an article');
+            assert.equal(context.pages().length,popupCount,surface+' swipe opened a link');
+          }
+          console.log('BROWSER_MOTION_TOUCH three carousels passed');
+        } finally { await session.detach(); }
+        await dot0.click();
+      }
       await page.locator('#heroSlideLink').click();
       await page.locator('#articleReaderModal').waitFor({state:'visible'});
       assert.equal(await page.evaluate(()=>document.activeElement.id),'closeArticleModal');
@@ -142,6 +175,44 @@ try {
       await page.locator('#nefConsentModal').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
       await page.locator('#nefConsentModal').waitFor({state:'hidden'});
+      if (width===1366) {
+        const toggle=page.locator('#portalMotionToggle');
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.waitForFunction(()=>document.documentElement.dataset.portalMotion==='enabled');
+        const hero=page.locator('#top-stories .msn-hero-card');
+        await hero.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        await page.mouse.move(1,1);
+        // Ensure the hero is actually the hit target and not behind the sticky header.
+        await page.waitForFunction(()=>{
+          const card=document.querySelector('.msn-hero-card'), r=card.getBoundingClientRect();
+          return card.contains(document.elementFromPoint(r.left+r.width*.7,r.top+r.height*.3));
+        },null,{timeout:5000});
+        const box=await hero.boundingBox();
+        console.log('BROWSER_MOTION_ENV '+JSON.stringify(await page.evaluate(()=>{
+          const card=document.querySelector('.msn-hero-card'),r=card.getBoundingClientRect();
+          return {fine:matchMedia('(hover: hover) and (pointer: fine)').matches, reduced:matchMedia('(prefers-reduced-motion: reduce)').matches, rect:{x:r.x,y:r.y,w:r.width,h:r.height},hit:document.elementFromPoint(r.left+r.width*.7,r.top+r.height*.3)?.outerHTML.slice(0,150)};
+        })));
+        await page.mouse.move(box.x+box.width*.7,box.y+box.height*.3,{steps:6});
+        await page.waitForFunction(()=>document.querySelector('.msn-hero-card')?.classList.contains('nef-depth-active'),null,{timeout:5000});
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('.msn-hero-card')).transform!=='none',null,{timeout:5000});
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Tilt introduced overflow');
+        await page.mouse.move(1,1);
+        await page.waitForFunction(()=>!document.querySelector('.msn-hero-card')?.classList.contains('nef-depth-active'));
+        await toggle.click();
+        assert.equal(await toggle.innerText(),'Resume');
+        assert.equal(await page.locator('html').getAttribute('data-portal-motion'),'paused');
+        assert.equal(await page.evaluate(()=>sessionStorage.getItem('nef123123.motion.paused')),'1');
+        const pausedBox=await hero.boundingBox();
+        await page.mouse.move(pausedBox.x+pausedBox.width*.7,pausedBox.y+pausedBox.height*.3);
+        assert.equal(await hero.evaluate(el=>el.classList.contains('nef-depth-active')),false);
+        await toggle.click();
+        assert.equal(await toggle.innerText(),'Pause');
+        assert.equal(await page.locator('html').getAttribute('data-portal-motion'),'enabled');
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.waitForFunction(()=>document.documentElement.dataset.portalMotion==='paused');
+        assert.equal(await toggle.isDisabled(),true);
+        console.log('BROWSER_MOTION_DESKTOP depth, pause/resume and device preference passed');
+      }
       assert.deepEqual(errors,[],'Uncaught browser errors at '+width+'px: '+errors.join('; '));
       const result={width,height,mobile,scrollWidth:layout.scrollWidth,viewport:layout.viewport,domContentLoadedMs:layout.domContentLoadedMs,loadMs:layout.loadMs,deferredHeroRequests:premature.length,checks:'passed'};
       results.push(result);
