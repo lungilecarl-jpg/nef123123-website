@@ -10,6 +10,22 @@ if (!modulePath) throw new Error('NEF_PLAYWRIGHT_MODULE must point to the isolat
 const { chromium } = await import(pathToFileURL(modulePath).href);
 const server = await preview({ preview: { host: '127.0.0.1', port: 4173, strictPort: true } });
 const origin = 'http://127.0.0.1:4173';
+const axePath=process.env.NEF_AXE_SCRIPT;
+const semanticRules=[
+  'aria-allowed-attr','aria-required-attr','aria-valid-attr-value','aria-roles',
+  'aria-required-children','aria-required-parent','aria-dialog-name','button-name',
+  'link-name','nested-interactive','label','duplicate-id-aria',
+];
+async function auditSemantics(page,state){
+  if(!axePath)return; // CI supplies the pinned axe-core build; local smoke can run without it.
+  if(!await page.evaluate(()=>Boolean(window.axe)))await page.addScriptTag({path:axePath});
+  const violations=await page.evaluate(async rules=>{
+    const {violations}=await window.axe.run(document,{runOnly:{type:'rule',values:rules}});
+    return violations.map(v=>({rule:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary})).slice(0,12)}));
+  },semanticRules);
+  console.log('BROWSER_AXE_SEMANTICS '+JSON.stringify({state,violations}));
+  assert.deepEqual(violations,[],'Automated accessibility rules failed: '+state);
+}
 let browser;
 const results=[];
 try {
@@ -96,6 +112,29 @@ try {
 
       }
       console.log('BROWSER_AD_PLACEMENTS '+width+' seven clear product cards passed');
+
+      // Button groups modify one shared view rather than switching between tab panels.
+      // Their active state must be exposed, and carousel shortcuts must remain tappable.
+      await page.waitForFunction(()=>document.querySelector('#saNewsSlideDots button')&&document.querySelector('#adSlideDots button'));
+      const controlAudit=await page.evaluate(()=>{
+        const groups=['.hero-dots','#adSlideDots','#saNewsSlideDots','#saPropertyTabs','.sport-league-tabs','#saOtherSportTabs','#weatherCityTabs'];
+        return groups.map(selector=>{
+          const group=document.querySelector(selector),buttons=Array.from(group.querySelectorAll('button'));
+          return {selector,role:group.getAttribute('role'),count:buttons.length,pressed:buttons.filter(b=>b.getAttribute('aria-pressed')==='true').length,
+            invalid:buttons.filter(b=>!['true','false'].includes(b.getAttribute('aria-pressed')) || !b.getAttribute('aria-controls')?.split(' ').every(id=>document.getElementById(id))).length,
+            tooSmall:selector.includes('Dots')||selector==='.hero-dots'?buttons.filter(b=>{const r=b.getBoundingClientRect();return r.width<23.9||r.height<23.9;}).length:0};
+        });
+      });
+      for(const group of controlAudit){
+        assert.equal(group.role,'group',group.selector);
+        assert.ok(group.count>0);
+        assert.equal(group.pressed,1,group.selector+' active shortcut/filter');
+        assert.equal(group.invalid,0,group.selector+' valid state and controlled target');
+        assert.equal(group.tooSmall,0,group.selector+' button target below 24 CSS px');
+      }
+      assert.equal(await page.locator('[role="tablist"],[role="tab"]').count(),0);
+      console.log('BROWSER_CONTROL_TARGETS '+JSON.stringify({width,groups:controlAudit}));
+      if(width===390||width===1366)await auditSemantics(page,'homepage '+width+'px');
 
 
       // On narrow screens the menu can open, close by Escape and close after navigation.
@@ -200,6 +239,29 @@ try {
       ).map(body=>body.id||body.className));
       assert.deepEqual(nestedStoryControls,[]);
       if(width===390){
+        for(const [container,indicator] of [['#saNewsSlideDots','#saNewsSlideCount'],['#adSlideDots','#adSlideCount']]){
+          const group=page.locator(container);
+          const buttons=group.locator('button');
+          assert.ok(await buttons.count()>=2);
+          const before=await page.locator(indicator).innerText();
+          const inactiveIndex=await buttons.evaluateAll(nodes=>nodes.findIndex(node=>node.getAttribute('aria-pressed')==='false'));
+          assert.ok(inactiveIndex>=0);
+          const inactive=buttons.nth(inactiveIndex);
+          await inactive.press('Space');
+          await page.waitForFunction(({indicator,before})=>document.querySelector(indicator).innerText!==before,{indicator,before});
+          assert.equal(await inactive.getAttribute('aria-pressed'),'true');
+          assert.equal(await group.locator('button[aria-pressed="true"]').count(),1);
+        }
+        // Region and sport-category buttons work by keyboard, not only pointer taps.
+        for(const [group,selector] of [['#saPropertyTabs','[data-sa-filter="cape"]'],['#saOtherSportTabs','[data-sa-sport="rugby"]']]){
+          const list=page.locator(group);
+          await list.locator(selector).press('Enter');
+          assert.equal(await list.locator(selector).getAttribute('aria-pressed'),'true');
+          assert.equal(await list.locator('button[aria-pressed="true"]').count(),1);
+          assert.equal(await list.locator(selector).evaluate(el=>document.activeElement===el),true);
+          await list.locator('button').first().press('Space');
+          assert.equal(await list.locator('button').first().getAttribute('aria-pressed'),'true');
+        }
         const controls=[
           page.locator('#saNewsSlideReadBtn'),
           page.locator('#openAfricaDignityArticle'),
@@ -229,6 +291,7 @@ try {
         await page.locator('#'+trigger).click();
         await page.locator('#'+modal).waitFor({state:'visible'});
         assert.equal(await page.evaluate(()=>document.activeElement.id),close);
+        if(width===390)await auditSemantics(page,modal);
         await page.keyboard.press('Escape');
         await page.locator('#'+modal).waitFor({state:'hidden'});
         assert.equal(await page.evaluate(()=>document.activeElement.id),trigger);
@@ -236,6 +299,7 @@ try {
 
       await page.locator('#openConsentSettingsBtn').click();
       await page.locator('#nefConsentModal').waitFor({state:'visible'});
+      if(width===390)await auditSemantics(page,'consent settings');
       await page.keyboard.press('Escape');
       await page.locator('#nefConsentModal').waitFor({state:'hidden'});
       if (width===390) {
@@ -302,6 +366,10 @@ try {
           return route.fulfill({json:weather});
         });
         await page.locator('#weatherCompactTrigger').click();
+        const city=page.locator('.weather-city-tab[data-city-key="cape-town"]');
+        await city.press('Enter');
+        assert.equal(await city.getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('#weatherCityTabs button[aria-pressed="true"]').count(),1);
         await page.locator('#weatherRefreshBtn').click();
         await page.waitForFunction(()=>document.getElementById('weatherTempMain').textContent.includes('22'));
         assert.equal(await page.locator('#weatherRainChance').innerText(),'—');
@@ -346,7 +414,9 @@ try {
         const leagueFixture={id:'qa-match',date:day+'T14:00:00Z',status:{type:{state:'in'},displayClock:'45:00'},competitions:[{competitors:[{homeAway:'home',team:{shortDisplayName:'QA Home'}},{homeAway:'away',team:{shortDisplayName:'QA Away'},score:'2'}]}]};
         await page.route('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard**',route=>scoresAvailable?route.fulfill({json:{events:[leagueFixture]}}):route.fulfill({status:503,body:'Fixture outage'}));
         await page.route('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news**',route=>route.fulfill({json:{articles:[{headline:'QA sport report',description:'Test fixture',published:new Date().toISOString(),links:{web:{href:'https://example.com/qa-sport'}}}]}}));
-        await page.locator('.sport-tab[data-league="eng-pl"]').click();
+        await page.locator('.sport-tab[data-league="eng-pl"]').press('Enter');
+        assert.equal(await page.locator('.sport-tab[data-league="eng-pl"]').getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('.sport-league-tabs button[aria-pressed="true"]').count(),1);
         await page.waitForFunction(()=>document.getElementById('sportMatchesList').textContent.includes('QA Home'));
         const scoreRows=page.locator('#sportMatchesList .sport-team-score');
         assert.equal(await scoreRows.nth(0).innerText(),'—');

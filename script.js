@@ -613,15 +613,16 @@ document.getElementById('heroNext')?.addEventListener('click', () => {
 bindSwipeNavigation(heroLink,
   () => document.getElementById('heroPrev')?.click(),
   () => document.getElementById('heroNext')?.click());
-heroDots.forEach((dot) =>
+heroDots.forEach((dot) => {
+  const index = Number(dot.dataset.slide);
+  if (!Number.isInteger(index) || index < 0 || index >= heroSlides.length) return;
+  dot.setAttribute('aria-label', `Show featured story ${index + 1}: ${heroSlides[index].title}`);
   dot.addEventListener('click', () => {
-    const index = Number(dot.dataset.slide);
-    if (!Number.isInteger(index) || index < 0 || index >= heroSlides.length) return;
     heroShuffleQueue = heroShuffleQueue.filter((queued) => queued !== index);
     renderSlide(index, { recordHistory: true });
     startHeroAuto();
-  })
-);
+  });
+});
 
 // Show the pre-rendered lead story first rather than downloading two competing hero images.
 // The slideshow remains randomized after the first story.
@@ -2010,7 +2011,7 @@ document.addEventListener('keydown', (event) => {
     cityTabs.forEach((tab) => {
       const isActive = tab.dataset.cityKey === key;
       tab.classList.toggle('active', isActive);
-      tab.setAttribute('aria-selected', String(isActive));
+      tab.setAttribute('aria-pressed', String(isActive));
     });
     loadCityWeather(cities[key]);
   }
@@ -2058,7 +2059,7 @@ document.addEventListener('keydown', (event) => {
       activeCityKey = '';
       cityTabs.forEach((t) => {
         t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
+        t.setAttribute('aria-pressed', 'false');
       });
       const regionParts = [match.admin1, match.country].filter(Boolean);
       loadCityWeather({
@@ -2085,7 +2086,7 @@ document.addEventListener('keydown', (event) => {
         activeCityKey = '';
         cityTabs.forEach((t) => {
           t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
+          t.setAttribute('aria-pressed', 'false');
         });
         loadCityWeather({
           name: 'Your Location',
@@ -2927,7 +2928,7 @@ document.addEventListener('keydown', (event) => {
       tabs.forEach((t) => {
         const isActive = t === tab;
         t.classList.toggle('active', isActive);
-        t.setAttribute('aria-selected', String(isActive));
+        t.setAttribute('aria-pressed', String(isActive));
       });
       loadLeague(key);
     });
@@ -3439,7 +3440,7 @@ document.addEventListener('keydown', (event) => {
       saOtherSportTabs.forEach((t) => {
         const isActive = t === tab;
         t.classList.toggle('active', isActive);
-        t.setAttribute('aria-selected', String(isActive));
+        t.setAttribute('aria-pressed', String(isActive));
       });
       renderSaOtherSports();
     });
@@ -4272,7 +4273,7 @@ document.addEventListener('keydown', (event) => {
       saPropTabs.forEach((t) => {
         const isActive = t === tab;
         t.classList.toggle('active', isActive);
-        t.setAttribute('aria-selected', String(isActive));
+        t.setAttribute('aria-pressed', String(isActive));
       });
       if (saPropertyPosts.length) renderSaPropertyNews();
     });
@@ -4367,8 +4368,8 @@ document.addEventListener('keydown', (event) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = `msn-mini-dot${idx === activeIdx ? ' active' : ''}`;
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-selected', String(idx === activeIdx));
+        dot.setAttribute('aria-controls', 'saNewsSlideImg saNewsSlideBody');
+        dot.setAttribute('aria-pressed', String(idx === activeIdx));
         dot.setAttribute('aria-label', `Show South Africa news slide ${idx + 1}: ${slide.title}`);
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -4406,7 +4407,7 @@ document.addEventListener('keydown', (event) => {
       if (dotsEl) {
         Array.from(dotsEl.children).forEach((dot, i) => {
           dot.classList.toggle('active', i === activeIdx);
-          dot.setAttribute('aria-selected', String(i === activeIdx));
+          dot.setAttribute('aria-pressed', String(i === activeIdx));
         });
       }
     }
@@ -4742,8 +4743,8 @@ document.addEventListener('keydown', (event) => {
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = `msn-mini-dot${idx === adIdx ? ' active' : ''}`;
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-selected', String(idx === adIdx));
+        dot.setAttribute('aria-controls', 'adSlideImg adSlideTitleLink');
+        dot.setAttribute('aria-pressed', String(idx === adIdx));
         dot.setAttribute('aria-label', `Show advertising slide ${idx + 1}: ${slide.title}`);
         dot.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -4776,7 +4777,7 @@ document.addEventListener('keydown', (event) => {
       if (dotsEl) {
         Array.from(dotsEl.children).forEach((dot, i) => {
           dot.classList.toggle('active', i === adIdx);
-          dot.setAttribute('aria-selected', String(i === adIdx));
+          dot.setAttribute('aria-pressed', String(i === adIdx));
         });
       }
     }
