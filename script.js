@@ -1,3 +1,4 @@
+import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
 import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures } from './live-feed-resilience.js';
 import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
 import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
@@ -532,7 +533,30 @@ heroLink?.addEventListener('click', (event) => {
 
 let heroAutoTimer = null;
 const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-const prefersReducedMotion = () => reducedMotionQuery?.matches === true;
+const motionToggle = document.getElementById('portalMotionToggle');
+let motionPaused = false;
+try { motionPaused = sessionStorage.getItem('nef123123.motion.paused') === '1'; } catch {}
+const prefersReducedMotion = () => reducedMotionQuery?.matches === true || motionPaused;
+const resetCardDepth = bindCardDepth(() => !prefersReducedMotion());
+
+function syncMotionPreference() {
+  const systemReduced = reducedMotionQuery?.matches === true;
+  document.documentElement.dataset.portalMotion = prefersReducedMotion() ? 'paused' : 'enabled';
+  resetCardDepth();
+  if (motionToggle) {
+    motionToggle.disabled = systemReduced;
+    motionToggle.textContent = systemReduced ? 'Motion off' : motionPaused ? 'Resume' : 'Pause';
+    motionToggle.setAttribute('aria-label', systemReduced ? 'Motion disabled by your device preference' :
+      motionPaused ? 'Resume automatic slides and card motion' : 'Pause automatic slides and card motion');
+  }
+}
+motionToggle?.addEventListener('click', () => {
+  motionPaused = !motionPaused;
+  try { sessionStorage.setItem('nef123123.motion.paused', motionPaused ? '1' : '0'); } catch {}
+  syncMotionPreference();
+});
+reducedMotionQuery?.addEventListener('change', syncMotionPreference);
+syncMotionPreference();
 
 function stopHeroAuto() {
   if (heroAutoTimer) {
@@ -566,6 +590,9 @@ document.getElementById('heroNext')?.addEventListener('click', () => {
   renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
   startHeroAuto();
 });
+bindSwipeNavigation(heroLink,
+  () => document.getElementById('heroPrev')?.click(),
+  () => document.getElementById('heroNext')?.click());
 heroDots.forEach((dot) =>
   dot.addEventListener('click', () => {
     const index = Number(dot.dataset.slide);
@@ -4432,6 +4459,7 @@ document.addEventListener('keydown', (event) => {
       renderSlide(activeIdx + 1);
       restartTimer();
     });
+    bindSwipeNavigation(mediaBtn, () => prevBtn?.click(), () => nextBtn?.click());
     mediaBtn?.addEventListener('click', () => openActiveSaSlide(mediaBtn));
     readBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -4813,6 +4841,7 @@ document.addEventListener('keydown', (event) => {
       restartAdTimer();
     });
 
+    bindSwipeNavigation(mediaLinkEl, () => prevBtn?.click(), () => nextBtn?.click());
     adCard.addEventListener('mouseenter', () => {
       adPaused = true;
     });
