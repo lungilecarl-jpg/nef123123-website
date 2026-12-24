@@ -7275,3 +7275,5 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 .wire-refresh-btn:disabled { cursor: wait; opacity: .72; }
 .wire-refresh-btn:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 2px; }
+
+.market-source-note { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
