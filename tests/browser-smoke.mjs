@@ -180,11 +180,21 @@ try {
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.waitForFunction(()=>document.documentElement.dataset.portalMotion==='enabled');
         const hero=page.locator('#top-stories .msn-hero-card');
-        await hero.scrollIntoViewIfNeeded();
+        await hero.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        await page.mouse.move(1,1);
+        // Ensure the hero is actually the hit target and not behind the sticky header.
+        await page.waitForFunction(()=>{
+          const card=document.querySelector('.msn-hero-card'), r=card.getBoundingClientRect();
+          return card.contains(document.elementFromPoint(r.left+r.width*.7,r.top+r.height*.3));
+        },null,{timeout:5000});
         const box=await hero.boundingBox();
-        await page.mouse.move(box.x+box.width*.7,box.y+box.height*.3);
-        await page.waitForFunction(()=>document.querySelector('.msn-hero-card')?.classList.contains('nef-depth-active'));
-        await page.waitForFunction(()=>getComputedStyle(document.querySelector('.msn-hero-card')).transform!=='none');
+        console.log('BROWSER_MOTION_ENV '+JSON.stringify(await page.evaluate(()=>{
+          const card=document.querySelector('.msn-hero-card'),r=card.getBoundingClientRect();
+          return {fine:matchMedia('(hover: hover) and (pointer: fine)').matches, reduced:matchMedia('(prefers-reduced-motion: reduce)').matches, rect:{x:r.x,y:r.y,w:r.width,h:r.height},hit:document.elementFromPoint(r.left+r.width*.7,r.top+r.height*.3)?.outerHTML.slice(0,150)};
+        })));
+        await page.mouse.move(box.x+box.width*.7,box.y+box.height*.3,{steps:6});
+        await page.waitForFunction(()=>document.querySelector('.msn-hero-card')?.classList.contains('nef-depth-active'),null,{timeout:5000});
+        await page.waitForFunction(()=>getComputedStyle(document.querySelector('.msn-hero-card')).transform!=='none',null,{timeout:5000});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'Tilt introduced overflow');
         await page.mouse.move(1,1);
         await page.waitForFunction(()=>!document.querySelector('.msn-hero-card')?.classList.contains('nef-depth-active'));
