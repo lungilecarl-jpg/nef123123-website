@@ -668,7 +668,7 @@ export function renderLiveTrendingMsnCardsHtml(snapshot, maxCards = 7) {
         `        <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="${escapeHtml(priority)}" data-desk="${escapeHtml(deskLabel)}"${item.slug ? ` data-slug="${escapeHtml(item.slug)}"` : ''} data-wire-id="${escapeHtml(item.id)}" data-searchable>`,
         '          <div class="msn-card-media">',
         `            <a class="msn-card-media-link" href="${escapeHtml(href)}"${targetAttrs} aria-label="${escapeHtml(item.title)}">`,
-        `              <img class="msn-card-photo-top" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" referrerpolicy="no-referrer" decoding="async">`,
+        `              <img class="msn-card-photo-top" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" referrerpolicy="no-referrer" decoding="async" loading="lazy">`,
         '            </a>',
         '          </div>',
         '          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">',

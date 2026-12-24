@@ -232,7 +232,7 @@ export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = 7) {
       return [
         `              <a class="affiliate-ad-card"${idAttr} href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer sponsored" title="${escapeHtml(item.fullTitle || item.title)}" aria-label="${escapeHtml(`Shop ${item.title} on Amazon`)}" data-live-ad-asin="${escapeHtml(item.asin)}" data-searchable>`,
         '                <div class="ad-thumb">',
-        `                  <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}" referrerpolicy="no-referrer">`,
+        `                  <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}" referrerpolicy="no-referrer" loading="lazy" decoding="async">`,
         '                </div>',
         '                <div class="ad-copy">',
         `                  <span class="ad-brand-badge">${escapeHtml(item.brandBadge || 'AMAZON · TRENDING DEAL')}</span>`,
