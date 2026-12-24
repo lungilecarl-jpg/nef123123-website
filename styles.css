@@ -7206,3 +7206,5 @@ footer {
   .article-modal-content { min-height: 0; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+#latest-news .live-wire-updated { margin: 0 0 8px; max-width: 100%; white-space: normal; }

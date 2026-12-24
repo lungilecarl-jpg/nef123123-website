@@ -145,6 +145,9 @@ try {
       const result={width,height,mobile,scrollWidth:layout.scrollWidth,viewport:layout.viewport,domContentLoadedMs:layout.domContentLoadedMs,loadMs:layout.loadMs,deferredHeroRequests:premature.length,checks:'passed'};
       results.push(result);
       console.log('BROWSER_SMOKE '+JSON.stringify(result));
+    } catch (error) {
+      console.error('BROWSER_SMOKE_FAILED '+JSON.stringify({width,height,errors,location:page.url(),badge:await page.locator('#liveWireUpdatedBadge').textContent({timeout:1000}).catch(()=>null)}));
+      throw error;
     } finally {await context.close();}
   }
   console.log('BROWSER_SMOKE_COMPLETE '+JSON.stringify(results));
