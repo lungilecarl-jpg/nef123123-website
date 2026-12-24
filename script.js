@@ -1,17 +1,18 @@
 import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures } from './live-feed-resilience.js';
+import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
+import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
+import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
+import partnerDeskImg from './src/assets/images/regenerated_image_1794535449785.jpg';
+import coalitionFallbackImg from './src/assets/images/assets/aistudio/image_e921a8c9.png';
 
 const feedClient = createJsonFeedClient();
 const getFeedJson = feedClient.get;
 const getFeedResponse = feedClient.response;
 const publishedHost = window.location.hostname;
 
-const regeneratedImg =
-  document.getElementById('heroSlideMovementImgRef')?.getAttribute('href') ||
-  './src/assets/images/regenerated_image_1794523988514.jpg';
-
 const coalitionImg =
   document.querySelector('#openCoalitionImage img')?.getAttribute('src') ||
-  './src/assets/images/assets/aistudio/image_e921a8c9.png';
+  coalitionFallbackImg;
 
 const effWorldAidsDayImg =
   document.querySelector('#openWorldAidsDayImage img')?.getAttribute('src') ||
@@ -25,13 +26,7 @@ const effInsourcingImg =
   document.querySelector('#openAgricultureImage img')?.getAttribute('src') ||
   '/assets/news/eff-insourcing-bill-maotwe.jpg';
 
-const faoSchwarzImg =
-  document.getElementById('heroSlideFaoImgRef')?.getAttribute('href') ||
-  './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
-
-const amazonBfImg =
-  document.getElementById('heroSlideAmazonBfImgRef')?.getAttribute('href') ||
-  './src/assets/images/amazon-bf-b0hswb4i2-clean.jpg';
+const amazonBfImg = 'https://m.media-amazon.com/images/G/01/Associates/Marketing/TrendingNow/Onsite_Fallback_Banner_DT_2880x738_1.png';
 
 const sihleLonziImg =
   document.querySelector('#openSihleLonziImage img')?.getAttribute('src') ||
@@ -44,10 +39,6 @@ const malemaWaterCrisisImg =
 const malemaFiresBackZilleImg =
   document.querySelector('#openMalemaFiresBackZilleImage img')?.getAttribute('src') ||
   '/assets/news/da-emails-shadrack-sibiya.jpg';
-
-const malemaBombshellNamesImg =
-  document.getElementById('heroSlideMalemaNamesImgRef')?.getAttribute('href') ||
-  '/assets/news/malema-bombshell-names.jpg';
 
 const today = new Date();
 const todayEl = document.getElementById('today');
@@ -67,21 +58,34 @@ if (yearEl) {
 
 const toggle = document.getElementById('menuToggle');
 const nav = document.getElementById('mainNav');
-toggle?.addEventListener('click', () => {
-  if (!nav) return;
-  const open = nav.classList.toggle('open');
+const mobileNavQuery = window.matchMedia('(max-width: 640px)');
+function setNavigationOpen(open, restoreFocus = false) {
+  if (!nav || !toggle) return;
+  nav.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-});
-
+  if (restoreFocus && mobileNavQuery.matches) toggle.focus();
+}
+toggle?.addEventListener('click', () => setNavigationOpen(!nav?.classList.contains('open')));
 nav?.querySelectorAll('a').forEach((link) =>
   link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle?.setAttribute('aria-expanded', 'false');
+    setNavigationOpen(false);
     nav.querySelectorAll('a').forEach((item) => item.classList.remove('active'));
     link.classList.add('active');
   })
 );
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav?.classList.contains('open') &&
+      !document.querySelector('[role="dialog"][aria-modal="true"]:not([hidden])')) {
+    setNavigationOpen(false, true);
+  }
+});
+document.addEventListener('click', (event) => {
+  if (nav?.classList.contains('open') && !nav.contains(event.target) && !toggle?.contains(event.target)) {
+    setNavigationOpen(false);
+  }
+});
+mobileNavQuery.addEventListener?.('change', () => { setNavigationOpen(false); });
 
 document.getElementById('joinForm')?.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -493,11 +497,10 @@ function renderSlide(index, options = {}) {
     heroCta.appendChild(arrow);
   }
   if (heroDots.length > 0) {
-    const activeDotIdx = currentSlide % heroDots.length;
-    heroDots.forEach((dot, idx) => {
-      const isActive = idx === activeDotIdx;
+    heroDots.forEach((dot) => {
+      const isActive = Number(dot.dataset.slide) === currentSlide;
       dot.classList.toggle('active', isActive);
-      dot.setAttribute('aria-selected', String(isActive));
+      dot.setAttribute('aria-pressed', String(isActive));
     });
   }
 }
@@ -543,6 +546,7 @@ function startHeroAuto() {
   if (heroSlides.length <= 1) return;
   heroAutoTimer = setInterval(() => {
     if (!document.hidden && !prefersReducedMotion()) {
+      if (heroCard?.contains(document.activeElement) || heroCard?.matches(':hover')) return;
       renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
     }
   }, 5500);
@@ -564,7 +568,10 @@ document.getElementById('heroNext')?.addEventListener('click', () => {
 });
 heroDots.forEach((dot) =>
   dot.addEventListener('click', () => {
-    renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
+    const index = Number(dot.dataset.slide);
+    if (!Number.isInteger(index) || index < 0 || index >= heroSlides.length) return;
+    heroShuffleQueue = heroShuffleQueue.filter((queued) => queued !== index);
+    renderSlide(index, { recordHistory: true });
     startHeroAuto();
   })
 );
@@ -587,9 +594,10 @@ const searchForm = document.getElementById('portalSearchForm');
 const searchInput = document.getElementById('portalSearchInput');
 const searchClear = document.getElementById('portalSearchClear');
 const searchStatus = document.getElementById('searchStatus');
-const searchableItems = Array.from(document.querySelectorAll('[data-searchable]'));
+let searchRefreshScheduled = false;
 
 function applyPortalSearch(scrollToMatch) {
+  const searchableItems = Array.from(document.querySelectorAll('[data-searchable]'));
   const query = searchInput.value.trim().toLowerCase();
   searchClear.hidden = query.length === 0;
 
@@ -617,27 +625,30 @@ function applyPortalSearch(scrollToMatch) {
   });
 
   searchStatus.hidden = false;
-  searchStatus.textContent = '';
-  const summarySpan = document.createElement('span');
   const queryText = searchInput.value.trim();
-  summarySpan.textContent =
-    matchCount > 0
-      ? `Showing ${matchCount} matching item${matchCount === 1 ? '' : 's'} for "${queryText}".`
-      : `No items matched "${queryText}".`;
-  const resetBtn = document.createElement('button');
-  resetBtn.type = 'button';
-  resetBtn.className = 'portal-search-submit';
-  resetBtn.id = 'resetFilterBtn';
-  resetBtn.textContent = 'Show all';
-  resetBtn.addEventListener('click', () => {
-    searchInput.value = '';
-    applyPortalSearch(false);
-    searchInput.focus();
-  });
-  searchStatus.append(summarySpan, resetBtn);
+  const summary = matchCount > 0
+    ? `Showing ${matchCount} matching item${matchCount === 1 ? '' : 's'} for "${queryText}".`
+    : `No items matched "${queryText}".`;
+  let summarySpan = searchStatus.querySelector('span');
+  if (!summarySpan) {
+    searchStatus.textContent = '';
+    summarySpan = document.createElement('span');
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'portal-search-submit';
+    resetBtn.id = 'resetFilterBtn';
+    resetBtn.textContent = 'Show all';
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      applyPortalSearch(false);
+      searchInput.focus();
+    });
+    searchStatus.append(summarySpan, resetBtn);
+  }
+  if (summarySpan.textContent !== summary) summarySpan.textContent = summary;
 
   if (scrollToMatch && firstMatch) {
-    firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    firstMatch.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
   }
 }
 
@@ -651,6 +662,21 @@ searchForm?.addEventListener('submit', (event) => {
   event.preventDefault();
   applyPortalSearch(true);
 });
+
+// Live cards are replaced as feeds refresh. Re-apply an active query to the current DOM.
+const searchRoot = document.getElementById('home');
+if (searchRoot && searchInput && searchStatus && typeof MutationObserver === 'function') {
+  const observer = new MutationObserver((records) => {
+    if (!searchInput.value.trim() || searchRefreshScheduled) return;
+    if (!records.some(({ target }) => target !== searchStatus && !searchStatus.contains(target))) return;
+    searchRefreshScheduled = true;
+    requestAnimationFrame(() => {
+      searchRefreshScheduled = false;
+      if (searchInput.value.trim()) applyPortalSearch(false);
+    });
+  });
+  observer.observe(searchRoot, { childList: true, subtree: true, characterData: true });
+}
 
 // Dynamic SEO & Canonical URL Helpers (Official domain: https://www.nef123123.co.za)
 const OFFICIAL_SITE_ORIGIN = 'https://www.nef123123.co.za';
@@ -4294,7 +4320,7 @@ document.addEventListener('keydown', (event) => {
     const readBtn = document.getElementById('saNewsSlideReadBtn');
     const timeEl = document.getElementById('saNewsSlideTime');
 
-    const FALLBACK_IMG = './src/assets/images/regenerated_image_1794535449785.jpg';
+    const FALLBACK_IMG = partnerDeskImg;
     let saSlides = [];
     let activeIdx = 0;
     let timerId = null;
@@ -4569,7 +4595,7 @@ document.addEventListener('keydown', (event) => {
       title: 'Advertise Your Brand on NEF123123',
       description:
         'Reach engaged South African news readers on our front-page slide board and partner showcase.',
-      img: './src/assets/images/regenerated_image_1794535449785.jpg',
+      img: partnerDeskImg,
       alt: 'Advertise on NEF123123 South Africa news portal',
       href: '/contact',
       external: false,
@@ -4651,6 +4677,26 @@ document.addEventListener('keydown', (event) => {
       advertiseHereSlide,
     ];
 
+    // Start with the published product already visible in the generated homepage.
+    // Do not swap it for an unrelated fallback banner while the saved feed loads.
+    const publishedHref = titleLinkEl?.getAttribute('href');
+    const publishedImage = imgEl?.getAttribute('src');
+    const publishedTitle = titleLinkEl?.textContent.trim();
+    if (publishedImage && publishedTitle && (httpsUrl(publishedHref) || publishedHref === '/contact')) {
+      adSlides.unshift({
+        badge: badgeEl?.textContent || 'AD SLIDE BOARD',
+        dot: dotEl?.textContent || 'AD',
+        brand: brandEl?.textContent || 'SPONSORED',
+        title: publishedTitle,
+        description: descEl?.textContent || '',
+        img: publishedImage,
+        alt: imgEl?.getAttribute('alt') || publishedTitle,
+        href: publishedHref,
+        external: /^https:\/\//i.test(publishedHref),
+        priceFallback: priceEl?.textContent || 'Partner pick',
+        ctaLabel: ctaLinkEl?.textContent || 'View Deal ↗',
+      });
+    }
     let adIdx = 0;
     let adTimer = null;
     let adPaused = false;
@@ -5463,3 +5509,19 @@ document.addEventListener('keydown', (event) => {
 
 
 
+
+// Keyboard focus stays inside whichever dialog is currently open.
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Tab') return;
+  const dialog = document.querySelector('#nefConsentModal:not([hidden])') ||
+    document.querySelector('.article-modal[aria-modal="true"]:not([hidden])');
+  if (!dialog) return;
+  const controls = Array.from(dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+    .filter((el) => el.tabIndex >= 0 && !el.closest('[hidden], [inert]') && el.getClientRects().length > 0);
+  if (!controls.length) return;
+  const first = controls[0], last = controls[controls.length - 1], active = document.activeElement;
+  if (!dialog.contains(active) || (event.shiftKey && active === first) || (!event.shiftKey && active === last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+});

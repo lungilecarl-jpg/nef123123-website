@@ -37,3 +37,16 @@ jobs:
         run: npm run build
       - name: Run existing application regression tests
         run: node --import tsx --test --test-concurrency=1 tests/*.test.ts
+
+      - name: Install isolated Chromium test runner
+        run: npm install --prefix "$RUNNER_TEMP/nef-browser-tools" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - name: Test rendered mobile and desktop homepage
+        env:
+          NEF_PLAYWRIGHT_MODULE: ${{ runner.temp }}/nef-browser-tools/node_modules/playwright/index.mjs
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            export NEF_CHROME_BIN="$(command -v google-chrome)"
+          else
+            node "$RUNNER_TEMP/nef-browser-tools/node_modules/playwright/cli.js" install --with-deps chromium
+          fi
+          node tests/browser-smoke.mjs
