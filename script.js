@@ -1,5 +1,5 @@
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
-import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel } from './live-feed-resilience.js';
+import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
 import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
 import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
 import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
@@ -28,6 +28,37 @@ function setAdImage(img,src,alt){
   }
   if(alt&&img.getAttribute('alt')!==alt)img.setAttribute('alt',alt);
 }
+
+
+// The static offer feed contains only short-lived, authorized API quotes.
+// Recheck expiry locally even when an update is offline or a slide is unchanged.
+const offerViews=new Map();
+const offerDisclaimer='Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.com at the time of purchase will apply to the purchase of this product. Rand prices are approximate conversions, excluding shipping, tax and exchange fees.';
+function updateOfferView(price,discount,checked,offer,fallback='Check current price & deals'){
+  if(!price||!discount||!checked)return;
+  offerViews.set(price,{price,discount,checked,offer,fallback});
+  paintOfferView(offerViews.get(price));
+}
+function paintOfferView(view){
+  const display=affiliateOfferDisplay(view.offer);
+  view.price.textContent=display.checked?display.price:view.fallback;
+  view.discount.textContent=display.discount;
+  view.discount.hidden=!display.discount;
+  view.checked.textContent=display.checked;
+  view.checked.hidden=!display.checked;
+  if(display.checked){
+    view.price.title=offerDisclaimer;
+    view.price.setAttribute('aria-describedby','adPriceTerms');
+  }else{
+    view.price.removeAttribute('title');
+    view.price.removeAttribute('aria-describedby');
+  }
+}
+function refreshOfferViews(){
+  if(!document.hidden)offerViews.forEach(view=>paintOfferView(view));
+}
+window.setInterval(refreshOfferViews,30000);
+document.addEventListener('visibilitychange',refreshOfferViews);
 
 const coalitionImg =
   document.querySelector('#openCoalitionImage img')?.getAttribute('src') ||
@@ -4720,10 +4751,6 @@ document.addEventListener('keydown', (event) => {
     let adTimer = null;
     let adPaused = false;
 
-    function resolveLiveZarPrice(slide) {
-      return slide.priceFallback || 'Trending Now · Amazon';
-    }
-
     function applyLinkAttrs(anchorEl, slide) {
       if (!anchorEl) return;
       anchorEl.setAttribute('href', slide.href);
@@ -4771,7 +4798,7 @@ document.addEventListener('keydown', (event) => {
       if (brandEl) brandEl.textContent = slide.brand;
       if (titleLinkEl) titleLinkEl.textContent = slide.title;
       if (descEl) descEl.textContent = slide.description;
-      if (priceEl) priceEl.textContent = resolveLiveZarPrice(slide);
+      updateOfferView(priceEl,document.getElementById('adSlideDiscount'),document.getElementById('adSlidePriceChecked'),slide.offer,slide.priceFallback||'Check current price & deals');
       if (ctaLinkEl) ctaLinkEl.textContent = slide.ctaLabel;
 
       if (dotsEl) {
@@ -4799,9 +4826,9 @@ document.addEventListener('keydown', (event) => {
       if(signature===adEditionSignature)return;
       const currentHref=adSlides[adIdx]?.href;
       const dynamicSlides=safeItems.map(item=>({
-        badge:'AFFILIATE PICK',dot:'AD',brand:'SPONSORED | AMAZON AFFILIATE',
+        badge:'SPONSORED · AFFILIATE',dot:'AD',brand:'SPONSORED | AMAZON AFFILIATE',
         title:item.title,description:item.description,img:item.imageUrl,alt:item.imageAlt,
-        href:item.url,external:true,priceFallback:'Check current price',ctaLabel:'View on Amazon ↗',
+        href:item.url,external:true,offer:item.offer,priceFallback:'Check current price & deals',ctaLabel:'View on Amazon ↗',
       }));
       adEditionSignature=signature;
       adSlides=[...dynamicSlides,advertiseHereSlide];
@@ -4893,6 +4920,8 @@ document.addEventListener('keydown', (event) => {
         descEl.textContent = item.description || item.fullTitle || item.title;
       }
 
+      updateOfferView(card.querySelector('.ad-offer-price'),card.querySelector('.ad-offer-discount'),card.querySelector('.ad-offer-checked'),item.offer);
+
       const ctaEl = card.querySelector('.ad-cta');
       if (ctaEl && ctaEl.textContent.trim() !== 'View on Amazon →') {
         ctaEl.textContent = '';
@@ -4920,8 +4949,8 @@ document.addEventListener('keydown', (event) => {
   let lastAdsStamp=Date.parse(adsStatus?.dataset.retrievedAt||'')||0;
   adsGrid?.querySelectorAll('.ad-thumb img').forEach(img=>setAdImage(img,img.getAttribute('src'),img.getAttribute('alt')));
   async function updateLiveTrendingAds(){
-    const payload=await fetchLiveAdsSnapshot();
-    const items=normalizeAffiliateProducts(payload?.items);
+    const [payload,offers]=await Promise.all([fetchLiveAdsSnapshot(),getFeedJson('/data/affiliate-offers.json').catch(()=>null)]);
+    const items=mergeAffiliateOffers(normalizeAffiliateProducts(payload?.items),offers);
     const required=adsGrid?.querySelectorAll('a.affiliate-ad-card').length||7;
     const stamp=Date.parse(payload?.updatedAt||'')||0;
     if(!payload||payload.hasLatestProducts===false||items.length<required||stamp<lastAdsStamp){

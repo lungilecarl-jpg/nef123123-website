@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { affiliateOfferDisplay, mergeAffiliateOffers, normalizeAffiliateOffer, AFFILIATE_OFFER_MAX_AGE_MS } from '../live-feed-resilience.js';
+import { selectCreatorOffer, fetchCreatorOffers } from '../scripts/amazon-creator-offers.mjs';
+
+const now=Date.parse('2026-12-24T10:00:00Z');
+const checkedAt=new Date(now).toISOString();
+const fx={base:'USD',date:'2026-12-24',rates:{ZAR:18}};
+const asin='B0TEST0001';
+const item={asin,title:'Verified fixture product',url:'https://www.amazon.com/dp/'+asin+'?tag=nef123123-20',imageUrl:'https://m.media-amazon.com/images/I/photo.jpg'};
+const listing={availability:{type:'IN_STOCK'},condition:{value:'New'},isBuyBoxWinner:true,violatesMAP:false,
+  price:{money:{currency:'USD',amount:60},savingBasis:{money:{currency:'USD',amount:80}},savings:{money:{currency:'USD',amount:20},percentage:25}}};
+const quote=()=>selectCreatorOffer({offersV2:{listings:[listing]}},checkedAt,fx);
+
+test('Verified Amazon offers show USD, indicative ZAR and real savings until they expire',()=>{
+  const offer=quote();
+  assert.ok(offer);
+  const d=affiliateOfferDisplay(offer,now);
+  assert.equal(d.price,'$60.00 USD · ≈ R1,080.00 ZAR');
+  assert.equal(d.discount,'25% off');
+  assert.match(d.checked,/SAST.*FX 2026-12-24/);
+  assert.equal(affiliateOfferDisplay(offer,now+AFFILIATE_OFFER_MAX_AGE_MS).discount,'');
+  assert.match(affiliateOfferDisplay(offer,now+AFFILIATE_OFFER_MAX_AGE_MS).price,/Check current price/);
+  assert.equal(normalizeAffiliateOffer({...offer,source:'scraped-product-page'},now),null);
+  assert.equal(normalizeAffiliateOffer({...offer,checkedAt:new Date(now+3600000).toISOString()},now),null);
+  assert.equal(affiliateOfferDisplay({...offer,zarRate:null},now).price,'$60.00 USD · ZAR unavailable');
+  assert.equal(mergeAffiliateOffers([item],{items:[{asin,offer}]},now)[0].offer?.amount,60);
+  assert.equal(mergeAffiliateOffers([{...item,asin:'B0TEST0002'}],{items:[{asin,offer}]},now)[0].offer,null);
+});
+
+test('Creator offer selection excludes MAP prices, member/subscription-only, expired deals, used or unavailable items',()=>{
+  for(const invalid of [
+    {...listing,violatesMAP:true},{...listing,condition:{value:'Used'}},{...listing,availability:{type:'OUT_OF_STOCK'}},
+    {...listing,dealDetails:{accessType:'PRIME_EXCLUSIVE'}},{...listing,type:'SUBSCRIBE_AND_SAVE'},
+    {...listing,dealDetails:{accessType:'ALL',endTime:new Date(now-1).toISOString()}},
+    {...listing,price:{money:{currency:'EUR',amount:60}}},
+  ])assert.equal(selectCreatorOffer({offersV2:{listings:[invalid]}},checkedAt,fx),null);
+  const endTime=new Date(now+300000).toISOString();
+  const offer=selectCreatorOffer({offersV2:{listings:[{...listing,dealDetails:{accessType:'ALL',endTime}}]}},checkedAt,fx);
+  assert.equal(offer?.validUntil,endTime);
+  assert.equal(selectCreatorOffer({offersV2:{listings:[{...listing,price:{money:{currency:'USD',amount:60},savings:{percentage:25}}}]}},checkedAt,fx)?.discountPercent,null);
+});
+
+test('Creator API integration is opt-in and uses fixed endpoints without storing secrets',async()=>{
+  let calls=0;
+  const noCredentials=await fetchCreatorOffers([item],{env:{},now,fetchImpl:async()=>{calls++;throw Error('unexpected')}});
+  assert.equal(calls,0);assert.deepEqual(noCredentials.items,[]);
+  const requests:string[]=[];
+  const mock=async(url:string,options:any)=>{
+    requests.push(url);
+    if(url.includes('/auth/o2/token')){
+      assert.equal(JSON.parse(options.body).scope,'creatorsapi::default');
+      return new Response(JSON.stringify({access_token:'fixture-token'}));
+    }
+    if(url.includes('/getItems')){
+      assert.equal(options.headers.Authorization,'Bearer fixture-token');
+      assert.deepEqual(JSON.parse(options.body).itemIds,[asin]);
+      return new Response(JSON.stringify({itemsResult:{items:[{asin,offersV2:{listings:[listing]}}]}}));
+    }
+    return new Response(JSON.stringify(fx));
+  };
+  const result=await fetchCreatorOffers([item],{now,env:{AMAZON_CREATORS_CLIENT_ID:'fixture-id',AMAZON_CREATORS_CLIENT_SECRET:'fixture-secret'},fetchImpl:mock});
+  assert.deepEqual(result.items.map(x=>x.asin),[asin]);
+  assert.equal(result.items[0].offer.amount,60);
+  assert.equal(result.items[0].offer.zarRate,18);
+  assert.equal(requests.length,3);
+  assert.ok(!JSON.stringify(result).includes('fixture-secret')&&!JSON.stringify(result).includes('fixture-token'));
+});

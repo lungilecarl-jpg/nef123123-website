@@ -56,6 +56,15 @@ try {
       return route.continue();
     });
 
+    // Isolated authorized-offer fixture: only the test browser sees these prices.
+    if(width===390){
+      const data=await (await page.request.get(origin+'/data/live-trending-ads.json')).json();
+      const stamp=new Date().toISOString(),next=new Date(Date.now()+3600000).toISOString();
+      const quote={source:'amazon-creators-api',currency:'USD',amount:99.95,discountPercent:25,
+        checkedAt:stamp,validUntil:next,zarRate:18,zarRateDate:stamp.slice(0,10)};
+      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:[{asin:data.items[0].asin,offer:quote}]}}));
+    }
+
     try {
       const response=await page.goto(origin+'/',{waitUntil:'load'});
       assert.equal(response.status(),200);
@@ -91,21 +100,31 @@ try {
       if(initialWidgets.markets>initialWidgets.height+600)assert.equal(initialMarketCalls,0,'Offscreen markets started requesting prices');
       console.log('BROWSER_DEFERRED_WIDGETS '+JSON.stringify({width,initialSportCalls,initialMarketCalls,...initialWidgets}));
       const placements=await page.locator('#liveTrendingAdsGrid .affiliate-ad-card').evaluateAll(cards=>cards.map(card=>{
-        const pic=card.querySelector('img'),cta=card.querySelector('.ad-cta');
-        const r=card.getBoundingClientRect(),c=cta.getBoundingClientRect();
-        return {fit:getComputedStyle(pic).objectFit,visible:c.bottom<=r.bottom+2&&c.right<=r.right+2&&c.height>0,
-          href:card.getAttribute('href'),rel:card.getAttribute('rel'),label:card.querySelector('.ad-brand-badge')?.textContent};
+        const pic=card.querySelector('img'),heading=card.querySelector('h4'),price=card.querySelector('.ad-offer-price');
+        const r=card.getBoundingClientRect(),h=heading.getBoundingClientRect(),p=price.getBoundingClientRect(),im=pic.getBoundingClientRect();
+        const fits=box=>box.top>=r.top-2&&box.bottom<=r.bottom+2&&box.left>=r.left-2&&box.right<=r.right+2&&box.height>0;
+        return {fit:getComputedStyle(pic).objectFit,visible:fits(h)&&fits(p)&&im.height>=r.height*.9&&h.top>=im.top&&h.bottom<=im.bottom+2,
+          summaryHidden:getComputedStyle(card.querySelector('.ad-copy p')).display==='none',
+          imageClickable:pic.closest('a')===card,href:card.getAttribute('href'),rel:card.getAttribute('rel'),label:card.querySelector('.ad-brand-badge')?.textContent};
       }));
       assert.equal(placements.length,7);
       for(const item of placements){
         assert.equal(item.fit,'contain');
-        assert.equal(item.visible,true,'Advertisement CTA clipped at '+width+'px');
+        assert.equal(item.visible,true,'Advertisement heading or price clipped at '+width+'px');
+        assert.equal(item.summaryHidden,true);
+        assert.equal(item.imageClickable,true);
         assert.ok(item.href.includes('tag=nef123123-20')&&item.rel.includes('sponsored'));
         assert.equal(item.label,'AMAZON · AFFILIATE');
       }
       if(width===390){
         const cols=await page.locator('#liveTrendingAdsGrid').evaluate(el=>getComputedStyle(el).gridTemplateColumns);
         assert.equal(cols.trim().split(/\s+/).length,2,'Compact mobile affiliate grid');
+        const price=page.locator('#liveTrendingAdsGrid .ad-offer-price').first();
+        await page.waitForFunction(()=>document.querySelector('#liveTrendingAdsGrid .ad-offer-price').textContent.includes('$99.95 USD'));
+        assert.match(await price.innerText(),/R1,799\.10 ZAR/);
+        assert.equal(await page.locator('#liveTrendingAdsGrid .ad-offer-discount').first().innerText(),'25% off');
+        assert.equal(await page.locator('#liveTrendingAdsGrid .ad-offer-discount').first().isVisible(),true);
+        assert.match(await page.locator('#adSlidePrice').innerText(),/\$99\.95 USD/);
         const originalLink=await page.locator('#adSlideMediaLink').getAttribute('href');
         await page.evaluate(()=>window.nefUpdateAdSlideBoard([{asin:'B0TEST0001',title:'QA invalid affiliate',url:'https://example.com/dp/B0TEST0001?tag=nef123123-20',imageUrl:'https://m.media-amazon.com/images/I/photo.jpg'}]));
         assert.equal(await page.locator('#adSlideMediaLink').getAttribute('href'),originalLink);
@@ -158,6 +177,20 @@ try {
       } else {
         assert.equal(await page.locator('#mainNav').isVisible(),true);
       }
+
+      // All editorial tiles use the image area for their full, legible headline.
+      const pictureCards=await page.locator('#latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card, #top-stories .msn-mini-slider-card, #realEstateNewsList .sport-news-item').evaluateAll(cards=>cards.map(card=>{
+        const r=card.getBoundingClientRect(),media=card.querySelector('.msn-card-media,.sport-news-thumb'),heading=card.querySelector('h3,h4');
+        const m=media.getBoundingClientRect(),h=heading.getBoundingClientRect();
+        const body=card.querySelector('.story-body,.sport-news-copy'),summary=body?.querySelector('p');
+        const clickable=media.querySelector('a,button')||card.closest('a,button');
+        return {title:heading.textContent,fullImage:m.height>=r.height*.9,overlaid:h.top>=m.top-1&&h.bottom<=m.bottom+2&&h.left>=r.left-1&&h.right<=r.right+1,
+          summaryHidden:!summary||getComputedStyle(summary).display==='none',clickable:!!clickable};
+      }));
+      for(const card of pictureCards){
+        assert.ok(card.fullImage&&card.overlaid&&card.summaryHidden&&card.clickable,'Picture-first card failed at '+width+'px: '+JSON.stringify(card));
+      }
+      console.log('BROWSER_PICTURE_HEADLINES '+width+'px '+pictureCards.length+' photo-first cards checked');
 
       // The permanent resource takes one news slot and remains usable on every viewport.
       const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');
@@ -290,10 +323,10 @@ try {
           assert.equal(await list.locator('button').first().getAttribute('aria-pressed'),'true');
         }
         const controls=[
-          page.locator('#saNewsSlideReadBtn'),
-          page.locator('#openAfricaDignityArticle'),
+          page.locator('#saNewsSlideMediaBtn'),
+          page.locator('#openAfricaDignityImage'),
           page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .story-article-link').first(),
-          page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .story-read-btn').first(),
+          page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .msn-card-media-link').first(),
         ];
         for(const trigger of controls){
           await trigger.focus();
@@ -304,10 +337,10 @@ try {
           await page.locator('#articleReaderModal').waitFor({state:'hidden'});
           assert.equal(await trigger.evaluate(el=>document.activeElement===el),true,'Article reader must restore focus to its activating control');
         }
-        await page.locator('#africaDignityStoryBody p').first().click();
+        await page.locator('#openAfricaDignityImage').click({position:{x:20,y:25}});
         await page.locator('#articleReaderModal').waitFor({state:'visible'});
         await page.keyboard.press('Escape');
-        assert.equal(await page.evaluate(()=>document.activeElement.id),'openAfricaDignityArticle');
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'openAfricaDignityImage');
         console.log('BROWSER_ACCESSIBLE_CARD_ACTIONS keyboard and pointer passed');
       }
 

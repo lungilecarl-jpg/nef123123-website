@@ -7475,3 +7475,195 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .eff-assistance-copy address, .eff-assistance-contact { font-size: 14px; }
   .eff-assistance-contact a { padding: 4px 0; }
 }
+
+/* Picture-first homepage: a single readable headline over a full-height photograph.
+   Main navigation, live-data widgets and the permanent EFF contact tile stay intact. */
+#top-stories .msn-hero-card .lead-label,
+#top-stories .msn-hero-card .lead-copy .category,
+#top-stories .msn-hero-card .read-link { display: none; }
+#top-stories .msn-hero-card .lead-copy {
+  left: 18px; right: 18px; bottom: 60px; max-width: none;
+  text-shadow: 0 2px 8px #000;
+}
+#top-stories .msn-hero-card .lead-copy h2 {
+  font-size: clamp(19px, 2.15vw, 29px);
+  line-height: 1.2; margin: 0; overflow-wrap: anywhere;
+}
+#top-stories .msn-hero-card .image-shade {
+  background: linear-gradient(180deg, transparent 30%, rgba(5, 12, 19, .18) 49%, rgba(5, 12, 19, .97) 100%);
+}
+
+/* Editorial tiles: images and heading anchors remain independently usable. */
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) {
+  position: relative;
+  isolation: isolate;
+  height: 320px;
+  min-height: 320px;
+  background: #14232c;
+  overflow: hidden;
+}
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .msn-card-media {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  min-height: 0;
+  border: 0;
+}
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .msn-card-media img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 22%;
+}
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .msn-card-media::after { display: none; }
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .story-body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  pointer-events: none;
+  padding: 46px 13px 15px;
+  margin: 0;
+  background: linear-gradient(180deg, transparent, rgba(5,12,19,.89) 38%, rgba(5,12,19,.98));
+}
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .story-body > :not(h3) { display: none; }
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .story-body h3 {
+  display: block;
+  overflow: visible; -webkit-line-clamp: unset;
+  color: #fff; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.24;
+  font-weight: 760; text-shadow: 0 1px 5px #000; margin: 0;
+}
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .story-body h3 a {
+  color: #fff; pointer-events: auto;
+}
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) .story-body h3 a:hover { text-decoration: underline; }
+:is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card) :is(.msn-card-media-link,.msn-card-media-btn,.story-article-link):focus-visible {
+  outline: 3px solid #fff; outline-offset: -4px;
+}
+
+/* Featured news and advert slides keep swipe, keyboard navigation and image links. */
+#top-stories .hero-side-stack > .msn-mini-slider-card {
+  position: relative; isolation: isolate; overflow: hidden; height: 100%; min-height: 320px;
+  background: #14232c;
+}
+#top-stories .hero-side-stack > .msn-mini-slider-card .msn-mini-slider-media {
+  position: absolute; inset: 0; height: 100%; min-height: 0;
+}
+#top-stories .hero-side-stack > .msn-mini-slider-card .msn-mini-slider-media::after {
+  height: 115px; background: linear-gradient(transparent,rgba(5,12,19,.92));
+}
+#top-stories .hero-side-stack > .msn-mini-slider-card .story-body {
+  position: absolute; inset: auto 0 0; z-index: 2;
+  padding: 38px 12px 43px; margin: 0; gap: 5px;
+  pointer-events: none;
+  background: linear-gradient(transparent,rgba(5,12,19,.90) 32%,#08121de8);
+}
+#top-stories .hero-side-stack > .msn-mini-slider-card .story-body > :not(h3):not(.ad-slide-actions) { display: none; }
+#top-stories .hero-side-stack > .msn-mini-slider-card .story-body h3 {
+  display: block; overflow: visible; -webkit-line-clamp: unset;
+  color: #fff; font-size: clamp(15px,1.25vw,19px); line-height: 1.24;
+  font-weight: 760; margin: 0; text-shadow: 0 1px 5px #000;
+}
+#top-stories .hero-side-stack > .msn-mini-slider-card .story-body h3 a { color: #fff; pointer-events: auto; }
+#top-stories .hero-side-stack > #adSlideBoardCard .msn-mini-slider-media img {
+  padding: 15px 9px 95px; object-fit: contain; object-position: 50% 30%;
+}
+#top-stories .hero-side-stack > #adSlideBoardCard .story-card-actions.ad-slide-actions {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; padding: 0;
+}
+#top-stories .hero-side-stack > #adSlideBoardCard .ad-slide-cta { display: none; }
+#top-stories .hero-side-stack > #saNewsSlidesCard .msn-mini-slide-badge { display: none; }
+#top-stories .hero-side-stack > #adSlideBoardCard .msn-mini-slide-badge { background: #18324e; }
+#top-stories .hero-side-stack > .msn-mini-slider-card :is(.msn-card-media-link,.msn-card-media-btn):focus-visible {
+  outline: 3px solid #fff; outline-offset: -4px;
+}
+
+/* Property, world markets and sports articles use the same photo/high-contrast headline treatment. */
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item,
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item:first-child {
+  position: relative; isolation: isolate; display: block; height: 255px; min-height: 255px;
+  min-width: 0; padding: 0; background: #14232c; overflow: hidden;
+}
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item .sport-news-thumb,
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item:first-child .sport-news-thumb {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; min-height: 0;
+  background: #14232c;
+}
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item .sport-news-thumb img {
+  width:100%; height:100%; object-fit:cover; object-position:center 22%;
+}
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item .sport-news-copy,
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item:first-child .sport-news-copy {
+  position:absolute; inset:auto 0 0; z-index:2; padding:36px 12px 13px; margin:0;
+  background:linear-gradient(transparent,rgba(5,12,19,.9) 35%,#07111a);
+}
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item .sport-news-copy > :not(h4) { display:none; }
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item .sport-news-copy h4,
+:is(#markets .markets-panel-grid #globalMarketsNewsList, #markets #realEstateNewsList, #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList) .sport-news-item:first-child .sport-news-copy h4 {
+  display:block; overflow:visible; -webkit-line-clamp:unset; font-size:16px; line-height:1.25;
+  color:#fff; margin:0; text-shadow:0 1px 5px #000; overflow-wrap:anywhere;
+}
+#sport .sport-bafana-spotlight { position:relative; display:block; height:245px; min-height:245px; overflow:hidden; isolation:isolate; background:#14232c; }
+#sport .sport-bafana-spotlight .sport-spotlight-media { position:absolute; inset:0; width:100%; height:100%; border:0; }
+#sport .sport-bafana-spotlight .sport-spotlight-media img { width:100%; height:100%; object-fit:cover; }
+#sport .sport-bafana-spotlight .sport-spotlight-copy { position:absolute; inset:auto 0 0; z-index:2; padding:40px 15px 14px; background:linear-gradient(transparent,#08121de8 40%,#08121d); text-align:left; }
+#sport .sport-bafana-spotlight .sport-spotlight-copy > :not(h4) { display:none; }
+#sport .sport-bafana-spotlight .sport-spotlight-copy h4 { display:block; overflow:visible; -webkit-line-clamp:unset; color:#fff; font-size:17px; margin:0; text-shadow:0 1px 5px #000; }
+
+/* Product photos fill their tiles; retain clear paid-placement labels and only
+   genuinely sourced prices/savings, never the old marketing description. */
+#news-ads .affiliate-ad-grid > .affiliate-ad-card,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) {
+  position:relative; isolation:isolate; display:block;
+  height:320px; min-height:320px; padding:0; overflow:hidden; background:#fff;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):last-child:nth-child(odd) .ad-thumb {
+  position:absolute; inset:0; width:100%; height:100%; min-height:0; border:0; background:#fff;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb img,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb img {
+  width:100%; height:100%; object-fit:contain; object-position:center 30%;
+  padding:10px 8px 87px;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy {
+  position:absolute; inset:auto 0 0; z-index:2; padding:36px 12px 12px; gap:5px;
+  background:linear-gradient(transparent,rgba(7,17,28,.92) 28%,#07111c);
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-brand-badge {
+  color:#fff; background:transparent; border:0; margin:0; padding:0; font-size:10px;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card h4,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child h4 {
+  color:#fff; font-size:16px; line-height:1.22; display:block; overflow:visible; -webkit-line-clamp:unset;
+  margin:0; overflow-wrap:anywhere; text-shadow:0 1px 5px #000;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy p,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-cta { display:none; }
+.ad-offer-details { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.ad-offer-price, #top-stories #adSlidePrice {
+  font-size:13px; font-weight:750; color:#fff; line-height:1.25; overflow-wrap:anywhere; white-space:normal;
+}
+.ad-offer-discount { background:#16652c; color:#fff; font-size:11px; font-weight:800; line-height:1.22; padding:3px 6px; border-radius:4px; }
+.ad-offer-checked { color:#e6edf4; font-size:10px; line-height:1.25; overflow-wrap:anywhere; }
+.ad-offer-discount[hidden],.ad-offer-checked[hidden] { display:none; }
+#news-ads .ad-price-terms { color:var(--muted); font-size:11px; line-height:1.35; margin:0 0 10px; }
+@media (max-width: 1080px) {
+  #top-stories .hero-side-stack { grid-template-rows:auto; height:auto; }
+  #top-stories .hero-side-stack > .msn-mini-slider-card { height:320px; }
+}
+@media (max-width: 680px) {
+  #top-stories .msn-hero-card .lead-copy { bottom:56px; }
+  #top-stories .msn-hero-card .lead-copy h2 { font-size:21px; }
+  :is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card,#africa .msn-feed-grid > article.msn-card) { height:280px; min-height:280px; }
+  #top-stories .hero-side-stack > .msn-mini-slider-card { height:310px; min-height:310px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) { height:294px; min-height:294px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy { padding:30px 9px 10px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card h4 { font-size:14px; }
+}
+@media (max-width:379px) {
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) { height:285px; min-height:285px; }
+}

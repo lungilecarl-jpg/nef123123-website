@@ -238,6 +238,7 @@ export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = 7) {
         '                <div class="ad-copy">',
         `                  <span class="ad-brand-badge">AMAZON · AFFILIATE</span>`,
         `                  <h4>${escapeHtml(item.title)}</h4>`,
+        '                  <span class="ad-offer-details"><span class="ad-offer-price">Check current price &amp; deals</span><span class="ad-offer-discount" hidden></span><span class="ad-offer-checked" hidden></span></span>',
         `                  <p>${escapeHtml(item.description)}</p>`,
         '                  <span class="ad-cta">View on Amazon <b>→</b></span>',
         '                </div>',
@@ -298,14 +299,14 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
         `$1${escapeHtml(lead.description)}$2`
       )
       .replace(
-        /(<span class="ad-slide-price" id="adSlidePrice">)[^<]*(<\/span>)/,
-        '$1Check current price$2'
+        /(<span class="ad-slide-price[^"]*" id="adSlidePrice">)[^<]*(<\/span>)/,
+        '$1Check current price &amp; deals$2'
       )
       .replace(
         /(<a class="story-video-link ad-slide-cta" id="adSlideCtaLink" href=")[^"]*("[^>]*>)[^<]*(<\/a>)/,
         (_match,open,rest,close)=>open+escapeHtml(lead.url)+rest+'View on Amazon ↗'+close
       )
-      .replace(/(<span class="msn-mini-slide-badge is-ad" id="adSlideBadge">)[^<]*(<\/span>)/,'$1AFFILIATE PICK$2');
+      .replace(/(<span class="msn-mini-slide-badge is-ad" id="adSlideBadge">)[^<]*(<\/span>)/,'$1SPONSORED · AFFILIATE$2');
   }
 
   if (nextHtml !== html) {

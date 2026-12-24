@@ -329,6 +329,39 @@ export function isUsableWeather(payload){
 }
 
 
+
+// Only prices offered by the authorized Amazon Creators API may enter the UI.
+// A timed snapshot is independent of the news/product-list cache and expires.
+export const AFFILIATE_OFFER_MAX_AGE_MS=6*60*60*1000;
+export function normalizeAffiliateOffer(raw,now=Date.now()){
+  if(raw?.source!=='amazon-creators-api'||raw.currency!=='USD'||
+    !Number.isFinite(raw.amount)||raw.amount<=0||raw.amount>1000000)return null;
+  const retrieved=Date.parse(raw.checkedAt||''),expires=Date.parse(raw.validUntil||'');
+  if(!Number.isFinite(retrieved)||!Number.isFinite(expires)||retrieved>now+300000||
+     expires<=now||expires<=retrieved||expires>retrieved+AFFILIATE_OFFER_MAX_AGE_MS)return null;
+  const rateDate=Date.parse(raw.zarRateDate||'');
+  const zarRate=Number.isFinite(raw.zarRate)&&raw.zarRate>0&&raw.zarRate<1000&&
+    Number.isFinite(rateDate)&&rateDate<=now+86400000&&rateDate>=now-7*86400000?raw.zarRate:null;
+  const discountPercent=Number.isInteger(raw.discountPercent)&&raw.discountPercent>0&&raw.discountPercent<100?raw.discountPercent:null;
+  return {source:'amazon-creators-api',currency:'USD',amount:raw.amount,checkedAt:new Date(retrieved).toISOString(),
+    validUntil:new Date(expires).toISOString(),zarRate,zarRateDate:zarRate?raw.zarRateDate:null,discountPercent};
+}
+export function affiliateOfferDisplay(raw,now=Date.now()){
+  const offer=normalizeAffiliateOffer(raw,now);
+  if(!offer)return {price:'Check current price & deals',discount:'',checked:''};
+  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(offer.amount);
+  const zar=offer.zarRate?new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(offer.amount*offer.zarRate):null;
+  const checked=new Intl.DateTimeFormat('en-ZA',{timeZone:'Africa/Johannesburg',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(offer.checkedAt));
+  return {price:usd+' USD · '+(zar?'≈ R'+zar+' ZAR':'ZAR unavailable'),
+    discount:offer.discountPercent?offer.discountPercent+'% off':'',
+    checked:'Price checked '+checked+' SAST'+(zar?' · FX '+offer.zarRateDate:'')};
+}
+export function mergeAffiliateOffers(items,offerSnapshot,now=Date.now()){
+  const byAsin=new Map((Array.isArray(offerSnapshot?.items)?offerSnapshot.items:[])
+    .filter(entry=>/^[A-Z0-9]{10}$/.test(entry?.asin||'')).map(entry=>[entry.asin,normalizeAffiliateOffer(entry.offer,now)]));
+  return (Array.isArray(items)?items:[]).map(item=>({...item,offer:byAsin.get(item.asin)||null}));
+}
+
 const affiliateTag='nef123123-20';
 const affiliateProductHosts=new Set(['www.amazon.com','amazon.com']);
 const affiliateImageHosts=new Set(['m.media-amazon.com','images-na.ssl-images-amazon.com','images-eu.ssl-images-amazon.com']);
@@ -345,7 +378,8 @@ export function normalizeAffiliateProducts(items,max=7){
     if(parsed.pathname.replace(/\/$/,'')!=='/dp/'+asin||parsed.searchParams.getAll('tag').length!==1||parsed.searchParams.get('tag')!==affiliateTag)continue;
     seen.add(asin);
     out.push({asin,title,url,imageUrl,imageAlt:cleanFeedText(item.imageAlt,180)||title,
-      fullTitle:cleanFeedText(item.fullTitle,500)||title,description:cleanFeedText(item.description,220)||title});
+      fullTitle:cleanFeedText(item.fullTitle,500)||title,description:cleanFeedText(item.description,220)||title,
+      offer:normalizeAffiliateOffer(item.offer)});
     if(out.length>=max)break;
   }
   return out;
