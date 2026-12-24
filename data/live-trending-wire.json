@@ -2,9 +2,9 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-23",
-  "updatedAt": "2026-12-23T11:05:08.782Z",
-  "nextDailyUpdateAt": "2026-12-24T04:00:00.000Z",
+  "dayKey": "2026-12-24",
+  "updatedAt": "2026-12-24T11:05:36.357Z",
+  "nextDailyUpdateAt": "2026-12-25T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,14 +15,56 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 8,
-    "high": 16,
+    "critical": 9,
+    "high": 15,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 64,
+    "excludedNonPriority": 69,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
+      "slug": null,
+      "title": "LOCAL GOVERNMENT: Shot after exposing corruption, Kingsol Chabalala returns to clean up Emfuleni",
+      "summary": "Nearly a decade after surviving an attempt on his life, Democratic Alliance mayor Kingsol Chabalala takes charge of cash-strapped Emfuleni with a pledge to end graft.",
+      "paragraphs": [
+        "Nearly a decade after surviving an attempt on his life, Democratic Alliance mayor Kingsol Chabalala takes charge of cash-strapped Emfuleni with a pledge to end graft."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T19:45:56.000Z",
+      "updatedAt": "2026-12-23T19:45:56.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/RQHCYm0wUO5IvFnxOQuL-KJsuFo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Nonku-EmfuleniMayor3_478814.jpg",
+      "imageAlt": "LOCAL GOVERNMENT: Shot after exposing corruption, Kingsol Chabalala returns to clean up Emfuleni",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1367
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
+      "slug": null,
+      "title": "Truth Extractors : Madlanga Commission — an exercise in public accountability and transparency",
+      "summary": "How does a nation learn truth-telling in an age of shameless lies wrapped in political and economic rhetoric? As Aristotle observed, ‘for the things we have to learn before we can do them, we learn by doing them – we be…",
+      "paragraphs": [
+        "How does a nation learn truth-telling in an age of shameless lies wrapped in political and economic rhetoric? As Aristotle observed, ‘for the things we have to learn before we can do them, we learn by doing them – we be…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T19:35:55.000Z",
+      "updatedAt": "2026-12-23T19:35:55.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/CkiiSqD2jobINXHUIWUnIFxXXtU=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-Fazel-IGI-testimony4_791901.jpg",
+      "imageAlt": "Truth Extractors : Madlanga Commission — an exercise in public accountability and transparency",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1367
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
       "slug": null,
@@ -42,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1377
+      "trendingScore": 1341
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
@@ -63,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1360
+      "trendingScore": 1324
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
@@ -84,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1323
+      "trendingScore": 1287
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -105,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1207
+      "trendingScore": 1171
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/shaka-zulu-is-back-madlanga-commission-disruptor-granted-bail-barred-hearings/",
@@ -126,28 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1173
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
-      "slug": null,
-      "title": "State ordered to pay woman R500 000 after she was attacked by parolee",
-      "summary": "Supreme Court of Appeal ruled that the decision to grant Ivan Botha parole was 'flawed'",
-      "paragraphs": [
-        "Supreme Court of Appeal ruled that the decision to grant Ivan Botha parole was 'flawed'"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/state-ordered-to-pay-woman-r500-000-after-she-was-attacked-by-parolee/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-16T09:06:00.000Z",
-      "updatedAt": "2026-12-16T09:06:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/SCA-judgment-parole-woman.jpg",
-      "imageAlt": "State ordered to pay woman R500 000 after she was attacked by parolee",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1135
+      "trendingScore": 1137
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -197,9 +218,114 @@
       "trendingScore": 1045
     },
     {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
+      "slug": null,
+      "title": "In pictures: Hot and unbothered, Cape Town gets into summer mode",
+      "summary": "While some might describe this week’s Cape Town weather as blistering and blustery, many Capetonians are clearly of the sunny and breezy persuasion, as these images from beaches around the city show there’s plenty of su…",
+      "paragraphs": [
+        "While some might describe this week’s Cape Town weather as blistering and blustery, many Capetonians are clearly of the sunny and breezy persuasion, as these images from beaches around the city show there’s plenty of su…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T10:48:43.000Z",
+      "updatedAt": "2026-12-24T10:48:43.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/WXxfTvBZ3BlwiuzDaZiAEJ6uWro=/800x0/smart/filters:strip_exif()/file/attachments/orphans/David-Beaches2_672592.jpg",
+      "imageAlt": "In pictures: Hot and unbothered, Cape Town gets into summer mode",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 890
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/pktt-arrest-suspect-brutal-kwazulu-natal-induna-murder/",
+      "slug": null,
+      "title": "PKTT arrest suspect in brutal KwaZulu-Natal induna murder",
+      "summary": "The traditional healer was on his way home from a meeting in Wembezi when three suspects allegedly opened fire on his vehicle.",
+      "paragraphs": [
+        "The traditional healer was on his way home from a meeting in Wembezi when three suspects allegedly opened fire on his vehicle."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/pktt-arrest-suspect-brutal-kwazulu-natal-induna-murder/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/pktt-arrest-suspect-brutal-kwazulu-natal-induna-murder/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T07:41:57.000Z",
+      "updatedAt": "2026-12-24T07:41:57.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-PKTT-suspect.jpg",
+      "imageAlt": "PKTT arrest suspect in brutal KwaZulu-Natal induna murder",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 885
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-no-closure-at-christmas-for-families-caught-in-cape-towns-funeral-parlour-scandal/",
+      "slug": null,
+      "title": "FIGHTING FOR ANSWERS: No closure at Christmas for families caught in Cape Town’s funeral parlour scandal",
+      "summary": "With 124 bodies now linked to Cape Town’s funeral parlour scandal, grieving families face Christmas in painful limbo, waiting on DNA tests for answers and closure.",
+      "paragraphs": [
+        "With 124 bodies now linked to Cape Town’s funeral parlour scandal, grieving families face Christmas in painful limbo, waiting on DNA tests for answers and closure."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-23-no-closure-at-christmas-for-families-caught-in-cape-towns-funeral-parlour-scandal/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-no-closure-at-christmas-for-families-caught-in-cape-towns-funeral-parlour-scandal/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T21:07:18.000Z",
+      "updatedAt": "2026-12-23T21:07:18.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/6PvP1R5g_aetZtAaVBaOCWlZb4c=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-Cremation-scandal-grief1_456522.jpg",
+      "imageAlt": "FIGHTING FOR ANSWERS: No closure at Christmas for families caught in Cape Town’s funeral parlour scandal",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 869
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-j-coles-r100m-concert-boom-reveals-sas-live-music-gap-crippling-mega-tours/",
+      "slug": null,
+      "title": "STAGE ILLUSION: J. Cole’s R100m concert boom reveals SA’s live-music gap crippling mega tours",
+      "summary": "Live Nation estimates J. Cole’s sold-out FNB Stadium finale pumped more than R1.2-billion into Johannesburg’s economy and employed more than 6,000 locals. Unpacking the numbers behind South Africa’s December concert boo…",
+      "paragraphs": [
+        "Live Nation estimates J. Cole’s sold-out FNB Stadium finale pumped more than R1.2-billion into Johannesburg’s economy and employed more than 6,000 locals. Unpacking the numbers behind South Africa’s December concert boo…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-23-j-coles-r100m-concert-boom-reveals-sas-live-music-gap-crippling-mega-tours/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-j-coles-r100m-concert-boom-reveals-sas-live-music-gap-crippling-mega-tours/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T19:45:32.000Z",
+      "updatedAt": "2026-12-23T19:45:32.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/YIo973HUyZV8hCw9NQ11BhVEibw=/800x0/smart/filters:strip_exif()/file/attachments/orphans/JcoleKoenaMashale1_227825.jpg",
+      "imageAlt": "STAGE ILLUSION: J. Cole’s R100m concert boom reveals SA’s live-music gap crippling mega tours",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 867
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/just-in-shebeshxt-denied-as-polokwane-court-refuses-fifth-application/",
+      "slug": null,
+      "title": "Shebeshxt denied bail as Polokwane court refuses fifth application",
+      "summary": "Shebeshxt's fifth bail bid was refused, with the lekompo star having so far spent more than a year in custody.",
+      "paragraphs": [
+        "Shebeshxt's fifth bail bid was refused, with the lekompo star having so far spent more than a year in custody."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/just-in-shebeshxt-denied-as-polokwane-court-refuses-fifth-application/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/just-in-shebeshxt-denied-as-polokwane-court-refuses-fifth-application/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T13:15:06.000Z",
+      "updatedAt": "2026-12-23T13:15:06.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/10/Shebeshxt.jpg",
+      "imageAlt": "Shebeshxt denied bail as Polokwane court refuses fifth application",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 857
+    },
+    {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
       "slug": null,
-      "title": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand",
+      "title": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand [VIDEO]",
       "summary": "The mass shooting occurred in Toekomsrus in Gauteng.",
       "paragraphs": [
         "The mass shooting occurred in Toekomsrus in Gauteng."
@@ -210,12 +336,12 @@
       "publishedAt": "2026-12-23T09:33:47.000Z",
       "updatedAt": "2026-12-23T09:33:47.000Z",
       "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Illegal-mining-shooting-zama-zamas-Toekomsrus-West-rand.jpg",
-      "imageAlt": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand",
+      "imageAlt": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand [VIDEO]",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 888
+      "trendingScore": 852
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/if-this-is-xenophobia-encourage-it-mashaba-defiant-over-nigerian-consulate-debt/",
@@ -236,133 +362,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 887
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/peter-gagash-nonyane-granted-bail-estate-fraud/",
-      "slug": null,
-      "title": "Former TMPD officer Peter ‘Gagash’ Nonyane granted R100k bail",
-      "summary": "The court has prohibited the former TMPD officer from interfering with state witnesses.",
-      "paragraphs": [
-        "The court has prohibited the former TMPD officer from interfering with state witnesses."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/peter-gagash-nonyane-granted-bail-estate-fraud/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/peter-gagash-nonyane-granted-bail-estate-fraud/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T08:22:45.000Z",
-      "updatedAt": "2026-12-23T08:22:45.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Peter-Gagash-Nonyane-bail-estate-fraud.jpg",
-      "imageAlt": "Former TMPD officer Peter ‘Gagash’ Nonyane granted R100k bail",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 886
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/police-seize-cash-durban-woman-children/",
-      "slug": null,
-      "title": "Police seize nearly R700k in cash from Durban woman and children",
-      "summary": "Preliminary investigations have revealed that the woman possesses valid documents that permit her to be in the country as a refugee.",
-      "paragraphs": [
-        "Preliminary investigations have revealed that the woman possesses valid documents that permit her to be in the country as a refugee."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/police-seize-cash-durban-woman-children/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/police-seize-cash-durban-woman-children/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T07:16:30.000Z",
-      "updatedAt": "2026-12-23T07:16:30.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-Cash.jpg",
-      "imageAlt": "Police seize nearly R700k in cash from Durban woman and children",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 884
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/waste-collection-service-in-tshwane-rubbish-residents-say/",
-      "slug": null,
-      "title": "Waste collection service in Tshwane ‘rubbish’, residents say",
-      "summary": "Residents across Region 4 in Centurion continue to experience recurring disruptions to weekly household waste collection.",
-      "paragraphs": [
-        "Residents across Region 4 in Centurion continue to experience recurring disruptions to weekly household waste collection."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/waste-collection-service-in-tshwane-rubbish-residents-say/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/waste-collection-service-in-tshwane-rubbish-residents-say/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T04:30:00.000Z",
-      "updatedAt": "2026-12-23T04:30:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Waste-collection-service-in-Tshwane-rubbish-residents-say.jpg",
-      "imageAlt": "Waste collection service in Tshwane ‘rubbish’, residents say",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 880
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/drug-bust-police-hunt-suspect-fled-foot-mpumalanga/",
-      "slug": null,
-      "title": "R3m drug bust: Police hunt suspect who fled on foot in Mpumalanga",
-      "summary": "The public has been urged not to confront the suspect.",
-      "paragraphs": [
-        "The public has been urged not to confront the suspect."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/drug-bust-police-hunt-suspect-fled-foot-mpumalanga/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/drug-bust-police-hunt-suspect-fled-foot-mpumalanga/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T02:54:46.000Z",
-      "updatedAt": "2026-12-23T02:54:46.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mpumalanga-Drug-Bust.jpg",
-      "imageAlt": "R3m drug bust: Police hunt suspect who fled on foot in Mpumalanga",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 878
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/nigeria-snubs-mashaba-after-consulate-utilities-cut-off/",
-      "slug": null,
-      "title": "Nigeria snubs Mashaba after consulate utilities cut off over R8m debt [VIDEO]",
-      "summary": "Mashaba's crackdown on municipal defaulters could trigger fierce public resistance and leave him politically exposed, an analyst has warned.",
-      "paragraphs": [
-        "Mashaba's crackdown on municipal defaulters could trigger fierce public resistance and leave him politically exposed, an analyst has warned."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/nigeria-snubs-mashaba-after-consulate-utilities-cut-off/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/nigeria-snubs-mashaba-after-consulate-utilities-cut-off/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T01:22:51.000Z",
-      "updatedAt": "2026-12-23T01:22:51.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Mashaba-1-5.jpg",
-      "imageAlt": "Nigeria snubs Mashaba after consulate utilities cut off over R8m debt [VIDEO]",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 875
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-22-real-test-of-joburgs-revenue-drive-comes-when-january-bills-arrive/",
-      "slug": null,
-      "title": "COLLECTION DRIVE: Real test of Joburg’s revenue drive comes when January bills arrive",
-      "summary": "Joburg’s R900-million festive season revenue drive has lifted cash coverage from eight to 14 days, even as residemts still face outages and throttling. With January’s higher water tariffs about to drop alongside back-to…",
-      "paragraphs": [
-        "Joburg’s R900-million festive season revenue drive has lifted cash coverage from eight to 14 days, even as residemts still face outages and throttling. With January’s higher water tariffs about to drop alongside back-to…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-22-real-test-of-joburgs-revenue-drive-comes-when-january-bills-arrive/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-22-real-test-of-joburgs-revenue-drive-comes-when-january-bills-arrive/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-22T21:02:17.000Z",
-      "updatedAt": "2026-12-22T21:02:17.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/7dyXA-Zuiw39rWNNwh9Keu7eU6c=/800x0/smart/filters:strip_exif()/file/attachments/orphans/JoburgWaterKoenaMashale1_633009.jpg",
-      "imageAlt": "COLLECTION DRIVE: Real test of Joburg’s revenue drive comes when January bills arrive",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 851
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
