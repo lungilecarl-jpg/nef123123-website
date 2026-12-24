@@ -202,11 +202,28 @@ export function createRefreshGate(task, {intervalMs=5*60*1000, now=Date.now}={})
     return request;
   };
 }
-export function startVisibleRefresh(refresh, intervalMs=5*60*1000){
-  const tick=()=>{if(!document.hidden&&navigator.onLine!==false)refresh().catch(()=>{});};
+export function isElementInViewport(element, margin=0, viewportWidth=window.innerWidth, viewportHeight=window.innerHeight){
+  if(!element)return false;
+  const r=element.getBoundingClientRect();
+  return r.width>0&&r.height>0&&r.bottom>=-margin&&r.right>=0&&r.left<=viewportWidth&&r.top<=viewportHeight+margin;
+}
+export function startVisibleRefresh(refresh, intervalMs=5*60*1000, {target=null,margin=600}={}){
+  const tick=()=>{
+    if(!document.hidden&&navigator.onLine!==false&&(!target||isElementInViewport(target,margin)))refresh().catch(()=>{});
+  };
   window.setInterval(tick,intervalMs);
   document.addEventListener('visibilitychange',tick);
   window.addEventListener('online',tick);
+  if(target&&typeof IntersectionObserver==='function'){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))tick();
+    },{rootMargin:margin+'px 0px'});
+    observer.observe(target);
+  }else if(target){
+    // Older browsers can still request the feed when its section approaches.
+    let frame=0;
+    window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;tick();});},{passive:true});
+  }
   tick();
 }
 
@@ -309,4 +326,34 @@ export function isUsableWeather(payload){
     Array.isArray(daily?.time)&&daily.time.length>0&&daily.time.every(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day))&&
     Array.isArray(daily.temperature_2m_max)&&daily.temperature_2m_max.some(Number.isFinite)&&
     Array.isArray(daily.temperature_2m_min)&&daily.temperature_2m_min.some(Number.isFinite);
+}
+
+
+const affiliateTag='nef123123-20';
+const affiliateProductHosts=new Set(['www.amazon.com','amazon.com']);
+const affiliateImageHosts=new Set(['m.media-amazon.com','images-na.ssl-images-amazon.com','images-eu.ssl-images-amazon.com']);
+// The saved list may only direct readers to the intended Associates storefront.
+export function normalizeAffiliateProducts(items,max=7){
+  if(!Array.isArray(items))return [];
+  const seen=new Set(),out=[];
+  for(const item of items){
+    const asin=String(item?.asin||'').toUpperCase();
+    const url=httpsUrl(item?.url,affiliateProductHosts),imageUrl=httpsUrl(item?.imageUrl,affiliateImageHosts);
+    const title=cleanFeedText(item?.title,180);
+    if(!/^[A-Z0-9]{10}$/.test(asin)||seen.has(asin)||!url||!imageUrl||!title)continue;
+    const parsed=new URL(url);
+    if(parsed.pathname.replace(/\/$/,'')!=='/dp/'+asin||parsed.searchParams.getAll('tag').length!==1||parsed.searchParams.get('tag')!==affiliateTag)continue;
+    seen.add(asin);
+    out.push({asin,title,url,imageUrl,imageAlt:cleanFeedText(item.imageAlt,180)||title,
+      fullTitle:cleanFeedText(item.fullTitle,500)||title,description:cleanFeedText(item.description,220)||title});
+    if(out.length>=max)break;
+  }
+  return out;
+}
+export function affiliateSnapshotLabel(snapshot, now=Date.now()){
+  const stamp=Date.parse(snapshot?.updatedAt||'');
+  if(!Number.isFinite(stamp)||stamp>now+300000)return 'Saved product picks · check retailer for current prices';
+  return 'Product list retrieved '+new Date(stamp).toLocaleString('en-ZA',{
+    timeZone:'Africa/Johannesburg',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'
+  })+' SAST'+(snapshot.staleFallback?' · saved list':'');
 }

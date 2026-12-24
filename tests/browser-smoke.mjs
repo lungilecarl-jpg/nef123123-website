@@ -25,10 +25,11 @@ try {
       reducedMotion:'reduce', locale:'en-ZA', timezoneId:'Africa/Johannesburg', serviceWorkers:'block',
     });
     const page = await context.newPage();
-    const errors=[], imageRequests=[];
+    const errors=[], imageRequests=[], feedRequests=[];
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => {
       if(request.resourceType()==='image') imageRequests.push(request.url());
+      if(['fetch','xhr'].includes(request.resourceType()))feedRequests.push(request.url());
     });
     // Same-origin static assets are real build artifacts. Do not contact third-party publishers,
     // advertising services, analytics, image hosts or fake a successful feed response.
@@ -63,6 +64,39 @@ try {
       const premature=imageRequests.filter(url=>/\/assets\/(?:fao-schwarz-store-b0d0vnini|regenerated_image_1794523988514|malema-bombshell-names)-[A-Za-z0-9_-]+\.jpg(?:\?|$)|Onsite_Fallback_Banner_DT_2880x738_1/.test(url));
       assert.deepEqual(premature,[],'Non-visible hero images were requested before the carousel moved');
       await page.locator('#heroSlideImg').waitFor({state:'visible'});
+      const initialWidgets=await page.evaluate(()=>({
+        sport:document.getElementById('sport').getBoundingClientRect().top,
+        markets:document.getElementById('markets').getBoundingClientRect().top,
+        height:window.innerHeight
+      }));
+      const initialSportCalls=feedRequests.filter(url=>url.includes('site.web.api.espn.com')).length;
+      const initialMarketCalls=feedRequests.filter(url=>/frankfurter\.dev|open\.er-api\.com|api\.coingecko\.com/.test(url)).length;
+      if(initialWidgets.sport>initialWidgets.height+600)assert.equal(initialSportCalls,0,'Offscreen sport started requesting scores');
+      if(initialWidgets.markets>initialWidgets.height+600)assert.equal(initialMarketCalls,0,'Offscreen markets started requesting prices');
+      console.log('BROWSER_DEFERRED_WIDGETS '+JSON.stringify({width,initialSportCalls,initialMarketCalls,...initialWidgets}));
+      const placements=await page.locator('#liveTrendingAdsGrid .affiliate-ad-card').evaluateAll(cards=>cards.map(card=>{
+        const pic=card.querySelector('img'),cta=card.querySelector('.ad-cta');
+        const r=card.getBoundingClientRect(),c=cta.getBoundingClientRect();
+        return {fit:getComputedStyle(pic).objectFit,visible:c.bottom<=r.bottom+2&&c.right<=r.right+2&&c.height>0,
+          href:card.getAttribute('href'),rel:card.getAttribute('rel'),label:card.querySelector('.ad-brand-badge')?.textContent};
+      }));
+      assert.equal(placements.length,7);
+      for(const item of placements){
+        assert.equal(item.fit,'contain');
+        assert.equal(item.visible,true,'Advertisement CTA clipped at '+width+'px');
+        assert.ok(item.href.includes('tag=nef123123-20')&&item.rel.includes('sponsored'));
+        assert.equal(item.label,'AMAZON · AFFILIATE');
+      }
+      if(width===390){
+        const cols=await page.locator('#liveTrendingAdsGrid').evaluate(el=>getComputedStyle(el).gridTemplateColumns);
+        assert.equal(cols.trim().split(/\s+/).length,2,'Compact mobile affiliate grid');
+        const originalLink=await page.locator('#adSlideMediaLink').getAttribute('href');
+        await page.evaluate(()=>window.nefUpdateAdSlideBoard([{asin:'B0TEST0001',title:'QA invalid affiliate',url:'https://example.com/dp/B0TEST0001?tag=nef123123-20',imageUrl:'https://m.media-amazon.com/images/I/photo.jpg'}]));
+        assert.equal(await page.locator('#adSlideMediaLink').getAttribute('href'),originalLink);
+
+      }
+      console.log('BROWSER_AD_PLACEMENTS '+width+' seven clear product cards passed');
+
 
       // On narrow screens the menu can open, close by Escape and close after navigation.
       if(mobile){
@@ -323,6 +357,20 @@ try {
         await page.waitForFunction(()=>document.documentElement.dataset.portalMotion==='paused');
         assert.equal(await toggle.isDisabled(),true);
         console.log('BROWSER_MOTION_DESKTOP depth, pause/resume and device preference passed');
+        // Leave the hero during normal-motion browsing. No hidden slide should
+        // advance (and consequently load another image) during its 5.5/6s tick.
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.locator('#sport').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+        await page.evaluate(()=>document.activeElement?.blur());
+        await page.mouse.move(1,1);
+        await page.waitForFunction(()=>document.querySelector('.msn-hero-card').getBoundingClientRect().bottom<0&&document.getElementById('adSlideBoardCard').getBoundingClientRect().bottom<0);
+        const offscreenBefore=await Promise.all(['heroSlideTitle','adSlideCount','saNewsSlideCount'].map(id=>page.locator('#'+id).innerText()));
+        await page.waitForTimeout(6400);
+        const offscreenAfter=await Promise.all(['heroSlideTitle','adSlideCount','saNewsSlideCount'].map(id=>page.locator('#'+id).innerText()));
+        assert.deepEqual(offscreenAfter,offscreenBefore,'Offscreen slides advanced');
+        assert.ok(feedRequests.some(url=>url.includes('site.web.api.espn.com')),'Sports feeds did not start when the section was visited');
+        console.log('BROWSER_OFFSCREEN_CAROUSELS all three stayed still');
+
       }
       assert.deepEqual(errors,[],'Uncaught browser errors at '+width+'px: '+errors.join('; '));
       const result={width,height,mobile,scrollWidth:layout.scrollWidth,viewport:layout.viewport,domContentLoadedMs:layout.domContentLoadedMs,loadMs:layout.loadMs,deferredHeroRequests:premature.length,checks:'passed'};

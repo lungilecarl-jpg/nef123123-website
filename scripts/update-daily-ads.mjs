@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -225,7 +226,7 @@ export function parseAmazonTrendingProductsHtml(html, options = {}) {
 }
 
 export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = 7) {
-  const selected = Array.isArray(items) ? items.slice(0, maxCards) : [];
+  const selected = normalizeAffiliateProducts(items,maxCards);
   return selected
     .map((item, idx) => {
       const idAttr = idx === 4 ? ' id="partnerAffiliatesCard"' : '';
@@ -235,7 +236,7 @@ export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = 7) {
         `                  <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}" referrerpolicy="no-referrer" loading="lazy" decoding="async">`,
         '                </div>',
         '                <div class="ad-copy">',
-        `                  <span class="ad-brand-badge">${escapeHtml(item.brandBadge || 'AMAZON · TRENDING DEAL')}</span>`,
+        `                  <span class="ad-brand-badge">AMAZON · AFFILIATE</span>`,
         `                  <h4>${escapeHtml(item.title)}</h4>`,
         `                  <p>${escapeHtml(item.description)}</p>`,
         '                  <span class="ad-cta">View on Amazon <b>→</b></span>',
@@ -252,15 +253,18 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
     return false;
   }
 
+  const products=normalizeAffiliateProducts(snapshot.items);
+  if(products.length<7)return false;
   const html = fs.readFileSync(indexPath, 'utf8');
-  let nextHtml = html;
+  let nextHtml = html.replace(/(<p id="adSnapshotMeta"[^>]*>)[^<]*(<\/p>)/,
+    (_match,open,close)=>open.replace(/data-retrieved-at="[^"]*"/,'data-retrieved-at="'+escapeHtml(validDate(snapshot.updatedAt))+'"')+escapeHtml(affiliateSnapshotLabel(snapshot))+close);
 
   const startMarker = '<!-- LIVE_TRENDING_ADS_START -->';
   const endMarker = '<!-- LIVE_TRENDING_ADS_END -->';
   const startIdx = nextHtml.indexOf(startMarker);
   const endIdx = nextHtml.indexOf(endMarker);
   if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx && snapshot.items.length >= 7) {
-    const cardsHtml = renderLiveTrendingAdsCardsHtml(snapshot.items, 7);
+    const cardsHtml = renderLiveTrendingAdsCardsHtml(products, 7);
     nextHtml =
       nextHtml.slice(0, startIdx + startMarker.length) +
       '\n' +
@@ -270,7 +274,7 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
   }
 
   // Also update the initial hero AD SLIDE BOARD slide in index.html to match the #1 live trending product
-  const lead = snapshot.items[0];
+  const lead = products[0];
   if (lead) {
     nextHtml = nextHtml
       .replace(
@@ -283,7 +287,7 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
       )
       .replace(
         /(<span class="category" id="adSlideBrand">)[^<]*(<\/span>)/,
-        `$1${escapeHtml(`SPONSORED | ${lead.brandBadge || 'AMAZON LIVE DEAL'}`)}$2`
+        '$1SPONSORED | AMAZON AFFILIATE$2'
       )
       .replace(
         /(<a class="story-article-link" id="adSlideTitleLink" href=")[^"]*("[^>]*>)[^<]*(<\/a>)/,
@@ -295,12 +299,13 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
       )
       .replace(
         /(<span class="ad-slide-price" id="adSlidePrice">)[^<]*(<\/span>)/,
-        `$1${escapeHtml(lead.priceLabel || 'Live Trending · Amazon')}$2`
+        '$1Check current price$2'
       )
       .replace(
-        /(<a class="story-video-link ad-slide-cta" id="adSlideCtaLink" href=")[^"]*(")/,
-        `$1${escapeHtml(lead.url)}$2`
-      );
+        /(<a class="story-video-link ad-slide-cta" id="adSlideCtaLink" href=")[^"]*("[^>]*>)[^<]*(<\/a>)/,
+        (_match,open,rest,close)=>open+escapeHtml(lead.url)+rest+'View on Amazon ↗'+close
+      )
+      .replace(/(<span class="msn-mini-slide-badge is-ad" id="adSlideBadge">)[^<]*(<\/span>)/,'$1AFFILIATE PICK$2');
   }
 
   if (nextHtml !== html) {
@@ -354,7 +359,7 @@ export async function runDailyAdsUpdate(options = {}) {
         if (res.ok) {
           const html = await res.text();
           const items = parseAmazonTrendingProductsHtml(html, { maxItems: 12 });
-          snapshot = {
+          if(normalizeAffiliateProducts(items).length>=7)snapshot = {
             sourceUrl,
             resolvedUrl: res.url || sourceUrl,
             affiliateTag: AMAZON_ASSOCIATES_TAG,
