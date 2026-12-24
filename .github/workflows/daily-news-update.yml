@@ -35,6 +35,9 @@ jobs:
       - name: Refresh Daily Live & Trending News (Critical & High from Intelligence Desk & Breaking News Wire)
         run: npm run sync:daily-news
 
+      - name: Refresh saved South African property reports
+        run: npm run sync:daily-real-estate
+
       - name: Rebuild static SEO pages, feeds, and sitemaps
         run: npm run build
 
@@ -67,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data/live-trending-wire.json public/data/live-trending-wire.json data/live-trending-ads.json public/data/live-trending-ads.json news-sitemap.xml public/news-sitemap.xml rss.xml public/rss.xml rss/ public/rss/ atom.xml public/atom.xml feed.json public/feed.json sitemap.xml public/sitemap.xml
+          git add index.html data/live-real-estate.json public/data/live-real-estate.json data/live-trending-wire.json public/data/live-trending-wire.json data/live-trending-ads.json public/data/live-trending-ads.json news-sitemap.xml public/news-sitemap.xml rss.xml public/rss.xml rss/ public/rss/ atom.xml public/atom.xml feed.json public/feed.json sitemap.xml public/sitemap.xml
           if git diff --cached --quiet; then
             echo "No changes to daily Live & Trending News wire."
             exit 0

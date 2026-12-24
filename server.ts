@@ -26,6 +26,7 @@ import {
   type WireDeskName,
 } from './server/live-trending-wire.ts';
 import { LiveTrendingAdsService } from './server/live-trending-ads.ts';
+import { choosePropertySnapshot } from './live-feed-resilience.js';
 import {
   auditPublishedArticlesForDuplicates,
   duplicateRejectionRegistry,
@@ -103,6 +104,8 @@ function getPublicFeedsMap() {
     liveTrendingSnapshot: '/data/live-trending-wire.json',
     liveTrendingAds: '/api/ads/live-trending',
     liveTrendingAdsSnapshot: '/data/live-trending-ads.json',
+    liveRealEstateApi: '/api/markets/real-estate',
+    liveRealEstateSnapshot: '/data/live-real-estate.json',
     topicFeeds,
     robots: '/robots.txt',
   };
@@ -346,6 +349,22 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=300');
     res.json(snapshot);
+  });
+
+  // The static GitHub Pages snapshot and the local Express endpoint expose the
+  // same last-known reports; neither invents a fresh timestamp on failure.
+  app.get(['/api/markets/real-estate', '/data/live-real-estate.json'], (_req, res) => {
+    const candidates = [
+      path.join(__dirname, 'data', 'live-real-estate.json'),
+      path.join(__dirname, 'public', 'data', 'live-real-estate.json'),
+      path.join(distDir, 'data', 'live-real-estate.json'),
+    ];
+    const snapshots = candidates.map(candidate => {
+      try { return JSON.parse(fs.readFileSync(candidate, 'utf8')); } catch { return null; }
+    });
+    const snapshot = choosePropertySnapshot(snapshots);
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(snapshot || { retrievedAt: null, items: [] });
   });
 
   app.get('/robots.txt', (_req, res) => {

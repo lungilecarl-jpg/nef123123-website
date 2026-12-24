@@ -7177,3 +7177,7 @@ footer {
     padding: 6px 12px;
   }
 }
+
+/* Property desk: say when reports were retrieved, including offline or stale data. */
+.real-estate-snapshot-meta { font-size: 0.78rem; line-height: 1.45; margin: 0.5rem 0 0.75rem; color: inherit; opacity: 0.85; }
+#realEstateNewsList a.sport-news-item { text-decoration: none; color: inherit; }
