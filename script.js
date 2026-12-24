@@ -1,3 +1,5 @@
+import { fetchWithTimeout, propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, httpsUrl } from './live-feed-resilience.js';
+
 const regeneratedImg =
   document.getElementById('heroSlideMovementImgRef')?.getAttribute('href') ||
   './src/assets/images/regenerated_image_1794523988514.jpg';
@@ -3536,6 +3538,7 @@ document.addEventListener('keydown', (event) => {
   const closeMarketsModalFooterBtn = document.getElementById('closeMarketsModalFooter');
   const globalNewsEl = document.getElementById('globalMarketsNewsList');
   const realEstateNewsEl = document.getElementById('realEstateNewsList');
+  const realEstateSnapshotMeta = document.getElementById('realEstateSnapshotMeta');
   const currButtons = document.querySelectorAll('.markets-curr-btn');
   const refreshBtn = document.getElementById('marketsRefreshBtn');
   const reFormEl = document.getElementById('reConverterForm');
@@ -3595,6 +3598,8 @@ document.addEventListener('keydown', (event) => {
   let fxPerUsd = { USD: 1, ZAR: null, EUR: null, GBP: null };
   let isLoadingNews = false;
   let saPropertyPosts = [];
+  let propertySnapshot = null;
+  let propertyRefreshPromise = null;
   let activeSaFilter = 'all';
 
   const htmlParser = new DOMParser();
@@ -3935,14 +3940,14 @@ document.addEventListener('keydown', (event) => {
     });
   }
 
-  function renderRssNewsList(containerEl, items, feedMeta, onRetry) {
+  function renderRssNewsList(containerEl, items, feedMeta, onRetry, emptyMessage) {
     containerEl.textContent = '';
     if (!items || !items.length) {
       const box = document.createElement('div');
       box.className = 'sport-state-box';
       const msg = document.createElement('div');
       msg.className = 'sport-loading';
-      msg.textContent = `Unable to load ${feedMeta.sourceLabel} feed right now.`;
+      msg.textContent = emptyMessage || `Unable to load ${feedMeta.sourceLabel} feed right now.`;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'weather-ctrl-btn sport-retry-btn';
@@ -3963,6 +3968,7 @@ document.addEventListener('keydown', (event) => {
       const cleanTitle = stripHtml(item.title);
       const cleanDesc = stripHtml(item.description || item.content || '');
       if (!cleanTitle) return;
+      const publisher = item.sourceName || feedMeta.sourceLabel;
 
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -4014,18 +4020,19 @@ document.addEventListener('keydown', (event) => {
 
       const meta = document.createElement('span');
       meta.className = 'sport-news-meta';
-      const pubDate = item.pubDate ? new Date(item.pubDate.replace(' ', 'T') + 'Z') : null;
+      const rawDate = String(item.pubDate || '').trim();
+      const pubDate = rawDate ? new Date(/(?:Z|[+-]\d{2}:?\d{2}|GMT)$/i.test(rawDate) ? rawDate : rawDate.replace(' ', 'T') + 'Z') : null;
       const dateStr =
         pubDate && !Number.isNaN(pubDate.getTime())
           ? pubDate.toLocaleDateString('en-ZA', { month: 'short', day: 'numeric' })
           : 'LIVE';
-      meta.textContent = `${feedMeta.sourceLabel.toUpperCase()} · ${dateStr.toUpperCase()}`;
+      meta.textContent = `${publisher.toUpperCase()} · ${dateStr.toUpperCase()}`;
 
       const h4 = document.createElement('h4');
       h4.textContent = cleanTitle;
 
       const p = document.createElement('p');
-      p.textContent = cleanDesc || `Open ${feedMeta.sourceLabel} report.`;
+      p.textContent = cleanDesc || `Open ${publisher} report.`;
 
       copy.append(meta, h4, p);
       btn.append(thumbWrap, copy);
@@ -4038,12 +4045,12 @@ document.addEventListener('keydown', (event) => {
             title: cleanTitle,
             img: imgUrl,
             alt: cleanTitle,
-            source: `Source: ${feedMeta.sourceLabel}`,
-            externalUrl: item.link || '',
-            externalLabel: `Read full report on ${feedMeta.sourceLabel} →`,
+            source: `Source: ${publisher}`,
+            externalUrl: httpsUrl(item.link),
+            externalLabel: `Read full report on ${publisher} →`,
             paragraphs: [
               cleanDesc || cleanTitle,
-              `Live syndication dispatch carried in the NEF123123 Global Live Markets & Real-Estate desk (${feedMeta.sourceLabel}).`,
+              `Syndicated report from ${publisher}. Read the source publication for the complete story.`,
             ],
           },
           btn
@@ -4168,9 +4175,7 @@ document.addEventListener('keydown', (event) => {
 
   async function fetchSingleFeed(feedMeta, containerEl, retryFn) {
     try {
-      const res = await fetch(feedMeta.url);
-      if (!res.ok) throw new Error('Feed error');
-      const data = await res.json();
+      const data = await fetchWithTimeout(feedMeta.url);
       renderRssNewsList(containerEl, data.items || [], feedMeta, retryFn);
     } catch {
       renderRssNewsList(containerEl, [], feedMeta, retryFn);
@@ -4189,80 +4194,79 @@ document.addEventListener('keydown', (event) => {
       const matches = saPropertyPosts.filter((post) =>
         patterns[activeSaFilter].test(`${post.title} ${post.description}`)
       );
-      if (matches.length > 0) filtered = matches;
+      filtered = matches;
     }
 
     renderRssNewsList(
       realEstateNewsEl,
       filtered,
       RSS_FEEDS.saRealEstate,
-      fetchSouthAfricaRealEstate
+      fetchSouthAfricaRealEstate,
+      activeSaFilter !== 'all' && !filtered.length ? 'No saved property reports match this region. Choose All SA Property for more reports.' : undefined
     );
   }
 
-  async function fetchSouthAfricaRealEstate() {
-    try {
-      const res = await fetch(RSS_FEEDS.saRealEstate.url);
-      if (!res.ok) throw new Error('SA Property feed error');
-      const posts = await res.json();
-      if (!Array.isArray(posts)) throw new Error('Invalid SA Property payload');
-
-      saPropertyPosts = posts.map((post) => ({
-        title: post.title?.rendered || '',
-        description: post.excerpt?.rendered || '',
-        pubDate: post.date || '',
-        link: post.link || '',
-        thumbnail: post._embedded?.['wp:featuredmedia']?.[0]?.source_url || '',
-      }));
-
-      renderSaPropertyNews();
-
-      if (typeof window.nefAddDynamicHeroSlides === 'function') {
-        const propertyHeroPicks = saPropertyPosts
-          .filter((post) => post.title && post.thumbnail)
-          .slice(0, 3)
-          .map((post) => {
-            const cleanTitle = new DOMParser()
-              .parseFromString(String(post.title), 'text/html')
-              .body.textContent.replace(/\s+/g, ' ')
-              .trim();
-            const cleanSummary = new DOMParser()
-              .parseFromString(String(post.description || ''), 'text/html')
-              .body.textContent.replace(/\s+/g, ' ')
-              .trim();
-            return {
-              href: '#markets',
-              img: post.thumbnail,
-              imgPosition: 'center',
-              alt: cleanTitle,
-              label: 'SA PROPERTY & BUSINESS',
-              category: 'SOUTH AFRICA · REAL ESTATE',
-              title: cleanTitle,
-              desc: cleanSummary || 'Latest South African property and business news.',
-              cta: 'Read Property Brief',
-              ariaLabel: `Read South Africa property update: ${cleanTitle}`,
-              readerArticle: {
-                dot: 'RE',
-                category: 'SOUTH AFRICA · REAL ESTATE & BUSINESS',
-                title: cleanTitle,
-                img: post.thumbnail,
-                alt: cleanTitle,
-                paragraphs: [
-                  cleanSummary || 'Latest South African property and business update.',
-                  'Published by BusinessTech South Africa.',
-                ],
-                source: 'Source: BusinessTech SA · ',
-                externalUrl: post.link && /^https:\/\//i.test(post.link) ? post.link : undefined,
-                externalLabel: 'Read full report on BusinessTech ↗',
-              },
-            };
-          });
-        window.nefAddDynamicHeroSlides(propertyHeroPicks);
-      }
-    } catch {
-      saPropertyPosts = [];
-      renderRssNewsList(realEstateNewsEl, [], RSS_FEEDS.saRealEstate, fetchSouthAfricaRealEstate);
+  function applyPropertySnapshot(snapshot, live = false) {
+    const safe = normalizePropertySnapshot(snapshot);
+    if (!safe) return;
+    propertySnapshot = safe;
+    saPropertyPosts = safe.items.map(item => ({
+      title: item.title, description: item.excerpt, pubDate: item.publishedDate,
+      link: item.sourceUrl, thumbnail: item.thumbnailUrl, sourceName: item.sourceName,
+    }));
+    renderSaPropertyNews();
+    if (realEstateSnapshotMeta) {
+      const stamp = new Date(safe.retrievedAt).toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const state = live ? 'Updated from BusinessTech; other publishers may be saved' : propertySnapshotStatus(safe) === 'stale' ? 'Saved reports (older than 24 hours)' : 'Saved property reports';
+      realEstateSnapshotMeta.textContent = state + ' · retrieved ' + stamp + ' SAST';
     }
+  }
+
+  function addPropertyHeroPicks() {
+    if (typeof window.nefAddDynamicHeroSlides !== 'function') return;
+    const picks = saPropertyPosts.filter(p => p.title && p.thumbnail).slice(0, 3).map(p => ({
+      href: '#markets', img: p.thumbnail, imgPosition: 'center', alt: p.title,
+      label: 'SA PROPERTY & BUSINESS', category: 'SOUTH AFRICA · REAL ESTATE',
+      title: p.title, desc: p.description || 'Read the source report.', cta: 'Read Property Brief',
+      ariaLabel: 'Read South Africa property update: ' + p.title,
+      readerArticle: {
+        dot: 'RE', category: 'SOUTH AFRICA · REAL ESTATE & BUSINESS', title: p.title,
+        img: p.thumbnail, alt: p.title, paragraphs: [p.description || p.title, 'Published by ' + p.sourceName + '.'],
+        source: 'Source: ' + p.sourceName, externalUrl: httpsUrl(p.link),
+        externalLabel: 'Read full report on ' + p.sourceName + ' ↗',
+      },
+    }));
+    window.nefAddDynamicHeroSlides(picks);
+  }
+
+  async function fetchSouthAfricaRealEstate() {
+    if (propertyRefreshPromise) return propertyRefreshPromise;
+    propertyRefreshPromise = (async () => {
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(PROPERTY_CACHE_KEY) || 'null'); } catch {}
+      const initial = choosePropertySnapshot([cached, propertySnapshot]);
+      if (initial) applyPropertySnapshot(initial);
+      const savedRequest = fetchWithTimeout(PROPERTY_SNAPSHOT_PATH, { timeout: 4000, cache: 'no-cache' }).then(raw => {
+        const saved = choosePropertySnapshot([raw, propertySnapshot]);
+        if (saved) applyPropertySnapshot(saved);
+        return saved;
+      });
+      const liveRequest = fetchWithTimeout(RSS_FEEDS.saRealEstate.url, { timeout: 6500, cache: 'no-cache' }).then(propertyFromWp);
+      const [, live] = await Promise.allSettled([savedRequest, liveRequest]);
+      if (live.status === 'fulfilled' && live.value.length) {
+        const merged = normalizePropertyItems([...live.value, ...(propertySnapshot?.items || [])]);
+        const fresh = { retrievedAt: new Date().toISOString(), items: merged };
+        applyPropertySnapshot(fresh, true);
+        try { localStorage.setItem(PROPERTY_CACHE_KEY, JSON.stringify(fresh)); } catch {}
+      } else if (!propertySnapshot) {
+        // Never erase build-time cards merely because a network request failed.
+        if (realEstateSnapshotMeta) realEstateSnapshotMeta.textContent += ' · Live source unavailable.';
+      } else if (realEstateSnapshotMeta) {
+        realEstateSnapshotMeta.textContent += ' · Live source unavailable.';
+      }
+      addPropertyHeroPicks();
+    })().finally(() => { propertyRefreshPromise = null; });
+    return propertyRefreshPromise;
   }
 
   async function loadNewsFeedsSequentially() {
@@ -4304,7 +4308,7 @@ document.addEventListener('keydown', (event) => {
         t.classList.toggle('active', isActive);
         t.setAttribute('aria-selected', String(isActive));
       });
-      renderSaPropertyNews();
+      if (saPropertyPosts.length) renderSaPropertyNews();
     });
   });
 
@@ -4427,7 +4431,7 @@ document.addEventListener('keydown', (event) => {
       if (catEl) catEl.textContent = slide.category || 'SOUTH AFRICA LIVE | NEWS';
       if (titleEl) titleEl.textContent = slide.title;
       if (descEl) descEl.textContent = slide.description;
-      if (timeEl) timeEl.textContent = formatSlideTime(slide.pubDate);
+      if (timeEl) timeEl.textContent = (slide.category?.includes('SAVED NEWS') ? 'Saved · ' : '') + formatSlideTime(slide.pubDate);
       if (mediaBtn) mediaBtn.setAttribute('aria-label', `Read full story: ${slide.title}`);
 
       if (dotsEl) {
@@ -4513,8 +4517,8 @@ document.addEventListener('keydown', (event) => {
         'https://businesstech.co.za/news/wp-json/wp/v2/posts?per_page=6&_embed=1';
 
       const [citizenRes, btRes] = await Promise.allSettled([
-        fetch(citizenUrl).then((r) => (r.ok ? r.json() : Promise.reject(new Error('Citizen feed error')))),
-        fetch(businessTechUrl).then((r) => (r.ok ? r.json() : Promise.reject(new Error('BusinessTech feed error')))),
+        fetchWithTimeout(citizenUrl, { timeout: 6500 }),
+        fetchWithTimeout(businessTechUrl, { timeout: 6500 }),
       ]);
 
       const citizenItems =
@@ -4544,7 +4548,7 @@ document.addEventListener('keydown', (event) => {
               sourceName: 'BusinessTech SA',
               dot: 'BT',
               category: 'SOUTH AFRICA | BUSINESSTECH',
-              pubDate: post.date || '',
+              pubDate: wpDate(post),
               link: post.link || '',
             }))
           : [];
@@ -4566,9 +4570,11 @@ document.addEventListener('keydown', (event) => {
             }))
           : combined;
 
-      const withImages = uniqueItems.filter((item) => item.title && item.img);
-      const selected = (withImages.length >= 3 ? withImages : uniqueItems.filter((item) => item.title)).slice(0, 6);
+      const validItems = uniqueItems.filter(item => item.title && httpsUrl(item.link));
+      const withImages = validItems.filter(item => httpsUrl(item.img));
+      const selected = (withImages.length >= 3 ? withImages : validItems).slice(0, 6);
 
+      if (!selected.length && saSlides.length) return;
       saSlides = selected.length > 0 ? selected : SA_FALLBACK_SLIDES;
       buildDots();
       renderSlide(0);
@@ -4607,7 +4613,15 @@ document.addEventListener('keydown', (event) => {
       }
     }
 
-    loadSouthAfricaNewsSlides();
+    // Hydrate from the published wire first, without waiting for third-party CORS.
+    (async () => {
+      try {
+        const wire = await fetchWithTimeout('/data/live-trending-wire.json', { timeout: 4000, cache: 'no-cache' });
+        const saved = selectSaWireSlides(wire);
+        if (saved.length) { saSlides = saved; buildDots(); renderSlide(0); restartTimer(); }
+      } catch { /* Keep the pre-rendered headline while the live sources are checked. */ }
+      await loadSouthAfricaNewsSlides();
+    })();
   }
 
   // 2. Advertising Slide Board Controller

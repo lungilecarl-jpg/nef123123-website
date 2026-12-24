@@ -1,0 +1,125 @@
+// Shared feed resilience helpers. This module is usable in the browser and Node.
+export const PROPERTY_FEEDS = [
+  { name: 'BusinessTech SA', format: 'wp', url: 'https://businesstech.co.za/news/wp-json/wp/v2/posts?categories=12755&per_page=15&_embed=1' },
+  { name: 'The Citizen', format: 'rss', url: 'https://www.citizen.co.za/business/feed/' },
+  { name: 'Daily Maverick', format: 'rss', url: 'https://www.dailymaverick.co.za/dmrss/' },
+];
+export const PROPERTY_SNAPSHOT_PATH = '/data/live-real-estate.json';
+export const PROPERTY_CACHE_KEY = 'nef123123.property.snapshot.v1';
+const PROPERTY_HOSTS = new Map([
+  ['businesstech.co.za', 'BusinessTech SA'], ['www.businesstech.co.za', 'BusinessTech SA'],
+  ['citizen.co.za', 'The Citizen'], ['www.citizen.co.za', 'The Citizen'],
+  ['dailymaverick.co.za', 'Daily Maverick'], ['www.dailymaverick.co.za', 'Daily Maverick'],
+]);
+const NEWS_HOSTS = new Set([...PROPERTY_HOSTS.keys(), 'nef123123.co.za', 'www.nef123123.co.za', 'sabcnews.com', 'www.sabcnews.com']);
+const PROPERTY_TERMS = /\b(real estate|property|properties|homeowners?|housing|mortgages?|home loans?|shopping (?:mall|centre|center)s?|residential|commercial premises|office space|rental (?:market|prices|property)|landlords?|sectional title|retail development)\b/i;
+const NAMED = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',hellip:'…'};
+export function cleanFeedText(raw, max = 200) {
+  const text = String(raw ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,(all,key)=>{
+      if(key[0]==='#'){
+        const v=key[1]?.toLowerCase()==='x'?parseInt(key.slice(2),16):Number(key.slice(1));
+        return Number.isInteger(v)&&v>0&&v<=0x10ffff&&!(v>=0xd800&&v<=0xdfff)?String.fromCodePoint(v):' ';
+      }
+      return NAMED[key.toLowerCase()]??all;
+    })
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ')
+    .replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  return text.length>max?text.slice(0,max-1).trim()+'…':text;
+}
+export function httpsUrl(raw, hosts = null) {
+  try {
+    const u=new URL(String(raw||''));
+    if(u.protocol!=='https:'||u.username||u.password||u.port|| (hosts&&!hosts.has(u.hostname.toLowerCase())))return '';
+    u.hash=''; return u.href;
+  } catch {return '';}
+}
+export function validDate(raw) {
+  const s=String(raw||'').trim();
+  if(!s)return '';
+  const n=Date.parse(s);return Number.isFinite(n)?new Date(n).toISOString():'';
+}
+export function wpDate(post) {
+  const gmt=String(post?.date_gmt||'').trim();
+  if(gmt)return validDate(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(gmt)?gmt:gmt+'Z');
+  const local=String(post?.date||'').trim();
+  return local?validDate(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(local)?local:local+'+02:00'):'';
+}
+export function normalizePropertyItems(items, now = Date.now()) {
+  if(!Array.isArray(items))return [];
+  const checked=[];
+  for(const item of items){
+    const sourceUrl=httpsUrl(item?.sourceUrl,PROPERTY_HOSTS);
+    const title=cleanFeedText(item?.title,180);
+    const publishedDate=validDate(item?.publishedDate);
+    if(!sourceUrl||!title||!publishedDate||Date.parse(publishedDate)>now+300000)continue;
+    const sourceName=PROPERTY_HOSTS.get(new URL(sourceUrl).hostname.toLowerCase());
+    const thumbnailUrl=httpsUrl(item?.thumbnailUrl);
+    checked.push({title,excerpt:cleanFeedText(item?.excerpt,200),sourceUrl,publishedDate,thumbnailUrl,sourceName});
+  }
+  checked.sort((a,b)=>Date.parse(b.publishedDate)-Date.parse(a.publishedDate));
+  const urls=new Set(),titles=new Set(),out=[];
+  for(const item of checked){
+    const u=new URL(item.sourceUrl); const urlKey=u.hostname.replace(/^www\./,'')+u.pathname.replace(/\/$/,'');
+    const titleKey=item.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    if(urls.has(urlKey)||titles.has(titleKey))continue;
+    urls.add(urlKey);titles.add(titleKey);out.push(item);
+    if(out.length===20)break;
+  }
+  return out;
+}
+export function propertyFromWp(posts, now=Date.now()) {
+  if(!Array.isArray(posts))return [];
+  return normalizePropertyItems(posts.map(p=>({title:p?.title?.rendered,excerpt:p?.excerpt?.rendered,sourceUrl:p?.link,publishedDate:wpDate(p),thumbnailUrl:p?._embedded?.['wp:featuredmedia']?.[0]?.source_url})),now);
+}
+export function propertyFromRss(xml, now=Date.now()) {
+  const tag=(block,name)=>new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+name+'>','i').exec(block)?.[1]||'';
+  const unbox=s=>String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/gi,'&').trim();
+  const records=[];
+  for(const match of String(xml||'').matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)){
+    const block=match[1],title=tag(block,'title'),excerpt=tag(block,'description');
+    if(!PROPERTY_TERMS.test(cleanFeedText(title+' '+excerpt,500)))continue;
+    const thumbnailUrl=/<(?:media:content|media:thumbnail|enclosure)\b[^>]*\burl=["']([^"']+)["']/i.exec(block)?.[1]||/<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(block)?.[1]||'';
+    records.push({title,excerpt,sourceUrl:unbox(tag(block,'link')),publishedDate:tag(block,'pubDate')||tag(block,'dc:date'),thumbnailUrl:unbox(thumbnailUrl)});
+  }
+  return normalizePropertyItems(records,now);
+}
+export async function fetchWithTimeout(url,{timeout=6500,fetchImpl=globalThis.fetch,as='json',signal,...options}={}){
+  const controller=new AbortController();
+  const abort=()=>controller.abort();
+  if(signal?.aborted)abort(); else signal?.addEventListener('abort',abort,{once:true});
+  let timer;
+  try{
+    const work=async()=>{const r=await fetchImpl(url,{...options,signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return as==='text'?r.text():r.json();};
+    const timeoutPromise=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Feed timeout'));},timeout);});
+    return await Promise.race([work(),timeoutPromise]);
+  }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+}
+export function normalizePropertySnapshot(raw,now=Date.now()){
+  const items=normalizePropertyItems(raw?.items,now);
+  const retrievedAt=validDate(raw?.retrievedAt);
+  if(!items.length||!retrievedAt||Date.parse(retrievedAt)>now+300000)return null;
+  return {retrievedAt,items};
+}
+export function propertySnapshotStatus(raw,now=Date.now()){
+  const snap=normalizePropertySnapshot(raw,now);
+  if(!snap)return 'unavailable';
+  return now-Date.parse(snap.retrievedAt)>24*60*60*1000?'stale':'saved';
+}
+export function choosePropertySnapshot(snapshots,now=Date.now()){
+  return snapshots.map(x=>normalizePropertySnapshot(x,now)).filter(Boolean).sort((a,b)=>Date.parse(b.retrievedAt)-Date.parse(a.retrievedAt))[0]||null;
+}
+export function selectSaWireSlides(raw,now=Date.now()){
+  if(!Array.isArray(raw?.items))return [];
+  const seen=new Set(),out=[];
+  for(const item of raw.items){
+    if(item?.desk!=='Breaking News Wire'||!/(south africa|national)/i.test(item?.category||''))continue;
+    const title=cleanFeedText(item.title,180),link=httpsUrl(item.externalUrl||item.url,NEWS_HOSTS),pubDate=validDate(item.publishedAt);
+    const img=httpsUrl(item.imageUrl);
+    if(!title||!link||!pubDate||Date.parse(pubDate)>now+300000||!img||seen.has(link))continue;
+    seen.add(link);
+    out.push({title,description:cleanFeedText(item.summary,200),img,sourceName:cleanFeedText(item.publisherName||'NEF123123 News Desk',80),dot:'ZA',category:'SOUTH AFRICA | SAVED NEWS',pubDate,link});
+    if(out.length===6)break;
+  }
+  return out;
+}

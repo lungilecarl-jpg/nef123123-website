@@ -1503,6 +1503,9 @@ if (isDirectExecution) {
     await runDailyAdsUpdate({ skipNetwork: true });
   }
 
+  const { syncPropertySnapshotAndHomepage } = await import('./update-daily-real-estate.mjs');
+  syncPropertySnapshotAndHomepage();
+
   console.log(
     `Generated ${ARTICLES.length} deduplicated Google News/Discover-ready static news pages, news/index.html archive (removed ${removedOrphans.length} orphaned HTML file(s)), sitemap.xml, news-sitemap.xml, rss.xml, atom.xml, feed.json, topic RSS feeds, live-trending-wire.json, live-trending-ads.json, and robots.txt in root and public/ from data/articles-catalog.json.`
   );
