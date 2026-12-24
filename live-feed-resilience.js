@@ -123,3 +123,64 @@ export function selectSaWireSlides(raw,now=Date.now()){
   }
   return out;
 }
+
+
+// Share simultaneous GETs for the same URL and request options. Keep no long-lived
+// cache here: separate refresh cycles are still allowed to see fresh publisher data.
+export function createJsonFeedClient({fetchImpl=globalThis.fetch,timeout=6500}={}){
+  const pending=new Map();
+  function get(url,{timeout:deadline=timeout,cache='default'}={}){
+    const key=JSON.stringify([String(url),deadline,cache]);
+    if(pending.has(key))return pending.get(key);
+    const request=fetchWithTimeout(url,{timeout:deadline,cache,fetchImpl}).finally(()=>{
+      if(pending.get(key)===request)pending.delete(key);
+    });
+    pending.set(key,request);
+    return request;
+  }
+  // The existing widgets consume an ok/json interface. Decode within the deadline
+  // and give each caller an independent body, even when their network GET is shared.
+  async function response(url,options){
+    const data=await get(url,options);
+    return {ok:true,json:async()=>structuredClone(data)};
+  }
+  return {get,response};
+}
+
+// GitHub Pages is the deployed static host, not the local Express server.
+// Request the published JSON directly there, rather than waiting on absent APIs.
+export function isStaticPagesHost(hostname){
+  const host=String(hostname||'').toLowerCase().replace(/\.$/,'');
+  return host==='www.nef123123.co.za'||host==='nef123123.co.za'||host==='lungilecarl-jpg.github.io';
+}
+export async function loadPublishedSnapshot(get,{hostname,apiPath,snapshotPath,allowEmpty=false}){
+  const candidates=isStaticPagesHost(hostname)?[snapshotPath]:[apiPath,snapshotPath];
+  for(const path of candidates){
+    try{
+      const snapshot=await get(path,{timeout:4000,cache:'no-cache'});
+      if(Array.isArray(snapshot?.items)&&(allowEmpty||snapshot.items.length))return snapshot;
+    }catch{ /* A failed API or static file must not destroy the pre-rendered page. */ }
+  }
+  return null;
+}
+
+// Guard UI updates when a visitor changes tabs while an old feed is still pending.
+export function createLatestRequestGuard(){
+  let generation=0;
+  return ()=>{const current=++generation;return ()=>current===generation;};
+}
+export function selectSouthAfricaFixtures(events){
+  if(!Array.isArray(events))return [];
+  const seen=new Set();
+  return events.filter(event=>{
+    const teams=event?.competitions?.[0]?.competitors;
+    if(!Array.isArray(teams)||!teams.some(c=>{
+      const t=c?.team;
+      return /^(RSA|ZAF)$/i.test(t?.abbreviation||'')||
+        /^south africa$/i.test(String(t?.displayName||t?.name||t?.shortDisplayName||'').trim());
+    }))return false;
+    const key=String(event?.id||event?.uid||[event?.date,event?.name].join('|'));
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+  });
+}
