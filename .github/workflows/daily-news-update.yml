@@ -2,8 +2,9 @@ name: Daily NEF123123 Live & Trending News Update
 
 on:
   schedule:
-    # Runs daily at 04:00 UTC (06:00 SAST)
+    # Retain the 06:00 SAST daily edition; supplement it at 00:17, 12:17 and 18:17 SAST.
     - cron: '0 4 * * *'
+    - cron: '17 10,16,22 * * *'
   workflow_dispatch:
 
 permissions:
@@ -77,3 +78,15 @@ jobs:
           fi
           git commit -m "chore(news): daily live & trending critical/high wire update"
           git push
+
+  # GITHUB_TOKEN-authenticated pushes do not trigger a new Pages workflow.
+  # Invoke the existing verified build/deploy directly after a successful refresh.
+  publish-updated-snapshot:
+    needs: update-daily-wire
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
+    with:
+      source_ref: main

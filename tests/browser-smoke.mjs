@@ -175,6 +175,47 @@ try {
       await page.locator('#nefConsentModal').waitFor({state:'visible'});
       await page.keyboard.press('Escape');
       await page.locator('#nefConsentModal').waitFor({state:'hidden'});
+      if (width===390) {
+        // Exercise the real built page on a failed refresh, unchanged edition and
+        // a newer edition. Fixtures are isolated to this browser context.
+        const refresh=page.locator('#liveWireRefreshBtn');
+        const badge=page.locator('#liveWireUpdatedBadge');
+        const cards=page.locator('#latestNewsMsnGrid [data-live-trending-card="true"]');
+        const count=await cards.count();
+        const original=await cards.first().getAttribute('data-wire-id');
+        await cards.first().evaluate(el=>el.dataset.qaRetained='true');
+        const snapshot=await (await page.request.get(origin+'/data/live-trending-wire.json')).json();
+        let mode='offline';
+        const update=structuredClone(snapshot);
+        const visibleIds=await cards.evaluateAll(nodes=>nodes.map(el=>el.dataset.wireId));
+        const changed=update.items.find(item=>item.desk==='Breaking News Wire'&&visibleIds.includes(String(item.id)));
+        assert.ok(changed,'Visible wire item for test fixture');
+        changed.title+=' [QA refreshed]';
+        update.updatedAt=new Date(Date.parse(snapshot.updatedAt)+60000).toISOString();
+        let requests=0;
+        await page.route('**/data/live-trending-wire.json',async route=>{
+          requests++;
+          await new Promise(resolve=>setTimeout(resolve,150));
+          if(mode==='offline')return route.fulfill({status:503,body:'Test publisher outage'});
+          return route.fulfill({json:mode==='same'?snapshot:update});
+        });
+        await refresh.click();
+        await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
+        assert.equal(await cards.count(),count);
+        assert.equal(await cards.first().getAttribute('data-wire-id'),original);
+        assert.equal(await cards.first().getAttribute('data-qa-retained'),'true');
+        await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled);
+        mode='same';
+        await refresh.click();
+        await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled&&!document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
+        assert.equal(await cards.first().getAttribute('data-qa-retained'),'true','Identical feed must not rebuild cards');
+        mode='new';
+        await refresh.click();
+        await page.waitForFunction(()=>document.getElementById('latestNewsMsnGrid').textContent.includes('[QA refreshed]'));
+        assert.equal(await cards.first().getAttribute('data-qa-retained'),null);
+        assert.equal(requests,3);
+        console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, changed edition applied');
+      }
       if (width===1366) {
         const toggle=page.locator('#portalMotionToggle');
         await page.emulateMedia({reducedMotion:'no-preference'});
