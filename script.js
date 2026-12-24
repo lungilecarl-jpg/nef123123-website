@@ -469,7 +469,10 @@ function renderSlide(index, options = {}) {
         heroImg.setAttribute('src', regeneratedImg);
       }
     };
-    heroImg.setAttribute('src', safeImg);
+    // Retain the server-rendered image for the matching initial story. Subsequent slides load normally.
+    if (!options.preserveInitialImage || !heroImg.getAttribute('src')) {
+      heroImg.setAttribute('src', safeImg);
+    }
     heroImg.setAttribute('alt', slide.alt || slide.title);
     heroImg.classList.toggle('hero-img-top', slide.imgPosition === 'center top');
   }
@@ -520,7 +523,8 @@ heroLink?.addEventListener('click', (event) => {
 });
 
 let heroAutoTimer = null;
-const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+const prefersReducedMotion = () => reducedMotionQuery?.matches === true;
 
 function stopHeroAuto() {
   if (heroAutoTimer) {
@@ -530,10 +534,10 @@ function stopHeroAuto() {
 }
 
 function startHeroAuto() {
-  if (prefersReducedMotion || heroSlides.length <= 1) return;
   stopHeroAuto();
+  if (heroSlides.length <= 1) return;
   heroAutoTimer = setInterval(() => {
-    if (!document.hidden) {
+    if (!document.hidden && !prefersReducedMotion()) {
       renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
     }
   }, 5500);
@@ -560,8 +564,17 @@ heroDots.forEach((dot) =>
   })
 );
 
-refillHeroShuffleQueue(-1);
-renderSlide(pullNextRandomSlideIndex(), { recordHistory: false });
+// Show the pre-rendered lead story first rather than downloading two competing hero images.
+// The slideshow remains randomized after the first story.
+const initialHeroIndex = heroSlides.findIndex((slide) => slide.href === heroLink?.getAttribute('href'));
+if (initialHeroIndex >= 0) {
+  renderSlide(initialHeroIndex, { recordHistory: false, preserveInitialImage: true });
+  refillHeroShuffleQueue(initialHeroIndex);
+  heroShuffleQueue = heroShuffleQueue.filter((idx) => idx !== initialHeroIndex);
+} else {
+  refillHeroShuffleQueue(-1);
+  renderSlide(pullNextRandomSlideIndex(), { recordHistory: false });
+}
 startHeroAuto();
 
 // MSN-style Top Search Filtering across cards & pillars
@@ -2107,6 +2120,8 @@ document.addEventListener('keydown', (event) => {
 
     if (!logoUrl) return fallback();
     const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.decoding = 'async';
     img.className = 'sport-team-crest';
     img.setAttribute('referrerpolicy', 'no-referrer');
     img.src = logoUrl;
@@ -2232,6 +2247,8 @@ document.addEventListener('keydown', (event) => {
       const imgUrl = item.images?.[0]?.url || item.img || '';
       if (imgUrl) {
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.setAttribute('referrerpolicy', 'no-referrer');
         img.src = imgUrl;
         img.alt = item.headline || '';
@@ -2314,6 +2331,8 @@ document.addEventListener('keydown', (event) => {
     const media = document.createElement('div');
     media.className = 'sport-spotlight-media';
     const photo = document.createElement('img');
+    photo.loading = 'lazy';
+    photo.decoding = 'async';
     photo.setAttribute('referrerpolicy', 'no-referrer');
     photo.src = spotlightImgUrl;
     photo.alt = 'Floodlit football stadium pitch for Orlando Pirates 2-0 Betway Premiership victory';
@@ -2482,6 +2501,8 @@ document.addEventListener('keydown', (event) => {
       media.className = 'sport-spotlight-media';
       if (leadStory.img) {
         const photo = document.createElement('img');
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
         photo.setAttribute('referrerpolicy', 'no-referrer');
         photo.src = leadStory.img;
         photo.alt = leadStory.headline;
@@ -3097,6 +3118,8 @@ document.addEventListener('keydown', (event) => {
       thumb.className = 'sport-news-thumb';
       if (entry.img && /^https:\/\//i.test(entry.img)) {
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.setAttribute('referrerpolicy', 'no-referrer');
         img.src = entry.img;
         img.alt = entry.title;
@@ -3998,9 +4021,11 @@ document.addEventListener('keydown', (event) => {
 
       if (imgUrl) {
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.src = imgUrl;
         img.alt = '';
-        img.loading = 'lazy';
+
         img.referrerPolicy = 'no-referrer';
         img.onerror = () => {
           if (rawImgUrl && img.src !== rawImgUrl) {
@@ -4468,7 +4493,7 @@ document.addEventListener('keydown', (event) => {
       if (timerId) window.clearInterval(timerId);
       if (saSlides.length <= 1) return;
       timerId = window.setInterval(() => {
-        if (!isPaused && !document.hidden) {
+        if (!isPaused && !document.hidden && !prefersReducedMotion()) {
           renderSlide(activeIdx + 1);
         }
       }, 6000);
@@ -4801,7 +4826,7 @@ document.addEventListener('keydown', (event) => {
     function restartAdTimer() {
       if (adTimer) window.clearInterval(adTimer);
       adTimer = window.setInterval(() => {
-        if (!adPaused && !document.hidden) {
+        if (!adPaused && !document.hidden && !prefersReducedMotion()) {
           renderAdSlide(adIdx + 1);
         }
       }, 5500);
@@ -5292,9 +5317,10 @@ document.addEventListener('keydown', (event) => {
       });
 
       const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.decoding = 'async';
       img.className = 'msn-card-photo-top';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.decoding = 'async';
       img.src = resolveNewsImageSrc(item.imageUrl);
       img.alt = item.imageAlt || item.title;
       img.addEventListener('error', () => {

@@ -24,7 +24,7 @@ export function renderPropertyFallback(snapshot,now=Date.now()){
   const safe=normalizePropertySnapshot(snapshot,now);
   if(!safe)return '<div class="sport-state-box"><div class="sport-loading">Property news is temporarily unavailable. Check the live sources later.</div></div>';
   return safe.items.slice(0,5).map(item=>`<a class="sport-news-item" href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">
-              <div class="sport-news-thumb">${item.thumbnailUrl?`<img src="${escapeHtml(item.thumbnailUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<div class="sport-news-thumb-fallback">SA</div>'}</div>
+              <div class="sport-news-thumb">${item.thumbnailUrl?`<img src="${escapeHtml(item.thumbnailUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" decoding="async">`:'<div class="sport-news-thumb-fallback">SA</div>'}</div>
               <div class="sport-news-copy"><span class="sport-news-meta">${escapeHtml(item.sourceName)} · ${escapeHtml(dateLabel(item.publishedDate))}</span><h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.excerpt)}</p></div>
             </a>`).join('\n            ');
 }
