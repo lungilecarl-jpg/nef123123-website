@@ -724,7 +724,8 @@ export function syncIndexHtmlLiveTrendingCards(snapshot, indexPath = rootIndexPa
     return false;
   }
 
-  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot, 7);
+  // Reserve one news tile for the permanent EFF assistance card outside these markers.
+  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot, 6);
   let nextHtml =
     html.slice(0, startIdx + startMarker.length) +
     '\n' +
