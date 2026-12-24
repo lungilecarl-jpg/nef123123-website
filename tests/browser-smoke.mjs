@@ -260,7 +260,7 @@ try {
           requests++;
           await new Promise(resolve=>setTimeout(resolve,150));
           if(mode==='offline')return route.fulfill({status:503,body:'Test publisher outage'});
-          return route.fulfill({json:mode==='same'?snapshot:update});
+          return route.fulfill({json:mode==='same'?snapshot:mode==='saved'?{...snapshot,liveFetched:false,staleFallback:true,partialRefresh:false}:mode==='partial'?{...snapshot,liveFetched:true,staleFallback:false,partialRefresh:true}:update});
         });
         await refresh.click();
         await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
@@ -272,12 +272,22 @@ try {
         await refresh.click();
         await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled&&!document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
         assert.equal(await cards.first().getAttribute('data-qa-retained'),'true','Identical feed must not rebuild cards');
+        mode='saved';
+        await refresh.click();
+        await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Source refresh unavailable'));
+        assert.equal(await cards.first().getAttribute('data-qa-retained'),'true');
+        await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled);
+        mode='partial';
+        await refresh.click();
+        await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Partial source refresh'));
+        assert.equal(await cards.first().getAttribute('data-qa-retained'),'true');
+        await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled);
         mode='new';
         await refresh.click();
         await page.waitForFunction(()=>document.getElementById('latestNewsMsnGrid').textContent.includes('[QA refreshed]'));
         assert.equal(await cards.first().getAttribute('data-qa-retained'),null);
-        assert.equal(requests,3);
-        console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, changed edition applied');
+        assert.equal(requests,5);
+        console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, source status accurate, changed edition applied');
       }
       if (width===768) {
         // Isolated, provider-shaped fixtures exercise success, partial failure and

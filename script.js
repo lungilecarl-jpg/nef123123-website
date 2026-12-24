@@ -5512,10 +5512,12 @@ document.addEventListener('keydown', (event) => {
     const timeText = snapshotTime
       ? new Date(snapshotTime).toLocaleTimeString('en-ZA', {timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'}) + ' SAST'
       : '';
-    const label = snapshot ? `Saved wire${dayText ? ' · ' + dayText : ''}${timeText ? ' ' + timeText : ''}` : browserWireFound ? 'Browser wire checked' : 'Saved editorial reports';
+    const label = snapshot && hasPublishedWire ? `Saved wire${dayText ? ' · ' + dayText : ''}${timeText ? ' ' + timeText : ''}` : browserWireFound ? 'Browser wire checked' : 'Saved editorial reports';
+    const sourceStatus = snapshot?.liveFetched === false ? ' · Source refresh unavailable'
+      : snapshot?.partialRefresh ? ' · Partial source refresh' : '';
     const critCount = allItems.filter((i) => i.priority === 'critical').length;
     const highCount = allItems.filter((i) => i.priority === 'high').length;
-    lastWireLabel = `${label} · ${critCount} Critical · ${highCount} High`;
+    lastWireLabel = `${label}${sourceStatus} · ${critCount} Critical · ${highCount} High`;
     if (badgeEl && badgeEl.textContent !== lastWireLabel) badgeEl.textContent = lastWireLabel;
 
     if (!changed) return;

@@ -11,6 +11,7 @@ import {
   type DuplicateCandidateArticle,
 } from './duplicate-prevention.ts';
 import { isStrictHttpsPublicUrl } from './external-publishing-source.ts';
+import { wpDate } from '../live-feed-resilience.js';
 
 export const INTELLIGENCE_DESK_SOURCE = 'NEF123123 Intelligence Desk' as const;
 export const BREAKING_NEWS_WIRE_SOURCE = 'Breaking News Wire' as const;
@@ -399,10 +400,7 @@ export function parseWpJsonPostsToWireCandidates(
     const title = stripHtmlAndWhitespace(String(titleObj?.rendered || ''), 180);
     const summary = stripHtmlAndWhitespace(String(excerptObj?.rendered || ''), 220);
     const rawLink = String(record.link || '').trim();
-    const dateStr = String(record.date_gmt || record.date || '').trim();
-    const normalizedDateStr =
-      dateStr && !/[Z+-]\d{2}:?\d{2}$/.test(dateStr) ? `${dateStr}+02:00` : dateStr;
-    const parsedDate = parseValidDate(normalizedDateStr);
+    const parsedDate = parseValidDate(wpDate(record));
 
     if (!title || !rawLink || !parsedDate) continue;
     const safeUrl = sanitizePublicLink(rawLink);

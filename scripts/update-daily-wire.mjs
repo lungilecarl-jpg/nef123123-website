@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deduplicateRawArticles } from './generate-seo-pages.mjs';
+import { fetchWithTimeout, wpDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -253,10 +254,8 @@ export function parseWpJsonPostsToWireCandidates(rawJson, feed) {
     const title = stripHtmlAndWhitespace(post.title?.rendered || '', 180);
     const summary = stripHtmlAndWhitespace(post.excerpt?.rendered || '', 220);
     const rawLink = String(post.link || '').trim();
-    const dateStr = String(post.date_gmt || post.date || '').trim();
-    const normalizedDateStr =
-      dateStr && !/[Z+-]\d{2}:?\d{2}$/.test(dateStr) ? `${dateStr}+02:00` : dateStr;
-    const parsedDate = parseValidDate(normalizedDateStr);
+    // WordPress date_gmt is UTC; date without a timezone is publisher-local (SAST).
+    const parsedDate = parseValidDate(wpDate(post));
 
     if (!title || !rawLink || !parsedDate) continue;
     const safeUrl = sanitizePublicLink(rawLink);
@@ -551,59 +550,84 @@ export function selectCriticalHighLiveTrendingStatic(candidates, options = {}) {
   };
 }
 
-async function fetchWireFeeds(feeds = DEFAULT_BREAKING_WIRE_FEEDS, timeoutMs = 4500) {
-  const results = await Promise.allSettled(
-    feeds.map(async (feed) => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const res = await fetch(feed.url, {
-          headers: {
-            Accept:
-              feed.format === 'wp-json'
-                ? 'application/json'
-                : 'application/rss+xml, application/xml, text/xml;q=0.9',
-            'User-Agent': 'NEF123123-DailyWireSync/1.0 (+https://www.nef123123.co.za)',
-          },
-          signal: controller.signal,
-        });
-        if (!res.ok) return [];
-        if (feed.format === 'wp-json') {
-          return parseWpJsonPostsToWireCandidates(await res.json(), feed);
-        }
-        return parseRssItemsToWireCandidates(await res.text(), feed);
-      } finally {
-        clearTimeout(timer);
-      }
-    })
-  );
-
-  const collected = [];
-  for (const r of results) {
-    if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-      collected.push(...r.value);
+// Isolate each provider so a timeout, bad response or empty result cannot
+// invalidate a working saved edition or hide the status of the other feeds.
+export async function fetchWireFeeds(feeds = DEFAULT_BREAKING_WIRE_FEEDS, {
+  timeoutMs = 8000, fetchImpl = globalThis.fetch, nowMs = Date.now()
+} = {}) {
+  return Promise.all(feeds.map(async feed => {
+    try {
+      const raw = await fetchWithTimeout(feed.url, {
+        timeout: timeoutMs,
+        fetchImpl,
+        as: feed.format === 'wp-json' ? 'json' : 'text',
+        headers: {
+          Accept: feed.format === 'wp-json'
+            ? 'application/json'
+            : 'application/rss+xml, application/xml, text/xml;q=0.9',
+          'User-Agent': 'NEF123123-DailyWireSync/1.0 (+https://www.nef123123.co.za)',
+        },
+      });
+      const items = feed.format === 'wp-json'
+        ? parseWpJsonPostsToWireCandidates(raw, feed)
+        : parseRssItemsToWireCandidates(raw, feed);
+      const eligible = selectCriticalHighLiveTrendingStatic(items, { nowMs, limit: 40 }).items.length;
+      return { id: feed.id, status: eligible ? 'available' : 'no-eligible-reports', eligible, items };
+    } catch {
+      return { id: feed.id, status: 'unavailable', eligible: 0, items: [] };
     }
-  }
-  return collected;
+  }));
 }
 
-function loadPreviousSnapshotItems() {
+function previousWireItems(snapshot) {
+  return (Array.isArray(snapshot?.items) ? snapshot.items : []).filter(item =>
+    item?.desk === BREAKING_NEWS_WIRE_SOURCE &&
+    !String(item?.id || '').startsWith('google-news-za:') &&
+    isVerifiedNewsImageUrl(item?.imageUrl)
+  );
+}
+
+function loadPreviousSnapshot() {
+  const snapshots = [];
   for (const candidate of [rootWirePath, publicWirePath]) {
     try {
       if (!fs.existsSync(candidate)) continue;
       const parsed = JSON.parse(fs.readFileSync(candidate, 'utf8'));
-      if (Array.isArray(parsed?.items)) {
-        return parsed.items.filter(
-          (item) =>
-            !String(item?.id || '').startsWith('google-news-za:') &&
-            isVerifiedNewsImageUrl(item?.imageUrl)
-        );
-      }
+      if (previousWireItems(parsed).length) snapshots.push(parsed);
     } catch {
-      // Ignore corrupt prior snapshot
+      // Ignore corrupt prior snapshot and try its published counterpart.
     }
   }
-  return [];
+  return snapshots.sort((a, b) => (Date.parse(b.updatedAt)||0) - (Date.parse(a.updatedAt)||0))[0] || null;
+}
+
+// Keep the last verified reports for any provider that fails or has no qualifying
+// stories. A successful provider can replace its own saved results, but not those
+// of the other sources. An outage never changes the last-success timestamp.
+export function buildResilientWireSnapshot(intelligenceCandidates, sourceResults, previous, nowMs = Date.now()) {
+  const available = sourceResults.filter(result => result.status === 'available');
+  const fresh = sourceResults.flatMap(result => result.items || []);
+  const saved = previousWireItems(previous).filter(item =>
+    !available.some(result => String(item.id || '').startsWith(result.id + ':'))
+  );
+  const snapshot = selectCriticalHighLiveTrendingStatic(
+    [...intelligenceCandidates, ...fresh, ...saved],
+    { nowMs, limit: 24 }
+  );
+  const previousDate = parseValidDate(previous?.updatedAt);
+  const lastSuccess = available.length ? new Date(nowMs)
+    : previousDate && previousDate.getTime() <= nowMs && previousWireItems(previous).length
+      ? previousDate : null;
+  return {
+    ...snapshot,
+    dayKey: lastSuccess ? formatSouthAfricaDayKey(lastSuccess.getTime()) : null,
+    updatedAt: lastSuccess ? lastSuccess.toISOString() : null,
+    lastAttemptedAt: new Date(nowMs).toISOString(),
+    liveFetched: available.length > 0,
+    staleFallback: available.length === 0 && saved.length > 0,
+    partialRefresh: available.length > 0 && available.length < sourceResults.length,
+    sourceStatus: sourceResults.map(({id, status, eligible}) => ({id, status, eligible})),
+  };
 }
 
 function escapeHtml(raw) {
@@ -723,32 +747,24 @@ export function syncIndexHtmlLiveTrendingCards(snapshot, indexPath = rootIndexPa
 
 export function buildOfflineWireSnapshot(rawCatalog, nowMs = Date.now()) {
   const intelligenceCandidates = canonicalCatalogToDeskCandidates(rawCatalog);
-  const previousItems = loadPreviousSnapshotItems().filter(
-    (item) => item?.desk === BREAKING_NEWS_WIRE_SOURCE
-  );
-  return selectCriticalHighLiveTrendingStatic([...intelligenceCandidates, ...previousItems], {
-    nowMs,
-    limit: 24,
-  });
+  return buildResilientWireSnapshot(intelligenceCandidates, [], loadPreviousSnapshot(), nowMs);
 }
 
 export async function runDailyWireUpdate(options = {}) {
   const nowMs = options.nowMs ?? Date.now();
   const rawCatalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
   const intelligenceCandidates = canonicalCatalogToDeskCandidates(rawCatalog);
-  const wireCandidates =
-    options.skipNetwork === true
-      ? []
-      : await fetchWireFeeds(options.feeds || DEFAULT_BREAKING_WIRE_FEEDS, options.timeoutMs ?? 4500);
-  const fallbackWire =
-    wireCandidates.length === 0
-      ? loadPreviousSnapshotItems().filter((item) => item?.desk === BREAKING_NEWS_WIRE_SOURCE)
-      : [];
-
-  const snapshot = selectCriticalHighLiveTrendingStatic(
-    [...intelligenceCandidates, ...wireCandidates, ...fallbackWire],
-    { nowMs, limit: 24 }
+  const sourceResults = options.skipNetwork === true ? [] : await fetchWireFeeds(
+    options.feeds || DEFAULT_BREAKING_WIRE_FEEDS,
+    { timeoutMs: options.timeoutMs ?? 8000, fetchImpl: options.fetchImpl ?? globalThis.fetch, nowMs }
   );
+  const snapshot = buildResilientWireSnapshot(
+    intelligenceCandidates, sourceResults, loadPreviousSnapshot(), nowMs
+  );
+  if (!snapshot.liveFetched) {
+    console.warn('No qualifying wire reports fetched; retaining the last successful wire timestamp.');
+  }
+  console.log('Wire source status: ' + JSON.stringify(snapshot.sourceStatus));
 
   const payload = `${JSON.stringify(snapshot, null, 2)}\n`;
   fs.mkdirSync(path.dirname(rootWirePath), { recursive: true });
