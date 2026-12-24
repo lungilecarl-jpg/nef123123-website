@@ -671,7 +671,7 @@ export function renderLiveTrendingMsnCardsHtml(snapshot, maxCards = 7) {
         `              <img class="msn-card-photo-top" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(imgAlt)}" referrerpolicy="no-referrer" decoding="async" loading="lazy">`,
         '            </a>',
         '          </div>',
-        '          <div class="story-body story-body-clickable" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="articleReaderModal">',
+        '          <div class="story-body story-body-clickable">',
         '            <div class="msn-meta">',
         `              <span class="msn-source-dot${deskLabel === BREAKING_NEWS_WIRE_SOURCE ? ' is-wire-dot' : ''}">${escapeHtml(dot)}</span>`,
         `              <span class="category">${escapeHtml(sourceText.toUpperCase())}</span>`,

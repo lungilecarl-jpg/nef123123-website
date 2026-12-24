@@ -193,6 +193,35 @@ try {
       await page.locator('#articleReaderModal').waitFor({state:'hidden'});
       assert.equal(await page.evaluate(()=>document.activeElement.id),'heroSlideLink');
 
+      // A story wrapper must not hide its nested links or buttons from assistive technology.
+      const nestedStoryControls=await page.locator('.story-body-clickable').evaluateAll(bodies=>bodies.filter(body=>
+        (body.hasAttribute('role') || body.tabIndex>=0) &&
+        body.querySelector('a[href], button, input, select, textarea, [tabindex="0"]')
+      ).map(body=>body.id||body.className));
+      assert.deepEqual(nestedStoryControls,[]);
+      if(width===390){
+        const controls=[
+          page.locator('#saNewsSlideReadBtn'),
+          page.locator('#openAfricaDignityArticle'),
+          page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .story-article-link').first(),
+          page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .story-read-btn').first(),
+        ];
+        for(const trigger of controls){
+          await trigger.focus();
+          await trigger.press('Enter');
+          await page.locator('#articleReaderModal').waitFor({state:'visible'});
+          assert.equal(await page.evaluate(()=>document.activeElement.id),'closeArticleModal');
+          await page.keyboard.press('Escape');
+          await page.locator('#articleReaderModal').waitFor({state:'hidden'});
+          assert.equal(await trigger.evaluate(el=>document.activeElement===el),true,'Article reader must restore focus to its activating control');
+        }
+        await page.locator('#africaDignityStoryBody p').first().click();
+        await page.locator('#articleReaderModal').waitFor({state:'visible'});
+        await page.keyboard.press('Escape');
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'openAfricaDignityArticle');
+        console.log('BROWSER_ACCESSIBLE_CARD_ACTIONS keyboard and pointer passed');
+      }
+
       for(const [trigger,modal,close] of [
         ['weatherCompactTrigger','weatherDetailModal','closeWeatherModal'],
         ['marketsCompactTrigger','marketsDetailModal','closeMarketsModal'],
