@@ -4963,6 +4963,7 @@ document.addEventListener('keydown', (event) => {
   let lastSnapshotTime = 0;
   let hasRenderedWire = false;
   const slidesAnchor =
+    document.getElementById('effAssistanceCard') ||
     document.getElementById('weather') || document.getElementById('saNewsSlidesCard');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
   const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
@@ -5231,7 +5232,7 @@ document.addEventListener('keydown', (event) => {
       });
 
     let filtered;
-    const maxDisplay = 7;
+    const maxDisplay = 6; // Reserve one of the seven news slots for EFF contact information.
     if (activeDesk === 'all' && pool.length > maxDisplay) {
       const half = Math.ceil(maxDisplay / 2);
       const intelPick = pool.filter((i) => i.desk === INTELLIGENCE_DESK).slice(0, half);

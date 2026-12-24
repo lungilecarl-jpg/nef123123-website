@@ -159,6 +159,33 @@ try {
         assert.equal(await page.locator('#mainNav').isVisible(),true);
       }
 
+      // The permanent resource takes one news slot and remains usable on every viewport.
+      const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');
+      assert.equal(await assistance.count(),1);
+      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),6);
+      assert.equal(await assistance.getAttribute('data-live-trending-card'),null);
+      assert.equal(await assistance.locator('a[href="https://effonline.org/labour-desk/"]').count(),1);
+      assert.equal(await assistance.locator('a[href="https://effonline.org/eff-membership/"]').count(),1);
+      assert.equal(await assistance.locator('a[href="mailto:info@effonline.org"]').count(),1);
+      assert.equal(await assistance.locator('a[href="tel:+27114032313"]').count(),1);
+      await assistance.scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector('#effAssistanceCard img').naturalWidth>0);
+      const assistanceLayout=await assistance.evaluate(card=>{
+        const r=card.getBoundingClientRect();
+        return [...card.querySelectorAll('h3, a, address')].every(el=>{
+          const b=el.getBoundingClientRect();
+          return b.width>0&&b.height>0&&b.left>=r.left-1&&b.right<=r.right+1&&b.bottom<=r.bottom+1&&b.top>=r.top-1;
+        });
+      });
+      assert.ok(assistanceLayout,'EFF assistance details clipped at '+width+'px');
+      console.log('BROWSER_EFF_ASSISTANCE '+width+'px: logo, links and address visible');
+      const resourceSearch=page.locator('#portalSearchInput');
+      await resourceSearch.fill('EFF Membership');
+      await page.waitForFunction(()=>document.getElementById('effAssistanceCard').classList.contains('search-match'));
+      assert.equal(await assistance.isVisible(),true);
+      await page.locator('#portalSearchClear').click();
+      await assistance.evaluate(el=>el.dataset.qaRetained='true');
+
       // The active search must apply to cards added by a live refresh.
       const search=page.locator('#portalSearchInput');
       const marker='NEF-browser-smoke-marker';
@@ -351,6 +378,8 @@ try {
         await page.waitForFunction(()=>document.getElementById('latestNewsMsnGrid').textContent.includes('[QA refreshed]'));
         assert.equal(await cards.first().getAttribute('data-qa-retained'),null);
         assert.equal(requests,5);
+        assert.equal(await assistance.count(),1);
+        assert.equal(await assistance.getAttribute('data-qa-retained'),'true','Live refresh must preserve the permanent EFF assistance card');
         console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, source status accurate, changed edition applied');
       }
       if (width===768) {
