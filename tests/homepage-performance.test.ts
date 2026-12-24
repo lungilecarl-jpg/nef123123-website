@@ -38,7 +38,8 @@ test('PERF-2. Daily feed generators preserve lazy loading and async decoding', (
 test('PERF-3. Dynamic card images are lazy before URLs are assigned; carousels respect reduced motion', () => {
   const js = read('script.js');
   const created = [...js.matchAll(/const (img|photo) = document\.createElement\('img'\);/g)];
-  assert.ok(created.length >= 7);
+  // The stale, hard-coded sports spotlight was removed; every remaining dynamic image is checked.
+  assert.ok(created.length >= 6);
   for (const match of created) {
     const name = match[1];
     const following = js.slice(match.index! + match[0].length, match.index! + match[0].length + 200);
