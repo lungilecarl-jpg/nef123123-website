@@ -2,6 +2,8 @@ import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, prop
 import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
 import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
 import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
+import partnerDeskImg from './src/assets/images/regenerated_image_1794535449785.jpg';
+import coalitionFallbackImg from './src/assets/images/assets/aistudio/image_e921a8c9.png';
 
 const feedClient = createJsonFeedClient();
 const getFeedJson = feedClient.get;
@@ -10,7 +12,7 @@ const publishedHost = window.location.hostname;
 
 const coalitionImg =
   document.querySelector('#openCoalitionImage img')?.getAttribute('src') ||
-  './src/assets/images/assets/aistudio/image_e921a8c9.png';
+  coalitionFallbackImg;
 
 const effWorldAidsDayImg =
   document.querySelector('#openWorldAidsDayImage img')?.getAttribute('src') ||
@@ -4318,7 +4320,7 @@ document.addEventListener('keydown', (event) => {
     const readBtn = document.getElementById('saNewsSlideReadBtn');
     const timeEl = document.getElementById('saNewsSlideTime');
 
-    const FALLBACK_IMG = './src/assets/images/regenerated_image_1794535449785.jpg';
+    const FALLBACK_IMG = partnerDeskImg;
     let saSlides = [];
     let activeIdx = 0;
     let timerId = null;
@@ -4593,7 +4595,7 @@ document.addEventListener('keydown', (event) => {
       title: 'Advertise Your Brand on NEF123123',
       description:
         'Reach engaged South African news readers on our front-page slide board and partner showcase.',
-      img: './src/assets/images/regenerated_image_1794535449785.jpg',
+      img: partnerDeskImg,
       alt: 'Advertise on NEF123123 South Africa news portal',
       href: '/contact',
       external: false,
@@ -4675,6 +4677,26 @@ document.addEventListener('keydown', (event) => {
       advertiseHereSlide,
     ];
 
+    // Start with the published product already visible in the generated homepage.
+    // Do not swap it for an unrelated fallback banner while the saved feed loads.
+    const publishedHref = titleLinkEl?.getAttribute('href');
+    const publishedImage = imgEl?.getAttribute('src');
+    const publishedTitle = titleLinkEl?.textContent.trim();
+    if (publishedImage && publishedTitle && (httpsUrl(publishedHref) || publishedHref === '/contact')) {
+      adSlides.unshift({
+        badge: badgeEl?.textContent || 'AD SLIDE BOARD',
+        dot: dotEl?.textContent || 'AD',
+        brand: brandEl?.textContent || 'SPONSORED',
+        title: publishedTitle,
+        description: descEl?.textContent || '',
+        img: publishedImage,
+        alt: imgEl?.getAttribute('alt') || publishedTitle,
+        href: publishedHref,
+        external: /^https:\/\//i.test(publishedHref),
+        priceFallback: priceEl?.textContent || 'Partner pick',
+        ctaLabel: ctaLinkEl?.textContent || 'View Deal ↗',
+      });
+    }
     let adIdx = 0;
     let adTimer = null;
     let adPaused = false;

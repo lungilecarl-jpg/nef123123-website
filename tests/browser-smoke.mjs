@@ -57,6 +57,7 @@ try {
         const nav=performance.getEntriesByType('navigation')[0];
         return {viewport,scrollWidth,culprits,domContentLoadedMs:Math.round(nav?.domContentLoadedEventEnd||0),loadMs:Math.round(nav?.loadEventEnd||0)};
       });
+      console.log('BROWSER_SMOKE_LAYOUT '+JSON.stringify({width,...layout}));
       assert.ok(layout.scrollWidth<=layout.viewport+1,'Horizontal page overflow: '+JSON.stringify({width,...layout}));
       assert.equal(await page.locator('link[rel="preload"][as="image"]').count(),0);
       const premature=imageRequests.filter(url=>/\/assets\/(?:fao-schwarz-store-b0d0vnini|regenerated_image_1794523988514|malema-bombshell-names)-[A-Za-z0-9_-]+\.jpg(?:\?|$)|Onsite_Fallback_Banner_DT_2880x738_1/.test(url));
