@@ -1,5 +1,5 @@
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
-import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck } from './live-feed-resilience.js';
+import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather } from './live-feed-resilience.js';
 import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
 import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
 import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
@@ -1644,6 +1644,7 @@ document.addEventListener('keydown', (event) => {
   let activeUnit = 'c';
   let lastWeatherPayload = null;
   let lastWeatherRetrievedAt = null;
+  let weatherRefreshFailed = false;
   const nextWeatherRequest = createLatestRequestGuard();
   const nextWeatherSelection = createLatestRequestGuard();
   let lastSnapshotPayloads = null;
@@ -1659,7 +1660,7 @@ document.addEventListener('keydown', (event) => {
     if ([71, 73, 75, 77, 85, 86].includes(code)) return 'Snow';
     if ([80, 81, 82].includes(code)) return 'Rain showers';
     if ([95, 96, 99].includes(code)) return 'Thunderstorm';
-    return 'Variable clouds';
+    return Number.isInteger(code) ? 'Variable clouds' : 'Conditions unavailable';
   }
 
   function formatTemp(celsius) {
@@ -1746,12 +1747,11 @@ document.addEventListener('keydown', (event) => {
     if (regionEl) regionEl.textContent = activeLocation.region || 'Live Coordinates';
     if (cityEl) cityEl.textContent = activeLocation.name || 'Weather';
 
-    const updatedTime = (lastWeatherRetrievedAt || new Date()).toLocaleTimeString('en-ZA', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    const updatedTime = lastWeatherRetrievedAt?.toLocaleString('en-ZA', {
+      timeZone: 'Africa/Johannesburg', day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',
+    }) || '—';
     if (updatedEl) {
-      updatedEl.textContent = `Updated ${updatedTime} · ${timezone || 'Local time'}`;
+      updatedEl.textContent = (weatherRefreshFailed ? 'Last known forecast · retrieved ' : 'Forecast retrieved ') + updatedTime + ' SAST';
     }
 
     if (iconHeroEl) {
@@ -1783,7 +1783,7 @@ document.addEventListener('keydown', (event) => {
     }
     if (rainEl) {
       const prob = daily?.precipitation_probability_max?.[0];
-      rainEl.textContent = typeof prob === 'number' ? `${Math.round(prob)}%` : '0%';
+      rainEl.textContent = Number.isFinite(prob) ? `${Math.round(prob)}%` : '—';
     }
 
     if (compactIconEl) {
@@ -1802,7 +1802,7 @@ document.addEventListener('keydown', (event) => {
         ? `${Math.round(current.wind_speed_10m)} km/h`
         : '-- km/h';
     const prob = daily?.precipitation_probability_max?.[0];
-    const rainText = typeof prob === 'number' ? `${Math.round(prob)}%` : '0%';
+    const rainText = Number.isFinite(prob) ? `${Math.round(prob)}%` : '—';
 
     if (compactTempEl) compactTempEl.textContent = formatTemp(current?.temperature_2m);
     if (compactCityEl) {
@@ -1810,7 +1810,7 @@ document.addEventListener('keydown', (event) => {
     }
     if (compactMetaEl) {
       const regionText = activeLocation.region || 'South Africa';
-      compactMetaEl.textContent = `${regionText} · Humidity ${humText} · Wind ${windText} · Rain ${rainText}`;
+      compactMetaEl.textContent = `${weatherRefreshFailed ? 'Last known · ' : ''}${regionText} · Humidity ${humText} · Wind ${windText} · Rain ${rainText}`;
     }
     if (compactHiLoEl && daily) {
       compactHiLoEl.textContent = `H ${formatTemp(daily.temperature_2m_max?.[0])} / L ${formatTemp(
@@ -1836,10 +1836,10 @@ document.addEventListener('keydown', (event) => {
         daySpan.textContent = dt.toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric' });
       }
 
-      const code = daily.weather_code?.[idx] ?? 2;
+      const code = daily.weather_code?.[idx];
       const iconWrap = document.createElement('span');
       iconWrap.className = 'weather-day-icon';
-      iconWrap.appendChild(createWeatherSvg(code, 1, 22, false));
+      if (Number.isInteger(code)) iconWrap.appendChild(createWeatherSvg(code, 1, 22, false));
 
       const condSpan = document.createElement('span');
       condSpan.className = 'weather-day-cond';
@@ -1904,7 +1904,7 @@ document.addEventListener('keydown', (event) => {
 
         const rightWrap = document.createElement('span');
         rightWrap.className = 'hw-reg-right';
-        rightWrap.appendChild(createWeatherSvg(payload?.current?.weather_code ?? 2, 1, 14, true));
+        if (Number.isInteger(payload?.current?.weather_code)) rightWrap.appendChild(createWeatherSvg(payload.current.weather_code, 1, 14, true));
 
         const tempEl = document.createElement('strong');
         tempEl.className = 'hw-reg-temp';
@@ -1921,6 +1921,8 @@ document.addEventListener('keydown', (event) => {
     const isCurrent = nextWeatherRequest();
     if (activeLocation.lat !== locationObj.lat || activeLocation.lon !== locationObj.lon) {
       lastWeatherPayload = null;
+      lastWeatherRetrievedAt = null;
+      weatherRefreshFailed = false;
       if (cityEl) cityEl.textContent = locationObj.name || 'Weather';
       if (regionEl) regionEl.textContent = locationObj.region || 'Live Coordinates';
       if (compactCityEl) compactCityEl.textContent = locationObj.name || 'Weather';
@@ -1944,7 +1946,8 @@ document.addEventListener('keydown', (event) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       if (!isCurrent()) return;
-      if (!payload?.current || !payload?.daily) throw new Error('Incomplete weather feed');
+      if (!isUsableWeather(payload)) throw new Error('Incomplete weather feed');
+      weatherRefreshFailed = false;
       lastWeatherPayload = payload;
       lastWeatherRetrievedAt = new Date();
       if (feedbackEl) feedbackEl.textContent = '';
@@ -1952,8 +1955,9 @@ document.addEventListener('keydown', (event) => {
       renderRegionalSnapshot();
     } catch (err) {
       if (!isCurrent()) return;
-      if (updatedEl) updatedEl.textContent = lastWeatherPayload ? 'Weather refresh unavailable · last known forecast' : 'Live weather feed unavailable right now.';
-      if (lastWeatherPayload) return;
+      weatherRefreshFailed = true;
+      if (lastWeatherPayload) { renderWeatherUI(); return; }
+      if (updatedEl) updatedEl.textContent = 'Live weather feed unavailable right now.';
       if (compactMetaEl) compactMetaEl.textContent = 'Forecast unavailable';
       forecastListEl.textContent = '';
       const errRow = document.createElement('div');
@@ -1976,7 +1980,10 @@ document.addEventListener('keydown', (event) => {
       const res = await getFeedResponse(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      lastSnapshotPayloads = Array.isArray(data) ? data : [data];
+      const next = Array.isArray(data) ? data : [data];
+      if (next.length !== saSnapshotKeys.length) return;
+      // Missing regional temperatures stay blank instead of inventing a forecast.
+      lastSnapshotPayloads = next.map((item,index)=>Number.isFinite(item?.current?.temperature_2m) ? item : null);
       renderRegionalSnapshot();
     } catch {
       // Regional mini strip is supplementary; leave quiet on transient error
@@ -2081,13 +2088,11 @@ document.addEventListener('keydown', (event) => {
     );
   });
 
-  refreshBtn?.addEventListener('click', () => {
-    loadCityWeather(activeLocation);
-    loadRegionalSnapshot();
-  });
-
-  loadCityWeather(cities.johannesburg);
-  loadRegionalSnapshot();
+  const refreshWeather = createRefreshGate(async () => {
+    await Promise.allSettled([loadCityWeather(activeLocation), loadRegionalSnapshot()]);
+  }, {intervalMs:15*60*1000});
+  refreshBtn?.addEventListener('click', () => { refreshWeather(true); });
+  startVisibleRefresh(refreshWeather,15*60*1000);
 })();
 
 // Live Sport Section (ESPN public scoreboards & trending news across SA, African, and global leagues)
@@ -2160,6 +2165,44 @@ document.addEventListener('keydown', (event) => {
 
   let activeLeagueKey = 'trending';
   const nextLeagueRequest = createLatestRequestGuard();
+  const headlineFeeds = createTimedFeedReader(getFeedJson);
+  const isScoreFeed = url=>String(url).includes('/scoreboard');
+  const getSportFeedJson = url=>isScoreFeed(url)?getFeedJson(url):headlineFeeds.get(url);
+  const getSportFeedResponse = url=>isScoreFeed(url)?getFeedResponse(url):headlineFeeds.response(url);
+  let leagueState = {scores:null,articles:null,spotlight:null,scoreSignature:null,newsSignature:null};
+  function markSavedScores() {
+    matchesListEl.querySelectorAll('.sport-match-status.is-live').forEach(el=>{
+      el.classList.remove('is-live');
+      el.textContent = el.textContent.replace(/^LIVE\s*·\s*/,'LAST REPORTED · ');
+    });
+  }
+  function applyLeagueEdition({scores=null,articles=null,spotlight=null,label='SPORT',trending=false}) {
+    const hasScores = Array.isArray(scores);
+    const hasNews = Array.isArray(articles);
+    const savedScores = !hasScores && leagueState.scores!==null;
+    const savedNews = !hasNews && leagueState.articles!==null;
+    if (hasScores) leagueState.scores=scores;
+    if (hasNews) { leagueState.articles=articles;leagueState.spotlight=spotlight; }
+    const scoreSignature=JSON.stringify([leagueState.scores,trending?leagueState.spotlight:null,hasScores,savedScores]);
+    const newsSignature=JSON.stringify([leagueState.articles,label]);
+    if (scoreSignature!==leagueState.scoreSignature) {
+      if (trending) renderTrendingSpotlightAndMatches(leagueState.spotlight,leagueState.scores||[],leagueState.scores!==null);
+      else renderMatches(leagueState.scores||[],leagueState.scores!==null?undefined:'Fixture feed unavailable. Please retry.');
+      leagueState.scoreSignature=scoreSignature;
+    }
+    if (savedScores) markSavedScores();
+    if (newsSignature!==leagueState.newsSignature) {
+      renderSportNews(leagueState.articles||[],label,leagueState.articles!==null?undefined:'Headlines unavailable. Please retry.');
+      leagueState.newsSignature=newsSignature;
+    }
+    const status = hasScores&&hasNews ? 'FEEDS CHECKED' : savedScores||savedNews ?
+      (hasScores||hasNews?'PARTIAL FEED · SOME SAVED':'REFRESH FAILED · LAST DISPLAYED DATA') :
+      hasScores||hasNews?'PARTIAL FEED':'FEEDS UNAVAILABLE';
+    const stamp=new Date().toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'});
+    if(boardUpdatedEl)boardUpdatedEl.textContent=status+(hasScores||hasNews?' · '+stamp+' SAST':'');
+    if(liveStatusTextEl)liveStatusTextEl.textContent=hasScores?'SPORT · SCORES CHECKED '+stamp+' SAST':
+      savedScores?'SPORT · LAST REPORTED SCORES':hasNews?'SPORT · HEADLINES AVAILABLE':'SPORT · FEEDS UNAVAILABLE';
+  }
 
   function formatSportAgo(dateStr) {
     if (!dateStr) return 'Latest';
@@ -2172,14 +2215,6 @@ document.addEventListener('keydown', (event) => {
     return d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
   }
 
-  function stampSportLiveClock() {
-    const timeStr = new Date().toLocaleTimeString('en-ZA', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-    });
-    if (liveStatusTextEl) liveStatusTextEl.textContent = `LIVE SPORT · UPDATED ${timeStr}`;
-  }
 
   function formatKickoff(isoDate) {
     if (!isoDate) return 'Scheduled';
@@ -2288,7 +2323,7 @@ document.addEventListener('keydown', (event) => {
 
           const scoreSpan = document.createElement('span');
           scoreSpan.className = 'sport-team-score';
-          scoreSpan.textContent = state === 'pre' ? '—' : String(teamEntry.score ?? '0');
+          scoreSpan.textContent = state === 'pre' ? '—' : String(teamEntry.score ?? '—');
 
           row.append(idWrap, scoreSpan);
           teamsBox.appendChild(row);
@@ -2558,7 +2593,7 @@ document.addEventListener('keydown', (event) => {
 
             const scoreSpan = document.createElement('span');
             scoreSpan.className = 'sport-team-score';
-            scoreSpan.textContent = state === 'pre' ? '—' : String(teamEntry.score ?? '0');
+            scoreSpan.textContent = state === 'pre' ? '—' : String(teamEntry.score ?? '—');
 
             row.append(idWrap, scoreSpan);
             teamsBox.appendChild(row);
@@ -2610,10 +2645,10 @@ document.addEventListener('keydown', (event) => {
 
   async function fetchLiveSaSoccerPool(stripTxt) {
     const [tsaRes, phakRes, farpostRes, espnPslRes] = await Promise.allSettled([
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thesouthafrican.com%2Fsport%2Fsoccer%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Fphakaaathi%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffarpost.co.za%2Ffeed%2F'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news?limit=8'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thesouthafrican.com%2Fsport%2Fsoccer%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Fphakaaathi%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffarpost.co.za%2Ffeed%2F'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news?limit=8'),
     ]);
 
     const pool = [];
@@ -2684,12 +2719,12 @@ document.addEventListener('keydown', (event) => {
       espnPlScoreRes,
     ] = await Promise.all([
       fetchLiveSaSoccerPool(stripTxt),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Ffeed%2F').catch(() => null),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fsport%2Frss.xml').catch(() => null),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8').catch(() => null),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.nations/news?limit=6').catch(() => null),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard').catch(() => null),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard').catch(() => null),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Ffeed%2F').catch(() => null),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fsport%2Frss.xml').catch(() => null),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8').catch(() => null),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/caf.nations/news?limit=6').catch(() => null),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard').catch(() => null),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard').catch(() => null),
     ]);
 
     const generalPool = [];
@@ -2773,30 +2808,9 @@ document.addEventListener('keydown', (event) => {
     }));
 
     if (!options.isCurrent()) return;
-    if (uniqueTrending.length === 0) {
-      if (boardUpdatedEl) boardUpdatedEl.textContent = scoreEvents.length ? 'SCORES ONLY · HEADLINES UNAVAILABLE' : 'FEEDS UNAVAILABLE';
-      if (!options.silent || scoreEvents.length) {
-        renderMatches(scoreEvents, 'Live sports information unavailable. Please retry.');
-        renderSportNews([], 'TRENDING', 'Live headlines unavailable. Please retry.');
-      }
-      return;
-    }
-
-    const spotlightStory =
-      saSpotlightPool.find((item) => item.img) ||
-      uniqueTrending.find((item) => item.img) ||
-      uniqueTrending[0] ||
-      null;
-    const remainingNews = uniqueTrending.filter((item) => item !== spotlightStory);
-
-    const nowStr = new Date().toLocaleTimeString('en-ZA', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    if (boardUpdatedEl) boardUpdatedEl.textContent = `TRENDING · ${nowStr}`;
-    stampSportLiveClock();
-    renderTrendingSpotlightAndMatches(spotlightStory, scoreEvents, scoresAvailable);
-    renderSportNews(remainingNews, 'TRENDING');
+    const spotlightStory = saSpotlightPool.find(item=>item.img) || uniqueTrending.find(item=>item.img) || uniqueTrending[0] || null;
+    const remainingNews = uniqueTrending.filter(item=>item!==spotlightStory);
+    applyLeagueEdition({scores:scoresAvailable?scoreEvents:null,articles:uniqueTrending.length?remainingNews:null,spotlight:spotlightStory,label:'TRENDING',trending:true});
   }
 
   async function loadSaSoccerLeague(options = {}) {
@@ -2810,7 +2824,7 @@ document.addEventListener('keydown', (event) => {
 
     const [saSoccerItems, pslScoreResp] = await Promise.all([
       fetchLiveSaSoccerPool(stripTxt),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard').catch(() => null),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/scoreboard').catch(() => null),
     ]);
 
     let scoreEvents = [];
@@ -2825,26 +2839,9 @@ document.addEventListener('keydown', (event) => {
     }
 
     if (!options.isCurrent()) return;
-    if (saSoccerItems.length === 0) {
-      if (boardUpdatedEl) boardUpdatedEl.textContent = scoreEvents.length ? 'SCORES ONLY · HEADLINES UNAVAILABLE' : 'FEEDS UNAVAILABLE';
-      if (!options.silent || scoreEvents.length) {
-        renderMatches(scoreEvents, 'Live SA soccer information unavailable. Please retry.');
-        renderSportNews([], 'SA SOCCER', 'Live headlines unavailable. Please retry.');
-      }
-      return;
-    }
-
-    const spotlightStory = saSoccerItems.find((item) => item.img) || saSoccerItems[0] || null;
-    const remainingNews = saSoccerItems.filter((item) => item !== spotlightStory);
-
-    const nowStr = new Date().toLocaleTimeString('en-ZA', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    if (boardUpdatedEl) boardUpdatedEl.textContent = `SA SOCCER · ${nowStr}`;
-    stampSportLiveClock();
-    renderTrendingSpotlightAndMatches(spotlightStory, scoreEvents, scoresAvailable);
-    renderSportNews(remainingNews, 'SA SOCCER');
+    const spotlightStory = saSoccerItems.find(item=>item.img) || saSoccerItems[0] || null;
+    const remainingNews = saSoccerItems.filter(item=>item!==spotlightStory);
+    applyLeagueEdition({scores:scoresAvailable?scoreEvents:null,articles:saSoccerItems.length?remainingNews:null,spotlight:spotlightStory,label:'SA SOCCER',trending:true});
   }
 
   async function loadLeague(key, options = {}) {
@@ -2853,6 +2850,7 @@ document.addEventListener('keydown', (event) => {
     options = { ...options, isCurrent: nextLeagueRequest() };
     activeLeagueKey = key;
     if (changedLeague) {
+      leagueState = {scores:null,articles:null,spotlight:null,scoreSignature:null,newsSignature:null};
       renderMatches([], 'Checking fixtures for this competition…');
       renderSportNews([], cfg.newsTitle, 'Checking headlines for this competition…');
     }
@@ -2872,8 +2870,8 @@ document.addEventListener('keydown', (event) => {
 
     if (key === 'bafana') {
       const [newsResult, scoreResult] = await Promise.allSettled([
-        getFeedJson(cfg.news),
-        getFeedJson(cfg.scoreboard),
+        getSportFeedJson(cfg.news),
+        getSportFeedJson(cfg.scoreboard),
       ]);
       if (!options.isCurrent()) return;
       const newsData = newsResult.status === 'fulfilled' ? newsResult.value : null;
@@ -2883,12 +2881,7 @@ document.addEventListener('keydown', (event) => {
       const bafanaRx = /mofokeng|yama\s*2k|bafana|south africa/i;
       const articles = (validNews ? newsData.articles : []).filter(a => a?.headline && bafanaRx.test(`${a.headline || ''} ${a.description || ''}`));
       const fixtures = selectSouthAfricaFixtures(scoreData?.events);
-      if (boardUpdatedEl) boardUpdatedEl.textContent =
-        validScores && validNews ? 'BAFANA · UPDATED' : validScores || validNews ? 'PARTIAL FEED' : 'FEEDS UNAVAILABLE';
-      if (!validNews && !validScores && options.silent) return;
-      if (validNews || validScores) stampSportLiveClock();
-      renderMatches(fixtures, validScores ? 'No South Africa fixtures listed in this feed right now.' : 'South Africa fixture feed unavailable. Please retry.');
-      renderSportNews(articles, 'BAFANA · AFRICAN FOOTBALL', validNews ? 'No recent Bafana or Mofokeng headlines found in this feed.' : 'Bafana headlines unavailable. Please retry.');
+      applyLeagueEdition({scores:validScores?fixtures:null,articles:validNews?articles:null,label:'BAFANA · AFRICAN FOOTBALL'});
       return;
     }
 
@@ -2899,52 +2892,18 @@ document.addEventListener('keydown', (event) => {
           ? (parser.parseFromString(String(raw), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim()
           : '';
       const [scoreResult, newsResult, saPslPool] = await Promise.all([
-        getFeedJson(cfg.scoreboard).catch(() => null),
-        getFeedJson(cfg.news).catch(() => null),
+        getSportFeedJson(cfg.scoreboard).catch(() => null),
+        getSportFeedJson(cfg.news).catch(() => null),
         key === 'rsa-psl' ? fetchLiveSaSoccerPool(stripTxt) : Promise.resolve([]),
       ]);
       if (!options.isCurrent()) return;
       const scoreJson = Array.isArray(scoreResult?.events) ? scoreResult : null;
       const newsJson = Array.isArray(newsResult?.articles) ? newsResult : null;
-      if (!scoreJson && !newsJson && !saPslPool.length) throw new Error('Feeds unavailable');
-
-      const nowStr = new Date().toLocaleTimeString('en-ZA', {
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-      if (boardUpdatedEl) boardUpdatedEl.textContent = scoreJson && newsJson ? `LIVE · ${nowStr}` : `PARTIAL FEED · ${nowStr}`;
-      stampSportLiveClock();
-      renderMatches(scoreJson?.events || [], scoreJson ? undefined : 'Fixture feed unavailable. Please retry.');
-      const combinedNews =
-        key === 'rsa-psl' && saPslPool.length > 0
-          ? [...saPslPool, ...(newsJson?.articles || [])]
-          : newsJson?.articles || [];
-      renderSportNews(combinedNews, scoreJson?.leagues?.[0]?.abbreviation || 'SPORT', newsJson ? undefined : 'Live headlines unavailable. Please retry.');
+      const combinedNews = key==='rsa-psl'&&saPslPool.length?[...saPslPool,...(newsJson?.articles||[])]:newsJson?.articles||[];
+      applyLeagueEdition({scores:scoreJson?.events??null,articles:newsJson||saPslPool.length?combinedNews:null,label:scoreJson?.leagues?.[0]?.abbreviation||'SPORT'});
     } catch {
       if (!options.isCurrent()) return;
-      if (options.silent) {
-        if (boardUpdatedEl) boardUpdatedEl.textContent = 'REFRESH FAILED · LAST DISPLAYED DATA';
-        return;
-      }
-      if (boardUpdatedEl) boardUpdatedEl.textContent = 'UNAVAILABLE';
-      matchesListEl.textContent = '';
-      const box = document.createElement('div');
-      box.className = 'sport-state-box';
-      const errMsg = document.createElement('div');
-      errMsg.className = 'sport-loading';
-      errMsg.textContent = 'Unable to reach live sport feed right now.';
-      const retryBtn = document.createElement('button');
-      retryBtn.type = 'button';
-      retryBtn.className = 'weather-ctrl-btn sport-retry-btn';
-      retryBtn.textContent = 'Retry sport feed';
-      retryBtn.addEventListener('click', () => loadLeague(activeLeagueKey));
-      box.append(errMsg, retryBtn);
-      matchesListEl.appendChild(box);
-      newsListEl.textContent = '';
-      const newsErr = document.createElement('div');
-      newsErr.className = 'sport-loading';
-      newsErr.textContent = 'Headlines unavailable while offline.';
-      newsListEl.appendChild(newsErr);
+      applyLeagueEdition({label:'SPORT'});
     }
   }
 
@@ -3150,20 +3109,20 @@ document.addEventListener('keydown', (event) => {
       espnGolfRes,
       espnUfcRes,
     ] = await Promise.allSettled([
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thesouthafrican.com%2Fsport%2Fsoccer%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Fphakaaathi%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffarpost.co.za%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Frugby%2Ffeed%2F'),
-      getFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fsport%2Frss.xml'),
-      getFeedResponse('https://www.sacricketmag.com/wp-json/wp/v2/posts?per_page=8&_embed=1'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news?limit=8'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/rugby/all/news?limit=8'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/racing/f1/news?limit=6'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/news?limit=6'),
-      getFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=6'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.thesouthafrican.com%2Fsport%2Fsoccer%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Fphakaaathi%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffarpost.co.za%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Fsoccer%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.citizen.co.za%2Fsport%2Frugby%2Ffeed%2F'),
+      getSportFeedResponse('https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fsport%2Frss.xml'),
+      getSportFeedResponse('https://www.sacricketmag.com/wp-json/wp/v2/posts?per_page=8&_embed=1'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/rsa.1/news?limit=8'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?limit=8'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/rugby/all/news?limit=8'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/racing/f1/news?limit=6'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/golf/pga/news?limit=6'),
+      getSportFeedResponse('https://site.web.api.espn.com/apis/site/v2/sports/mma/ufc/news?limit=6'),
     ]);
 
     const nextBuckets = { football: [], rugby: [], cricket: [], other: [] };
@@ -3407,14 +3366,18 @@ document.addEventListener('keydown', (event) => {
       if (!hasSaved) renderSaOtherSports();
       return;
     }
+    let hasSavedBucket=false;
+    for(const key of Object.keys(nextBuckets)){
+      if(!nextBuckets[key].length&&saOtherSportBuckets[key]?.length){
+        nextBuckets[key]=saOtherSportBuckets[key];
+        hasSavedBucket=true;
+      }
+    }
+    const changed=JSON.stringify(nextBuckets)!==JSON.stringify(saOtherSportBuckets);
     saOtherSportBuckets = nextBuckets;
-
-    const nowStr = new Date().toLocaleTimeString('en-ZA', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    if (saOtherSportsUpdatedEl) saOtherSportsUpdatedEl.textContent = `LIVE SPORTS · ${nowStr} · AUTO 60S`;
-    stampSportLiveClock();
+    const nowStr=new Date().toLocaleTimeString('en-ZA',{timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'});
+    if(saOtherSportsUpdatedEl)saOtherSportsUpdatedEl.textContent=(hasSavedBucket?'PARTIAL · SOME SAVED':'SPORTS NEWS CHECKED')+' · '+nowStr+' SAST · 5 MIN';
+    if(!changed)return;
     renderSaOtherSports();
 
     if (typeof window.nefAddDynamicHeroSlides === 'function') {
@@ -3469,23 +3432,15 @@ document.addEventListener('keydown', (event) => {
     });
   });
 
-  function refreshAllSportLive(options = {}) {
-    loadLeague(activeLeagueKey, options);
-    loadSaOtherSports(options);
-  }
-
-  refreshBtn?.addEventListener('click', () => {
-    refreshAllSportLive({ silent: false });
+  const refreshScores=createRefreshGate(()=>loadLeague(activeLeagueKey,{silent:true}),{intervalMs:60000});
+  const refreshHeadlines=createRefreshGate(()=>loadSaOtherSports({silent:true}));
+  refreshBtn?.addEventListener('click',()=>{
+    headlineFeeds.clear();
+    refreshScores(true).catch(()=>{});
+    refreshHeadlines(true).catch(()=>{});
   });
-
-  refreshAllSportLive({ silent: false });
-
-  // Automatic live sports updates every 60 seconds while the page is visible
-  window.setInterval(() => {
-    if (!document.hidden) {
-      refreshAllSportLive({ silent: true });
-    }
-  }, 60000);
+  startVisibleRefresh(refreshScores,60000);
+  startVisibleRefresh(refreshHeadlines);
 })();
 
 // Global Live Markets, FX Strip, Property Value Converter & Real-Estate News
@@ -3608,7 +3563,7 @@ document.addEventListener('keydown', (event) => {
     el.className = 'market-delta';
     if (typeof pct !== 'number' || !Number.isFinite(pct)) {
       el.classList.add('is-flat');
-      el.textContent = '• Live spot';
+      el.textContent = 'Change unavailable';
       return el;
     }
     if (Math.abs(pct) < 0.005) {
@@ -3626,12 +3581,12 @@ document.addEventListener('keydown', (event) => {
 
   function renderQuoteCards() {
     if (!marketSnapshot) return;
-    const { latestFx, prevFx, liveRates, crypto } = marketSnapshot;
+    const { latestFx, prevFx, crypto } = marketSnapshot;
     const isZar = quoteCurrency === 'zar';
-
-    const usdToZarNow = liveRates?.ZAR ?? latestFx?.ZAR ?? null;
-    const eurPerUsdNow = liveRates?.EUR ?? latestFx?.EUR ?? null;
-    const gbpPerUsdNow = liveRates?.GBP ?? latestFx?.GBP ?? null;
+    const quoteRates = selectMarketQuoteRates(marketSnapshot);
+    const usdToZarNow = quoteRates?.ZAR ?? null;
+    const eurPerUsdNow = quoteRates?.EUR ?? null;
+    const gbpPerUsdNow = quoteRates?.GBP ?? null;
 
     const cards = [];
 
@@ -3711,9 +3666,9 @@ document.addEventListener('keydown', (event) => {
 
     cards.push(
       {
-        symbol: 'XAU / OZ',
-        kind: 'GOLD SPOT',
-        name: 'Gold Bullion (PAXG)',
+        symbol: 'PAXG',
+        kind: 'GOLD TOKEN',
+        name: 'PAX Gold (token price)',
         price: formatMoney(isZar ? gold?.zar : gold?.usd, quoteCurrency, 0),
         delta: isZar ? gold?.zar_24h_change : gold?.usd_24h_change,
       },
@@ -3788,8 +3743,8 @@ document.addEventListener('keydown', (event) => {
     const ethCard = cards[5];
     if (compactMetaEl && ethCard) {
       compactMetaEl.textContent = isZar
-        ? `ETH ${ethCard.price} · Gold, crypto & 8 African FX cross rates live.`
-        : `ETH ${ethCard.price} USD · Gold, crypto & 8 African FX cross rates live.`;
+        ? `ETH ${ethCard.price} · FX reference rates, PAXG & crypto.`
+        : `ETH ${ethCard.price} USD · FX reference rates, PAXG & crypto.`;
     }
   }
 
@@ -3841,14 +3796,12 @@ document.addEventListener('keydown', (event) => {
       return;
     }
 
-    if (!fxPerUsd.ZAR || !fxPerUsd.EUR || !fxPerUsd.GBP) {
+    if (fromCode !== 'ZAR' && (!fxPerUsd.ZAR || !fxPerUsd[fromCode])) {
       reResultsEl.textContent = 'Waiting for live exchange rates…';
       return;
     }
 
-    const fromRate = fxPerUsd[fromCode] || 1;
-    const usdBase = rawAmount / fromRate;
-    const zarTotal = usdBase * fxPerUsd.ZAR;
+    const zarTotal = fromCode === 'ZAR' ? rawAmount : rawAmount / fxPerUsd[fromCode] * fxPerUsd.ZAR;
 
     const monthlyRate = ratePct / 100 / 12;
     const nMonths = 240;
@@ -4030,12 +3983,8 @@ document.addEventListener('keydown', (event) => {
     });
   }
 
-  let marketRefresh = null;
-  function loadMarketData() {
-    if (marketRefresh) return marketRefresh;
-    marketRefresh = fetchMarketData().finally(() => { marketRefresh = null; });
-    return marketRefresh;
-  }
+  const refreshMarkets = createRefreshGate(fetchMarketData);
+  function loadMarketData() { return refreshMarkets(true); }
   async function fetchMarketData() {
     if (updatedTextEl) updatedTextEl.textContent = 'SYNCING LIVE MARKETS…';
     if (compactUpdatedEl) compactUpdatedEl.textContent = 'SYNCING LIVE…';
@@ -4059,12 +4008,18 @@ document.addEventListener('keydown', (event) => {
     let prevFx = null;
     let liveRates = null;
     let crypto = null;
+    let referenceDate = '';
+    let rateDate = '';
 
     if (frankRes.status === 'fulfilled' && frankRes.value.ok) {
       try {
         const fj = await frankRes.value.json();
-        const dates = Object.keys(fj.rates || {}).sort();
-        if (dates.length >= 1) latestFx = fj.rates[dates[dates.length - 1]];
+        if (fj.base && fj.base !== 'USD') throw new Error('Unexpected FX base');
+        const dates = Object.keys(fj.rates || {}).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=toIso).sort();
+        if (dates.length >= 1) {
+          referenceDate = dates[dates.length - 1];
+          latestFx = fj.rates[referenceDate];
+        }
         if (dates.length >= 2) prevFx = fj.rates[dates[dates.length - 2]];
       } catch {
         latestFx = null;
@@ -4074,7 +4029,13 @@ document.addEventListener('keydown', (event) => {
     if (erRes.status === 'fulfilled' && erRes.value.ok) {
       try {
         const ej = await erRes.value.json();
-        if (ej && ej.rates) liveRates = ej.rates;
+        if (ej && ej.rates && (!ej.base_code || ej.base_code === 'USD') && (!ej.result || ej.result === 'success')) {
+          liveRates = ej.rates;
+          if (Number.isFinite(ej.time_last_update_unix) && ej.time_last_update_unix > 0) {
+            const stamp = new Date(ej.time_last_update_unix*1000);
+            if (!Number.isNaN(stamp.getTime()) && stamp.getTime() <= Date.now()+300000) rateDate=stamp.toISOString().slice(0,10);
+          }
+        }
       } catch {
         liveRates = null;
       }
@@ -4088,10 +4049,11 @@ document.addEventListener('keydown', (event) => {
       }
     }
 
-    if (!latestFx && !liveRates && !crypto) {
+    const nextMarket = mergeMarketFeedState(marketSnapshot, {latestFx,prevFx,liveRates,crypto,referenceDate,rateDate});
+    if (!nextMarket.anyFresh) {
       if (updatedTextEl) updatedTextEl.textContent = marketSnapshot ? 'REFRESH UNAVAILABLE · LAST DISPLAYED VALUES' : 'FEEDS TEMPORARILY UNAVAILABLE';
       if (compactUpdatedEl) compactUpdatedEl.textContent = marketSnapshot ? 'LAST KNOWN VALUES' : 'FEEDS OFFLINE';
-      if (marketSnapshot) return;
+      if (marketSnapshot) { marketSnapshot = nextMarket; return; }
       quoteGridEl.textContent = '';
       const box = document.createElement('div');
       box.className = 'sport-state-box';
@@ -4108,16 +4070,17 @@ document.addEventListener('keydown', (event) => {
       return;
     }
 
-    marketSnapshot = { latestFx, prevFx, liveRates, crypto };
+    marketSnapshot = nextMarket;
+    const quoteRates = selectMarketQuoteRates(marketSnapshot);
     fxPerUsd = {
       USD: 1,
-      ZAR: liveRates?.ZAR ?? latestFx?.ZAR ?? null,
-      EUR: liveRates?.EUR ?? latestFx?.EUR ?? null,
-      GBP: liveRates?.GBP ?? latestFx?.GBP ?? null,
+      ZAR: quoteRates?.ZAR ?? null,
+      EUR: quoteRates?.EUR ?? null,
+      GBP: quoteRates?.GBP ?? null,
     };
 
     renderQuoteCards();
-    renderFxStrip(liveRates || latestFx || {});
+    renderFxStrip({...marketSnapshot.latestFx,...marketSnapshot.liveRates,...quoteRates});
     renderPropertyConverter();
 
     if (fxPerUsd.ZAR) {
@@ -4141,13 +4104,16 @@ document.addEventListener('keydown', (event) => {
       });
     }
 
-    const nowStr = new Date().toLocaleTimeString('en-ZA', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    const complete = Boolean(latestFx && liveRates && crypto);
-    if (updatedTextEl) updatedTextEl.textContent = complete ? `UPDATED ${nowStr}` : `PARTIAL FEED · ${nowStr}`;
-    if (compactUpdatedEl) compactUpdatedEl.textContent = complete ? `UPDATED ${nowStr}` : `PARTIAL · ${nowStr}`;
+    const nowStr = new Date().toLocaleTimeString('en-ZA', {timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'});
+    const label = nextMarket.complete ? 'CHECKED' : nextMarket.retained ? 'PARTIAL FEED · SOME SAVED' : 'PARTIAL FEED';
+    if (updatedTextEl) updatedTextEl.textContent = `${label} · ${nowStr} SAST`;
+    if (compactUpdatedEl) compactUpdatedEl.textContent = nextMarket.complete ? `CHECKED ${nowStr}` : nextMarket.retained ? 'PARTIAL · SAVED' : 'PARTIAL FEED';
+    const marketSourceStatus = document.getElementById('marketSourceStatus');
+    if (marketSourceStatus) {
+      const fxSource = quoteRates === marketSnapshot.liveRates ? 'Open ER-API' : 'Frankfurter';
+      const fxDate = quoteRates === marketSnapshot.liveRates ? marketSnapshot.rateDate : marketSnapshot.referenceDate;
+      marketSourceStatus.textContent = `FX: ${quoteRates ? fxSource + (fxDate ? ' · ' + fxDate : '') : 'unavailable'} · FX changes: Frankfurter daily reference${marketSnapshot.referenceDate ? ' · ' + marketSnapshot.referenceDate : ''} · PAXG & crypto: CoinGecko.`;
+    }
   }
 
   async function fetchSingleFeed(feedMeta, containerEl, retryFn) {
@@ -4302,7 +4268,7 @@ document.addEventListener('keydown', (event) => {
     loadNewsFeedsSequentially();
   });
 
-  loadMarketData();
+  startVisibleRefresh(refreshMarkets);
   loadNewsFeedsSequentially();
 })();
 

@@ -235,3 +235,78 @@ export function createBoundedHeroDeck(slides, limit=24){
     return {index,replaced:true};
   };
 }
+
+
+// Sports headlines are not minute-by-minute scores. Bound the cache, including
+// rejected requests, so a failed publisher isn't hammered every scoreboard tick.
+export function createTimedFeedReader(get,{ttlMs=300000,maxEntries=48,now=Date.now}={}){
+  const entries=new Map();
+  function read(url){
+    const key=String(url);
+    const entry=entries.get(key);
+    if(entry&&(!entry.settled||now()-entry.time<ttlMs))return entry.request;
+    const next={time:now(),settled:false,request:null};
+    next.request=Promise.resolve().then(()=>get(key)).finally(()=>{next.settled=true;next.time=now();});
+    entries.delete(key);
+    entries.set(key,next);
+    while(entries.size>maxEntries)entries.delete(entries.keys().next().value);
+    return next.request;
+  }
+  return {
+    get:async url=>structuredClone(await read(url)),
+    response:async url=>{const data=await read(url);return {ok:true,json:async()=>structuredClone(data)};},
+    clear:()=>{for(const [key,entry] of entries)if(entry.settled)entries.delete(key);},
+  };
+}
+
+const positiveNumber=value=>typeof value==='number'&&Number.isFinite(value)&&value>0;
+export function normalizeMarketRates(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const result=Object.fromEntries(Object.entries(raw).filter(([code,rate])=>/^[A-Z]{3}$/.test(code)&&positiveNumber(rate)));
+  // A USD-only or broken payload is not a usable cross-rate table.
+  return ['ZAR','EUR','GBP'].every(code=>positiveNumber(result[code]))?result:null;
+}
+const marketCoinKeys=['pax-gold','bitcoin','ethereum'];
+function cleanMarketCoin(coin){
+  if(!positiveNumber(coin?.usd)||!positiveNumber(coin?.zar))return null;
+  return Object.fromEntries(['usd','zar','usd_24h_change','zar_24h_change'].filter(key=>typeof coin[key]==='number'&&Number.isFinite(coin[key])).map(key=>[key,coin[key]]));
+}
+export function mergeMarketFeedState(previous, incoming){
+  const reference=normalizeMarketRates(incoming?.latestFx);
+  const live=normalizeMarketRates(incoming?.liveRates);
+  const crypto={};
+  let freshCoins=0,retainedCoins=0;
+  for(const key of marketCoinKeys){
+    const coin=cleanMarketCoin(incoming?.crypto?.[key]);
+    if(coin){crypto[key]=coin;freshCoins++;}
+    else if(previous?.crypto?.[key]){crypto[key]=previous.crypto[key];retainedCoins++;}
+  }
+  const state={
+    latestFx:reference||previous?.latestFx||null,
+    prevFx:reference?normalizeMarketRates(incoming?.prevFx):previous?.prevFx||null,
+    liveRates:live||previous?.liveRates||null,
+    crypto:Object.keys(crypto).length?crypto:null,
+    referenceDate:reference?incoming.referenceDate||'':previous?.referenceDate||'',
+    rateDate:live?incoming.rateDate||'':previous?.rateDate||'',
+    preferredQuoteSource:live?'live':reference?'reference':previous?.preferredQuoteSource||'',
+    fresh:{reference:!!reference,live:!!live,coins:freshCoins},
+    retained:(!reference&&!!previous?.latestFx)||(!live&&!!previous?.liveRates)||retainedCoins>0,
+  };
+  state.anyFresh=!!(reference||live||freshCoins);
+  state.complete=!!(reference&&live&&freshCoins===marketCoinKeys.length);
+  return state;
+}
+export function selectMarketQuoteRates(state){
+  // Use one coherent USD-based table for cross-rate calculations. Prefer the
+  // currently successful provider over a retained alternative.
+  if(state?.preferredQuoteSource==='live'&&state.liveRates)return state.liveRates;
+  if(state?.preferredQuoteSource==='reference'&&state.latestFx)return state.latestFx;
+  return state?.liveRates||state?.latestFx||null;
+}
+export function isUsableWeather(payload){
+  const current=payload?.current,daily=payload?.daily;
+  return Number.isFinite(current?.temperature_2m)&&Number.isInteger(current?.weather_code)&&
+    Array.isArray(daily?.time)&&daily.time.length>0&&daily.time.every(day=>typeof day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(day))&&
+    Array.isArray(daily.temperature_2m_max)&&daily.temperature_2m_max.some(Number.isFinite)&&
+    Array.isArray(daily.temperature_2m_min)&&daily.temperature_2m_min.some(Number.isFinite);
+}

@@ -216,6 +216,76 @@ try {
         assert.equal(requests,3);
         console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, changed edition applied');
       }
+      if (width===768) {
+        // Isolated, provider-shaped fixtures exercise success, partial failure and
+        // unavailable data in the real production UI; no fixture reaches the site.
+        let weatherMode='good';
+        const day=new Date().toISOString().slice(0,10);
+        const weather={timezone:'Africa/Johannesburg',current:{temperature_2m:22,weather_code:1,is_day:1,relative_humidity_2m:65,apparent_temperature:21,wind_speed_10m:8},daily:{time:[day],temperature_2m_max:[26],temperature_2m_min:[16],weather_code:[1],precipitation_probability_max:[null]}};
+        await page.route('https://api.open-meteo.com/v1/forecast?**',async route=>{
+          const url=new URL(route.request().url());
+          if(weatherMode==='bad')return route.fulfill({json:{current:{},daily:{}}});
+          if(url.searchParams.get('latitude').includes(','))return route.fulfill({json:Array.from({length:url.searchParams.get('latitude').split(',').length},()=>weather)});
+          return route.fulfill({json:weather});
+        });
+        await page.locator('#weatherCompactTrigger').click();
+        await page.locator('#weatherRefreshBtn').click();
+        await page.waitForFunction(()=>document.getElementById('weatherTempMain').textContent.includes('22'));
+        assert.equal(await page.locator('#weatherRainChance').innerText(),'—');
+        weatherMode='bad';
+        await page.locator('#weatherRefreshBtn').click();
+        await page.waitForFunction(()=>document.getElementById('weatherUpdatedText').textContent.includes('Last known'));
+        assert.ok((await page.locator('#weatherTempMain').innerText()).includes('22'));
+        await page.locator('.weather-unit-btn[data-unit="f"]').click();
+        assert.ok((await page.locator('#weatherUpdatedText').innerText()).includes('Last known'));
+        assert.ok((await page.locator('#weatherCompactMeta').textContent()).includes('Last known'));
+        await page.keyboard.press('Escape');
+
+        let marketMode='good';
+        const date1=new Date(Date.now()-86400000).toISOString().slice(0,10);
+        const date0=new Date(Date.now()-172800000).toISOString().slice(0,10);
+        const rates=ZAR=>({ZAR,EUR:.9,GBP:.8,NGN:1600,KES:130,JPY:150});
+        await page.route('https://api.frankfurter.dev/**',route=>marketMode==='offline'?route.fulfill({status:503,body:'Fixture outage'}):route.fulfill({json:{base:'USD',rates:{[date0]:rates(16),[date1]:rates(marketMode==='partial'?19:17)}}}));
+        await page.route('https://open.er-api.com/**',route=>marketMode==='good'?route.fulfill({json:{result:'success',base_code:'USD',rates:rates(17.5)}}):route.fulfill({status:503,body:'Fixture outage'}));
+        await page.route('https://api.coingecko.com/**',route=>marketMode==='good'?route.fulfill({json:{'pax-gold':{usd:2300,zar:40000},bitcoin:{usd:60000,zar:1050000},ethereum:{usd:3000,zar:52000}}}):route.fulfill({json:{bitcoin:{usd:0,zar:null}}}));
+        await page.locator('#marketsCompactTrigger').click();
+        await page.locator('#marketsRefreshBtn').click();
+        await page.waitForFunction(()=>document.getElementById('marketsQuoteGrid').textContent.includes('PAX Gold'));
+        const btc=page.locator('.market-quote-card').filter({hasText:'Bitcoin'}).locator('.market-quote-price');
+        const usdBtc=await btc.innerText();
+        assert.notEqual(usdBtc,'--');
+        marketMode='partial';
+        await page.locator('#marketsRefreshBtn').click();
+        await page.waitForFunction(()=>document.getElementById('marketsUpdatedText').textContent.includes('SOME SAVED'));
+        assert.equal(await btc.innerText(),usdBtc);
+        assert.ok((await page.locator('#marketSourceStatus').innerText()).includes('Frankfurter'));
+        await page.locator('.markets-curr-btn[data-currency="zar"]').click();
+        const usdPair=page.locator('.market-quote-card').filter({hasText:'US Dollar to Rand'}).locator('.market-quote-price');
+        const beforeOutage=await usdPair.innerText();
+        assert.ok(beforeOutage.includes('19'));
+        marketMode='offline';
+        await page.locator('#marketsRefreshBtn').click();
+        await page.waitForFunction(()=>document.getElementById('marketsUpdatedText').textContent.includes('LAST DISPLAYED VALUES'));
+        assert.equal(await usdPair.innerText(),beforeOutage);
+        await page.keyboard.press('Escape');
+
+        let scoresAvailable=true;
+        const leagueFixture={id:'qa-match',date:day+'T14:00:00Z',status:{type:{state:'in'},displayClock:'45:00'},competitions:[{competitors:[{homeAway:'home',team:{shortDisplayName:'QA Home'}},{homeAway:'away',team:{shortDisplayName:'QA Away'},score:'2'}]}]};
+        await page.route('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard**',route=>scoresAvailable?route.fulfill({json:{events:[leagueFixture]}}):route.fulfill({status:503,body:'Fixture outage'}));
+        await page.route('https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news**',route=>route.fulfill({json:{articles:[{headline:'QA sport report',description:'Test fixture',published:new Date().toISOString(),links:{web:{href:'https://example.com/qa-sport'}}}]}}));
+        await page.locator('.sport-tab[data-league="eng-pl"]').click();
+        await page.waitForFunction(()=>document.getElementById('sportMatchesList').textContent.includes('QA Home'));
+        const scoreRows=page.locator('#sportMatchesList .sport-team-score');
+        assert.equal(await scoreRows.nth(0).innerText(),'—');
+        assert.equal(await scoreRows.nth(1).innerText(),'2');
+        scoresAvailable=false;
+        await page.locator('#sportRefreshBtn').click();
+        await page.waitForFunction(()=>document.getElementById('sportBoardUpdated').textContent.includes('SOME SAVED'));
+        assert.equal(await scoreRows.nth(1).innerText(),'2');
+        assert.equal(await page.locator('#sportMatchesList .sport-match-status.is-live').count(),0);
+        assert.ok((await page.locator('#sportMatchesList .sport-match-status').innerText()).includes('LAST REPORTED'));
+        console.log('BROWSER_WIDGET_REFRESH weather missing value/retention, markets partial retention, sport score retention passed');
+      }
       if (width===1366) {
         const toggle=page.locator('#portalMotionToggle');
         await page.emulateMedia({reducedMotion:'no-preference'});
