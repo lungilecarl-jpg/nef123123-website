@@ -1,5 +1,5 @@
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
-import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures } from './live-feed-resilience.js';
+import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck } from './live-feed-resilience.js';
 import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
 import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
 import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
@@ -415,9 +415,7 @@ const heroSlides = [
 let currentSlide = 0;
 let heroShuffleQueue = [];
 const heroHistory = [];
-const heroSeenKeys = new Set(
-  heroSlides.map((s) => `${(s.title || '').toLowerCase().trim()}|${(s.href || '').toLowerCase().trim()}`)
-);
+const insertDynamicHeroSlide = createBoundedHeroDeck(heroSlides, 24);
 const heroCard = document.querySelector('#top-stories .msn-hero-card');
 const heroLink = document.getElementById('heroSlideLink');
 const heroImg = document.getElementById('heroSlideImg');
@@ -509,11 +507,15 @@ function renderSlide(index, options = {}) {
 window.nefAddDynamicHeroSlides = function addDynamicHeroSlides(incomingSlides) {
   if (!Array.isArray(incomingSlides) || incomingSlides.length === 0) return;
   incomingSlides.forEach((item) => {
-    if (!item || !item.title || !item.img) return;
-    const key = `${item.title.toLowerCase().trim()}|${(item.href || '').toLowerCase().trim()}`;
-    if (heroSeenKeys.has(key)) return;
-    heroSeenKeys.add(key);
-    const newIndex = heroSlides.push(item) - 1;
+    const result = insertDynamicHeroSlide(item, currentSlide);
+    if (!result) return;
+    const newIndex = result.index;
+    if (result.replaced) {
+      heroShuffleQueue = heroShuffleQueue.filter(index => index !== newIndex);
+      for (let i = heroHistory.length - 1; i >= 0; i--) {
+        if (heroHistory[i] === newIndex) heroHistory.splice(i, 1);
+      }
+    }
     // Splice new live slide at a random upcoming spot so viewers see fresh updates quickly
     const insertAt = Math.floor(Math.random() * (heroShuffleQueue.length + 1));
     heroShuffleQueue.splice(insertAt, 0, newIndex);
@@ -4966,6 +4968,11 @@ document.addEventListener('keydown', (event) => {
   if (!gridEl) return;
 
   const badgeEl = document.getElementById('liveWireUpdatedBadge');
+  const wireRefreshBtn = document.getElementById('liveWireRefreshBtn');
+  let lastWireLabel = '';
+  let wireSignature = '';
+  let lastSnapshotTime = 0;
+  let hasRenderedWire = false;
   const slidesAnchor =
     document.getElementById('weather') || document.getElementById('saNewsSlidesCard');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
@@ -5421,6 +5428,17 @@ document.addEventListener('keydown', (event) => {
       snapshotPath: '/data/live-trending-wire.json',
     });
 
+    const snapshotTime = Date.parse(snapshot?.updatedAt || '') || 0;
+    const hasPublishedWire = snapshot?.items?.some(item =>
+      item?.desk === BREAKING_WIRE && item.title && isVerifiedWirePhoto(item.imageUrl) &&
+      httpsUrl(item.externalUrl || item.url)
+    );
+    // A bad or older response must not replace a working edition.
+    if (hasRenderedWire && (!hasPublishedWire || snapshotTime < lastSnapshotTime)) {
+      if (badgeEl) badgeEl.textContent = lastWireLabel + ' · Refresh unavailable';
+      return;
+    }
+
     const combinedRaw = [
       ...(Array.isArray(snapshot?.items) ? snapshot.items : []).filter((item) =>
         isVerifiedWirePhoto(item?.imageUrl)
@@ -5484,16 +5502,34 @@ document.addEventListener('keydown', (event) => {
       );
     });
 
-    allItems = mergedUnique;
-
-    if (badgeEl) {
-      const dayText = /^\d{4}-\d{2}-\d{2}$/.test(snapshot?.dayKey || '') ? snapshot.dayKey : '';
-      const label = snapshot ? `Saved wire${dayText ? ' · ' + dayText : ''}` : browserWireFound ? 'Browser wire checked' : 'Saved editorial reports';
-      const critCount = allItems.filter((i) => i.priority === 'critical').length;
-      const highCount = allItems.filter((i) => i.priority === 'high').length;
-      badgeEl.textContent = `${label} · ${critCount} Critical · ${highCount} High`;
+    const signature = JSON.stringify(mergedUnique);
+    if (hasRenderedWire && signature !== wireSignature) {
+      // A refreshed grid must not remove the trigger that an open reader will
+      // return focus to, or move a story underneath an interacting visitor.
+      const focused = document.activeElement?.closest?.('[data-live-trending-card="true"]');
+      if (focused || (articleReaderModal && !articleReaderModal.hidden) ||
+          gridEl.querySelector('[data-live-trending-card="true"]:hover')) {
+        if (badgeEl) badgeEl.textContent = lastWireLabel + ' · New reports available; refresh when ready';
+        return;
+      }
     }
+    const changed = !hasRenderedWire || signature !== wireSignature;
+    allItems = mergedUnique;
+    wireSignature = signature;
+    hasRenderedWire = true;
+    lastSnapshotTime = Math.max(lastSnapshotTime, snapshotTime);
 
+    const dayText = /^\d{4}-\d{2}-\d{2}$/.test(snapshot?.dayKey || '') ? snapshot.dayKey : '';
+    const timeText = snapshotTime
+      ? new Date(snapshotTime).toLocaleTimeString('en-ZA', {timeZone:'Africa/Johannesburg',hour:'2-digit',minute:'2-digit'}) + ' SAST'
+      : '';
+    const label = snapshot ? `Saved wire${dayText ? ' · ' + dayText : ''}${timeText ? ' ' + timeText : ''}` : browserWireFound ? 'Browser wire checked' : 'Saved editorial reports';
+    const critCount = allItems.filter((i) => i.priority === 'critical').length;
+    const highCount = allItems.filter((i) => i.priority === 'high').length;
+    lastWireLabel = `${label} · ${critCount} Critical · ${highCount} High`;
+    if (badgeEl && badgeEl.textContent !== lastWireLabel) badgeEl.textContent = lastWireLabel;
+
+    if (!changed) return;
     renderNewsCardsGrid();
 
     // Enrich dynamic hero carousel with Critical/High Breaking News Wire photo items
@@ -5533,7 +5569,26 @@ document.addEventListener('keydown', (event) => {
     }
   }
 
-  loadDailyLiveTrendingWire();
+  const refreshWire = createRefreshGate(async () => {
+    if (wireRefreshBtn) {
+      wireRefreshBtn.disabled = true;
+      wireRefreshBtn.setAttribute('aria-busy','true');
+      wireRefreshBtn.textContent = 'Checking…';
+    }
+    try {
+      await loadDailyLiveTrendingWire();
+    } catch {
+      if (badgeEl) badgeEl.textContent = (lastWireLabel || 'Saved news reports') + ' · Refresh unavailable';
+    } finally {
+      if (wireRefreshBtn) {
+        wireRefreshBtn.disabled = false;
+        wireRefreshBtn.removeAttribute('aria-busy');
+        wireRefreshBtn.textContent = 'Refresh news';
+      }
+    }
+  });
+  wireRefreshBtn?.addEventListener('click', () => { refreshWire(true); });
+  startVisibleRefresh(refreshWire);
 })();
 
 

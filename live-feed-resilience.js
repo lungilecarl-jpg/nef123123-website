@@ -184,3 +184,54 @@ export function selectSouthAfricaFixtures(events){
     seen.add(key);return true;
   });
 }
+
+
+// Coalesce manual and background refreshes; returning to a tab only refreshes
+// when due. Failed attempts also observe the interval to avoid hammering sources.
+export function createRefreshGate(task, {intervalMs=5*60*1000, now=Date.now}={}){
+  let pending=null, lastStarted=-Infinity;
+  return function refresh(force=false){
+    if(pending)return pending;
+    const started=now();
+    if(!force&&started-lastStarted<intervalMs)return Promise.resolve(false);
+    lastStarted=started;
+    const request=Promise.resolve().then(task).finally(()=>{
+      if(pending===request)pending=null;
+    });
+    pending=request;
+    return request;
+  };
+}
+export function startVisibleRefresh(refresh, intervalMs=5*60*1000){
+  const tick=()=>{if(!document.hidden&&navigator.onLine!==false)refresh().catch(()=>{});};
+  window.setInterval(tick,intervalMs);
+  document.addEventListener('visibilitychange',tick);
+  window.addEventListener('online',tick);
+  tick();
+}
+
+// Keep the permanent editorial slides and their numeric shortcuts intact.
+// Dynamic slots are reused in insertion order, never replacing the displayed slide.
+export function createBoundedHeroDeck(slides, limit=24){
+  const fixed=slides.length;
+  const keyOf=item=>String(item?.title||'').trim().toLowerCase()+'|'+String(item?.href||'').trim().toLowerCase();
+  const keys=new Set(slides.map(keyOf));
+  const order=[];
+  return function insert(item,current){
+    if(!item||typeof item.title!=='string'||!item.title.trim()||typeof item.img!=='string'||!item.img)return null;
+    const key=keyOf(item);
+    if(keys.has(key)||limit<1)return null;
+    if(slides.length<fixed+limit){
+      const index=slides.push(item)-1;
+      keys.add(key);order.push(index);
+      return {index,replaced:false};
+    }
+    const slot=order.findIndex(index=>index!==current);
+    if(slot<0)return null;
+    const [index]=order.splice(slot,1);
+    keys.delete(keyOf(slides[index]));
+    slides[index]=item;
+    keys.add(key);order.push(index);
+    return {index,replaced:true};
+  };
+}

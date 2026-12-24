@@ -7250,3 +7250,28 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #africa .msn-card, #top-stories .msn-mini-slider-card):hover img {
   transform: none !important;
 }
+
+
+/* News edition status and manual refresh; both remain within the mobile viewport. */
+.wire-refresh-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+#latest-news .wire-refresh-row .live-wire-updated { margin: 0; }
+.wire-refresh-btn {
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 6px 11px;
+  min-height: 34px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-dark);
+  background: var(--surface);
+  cursor: pointer;
+}
+.wire-refresh-btn:disabled { cursor: wait; opacity: .72; }
+.wire-refresh-btn:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 2px; }
