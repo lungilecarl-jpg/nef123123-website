@@ -1,5 +1,5 @@
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
-import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather } from './live-feed-resilience.js';
+import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel } from './live-feed-resilience.js';
 import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
 import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
 import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
@@ -10,6 +10,24 @@ const feedClient = createJsonFeedClient();
 const getFeedJson = feedClient.get;
 const getFeedResponse = feedClient.response;
 const publishedHost = window.location.hostname;
+
+// Keep the product link usable and its layout stable when the retailer image fails.
+const watchedAdImages=new WeakSet();
+function setAdImage(img,src,alt){
+  if(!img)return;
+  const media=img.parentElement;
+  if(!watchedAdImages.has(img)){
+    watchedAdImages.add(img);
+    img.addEventListener('error',()=>media?.classList.add('ad-media-unavailable'));
+    img.addEventListener('load',()=>media?.classList.remove('ad-media-unavailable'));
+    if(img.complete&&!img.naturalWidth&&img.getAttribute('src'))media?.classList.add('ad-media-unavailable');
+  }
+  if(src&&img.getAttribute('src')!==src){
+    media?.classList.remove('ad-media-unavailable');
+    img.setAttribute('src',src);
+  }
+  if(alt&&img.getAttribute('alt')!==alt)img.setAttribute('alt',alt);
+}
 
 const coalitionImg =
   document.querySelector('#openCoalitionImage img')?.getAttribute('src') ||
@@ -572,7 +590,7 @@ function startHeroAuto() {
   if (heroSlides.length <= 1) return;
   heroAutoTimer = setInterval(() => {
     if (!document.hidden && !prefersReducedMotion()) {
-      if (heroCard?.contains(document.activeElement) || heroCard?.matches(':hover')) return;
+      if (!isElementInViewport(heroCard) || heroCard?.contains(document.activeElement) || heroCard?.matches(':hover')) return;
       renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
     }
   }, 5500);
@@ -1619,6 +1637,7 @@ document.addEventListener('keydown', (event) => {
     compactTriggerEl?.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     closeWeatherModalBtn?.focus();
+    refreshWeather().catch(()=>{});
   }
 
   function closeWeatherModal() {
@@ -2092,7 +2111,7 @@ document.addEventListener('keydown', (event) => {
     await Promise.allSettled([loadCityWeather(activeLocation), loadRegionalSnapshot()]);
   }, {intervalMs:15*60*1000});
   refreshBtn?.addEventListener('click', () => { refreshWeather(true); });
-  startVisibleRefresh(refreshWeather,15*60*1000);
+  startVisibleRefresh(refreshWeather,15*60*1000,{target:document.getElementById('weather')});
 })();
 
 // Live Sport Section (ESPN public scoreboards & trending news across SA, African, and global leagues)
@@ -3439,8 +3458,9 @@ document.addEventListener('keydown', (event) => {
     refreshScores(true).catch(()=>{});
     refreshHeadlines(true).catch(()=>{});
   });
-  startVisibleRefresh(refreshScores,60000);
-  startVisibleRefresh(refreshHeadlines);
+  const sportSection=document.getElementById('sport');
+  startVisibleRefresh(refreshScores,60000,{target:sportSection});
+  startVisibleRefresh(refreshHeadlines,5*60*1000,{target:sportSection});
 })();
 
 // Global Live Markets, FX Strip, Property Value Converter & Real-Estate News
@@ -3478,6 +3498,7 @@ document.addEventListener('keydown', (event) => {
     document.body.style.overflow = 'hidden';
     compactTriggerEl?.setAttribute('aria-expanded', 'true');
     closeMarketsModalBtn?.focus();
+    refreshMarkets().catch(()=>{});
   }
 
   function closeMarketsModal() {
@@ -4119,9 +4140,17 @@ document.addEventListener('keydown', (event) => {
   async function fetchSingleFeed(feedMeta, containerEl, retryFn) {
     try {
       const data = await getFeedJson(feedMeta.url);
-      renderRssNewsList(containerEl, data.items || [], feedMeta, retryFn);
+      if(!Array.isArray(data?.items)||!data.items.length)throw Error('Feed unavailable');
+      renderRssNewsList(containerEl, data.items, feedMeta, retryFn);
     } catch {
-      renderRssNewsList(containerEl, [], feedMeta, retryFn);
+      if(containerEl?.querySelector('.sport-news-item')){
+        if(!containerEl.querySelector('.feed-saved-notice')){
+          const note=document.createElement('div');
+          note.className='sport-loading feed-saved-notice';
+          note.textContent='Last displayed reports · refresh unavailable';
+          containerEl.prepend(note);
+        }
+      }else renderRssNewsList(containerEl, [], feedMeta, retryFn);
     }
   }
 
@@ -4265,11 +4294,13 @@ document.addEventListener('keydown', (event) => {
 
   refreshBtn?.addEventListener('click', () => {
     loadMarketData();
-    loadNewsFeedsSequentially();
+    refreshMarketNews(true).catch(()=>{});
   });
 
-  startVisibleRefresh(refreshMarkets);
-  loadNewsFeedsSequentially();
+  const marketSection=document.getElementById('markets');
+  startVisibleRefresh(refreshMarkets,5*60*1000,{target:marketSection});
+  const refreshMarketNews=createRefreshGate(loadNewsFeedsSequentially,{intervalMs:15*60*1000});
+  startVisibleRefresh(refreshMarketNews,15*60*1000,{target:marketSection});
 })();
 
 // Latest South Africa News Slides (#saNewsSlidesCard) & Advertising Slide Board (#adSlideBoardCard)
@@ -4412,6 +4443,7 @@ document.addEventListener('keydown', (event) => {
       if (saSlides.length <= 1) return;
       timerId = window.setInterval(() => {
         if (!isPaused && !document.hidden && !prefersReducedMotion()) {
+          if (!isElementInViewport(saCard)) return;
           renderSlide(activeIdx + 1);
         }
       }, 6000);
@@ -4617,7 +4649,7 @@ document.addEventListener('keydown', (event) => {
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER PICK | STREETWEAR',
+        brand: 'SPONSORED | AMAZON AFFILIATE',
         title: 'Fisoew Wide-Leg Baggy Cotton Pants',
         description:
           'Soft drawstring elastic-waist barrel trousers with deep pockets for everyday streetwear and travel.',
@@ -4631,7 +4663,7 @@ document.addEventListener('keydown', (event) => {
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER PICK | SEASONAL STYLE',
+        brand: 'SPONSORED | AMAZON AFFILIATE',
         title: 'PRETTYGARDEN 2-Piece Sweater & Skirt Set',
         description:
           'Matching long-sleeve crewneck knit pullover and high-waist A-line mini skirt.',
@@ -4645,7 +4677,7 @@ document.addEventListener('keydown', (event) => {
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER PICK | OUTERWEAR',
+        brand: 'SPONSORED | AMAZON AFFILIATE',
         title: 'Tankaneo Oversized Denim Jacket',
         description:
           'Relaxed loose-fit boyfriend jean coat with stand collar and classic zip-and-snap front.',
@@ -4659,7 +4691,7 @@ document.addEventListener('keydown', (event) => {
       {
         badge: 'AD SLIDE BOARD',
         dot: 'AD',
-        brand: 'PARTNER PICK | HOLIDAY DECOR',
+        brand: 'SPONSORED | AMAZON AFFILIATE',
         title: '4-Pack 18" Velvet Christmas Stockings',
         description:
           'Oversized velvet holiday stockings with reinforced hanging loops for festive mantel and gift decor.',
@@ -4694,6 +4726,7 @@ document.addEventListener('keydown', (event) => {
       });
     }
     let adIdx = 0;
+    let adEditionSignature = '';
     let adTimer = null;
     let adPaused = false;
 
@@ -4741,10 +4774,7 @@ document.addEventListener('keydown', (event) => {
       applyLinkAttrs(ctaLinkEl, slide);
 
       if (mediaLinkEl) mediaLinkEl.setAttribute('aria-label', `${slide.title} — ${slide.ctaLabel}`);
-      if (imgEl) {
-        imgEl.setAttribute('src', slide.img);
-        imgEl.setAttribute('alt', slide.alt);
-      }
+      setAdImage(imgEl,slide.img,slide.alt);
       if (badgeEl) badgeEl.textContent = slide.badge;
       if (countEl) countEl.textContent = `${adIdx + 1} / ${adSlides.length}`;
       if (dotEl) dotEl.textContent = slide.dot;
@@ -4766,35 +4796,28 @@ document.addEventListener('keydown', (event) => {
       if (adTimer) window.clearInterval(adTimer);
       adTimer = window.setInterval(() => {
         if (!adPaused && !document.hidden && !prefersReducedMotion()) {
+          if (!isElementInViewport(adCard)) return;
           renderAdSlide(adIdx + 1);
         }
       }, 5500);
     }
 
     window.nefUpdateAdSlideBoard = function (items) {
-      if (!Array.isArray(items) || items.length === 0) return;
-      const dynamicSlides = items
-        .filter((item) => item && /^https:\/\//i.test(item.url || '') && /^https:\/\//i.test(item.imageUrl || ''))
-        .slice(0, 5)
-        .map((item) => ({
-          badge: 'LIVE TRENDING AD',
-          dot: 'AD',
-          brand: `SPONSORED | ${item.brandBadge || 'AMAZON LIVE DEAL'}`,
-          title: item.title,
-          description: item.description || item.fullTitle || item.title,
-          img: item.imageUrl,
-          alt: item.imageAlt || item.title,
-          href: item.url,
-          external: true,
-          priceFallback: item.priceLabel || 'Live Trending · Amazon',
-          ctaLabel: 'View Deal ↗',
-        }));
-
-      if (dynamicSlides.length === 0) return;
-      adSlides = [...dynamicSlides, advertiseHereSlide];
-      adIdx = 0;
+      const safeItems=normalizeAffiliateProducts(items,5);
+      if(!safeItems.length)return;
+      const signature=JSON.stringify(safeItems);
+      if(signature===adEditionSignature)return;
+      const currentHref=adSlides[adIdx]?.href;
+      const dynamicSlides=safeItems.map(item=>({
+        badge:'AFFILIATE PICK',dot:'AD',brand:'SPONSORED | AMAZON AFFILIATE',
+        title:item.title,description:item.description,img:item.imageUrl,alt:item.imageAlt,
+        href:item.url,external:true,priceFallback:'Check current price',ctaLabel:'View on Amazon ↗',
+      }));
+      adEditionSignature=signature;
+      adSlides=[...dynamicSlides,advertiseHereSlide];
+      adIdx=Math.max(0,adSlides.findIndex(slide=>slide.href===currentHref));
       buildAdDots();
-      renderAdSlide(0);
+      renderAdSlide(adIdx);
       restartAdTimer();
     };
 
@@ -4838,8 +4861,9 @@ document.addEventListener('keydown', (event) => {
   function applyLiveTrendingItemsToAdsGrid(items) {
     if (!adsGrid || !Array.isArray(items) || items.length === 0) return;
     const cards = Array.from(adsGrid.querySelectorAll('a.affiliate-ad-card'));
-    const limit = Math.min(cards.length, items.length);
-
+    // A partial edition must not mix mismatched old and new products.
+    if(items.length<cards.length)return;
+    const limit=cards.length;
     for (let i = 0; i < limit; i += 1) {
       const card = cards[i];
       const item = items[i];
@@ -4862,14 +4886,11 @@ document.addEventListener('keydown', (event) => {
       }
 
       const img = card.querySelector('.ad-thumb img');
-      if (img) {
-        img.setAttribute('src', item.imageUrl);
-        img.setAttribute('alt', item.imageAlt || item.title);
-      }
+      setAdImage(img,item.imageUrl,item.imageAlt||item.title);
 
       const badge = card.querySelector('.ad-brand-badge');
       if (badge) {
-        badge.textContent = item.brandBadge || 'AMAZON · TRENDING DEAL';
+        badge.textContent = 'AMAZON · AFFILIATE';
       }
 
       const titleEl = card.querySelector('h4');
@@ -4883,7 +4904,7 @@ document.addEventListener('keydown', (event) => {
       }
 
       const ctaEl = card.querySelector('.ad-cta');
-      if (ctaEl) {
+      if (ctaEl && ctaEl.textContent.trim() !== 'View on Amazon →') {
         ctaEl.textContent = '';
         ctaEl.appendChild(document.createTextNode('View on Amazon '));
         const arrow = document.createElement('b');
@@ -4902,29 +4923,41 @@ document.addEventListener('keydown', (event) => {
     });
   }
 
-  let adsRefresh = null;
-  function refreshLiveTrendingAds() {
-    if (adsRefresh) return adsRefresh;
-    adsRefresh = updateLiveTrendingAds().finally(() => { adsRefresh = null; });
-    return adsRefresh;
-  }
-  async function updateLiveTrendingAds() {
-    const payload = await fetchLiveAdsSnapshot();
-    if (!payload || payload.hasLatestProducts === false || payload.items.length === 0) {
+  const adsStatus=document.getElementById('adSnapshotMeta');
+  const adBoard=document.getElementById('adSlideBoardCard');
+  let lastAdsLabel=adsStatus?.textContent||'Saved product picks';
+  let adsSignature='';
+  let lastAdsStamp=Date.parse(adsStatus?.dataset.retrievedAt||'')||0;
+  adsGrid?.querySelectorAll('.ad-thumb img').forEach(img=>setAdImage(img,img.getAttribute('src'),img.getAttribute('alt')));
+  async function updateLiveTrendingAds(){
+    const payload=await fetchLiveAdsSnapshot();
+    const items=normalizeAffiliateProducts(payload?.items);
+    const required=adsGrid?.querySelectorAll('a.affiliate-ad-card').length||7;
+    const stamp=Date.parse(payload?.updatedAt||'')||0;
+    if(!payload||payload.hasLatestProducts===false||items.length<required||stamp<lastAdsStamp){
+      if(adsStatus)adsStatus.textContent=lastAdsLabel+' · latest list unavailable';
       return;
     }
-    applyLiveTrendingItemsToAdsGrid(payload.items);
-    if (typeof window.nefUpdateAdSlideBoard === 'function') {
-      window.nefUpdateAdSlideBoard(payload.items);
+    const signature=JSON.stringify(items);
+    if(signature!==adsSignature){
+      // Don't change links beneath a visitor's pointer or keyboard focus.
+      const focused=document.activeElement;
+      if(adsGrid?.contains(focused)||adBoard?.contains(focused)||
+        adsGrid?.querySelector('a.affiliate-ad-card:hover')||adBoard?.matches(':hover')){
+        if(adsStatus)adsStatus.textContent=lastAdsLabel+' · product update deferred while browsing';
+        return;
+      }
+      applyLiveTrendingItemsToAdsGrid(items);
+      window.nefUpdateAdSlideBoard?.(items);
+      adsSignature=signature;
     }
+    lastAdsStamp=Math.max(lastAdsStamp,stamp);
+    if(adsStatus&&stamp)adsStatus.dataset.retrievedAt=new Date(stamp).toISOString();
+    lastAdsLabel=affiliateSnapshotLabel(payload);
+    if(adsStatus&&adsStatus.textContent!==lastAdsLabel)adsStatus.textContent=lastAdsLabel;
   }
-
-  refreshLiveTrendingAds();
-  window.setInterval(() => {
-    if (!document.hidden) {
-      refreshLiveTrendingAds();
-    }
-  }, 15 * 60 * 1000);
+  const refreshAds=createRefreshGate(updateLiveTrendingAds,{intervalMs:15*60*1000});
+  startVisibleRefresh(refreshAds,15*60*1000);
 })();
 
 // Live & Trending News (#latestNewsMsnGrid) — Critical & High Photo News from NEF123123 Intelligence Desk & Breaking News Wire

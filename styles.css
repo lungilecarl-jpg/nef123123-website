@@ -7277,3 +7277,74 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 .wire-refresh-btn:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 2px; }
 
 .market-source-note { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+
+
+/* Product placements remain clearly commercial and show the entire item,
+   rather than cropping tall or wide retailer images like editorial photos. */
+.ad-snapshot-meta {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):last-child:nth-child(odd) .ad-thumb {
+  background: #fff;
+}
+#news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-thumb img,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb img,
+#news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb img,
+#top-stories .hero-side-stack > #adSlideBoardCard .msn-mini-slider-media img {
+  object-fit: contain;
+  object-position: center;
+  padding: 7px;
+  box-sizing: border-box;
+  transform: none;
+}
+#top-stories .hero-side-stack > #adSlideBoardCard .msn-mini-slider-media { background: #fff; }
+.ad-media-unavailable { position: relative; }
+.ad-media-unavailable img { visibility: hidden; }
+.ad-media-unavailable::after {
+  content: 'Product image unavailable';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 10px;
+  color: #465466;
+  font-size: 12px;
+  background: #f4f6f8;
+  pointer-events: none;
+}
+#news-ads .affiliate-ad-card:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 2px; }
+@media (min-width: 380px) and (max-width: 680px) {
+  #news-ads .affiliate-ad-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child { grid-column: 1 / -1; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) { min-height: 265px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):last-child:nth-child(odd) .ad-thumb { height: 128px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy { padding: 9px; }
+}
+@media (max-width: 379px) {
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) {
+    display: grid;
+    grid-template-columns: minmax(0,35%) minmax(0,1fr);
+    height: auto;
+    min-height: 142px;
+  }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):last-child:nth-child(odd) .ad-thumb {
+    height: auto;
+    min-height: 128px;
+    align-self: stretch;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy { padding: 9px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child h4 { font-size: 14px; }
+}
