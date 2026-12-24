@@ -1536,20 +1536,14 @@ clickableStoryContainers.forEach((storyContainer) => {
   storyContainer.addEventListener('click', (event) => {
     if (event.target.closest('a')) return;
     if (event.target.closest('button') && event.target.closest('button') !== readBtn) return;
-    openArticleReader(articleId, storyContainer);
+    openArticleReader(articleId, readBtn || storyContainer);
   });
 
-  storyContainer.addEventListener('keydown', (event) => {
-    if (event.target.closest('a, button')) return;
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      openArticleReader(articleId, storyContainer);
-    }
-  });
-
+  // Native buttons and links provide keyboard activation; keep the body
+  // clickable for pointer users without making it a nested interactive control.
   readBtn?.addEventListener('click', (event) => {
     event.stopPropagation();
-    openArticleReader(articleId, storyContainer);
+    openArticleReader(articleId, readBtn);
   });
 });
 
@@ -4407,6 +4401,7 @@ document.addEventListener('keydown', (event) => {
       if (descEl) descEl.textContent = slide.description;
       if (timeEl) timeEl.textContent = (slide.category?.includes('SAVED NEWS') ? 'Saved · ' : '') + formatSlideTime(slide.pubDate);
       if (mediaBtn) mediaBtn.setAttribute('aria-label', `Read full story: ${slide.title}`);
+      if (readBtn) readBtn.setAttribute('aria-label', `Read Full Story: ${slide.title}`);
 
       if (dotsEl) {
         Array.from(dotsEl.children).forEach((dot, i) => {
@@ -4465,13 +4460,7 @@ document.addEventListener('keydown', (event) => {
       e.stopPropagation();
       openActiveSaSlide(readBtn);
     });
-    bodyEl?.addEventListener('click', () => openActiveSaSlide(bodyEl));
-    bodyEl?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openActiveSaSlide(bodyEl);
-      }
-    });
+    bodyEl?.addEventListener('click', () => openActiveSaSlide(readBtn || mediaBtn));
 
     saCard.addEventListener('mouseenter', () => {
       isPaused = true;
@@ -5319,10 +5308,7 @@ document.addEventListener('keydown', (event) => {
       // Story body matching .msn-card .story-body
       const body = document.createElement('div');
       body.className = 'story-body story-body-clickable';
-      body.setAttribute('role', 'button');
-      body.tabIndex = 0;
-      body.setAttribute('aria-haspopup', 'dialog');
-      body.setAttribute('aria-controls', 'articleReaderModal');
+      // Keep the body semantic; its title and read link are native controls.
 
       const meta = document.createElement('div');
       meta.className = 'msn-meta';
@@ -5342,6 +5328,10 @@ document.addEventListener('keydown', (event) => {
       titleLink.className = 'story-article-link';
       titleLink.href = href;
       titleLink.textContent = item.title;
+      titleLink.setAttribute('aria-haspopup', 'dialog');
+      titleLink.setAttribute('aria-controls', 'articleReaderModal');
+      mediaLink.setAttribute('aria-haspopup', 'dialog');
+      mediaLink.setAttribute('aria-controls', 'articleReaderModal');
       if (!isInternal) {
         titleLink.target = '_blank';
         titleLink.rel = 'noopener noreferrer';
@@ -5362,6 +5352,9 @@ document.addEventListener('keydown', (event) => {
       const readLink = document.createElement('a');
       readLink.className = 'story-read-btn';
       readLink.href = href;
+      readLink.setAttribute('aria-label', `${isInternal ? 'Read Full Story' : 'Read Story'}: ${item.title}`);
+      readLink.setAttribute('aria-haspopup', 'dialog');
+      readLink.setAttribute('aria-controls', 'articleReaderModal');
       if (!isInternal) {
         readLink.target = '_blank';
         readLink.rel = 'noopener noreferrer';
@@ -5382,12 +5375,9 @@ document.addEventListener('keydown', (event) => {
 
       actionsRow.append(readLink, dateTag);
 
-      body.addEventListener('click', () => openWireItem(item, body));
-      body.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openWireItem(item, body);
-        }
+      body.addEventListener('click', (event) => {
+        if (event.target.closest('a, button')) return;
+        openWireItem(item, readLink);
       });
 
       body.append(meta, heading, summaryP, actionsRow);
