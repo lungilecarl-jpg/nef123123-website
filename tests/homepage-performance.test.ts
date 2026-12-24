@@ -52,3 +52,14 @@ test('PERF-3. Dynamic card images are lazy before URLs are assigned; carousels r
   assert.match(js, /if \(!isPaused && !document\.hidden && !prefersReducedMotion\(\)\)/);
   assert.match(js, /if \(!adPaused && !document\.hidden && !prefersReducedMotion\(\)\)/);
 });
+
+
+test('PERF-4. Non-visible carousel images are shipped without eager image preloads', () => {
+  for (const name of ['index.html','dist/index.html']) {
+    assert.doesNotMatch(read(name),/<link\b[^>]*rel="preload"[^>]*as="image"/i,name);
+  }
+  const assets=fs.readdirSync(path.join(root,'dist','assets'));
+  for(const name of ['regenerated_image_1794523988514','fao-schwarz-store-b0d0vnini','malema-bombshell-names']){
+    assert.ok(assets.some(file=>file.startsWith(name)&&file.endsWith('.jpg')),name+' should remain a built image asset');
+  }
+});
