@@ -12,6 +12,11 @@ on:
         required: false
         type: string
         default: ''
+    secrets:
+      AMAZON_CREATORS_CLIENT_ID:
+        required: false
+      AMAZON_CREATORS_CLIENT_SECRET:
+        required: false
 
 permissions:
   contents: read
@@ -111,6 +116,13 @@ jobs:
           done
           echo "Verified committed root feeds, dist/ artifact feeds, CNAME, .nojekyll, sitemaps, and robots.txt."
 
+      - name: Enrich temporary deployment with authorized Amazon offers (if configured)
+        env:
+          AMAZON_CREATORS_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_CLIENT_ID }}
+          AMAZON_CREATORS_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_CLIENT_SECRET }}
+          AMAZON_CREATORS_CREDENTIAL_VERSION: ${{ vars.AMAZON_CREATORS_CREDENTIAL_VERSION }}
+        run: node scripts/amazon-creator-offers.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -118,6 +130,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+          retention-days: 1
 
   deploy:
     environment:

@@ -1,0 +1,30 @@
+# Verified Amazon prices in NEF123123
+
+The homepage displays only an authorized Amazon Creators API price, not a price
+scraped from a trending-products page. Product links remain functional when
+credentials are absent, a price is restricted/unavailable, or the quote expires.
+Only the deployment artifact contains the short-lived price snapshot; it is not
+committed to the public repository.
+
+To activate verified pricing, the repository owner must obtain approved US
+marketplace Creators API credentials through Amazon Associates Central and add
+the following **GitHub Actions repository secrets**:
+
+- `AMAZON_CREATORS_CLIENT_ID`
+- `AMAZON_CREATORS_CLIENT_SECRET`
+
+Optionally set the GitHub Actions repository variable
+`AMAZON_CREATORS_CREDENTIAL_VERSION` to the issued credential version
+(`3.1` by default; `3.2` or `3.3` supported). Do not put secrets in source,
+browser code, chat messages, or committed data. The store tag remains
+`nef123123-20`. Run the normal Deploy NEF123123 to GitHub Pages workflow after
+configuring credentials.
+
+The deploy job requests matching new, available, unrestricted featured offers
+in USD, publishes an indicative ZAR conversion from Frankfurter when available,
+and displays an API-reported discount only when a matching reference price and
+savings amount are present. Quotes expire no later than six hours after retrieval
+or at the deal end time (whichever is earlier). The browser rechecks expiry;
+unknown amounts never become invented prices or discounts.
+
+Official reference: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl
