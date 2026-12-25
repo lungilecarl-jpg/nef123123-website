@@ -3,8 +3,8 @@
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-25",
-  "updatedAt": "2026-12-25T02:34:20.564Z",
-  "nextDailyUpdateAt": "2026-12-25T04:00:00.000Z",
+  "updatedAt": "2026-12-25T11:15:39.986Z",
+  "nextDailyUpdateAt": "2026-12-26T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -42,7 +42,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1373
+      "trendingScore": 1360
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -63,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1344
+      "trendingScore": 1331
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -84,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1344
+      "trendingScore": 1331
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
@@ -105,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1318
+      "trendingScore": 1305
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
@@ -126,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1301
+      "trendingScore": 1288
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
@@ -147,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1264
+      "trendingScore": 1251
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -168,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1148
+      "trendingScore": 1135
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -218,6 +218,27 @@
       "trendingScore": 1045
     },
     {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
+      "slug": null,
+      "title": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
+      "summary": "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini.",
+      "paragraphs": [
+        "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T03:58:02.000Z",
+      "updatedAt": "2026-12-25T03:58:02.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Limpopo-Dagga.jpg",
+      "imageAlt": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 879
+    },
+    {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
       "slug": null,
       "title": "CHRISTMAS EVE KILLING: Police follow leads after Shauwn Mkhize’s influencer stepdaughter is murdered in Joburg",
@@ -236,7 +257,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 869
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-holocaust-centre-should-have-courage-of-jewish-hero-it-honours-and-speak-on-gaza/",
@@ -257,12 +278,12 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 869
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/sbhale-mpisane-was-found-dead-in-brixton-police-open-murder-case/",
       "slug": null,
-      "title": "Sbahle Mpisane was found dead in Brixton, police open murder case",
+      "title": "Sbahle Mpisane found dead in Brixton, police open murder case",
       "summary": "Johannesburg police opened a murder case after finding the body of a 33-year-old woman believed to be Sbahle Mpisane in the Joe Slovo area of Brixton.",
       "paragraphs": [
         "Johannesburg police opened a murder case after finding the body of a 33-year-old woman believed to be Sbahle Mpisane in the Joe Slovo area of Brixton."
@@ -273,12 +294,12 @@
       "publishedAt": "2026-12-24T16:30:37.000Z",
       "updatedAt": "2026-12-24T16:30:37.000Z",
       "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/sbahle-mpisane-shot-dead-brixton-breaking-news-the-citizen.jpg",
-      "imageAlt": "Sbahle Mpisane was found dead in Brixton, police open murder case",
+      "imageAlt": "Sbahle Mpisane found dead in Brixton, police open murder case",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 875
+      "trendingScore": 862
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/no-winners-or-losers-family-speaks-out-after-judgment-on-thando-mngomenis-cape-town-burial/",
@@ -299,7 +320,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 872
+      "trendingScore": 858
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-weather-thunderstorms-and-up-to-33c-forecast-this-weekend/",
@@ -320,7 +341,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
@@ -341,28 +362,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 866
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/pktt-arrest-suspect-brutal-kwazulu-natal-induna-murder/",
-      "slug": null,
-      "title": "PKTT arrest suspect in brutal KwaZulu-Natal induna murder",
-      "summary": "The traditional healer was on his way home from a meeting in Wembezi when three suspects allegedly opened fire on his vehicle.",
-      "paragraphs": [
-        "The traditional healer was on his way home from a meeting in Wembezi when three suspects allegedly opened fire on his vehicle."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/pktt-arrest-suspect-brutal-kwazulu-natal-induna-murder/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/pktt-arrest-suspect-brutal-kwazulu-natal-induna-murder/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T07:41:57.000Z",
-      "updatedAt": "2026-12-24T07:41:57.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-PKTT-suspect.jpg",
-      "imageAlt": "PKTT arrest suspect in brutal KwaZulu-Natal induna murder",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 862
+      "trendingScore": 853
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -554,7 +554,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-25T02:34:20.564Z",
+  "lastAttemptedAt": "2026-12-25T11:15:39.986Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
