@@ -67,7 +67,7 @@ try {
       const stamp=new Date().toISOString(),next=new Date(Date.now()+3600000).toISOString();
       const quote={source:'amazon-creators-api',currency:'USD',amount:99.95,discountPercent:25,
         checkedAt:stamp,validUntil:next,zarRate:18,zarRateDate:stamp.slice(0,10)};
-      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:[{asin:data.items[0].asin,offer:quote}]}}));
+      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:data.items.slice(0,2).map(({asin})=>({asin,offer:quote}))}}));
     }
 
     // Exercise a cold start when the wire JSON fails before hydration.
@@ -120,7 +120,9 @@ try {
         const pic=card.querySelector('img'),heading=card.querySelector('h4'),price=card.querySelector('.ad-offer-price');
         const r=card.getBoundingClientRect(),h=heading.getBoundingClientRect(),p=price.getBoundingClientRect(),im=pic.getBoundingClientRect();
         const fits=box=>box.top>=r.top-2&&box.bottom<=r.bottom+2&&box.left>=r.left-2&&box.right<=r.right+2&&box.height>0;
-        return {fit:getComputedStyle(pic).objectFit,visible:fits(h)&&fits(p)&&im.height>=r.height*.9&&h.top>=im.top&&h.bottom<=im.bottom+2,
+        const caption=card.querySelector('.ad-copy').getBoundingClientRect();
+        return {fit:getComputedStyle(pic).objectFit,visible:fits(h)&&fits(p)&&fits(caption)&&im.height>=r.height*.74
+          &&Math.abs(im.bottom-caption.top)<=1&&h.top>=caption.top&&p.bottom<=caption.bottom+1,
           summaryHidden:getComputedStyle(card.querySelector('.ad-copy p')).display==='none',
           imageClickable:pic.closest('a')===card,href:card.getAttribute('href'),rel:card.getAttribute('rel'),label:card.querySelector('.ad-brand-badge')?.textContent};
       }));
@@ -142,6 +144,19 @@ try {
         assert.equal(await page.locator('#liveTrendingAdsGrid .ad-offer-discount').first().innerText(),'25% off');
         assert.equal(await page.locator('#liveTrendingAdsGrid .ad-offer-discount').first().isVisible(),true);
         assert.match(await page.locator('#adSlidePrice').innerText(),/\$99\.95 USD/);
+        await page.waitForFunction(()=>document.querySelectorAll('#liveTrendingAdsGrid .ad-offer-checked:not([hidden])').length===2);
+        const priced=await page.locator('#adSlideBoardCard,#liveTrendingAdsGrid .affiliate-ad-card:has(.ad-offer-checked:not([hidden]))').evaluateAll(cards=>cards.map(card=>{
+          const r=card.getBoundingClientRect(),caption=card.querySelector('.ad-copy,.story-body').getBoundingClientRect();
+          const dots=card.querySelector('.msn-mini-dots')?.getBoundingClientRect();
+          const image=card.querySelector('img'),box=image.getBoundingClientRect();
+          const details=[...card.querySelectorAll('.ad-offer-price,.ad-offer-discount,.ad-offer-checked')];
+          return caption.top>=r.top+r.height*.74&&(!dots||dots.top>=box.bottom-parseFloat(getComputedStyle(image).paddingBottom)-1)
+            &&details.every(el=>{
+              const b=el.getBoundingClientRect();
+              return b.height>0&&b.left>=r.left&&b.right<=r.right&&b.bottom<=r.bottom&&el.scrollHeight<=el.clientHeight+1;
+            });
+        }));
+        assert.deepEqual(priced,[true,true,true],'Offer details or product photo obscured');
         const originalLink=await page.locator('#adSlideMediaLink').getAttribute('href');
         await page.evaluate(()=>window.nefUpdateAdSlideBoard([{asin:'B0TEST0001',title:'QA invalid affiliate',url:'https://example.com/dp/B0TEST0001?tag=nef123123-20',imageUrl:'https://m.media-amazon.com/images/I/photo.jpg'}]));
         assert.equal(await page.locator('#adSlideMediaLink').getAttribute('href'),originalLink);
@@ -204,11 +219,9 @@ try {
         const clickable=media.querySelector('a,button')||card.closest('a,button');
         return {title:heading.textContent,fullImage:m.height>=r.height*.9,overlaid:h.top>=m.top-1&&h.bottom<=m.bottom+2&&h.left>=r.left-1&&h.right<=r.right+1,
           preview:(()=>{
-            if(card.id!=='adSlideBoardCard'){
-              if(caption.top<r.top+r.height*.74||caption.bottom>r.bottom+1)return false;
-              if(image&&(image.top>m.top+1||image.bottom<caption.top-1))return false;
-              if(h.height>2*parseFloat(getComputedStyle(heading).lineHeight)+1)return false;
-            }
+            if(caption.top<r.top+r.height*.74||caption.bottom>r.bottom+1)return false;
+            if(image&&(image.top>m.top+1||image.bottom<caption.top-1))return false;
+            if(h.height>2*parseFloat(getComputedStyle(heading).lineHeight)+1)return false;
             if(card.matches('.msn-mini-slider-card'))return !summary||getComputedStyle(summary).display==='none';
             const box=summary?.getBoundingClientRect();
             const meta=body.querySelector('.msn-meta .category,.sport-news-meta');
@@ -287,6 +300,13 @@ try {
       assert.equal(await assistance.locator('a[href="tel:+27114032313"]').count(),1);
       await assistance.scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector('#effAssistanceCard img').naturalWidth>0);
+      const contactToggle=assistance.locator('summary');
+      assert.ok(await assistance.evaluate(card=>{
+        const r=card.getBoundingClientRect(),logo=card.querySelector('.eff-assistance-identity').getBoundingClientRect();
+        return logo.height>=r.height*.73&&card.querySelector('.eff-assistance-copy').getBoundingClientRect().top>=r.top+r.height*.74;
+      }),'EFF logo needs three quarters of the closed card');
+      await contactToggle.click();
+      await assistance.locator('address').waitFor({state:'visible'});
       const assistanceLayout=await assistance.evaluate(card=>{
         const r=card.getBoundingClientRect();
         return [...card.querySelectorAll('h3, a, address')].every(el=>{
@@ -295,6 +315,8 @@ try {
         });
       });
       assert.ok(assistanceLayout,'EFF assistance details clipped at '+width+'px');
+      await contactToggle.click();
+      assert.equal(await assistance.locator('address').isVisible(),false);
       console.log('BROWSER_EFF_ASSISTANCE '+width+'px: logo, links and address visible');
       const resourceSearch=page.locator('#portalSearchInput');
       await resourceSearch.fill('EFF Membership');
@@ -336,6 +358,10 @@ try {
       });
       assert.equal(portraitLayout.full,true,'Profile link should fill the entire portrait above the post links');
       assert.equal(portraitLayout.photoCovers,true,'Image should fill the clickable portrait');
+      assert.ok(await xCard.evaluate(card=>{
+        const r=card.getBoundingClientRect(),caption=card.querySelector('.malema-x-caption').getBoundingClientRect();
+        return caption.top>=r.top+r.height*.74;
+      }),'X portrait obstructed by headline or posts');
       const previews=xCard.locator('.malema-post');
       assert.equal(await previews.count(),2);
       const postLinks=await previews.evaluateAll(links=>links.map(a=>({
