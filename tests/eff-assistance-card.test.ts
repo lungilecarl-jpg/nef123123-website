@@ -22,7 +22,7 @@ test('EFF assistance is one persistent, searchable news tile in source and produ
   assert.deepEqual(fs.readFileSync('dist/assets/eff-assistance-logo.png'),source);
 });
 
-test('Scheduled news refresh reserves one slot and preserves the EFF assistance card verbatim', () => {
+test('Scheduled news refresh reserves both resource slots and preserves the EFF assistance card verbatim', () => {
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'nef-eff-'));
   try {
     const fixture=path.join(tmp,'index.html');
@@ -35,6 +35,6 @@ test('Scheduled news refresh reserves one slot and preserves the EFF assistance 
     assert.ok(getCard(original));
     assert.equal(getCard(regenerated),getCard(original));
     const region=regenerated.split('<!-- LIVE_TRENDING_NEWS_START -->')[1].split('<!-- LIVE_TRENDING_NEWS_END -->')[0];
-    assert.equal((region.match(/data-live-trending-card="true"/g)||[]).length,6);
+    assert.equal((region.match(/data-live-trending-card="true"/g)||[]).length,5);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });

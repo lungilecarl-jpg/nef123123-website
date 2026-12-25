@@ -41,10 +41,11 @@ try {
       reducedMotion:'reduce', locale:'en-ZA', timezoneId:'Africa/Johannesburg', serviceWorkers:'block',
     });
     const page = await context.newPage();
-    const errors=[], imageRequests=[], feedRequests=[];
+    const errors=[], imageRequests=[], feedRequests=[], xRequests=[];
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => {
       if(request.resourceType()==='image') imageRequests.push(request.url());
+      if(/https:\/\/(platform|syndication)\.twitter\.com\//.test(request.url()))xRequests.push(request.url());
       if(['fetch','xhr'].includes(request.resourceType()))feedRequests.push(request.url());
     });
     // Same-origin static assets are real build artifacts. Do not contact third-party publishers,
@@ -195,7 +196,7 @@ try {
       // The permanent resource takes one news slot and remains usable on every viewport.
       const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');
       assert.equal(await assistance.count(),1);
-      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),6);
+      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),5);
       assert.equal(await assistance.getAttribute('data-live-trending-card'),null);
       assert.equal(await assistance.locator('a[href="https://effonline.org/labour-desk/"]').count(),1);
       assert.equal(await assistance.locator('a[href="https://effonline.org/eff-membership/"]').count(),1);
@@ -218,6 +219,52 @@ try {
       assert.equal(await assistance.isVisible(),true);
       await page.locator('#portalSearchClear').click();
       await assistance.evaluate(el=>el.dataset.qaRetained='true');
+
+      // The independent X resource is immediately after EFF, not a rotating story.
+      const xCard=page.locator('#latestNewsMsnGrid > #malemaXCard');
+      assert.equal(await xCard.count(),1);
+      assert.equal(await xCard.getAttribute('data-live-trending-card'),null);
+      assert.equal(await xCard.evaluate(el=>el.previousElementSibling?.id),'effAssistanceCard');
+      assert.equal(await xCard.locator('a[href="https://x.com/Julius_S_Malema"]').count(),2);
+      assert.equal(await xCard.locator('iframe').count(),0);
+      assert.equal(xRequests.length,0,'X must not load before visitor opt-in');
+      const adjacent=await xCard.evaluate(el=>{
+        const x=el.getBoundingClientRect(),e=el.previousElementSibling.getBoundingClientRect();
+        return {x:x.x,y:x.y,ex:e.x,ey:e.y,eb:e.bottom};
+      });
+      if(width>680)assert.equal(adjacent.y,adjacent.ey,'EFF and X should share a row');
+      else assert.ok(adjacent.y>=adjacent.eb-1,'EFF and X stacked in sequence');
+      await xCard.evaluate(el=>el.dataset.qaRetained='true');
+
+      if(width===390){
+        // Isolated mock of the official widget: verifies activation and refresh
+        // without fetching, inventing or publishing any public person's posts.
+        let xMode='working',widgetCalls=0;
+        await page.route('https://platform.twitter.com/widgets.js',route=>{
+          widgetCalls++;
+          if(xMode==='offline')return route.abort('internetdisconnected');
+          return route.fulfill({contentType:'application/javascript',body:
+            'window.twttr={ready:fn=>fn({widgets:{createTimeline:(src,host,options)=>{if(src.screenName!=="Julius_S_Malema"||!options.dnt)throw Error("Incorrect source");const frame=document.createElement("iframe");frame.title="Widget fixture";frame.srcdoc="<p>Widget test only</p>";host.append(frame);return Promise.resolve(frame)}}})};'
+          });
+        });
+        await page.locator('#malemaXLoad').click();
+        await page.waitForFunction(()=>document.getElementById('malemaXStatus').textContent.includes('Timeline supplied by X'));
+        assert.equal(widgetCalls,1);
+        assert.equal(await xCard.locator('iframe').count(),1);
+        assert.equal(await xCard.locator('iframe').getAttribute('sandbox'),'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+        await page.waitForTimeout(5);
+        xMode='offline';
+        await page.locator('#malemaXRefresh').click();
+        await page.waitForFunction(()=>document.getElementById('malemaXStatus').textContent.includes('timeline unavailable'));
+        assert.equal(widgetCalls,2);
+        assert.equal(await xCard.locator('a[href="https://x.com/Julius_S_Malema"]').last().isVisible(),true);
+        await page.locator('#malemaXStop').click();
+        assert.equal(await xCard.locator('iframe').count(),0);
+        assert.equal(await page.locator('#malemaXLoad').isVisible(),true);
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'malemaXLoad');
+        console.log('BROWSER_X_TIMELINE opt-in, isolated widget, refresh, outage, stop and source link passed');
+      }
+
 
       // The active search must apply to cards added by a live refresh.
       const search=page.locator('#portalSearchInput');
@@ -413,6 +460,9 @@ try {
         assert.equal(requests,5);
         assert.equal(await assistance.count(),1);
         assert.equal(await assistance.getAttribute('data-qa-retained'),'true','Live refresh must preserve the permanent EFF assistance card');
+        assert.equal(await xCard.count(),1);
+        assert.equal(await xCard.getAttribute('data-qa-retained'),'true','Live wire refresh must preserve X card');
+        assert.equal(await xCard.evaluate(el=>el.previousElementSibling?.id),'effAssistanceCard');
         console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, source status accurate, changed edition applied');
       }
       if (width===768) {

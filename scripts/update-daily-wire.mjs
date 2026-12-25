@@ -724,8 +724,8 @@ export function syncIndexHtmlLiveTrendingCards(snapshot, indexPath = rootIndexPa
     return false;
   }
 
-  // Reserve one news tile for the permanent EFF assistance card outside these markers.
-  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot, 6);
+  // Reserve the EFF assistance and Julius Malema X resource tiles outside these markers.
+  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot, 5);
   let nextHtml =
     html.slice(0, startIdx + startMarker.length) +
     '\n' +
