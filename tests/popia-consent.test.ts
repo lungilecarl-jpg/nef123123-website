@@ -577,7 +577,9 @@ test('POPIA-4. Privacy policy, newsletter disclosure, and commercial affiliate d
   assert.match(indexHtml, /SPONSORED\s*·\s*AFFILIATE LINKS/);
   assert.match(indexHtml, /nef123123-20/);
   assert.match(indexHtml, /Email newsletter storage is currently paused/);
-  assert.match(scriptJs, /Email newsletter signups are currently paused—your address was not stored or transmitted/);
+  assert.doesNotMatch(indexHtml, /id="joinForm"|<input[^>]+type="email"/i);
+  assert.doesNotMatch(scriptJs, /getElementById\('joinForm'\)/);
+  assert.match(indexHtml, /class="nef-follow-links"/);
 
   // Consent manager UI copy does not claim reversal of prior transmissions
   assert.match(consentJs, /does not reverse or delete data already transmitted prior to withdrawal/i);

@@ -7817,3 +7817,32 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .malema-x-portrait { flex-basis:260px; min-height:260px; }
   .malema-post { font-size:14px; }
 }
+
+/* Reader actions also work as ordinary links before JavaScript loads. */
+.story-share, .nef-follow-links {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin:0 0 18px; min-width:0;
+}
+.story-share > :is(a,button), .nef-follow-links a {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:9px 14px; border-radius:9px;
+  font:700 14px/1.25 system-ui,sans-serif; text-decoration:none;
+  border:1px solid var(--line); cursor:pointer; background:var(--surface-sub); color:var(--ink);
+}
+.story-share .share-wa { background:#086547; border-color:#086547; color:white; }
+.story-share .share-fb { background:#1554ad; border-color:#1554ad; color:white; }
+.story-share > [hidden] { display:none; }
+.story-share :is(button,a):hover, .nef-follow-links a:hover { text-decoration:underline; text-underline-offset:3px; }
+.story-share :is(button,a):focus-visible, .nef-follow-links a:focus-visible {
+  outline:3px solid var(--blue); outline-offset:2px;
+}
+.story-share [role="status"] { font:600 13px/1.4 system-ui,sans-serif; color:var(--ink); }
+.story-share [role="status"]:empty { position:absolute; }
+.story-share input { width:100%; min-width:0; font-size:16px; padding:8px; }
+.nef-follow-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:6px 0; }
+.nef-follow-links a { background:#10283c; color:white; padding-inline:5px; }
+.nef-unified-join small a { text-decoration:underline; }
+@media(max-width:600px) {
+  .story-share > :is(button,a) { flex:1 0 42%; padding-inline:6px; }
+  .story-share [role="status"]:not(:empty) { flex-basis:100%; }
+}

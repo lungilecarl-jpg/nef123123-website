@@ -407,6 +407,8 @@ try {
       }
       await page.locator('#heroSlideLink').click();
       await page.locator('#articleReaderModal').waitFor({state:'visible'});
+      assert.equal(await page.locator('#articleReaderModal .story-share').getAttribute('data-url'),
+        'https://www.nef123123.co.za'+new URL(page.url()).pathname);
       assert.equal(await page.evaluate(()=>document.activeElement.id),'closeArticleModal');
       await page.keyboard.press('Shift+Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'closeArticleModalFooter');
@@ -670,6 +672,38 @@ try {
         console.log('BROWSER_OFFSCREEN_CAROUSELS all three stayed still');
 
       }
+      assert.equal(await page.locator('#join .nef-follow-links a').count(),4);
+      const canonical='https://www.nef123123.co.za/news/stokvels-and-savings-circles';
+      await page.addInitScript(()=>{
+        Object.defineProperty(navigator,'share',{value:async payload=>{window.testPayload=payload}});
+        Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{
+          if(window.blockClipboard)throw Error('Denied');
+          window.testCopied=url;
+        }}});
+      });
+      await page.goto(origin+'/news/stokvels-and-savings-circles?utm_source=test&private=ignored#example');
+      const group=page.locator('.story-share');
+      await group.locator('[data-copy]').waitFor({state:'visible',timeout:6000});
+      assert.equal(await group.getAttribute('data-url'),canonical);
+      assert.ok(await group.evaluate(el=>[...el.querySelectorAll('a,button')].every(item=>{
+        const b=item.getBoundingClientRect();
+        return b.left>=0&&b.right<=innerWidth+1&&b.height>=44;
+      })),'Sharing buttons fit at '+width+'px');
+      const wa=new URL(await group.locator('.share-wa').getAttribute('href'));
+      const fb=new URL(await group.locator('.share-fb').getAttribute('href'));
+      assert.equal(wa.hostname,'wa.me');
+      assert.equal(fb.hostname,'www.facebook.com');
+      assert.equal(wa.searchParams.get('text'),(await page.locator('h1').textContent()).trim()+'\n'+canonical+'?utm_source=whatsapp&utm_medium=social&utm_campaign=reader_share');
+      assert.equal(fb.searchParams.get('u'),canonical+'?utm_source=facebook&utm_medium=social&utm_campaign=reader_share');
+      await group.locator('[data-native]').click();
+      assert.equal(await page.evaluate(()=>window.testPayload.url),canonical);
+      await group.locator('[data-copy]').click();
+      assert.equal(await page.evaluate(()=>window.testCopied),canonical);
+      await page.evaluate(()=>{window.blockClipboard=true});
+      await group.locator('[data-copy]').click();
+      await group.locator('input').waitFor({state:'visible'});
+      assert.equal(await group.locator('input').inputValue(),canonical);
+      console.log('BROWSER_STORY_SHARE '+width+'px direct links, native share and clipboard fallback passed');
       assert.deepEqual(errors,[],'Uncaught browser errors at '+width+'px: '+errors.join('; '));
       const result={width,height,mobile,scrollWidth:layout.scrollWidth,viewport:layout.viewport,domContentLoadedMs:layout.domContentLoadedMs,loadMs:layout.loadMs,deferredHeroRequests:premature.length,checks:'passed'};
       results.push(result);
@@ -688,7 +722,7 @@ try {
     try{
       const page=await context.newPage(),errors=[];
       page.on('pageerror',error=>errors.push(error.message));
-      const rawFiles=new Set(['/index.html','/script.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
+      const rawFiles=new Set(['/index.html','/script.js','/story-sharing.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
         '/src/assets/images/regenerated_image_1794523988514.jpg',
         '/src/assets/images/fao-schwarz-store-b0d0vnini.jpg',
         '/src/assets/images/malema-bombshell-names.jpg',

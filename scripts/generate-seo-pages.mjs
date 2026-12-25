@@ -1,3 +1,4 @@
+import { storyShareHtml } from '../story-sharing.js';
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -554,6 +555,8 @@ function buildArticleHtml(article) {
   <meta property="og:description" content="${escapeHtml(article.metaDescription)}">
   <meta property="og:url" content="${canonicalUrl}">
   <meta property="og:image" content="${escapeHtml(article.ogImageAbsolute)}">
+  <meta property="og:image:alt" content="${escapeHtml(article.alt)}">
+  <meta name="twitter:image:alt" content="${escapeHtml(article.alt)}">
   <meta property="article:published_time" content="${escapeHtml(article.publishedDateIso)}">
   <meta property="article:modified_time" content="${escapeHtml(article.updatedDateIso)}">
   <meta property="article:section" content="${escapeHtml(article.category)}">
@@ -667,11 +670,12 @@ function buildArticleHtml(article) {
             }
           </div>
 
+          ${storyShareHtml(article.slug, article.title)}
           <figure class="news-article-figure">
             ${
               article.externalUrl
-                ? `<a href="${escapeHtml(article.externalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(article.externalLabel || article.title)}"><img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.alt)}"></a>`
-                : `<img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.alt)}">`
+                ? `<a href="${escapeHtml(article.externalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(article.externalLabel || article.title)}"><img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.alt)}" fetchpriority="high" decoding="async"></a>`
+                : `<img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.alt)}" fetchpriority="high" decoding="async">`
             }
             <figcaption>${escapeHtml(article.alt)}</figcaption>
           </figure>
@@ -748,6 +752,7 @@ ${relatedHtml}
   </footer>
 
   <script type="module" src="./article-seo.js"></script>
+  <script type="module" src="./article-share.js"></script>
 </body>
 </html>
 `;
