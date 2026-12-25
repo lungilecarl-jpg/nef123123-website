@@ -5439,6 +5439,44 @@ document.addEventListener('keydown', (event) => {
     });
   });
 
+  // Only a new published edition can announce a story. No permissions,
+  // background subscriptions or reading history are needed.
+  const notice = document.getElementById('wireNotice');
+  const noticeStory = notice?.querySelector('.notice-story');
+  let announced = null;
+  function hideNotice() {
+    announced = null;
+    notice.hidden = true;
+    noticeStory.textContent = '';
+    notice.querySelector('[role="status"]').textContent = '';
+  }
+  noticeStory?.addEventListener('click', () => openWireItem(announced, noticeStory));
+  notice?.querySelector('.notice-dismiss')?.addEventListener('click', () => {
+    hideNotice();
+    wireRefreshBtn?.focus({preventScroll:true});
+  });
+
+  function announceEdition(reports, snapshotTime) {
+    if (!notice || !lastSnapshotTime || snapshotTime <= lastSnapshotTime) return;
+    const oldUrls = new Set(allItems.map(item => item.externalUrl || item.url));
+    const next = reports.filter(item => {
+      const url = item.externalUrl || item.url;
+      const published = Date.parse(item.publishedAt);
+      return item.desk === BREAKING_WIRE && item.priority === 'critical' &&
+        item.title && httpsUrl(url) && !oldUrls.has(url) &&
+        published > lastSnapshotTime && published <= snapshotTime;
+    }).sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
+    if (next) {
+      announced = next;
+      noticeStory.textContent = next.title;
+      notice.hidden = false;
+      notice.querySelector('[role="status"]').textContent = 'New report';
+    } else if (announced && !reports.some(item =>
+      (item.externalUrl || item.url) === (announced.externalUrl || announced.url))) {
+      hideNotice();
+    }
+  }
+
   async function loadDailyLiveTrendingWire() {
     const snapshot = await loadPublishedSnapshot(getFeedJson, {
       hostname: publishedHost,
@@ -5525,13 +5563,16 @@ document.addEventListener('keydown', (event) => {
       // A refreshed grid must not remove the trigger that an open reader will
       // return focus to, or move a story underneath an interacting visitor.
       const focused = document.activeElement?.closest?.('[data-live-trending-card="true"]');
-      if (focused || (articleReaderModal && !articleReaderModal.hidden) ||
+      if (focused || notice?.contains(document.activeElement) || (articleReaderModal && !articleReaderModal.hidden) ||
           gridEl.querySelector('[data-live-trending-card="true"]:hover')) {
         if (badgeEl) badgeEl.textContent = lastWireLabel + ' · New reports available; refresh when ready';
         return;
       }
     }
     const changed = !hasRenderedWire || signature !== wireSignature;
+    if (changed && hasPublishedWire && snapshot.liveFetched !== false && !snapshot.staleFallback) {
+      announceEdition(mergedUnique, snapshotTime);
+    }
     allItems = mergedUnique;
     wireSignature = signature;
     hasRenderedWire = true;

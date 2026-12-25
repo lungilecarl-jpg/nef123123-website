@@ -761,7 +761,7 @@ ${relatedHtml}
 function buildNewsArchiveHtml() {
   const canonicalUrl = `${OFFICIAL_ORIGIN}/news/`;
   const cardsHtml = ARTICLES.map(
-    (article) => `          <article class="archive-card" data-article-id="${escapeHtml(article.id)}">
+    (article) => `          <article class="archive-card" data-article-id="${escapeHtml(article.id)}" data-topics="${escapeHtml((article.topics || []).join(' '))}">
             <a class="archive-card-media" href="/news/${article.slug}" aria-label="${escapeHtml(article.title)}">
               <img src="${escapeHtml(article.img)}" alt="${escapeHtml(article.alt)}" loading="lazy">
             </a>
@@ -932,7 +932,23 @@ function buildNewsArchiveHtml() {
       <section class="news-article-shell archive-header-shell">
         <div class="news-article-kicker">THE MOVEMENT GAZETTE · COMPLETE ARCHIVE</div>
         <h1>NEF123123 News &amp; Economic Freedom Reports</h1>
-        <p class="archive-intro">Explore all published South African news reports, parliamentary dispatches, and continental economic sovereignty analyses from NEF123123. Every article is prepared in accordance with our <a href="/editorial-policy">Editorial Policy</a>.</p>
+        <p class="archive-intro">Find NEF123123 reporting on South Africa, Parliament and the African economy. <a href="/editorial-policy">How we report</a></p>
+      </section>
+
+      <section class="archive-tools" aria-label="Find a story" hidden>
+        <div class="archive-controls">
+          <label for="archiveSearch">Search the archive</label>
+          <input type="search" id="archiveSearch" placeholder="Try “stokvels”" maxlength="120">
+          <button type="button" id="archiveClear">Reset</button>
+        </div>
+        <nav class="archive-topics" aria-label="Filter stories by topic">
+          <a href="/news/" data-topic="">All stories</a>
+          <a href="/news/?topic=south-africa" data-topic="south-africa">South Africa</a>
+          <a href="/news/?topic=parliament" data-topic="parliament">Parliament</a>
+          <a href="/news/?topic=economy" data-topic="economy">Economy</a>
+          <a href="/news/?topic=africa" data-topic="africa">Africa</a>
+        </nav>
+        <p id="archiveCount" role="status"></p>
       </section>
 
       <section class="archive-grid" aria-label="Published NEF123123 articles">
@@ -988,6 +1004,7 @@ ${cardsHtml}
   </footer>
 
   <script type="module" src="./article-seo.js"></script>
+  <script type="module" src="./archive-filter.js"></script>
 </body>
 </html>
 `;

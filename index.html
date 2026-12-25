@@ -251,6 +251,11 @@
         <div id="liveWireUpdatedBadge" class="live-wire-updated" role="status" aria-live="polite">Saved news reports</div>
         <button type="button" id="liveWireRefreshBtn" class="wire-refresh-btn">Refresh news</button>
       </div>
+      <div id="wireNotice" class="wire-notice" hidden>
+        <span role="status" aria-live="polite"></span>
+        <button type="button" class="notice-story"></button>
+        <button type="button" class="notice-dismiss" aria-label="Dismiss news update">×</button>
+      </div>
       <div class="msn-feed-grid bento-lead-left" id="latestNewsMsnGrid">
         <!-- LIVE_TRENDING_NEWS_START -->
         <article class="msn-card live-trending-msn-card" data-live-trending-card="true" data-priority="critical" data-desk="Breaking News Wire" data-wire-id="dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/" data-searchable>
@@ -429,6 +434,14 @@
       </div>
     </section>
 
+    <nav class="wrap archive-shortcuts" aria-label="Explore NEF123123 stories">
+      <a href="/news/">Explore all stories <span aria-hidden="true">→</span></a>
+      <a href="/news/?topic=south-africa">South Africa</a>
+      <a href="/news/?topic=parliament">Parliament</a>
+      <a href="/news/?topic=economy">Economy</a>
+      <a href="/news/?topic=africa">Africa</a>
+    </nav>
+
     <section class="wrap portal-section" id="africa">
       <div class="msn-feed-grid bento-lead-right">
         <article class="msn-card" data-searchable>
@@ -499,6 +512,18 @@
     </section>
 
     <section class="wrap portal-section" id="news-ads">
+      <aside id="advertise" class="sponsor-panel" aria-labelledby="sponsorTitle">
+        <div>
+          <p class="sponsor-label">BRAND PARTNERSHIPS</p>
+          <h2 id="sponsorTitle">Advertise with NEF123123</h2>
+          <p>Ask about website placements and sponsored videos for audiences interested in South African news and African business.</p>
+          <p class="sponsor-disclosure">Paid placements are labelled. Editorial decisions stay with NEF123123.</p>
+        </div>
+        <div class="sponsor-action">
+          <a href="mailto:info@nef123123.co.za?subject=NEF123123%20advertising%20enquiry&amp;body=Hello%20NEF123123%2C%0D%0A%0D%0APlease%20send%20me%20availability%20and%20rates%20for%20the%20following%20campaign.%0D%0A%0D%0ACompany%20or%20brand%20%E2%80%94%20%0D%0ACampaign%20goal%20%E2%80%94%20%0D%0APreferred%20placement%20%E2%80%94%20%0D%0ADates%20%E2%80%94%20%0D%0ABudget%20and%20currency%20%28optional%29%20%E2%80%94%20%0D%0A%0D%0AThank%20you%2C%0D%0A">Enquire by email <span aria-hidden="true">↗</span></a>
+          <span>info@nef123123.co.za</span>
+        </div>
+      </aside>
       <div class="news-ads-widget">
         <div class="news-ads-layout">
           <div class="ads-showcase-panel msn-widget-card">
@@ -839,7 +864,7 @@
         <p>Navigating the path to economic freedom. Reporting, teaching and building.</p>
         <strong>✊ Unity, Land, and Freedom.</strong>
       </div>
-      <div><h3>Explore</h3><a href="/news/">News</a><a href="#africa">Africa in focus</a><a href="#news-ads">Advertising</a><a href="#markets">Markets &amp; real estate</a><a href="#sport">Sport</a><a href="#weather">Live weather</a><a href="#economy">Economic freedom</a></div>
+      <div><h3>Explore</h3><a href="/news/">News</a><a href="#africa">Africa in focus</a><a href="#advertise">Advertise with us</a><a href="#markets">Markets &amp; real estate</a><a href="#sport">Sport</a><a href="#weather">Live weather</a><a href="#economy">Economic freedom</a></div>
       <div><h3>Organisation &amp; Policies</h3><a href="/about">About Us</a><a href="/editorial-policy">Editorial Policy</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/contact">Contact Us</a><a href="#affiliates">Partners &amp; Allies</a></div>
       <div>
         <h3>Get in touch</h3>
