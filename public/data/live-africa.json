@@ -1,0 +1,545 @@
+{
+  "title": "NEF123123 Africa",
+  "updateCadence": "10 minutes",
+  "timezone": "Africa/Johannesburg",
+  "dayKey": "2026-12-25",
+  "updatedAt": "2026-12-25T20:29:33.019Z",
+  "allowedPriorities": [
+    "critical",
+    "high"
+  ],
+  "sources": [
+    "Breaking News Wire"
+  ],
+  "counts": {
+    "total": 24,
+    "critical": 6,
+    "high": 18,
+    "intelligenceDesk": 0,
+    "breakingWire": 24,
+    "excludedNonPriority": 35,
+    "duplicatesBlocked": 0
+  },
+  "items": [
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+      "summary": "Police say Mpisane, a fitness influencer and reality TV star, had been stabbed.",
+      "paragraphs": [
+        "Police say Mpisane, a fitness influencer and reality TV star, had been stabbed."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T19:26:38.000Z",
+      "updatedAt": "2026-12-25T19:26:38.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/ca2c/live/a98329b0-0091-11f2-ab96-45b32b02d0a2.jpg",
+      "imageAlt": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 888
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "slug": null,
+      "title": "Ndjili River overflows banks, causing landslides",
+      "summary": "At least 115 people have been killed by severe flooding in the Democratic Republic of Congo’s capital, Kinshasa, this week, according to authorities. Torrential rain began on Monday and continued into Thursday, triggeri…",
+      "paragraphs": [
+        "At least 115 people have been killed by severe flooding in the Democratic Republic of Congo’s capital, Kinshasa, this week, according to authorities. Torrential rain began on Monday and continued into Thursday, triggeri…"
+      ],
+      "url": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "externalUrl": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T13:54:41.000Z",
+      "updatedAt": "2026-12-25T13:54:41.000Z",
+      "imageUrl": "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
+      "imageAlt": "Ndjili River overflows banks, causing landslides",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 880
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
+      "slug": null,
+      "title": "Santa visits war-torn Goma, DRC",
+      "summary": "Meanwhile, in conflict-ravaged eastern Democratic Republic of the Congo, residents of Goma were treated to some Christmas cheer as Santa Claus made a special visit to the city to distribute gifts. Laurent Berstecher rep…",
+      "paragraphs": [
+        "Meanwhile, in conflict-ravaged eastern Democratic Republic of the Congo, residents of Goma were treated to some Christmas cheer as Santa Claus made a special visit to the city to distribute gifts. Laurent Berstecher rep…"
+      ],
+      "url": "https://www.france24.com/en/santa-visits-war-torn-goma-drc",
+      "externalUrl": "https://www.france24.com/en/santa-visits-war-torn-goma-drc",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T11:37:59.000Z",
+      "updatedAt": "2026-12-25T11:37:59.000Z",
+      "imageUrl": "https://s.france24.com/media/display/796f2aa2-0056-11f2-bad0-b345180e84f4/w:1024/p:16x9/EN-20261225-121029-121159-CS.jpg",
+      "imageAlt": "Santa visits war-torn Goma, DRC",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 877
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "slug": null,
+      "title": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
+      "summary": "Days of flooding in Kinshasa have killed at least 115 people, authorities said on Thursday. The floods, which began on Monday and were caused by heavy rain, have affected at least 5,600 households and left 12 people mis…",
+      "paragraphs": [
+        "Days of flooding in Kinshasa have killed at least 115 people, authorities said on Thursday. The floods, which began on Monday and were caused by heavy rain, have affected at least 5,600 households and left 12 people mis…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "externalUrl": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T10:38:01.000Z",
+      "updatedAt": "2026-12-25T10:38:01.000Z",
+      "imageUrl": "https://s.france24.com/media/display/404370cc-0046-11f2-b1fc-c96e65c7c051/w:1024/p:16x9/2026-12-24T231836Z-909499058-RC2LEPARKXQX-RTRMADP-3-CONGO-FLOODS.jpg",
+      "imageAlt": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Arsene Mpiana, Reuters",
+      "priority": "high",
+      "trendingScore": 875
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "DR Congo floods kill at least 115 in Kinshasa",
+      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+      "paragraphs": [
+        "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T23:14:26.000Z",
+      "updatedAt": "2026-12-24T23:14:26.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/18ac/live/65202da0-0009-11f2-83aa-1be806eb3ef7.jpg",
+      "imageAlt": "DR Congo floods kill at least 115 in Kinshasa",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 858
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "Prominent Zimbabwean anti-sanctions activist shot dead in South Africa",
+      "summary": "The 40-year-old campaigned against sanctions though he was more critical of Zimbabwe's president of late.",
+      "paragraphs": [
+        "The 40-year-old campaigned against sanctions though he was more critical of Zimbabwe's president of late."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T12:35:23.000Z",
+      "updatedAt": "2026-12-24T12:35:23.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/84de/live/9291de50-ff91-11f1-857b-116d6e26972c.png",
+      "imageAlt": "Prominent Zimbabwean anti-sanctions activist shot dead in South Africa",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "critical",
+      "trendingScore": 1342
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+      "slug": null,
+      "title": "Kenya declares end of Ebola outbreak after 42 days without new case",
+      "summary": "Kenya's government declared the country Ebola-free on Wednesday after 42 days without any new infections following the discharge of its last patient. The outbreak started in October after ‌an infected traveller arrived…",
+      "paragraphs": [
+        "Kenya's government declared the country Ebola-free on Wednesday after 42 days without any new infections following the discharge of its last patient. The outbreak started in October after ‌an infected traveller arrived…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+      "externalUrl": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T13:44:43.000Z",
+      "updatedAt": "2026-12-23T13:44:43.000Z",
+      "imageUrl": "https://s.france24.com/media/display/92e6f880-fed4-11f1-8583-c96e65c7c051/w:1024/p:16x9/2026-12-23T091417Z-253141562-RC2JDPAL3BDT-RTRMADP-3-HEALTH-EBOLA-KENYA.jpg",
+      "imageAlt": "Kenya declares end of Ebola outbreak after 42 days without new case",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Monicah Mwangi, Reuters",
+      "priority": "critical",
+      "trendingScore": 1308
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
+      "slug": null,
+      "title": "Violence in Nigeria’s Plateau state: 'The refugees are traumatised'",
+      "summary": "At least 80 people were killed, and hundreds fled their homes in Nigeria’s Plateau State during a wave of violent attacks on villages in early December. While the identity of the attackers remains uncertain, these killi…",
+      "paragraphs": [
+        "At least 80 people were killed, and hundreds fled their homes in Nigeria’s Plateau State during a wave of violent attacks on villages in early December. While the identity of the attackers remains uncertain, these killi…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
+      "externalUrl": "https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T12:21:48.000Z",
+      "updatedAt": "2026-12-24T12:21:48.000Z",
+      "imageUrl": "https://s.france24.com/media/display/4b518d56-f578-11f1-ae8c-efe0e62d6892/w:1024/p:16x9/Screenshot-2026-12-10-at-16-41-02.png",
+      "imageAlt": "Violence in Nigeria’s Plateau state: 'The refugees are traumatised'",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 842
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "Nigeria blacklists suspected financiers of terror groups and freezes their accounts",
+      "summary": "Nigeria sanctions those suspected of financing jihadist groups Ansaru and Iswap as well as Ipob separatists.",
+      "paragraphs": [
+        "Nigeria sanctions those suspected of financing jihadist groups Ansaru and Iswap as well as Ipob separatists."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T16:21:39.000Z",
+      "updatedAt": "2026-12-23T16:21:39.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/901d/live/96d001a0-feeb-11f1-857b-116d6e26972c.png",
+      "imageAlt": "Nigeria blacklists suspected financiers of terror groups and freezes their accounts",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 812
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
+      "slug": null,
+      "title": "Senegal secures $2 billion IMF loan as debt restructuring looms",
+      "summary": "Senegal on Monday secured a $2 billion IMF rescue programme as it confronts a debt crisis fuelled by years of undisclosed borrowing. The West African nation must now negotiate $6.55 billion in creditor relief to help cl…",
+      "paragraphs": [
+        "Senegal on Monday secured a $2 billion IMF rescue programme as it confronts a debt crisis fuelled by years of undisclosed borrowing. The West African nation must now negotiate $6.55 billion in creditor relief to help cl…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
+      "externalUrl": "https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T01:54:07.000Z",
+      "updatedAt": "2026-12-23T01:54:07.000Z",
+      "imageUrl": "https://s.france24.com/media/display/8a2c52d4-fe4e-11f1-afdf-c96e65c7c051/w:1024/p:16x9/1869f64c43500a73a3b402c2784a3557b4c0c2e6.jpg",
+      "imageAlt": "Senegal secures $2 billion IMF loan as debt restructuring looms",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Andrew Caballero-Reynolds, AFP",
+      "priority": "high",
+      "trendingScore": 790
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "Inside the fight to stop Ebola spreading in DR Congo",
+      "summary": "Dr Geraldine O'Hara, who specialises in infectious diseases has been helping tackle the outbreak of the virus.",
+      "paragraphs": [
+        "Dr Geraldine O'Hara, who specialises in infectious diseases has been helping tackle the outbreak of the virus."
+      ],
+      "url": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-22T07:35:32.000Z",
+      "updatedAt": "2026-12-22T07:35:32.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/833b/live/77b25790-fd7a-11f1-bba7-8df62552dfa9.jpg",
+      "imageAlt": "Inside the fight to stop Ebola spreading in DR Congo",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "critical",
+      "trendingScore": 1263
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
+      "slug": null,
+      "title": "'Like a bad film': Latin Americans deported by Trump to the CAR rage at plight",
+      "summary": "Yarislaidys Toscano Gomez is struggling to contain her anger at Donald Trump, having fled Cuba to the United States only to be deported to the Central African Republic at the president's whim.",
+      "paragraphs": [
+        "Yarislaidys Toscano Gomez is struggling to contain her anger at Donald Trump, having fled Cuba to the United States only to be deported to the Central African Republic at the president's whim."
+      ],
+      "url": "https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
+      "externalUrl": "https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-22T03:39:40.000Z",
+      "updatedAt": "2026-12-22T03:39:40.000Z",
+      "imageUrl": "https://s.france24.com/media/display/50e6d25a-fdb9-11f1-bf5c-dda51d11c6f2/w:1024/p:16x9/e4c2c5d86fa3a7b113df7b995de7a24e5143b3a8.jpg",
+      "imageAlt": "'Like a bad film': Latin Americans deported by Trump to the CAR rage at plight",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Daniel Beloumou Olomo, AFP",
+      "priority": "high",
+      "trendingScore": 757
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
+      "slug": null,
+      "title": "South Africa border plans take shape",
+      "summary": "In tonight's edition, Pretoria unveils where the first border facilities for processing refugees will be. Also, the final countdown to the elections comes as Nigeria observes public holidays for Christmas and for the Ne…",
+      "paragraphs": [
+        "In tonight's edition, Pretoria unveils where the first border facilities for processing refugees will be. Also, the final countdown to the elections comes as Nigeria observes public holidays for Christmas and for the Ne…"
+      ],
+      "url": "https://www.france24.com/en/south-africa-border-plans-take-shape",
+      "externalUrl": "https://www.france24.com/en/south-africa-border-plans-take-shape",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-21T21:20:22.000Z",
+      "updatedAt": "2026-12-21T21:20:22.000Z",
+      "imageUrl": "https://s.france24.com/media/display/6de90b70-fd82-11f1-8fca-216aed18483f/w:1024/p:16x9/DL00006193-VOD-00023653-01.jpg",
+      "imageAlt": "South Africa border plans take shape",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 747
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "England begin Fleming era with statement win in SA",
+      "summary": "England dodge the Johannesburg weather and overcome the resistance of Temba Bavuma to complete a statement win in the first Test against South Africa.",
+      "paragraphs": [
+        "England dodge the Johannesburg weather and overcome the resistance of Temba Bavuma to complete a statement win in the first Test against South Africa."
+      ],
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-20T14:42:37.000Z",
+      "updatedAt": "2026-12-20T14:42:37.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5c3b/live/142cade0-fc7d-11f1-a601-dfcf3c550564.jpg",
+      "imageAlt": "England begin Fleming era with statement win in SA",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 701
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
+      "slug": null,
+      "title": "Nigeria faces widespread electricity outage",
+      "summary": "In tonight's edition, Nigeria plunged again into darkness as a second national grid collapse in just 48 hours leaves much of the country without power. Also, war and drought are driving Sudan deeper into a food crisis,…",
+      "paragraphs": [
+        "In tonight's edition, Nigeria plunged again into darkness as a second national grid collapse in just 48 hours leaves much of the country without power. Also, war and drought are driving Sudan deeper into a food crisis,…"
+      ],
+      "url": "https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
+      "externalUrl": "https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-19T21:17:44.000Z",
+      "updatedAt": "2026-12-19T21:17:44.000Z",
+      "imageUrl": "https://s.france24.com/media/display/28697022-fb2e-11f1-bff2-c96e65c7c051/w:1024/p:16x9/DL00006196-VOD-00023691-01.jpg",
+      "imageAlt": "Nigeria faces widespread electricity outage",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "critical",
+      "trendingScore": 1175
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "'His death is still in my mind' - survivors recount horror of Nigeria communal attacks",
+      "summary": "Recent attacks have added to a longstanding conflict involving land, grazing rights, farming and cattle rustling.",
+      "paragraphs": [
+        "Recent attacks have added to a longstanding conflict involving land, grazing rights, farming and cattle rustling."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-18T00:17:57.000Z",
+      "updatedAt": "2026-12-18T00:17:57.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/60c4/live/eb11ca40-fa2d-11f1-83aa-1be806eb3ef7.jpg",
+      "imageAlt": "'His death is still in my mind' - survivors recount horror of Nigeria communal attacks",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 608
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
+      "slug": null,
+      "title": "Tunisians mark uprising's anniversary with protests over deteriorating conditions",
+      "summary": "In tonight's edition: Thousands of Tunisians protest against their country's economic stagnation as they also mark the 16th anniversary of the start of the Arab Spring. Also, lawmakers have called for an audit of Chines…",
+      "paragraphs": [
+        "In tonight's edition: Thousands of Tunisians protest against their country's economic stagnation as they also mark the 16th anniversary of the start of the Arab Spring. Also, lawmakers have called for an audit of Chines…"
+      ],
+      "url": "https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
+      "externalUrl": "https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-17T21:24:19.000Z",
+      "updatedAt": "2026-12-17T21:24:19.000Z",
+      "imageUrl": "https://s.france24.com/media/display/f6939ae2-fa5f-11f1-849d-c96e65c7c051/w:1024/p:16x9/capture-96d4ee03.jpg",
+      "imageAlt": "Tunisians mark uprising's anniversary with protests over deteriorating conditions",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 603
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
+      "slug": null,
+      "title": "Uganda arrests former army chief on subversion charges",
+      "summary": "In tonight's edition: Uganda arrests a former army chief-turned-opposition figure on subversion charges. Also, in DR Congo, rebels from the FRN group, formerly known as the M23, have advanced to within a few kilometres…",
+      "paragraphs": [
+        "In tonight's edition: Uganda arrests a former army chief-turned-opposition figure on subversion charges. Also, in DR Congo, rebels from the FRN group, formerly known as the M23, have advanced to within a few kilometres…"
+      ],
+      "url": "https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
+      "externalUrl": "https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-16T21:33:18.000Z",
+      "updatedAt": "2026-12-16T21:33:18.000Z",
+      "imageUrl": "https://s.france24.com/media/display/cb691c9c-fa01-11f1-84bc-c96e65c7c051/w:1024/p:16x9/capture-d69e6264.jpg",
+      "imageAlt": "Uganda arrests former army chief on subversion charges",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 568
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/south-africa-s-ambassador-to-us-fields-fallout-from-g20-mineral-deal-pitch",
+      "slug": null,
+      "title": "South Africa's ambassador to US fields fallout from G20 mineral deal pitch",
+      "summary": "In tonight's edition: South Africa's ambassador to the US faces blowback over reportedly pitching a $31 billion critical minerals deal to Washington. Also, concerns rise in Nigeria that thousands of Mahamid Arabs have f…",
+      "paragraphs": [
+        "In tonight's edition: South Africa's ambassador to the US faces blowback over reportedly pitching a $31 billion critical minerals deal to Washington. Also, concerns rise in Nigeria that thousands of Mahamid Arabs have f…"
+      ],
+      "url": "https://www.france24.com/en/south-africa-s-ambassador-to-us-fields-fallout-from-g20-mineral-deal-pitch",
+      "externalUrl": "https://www.france24.com/en/south-africa-s-ambassador-to-us-fields-fallout-from-g20-mineral-deal-pitch",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-15T21:22:07.000Z",
+      "updatedAt": "2026-12-15T21:22:07.000Z",
+      "imageUrl": "https://s.france24.com/media/display/e0ba3560-f93c-11f1-80af-93f4f5b28d02/w:1024/p:16x9/capture-a10419f7.jpg",
+      "imageAlt": "South Africa's ambassador to US fields fallout from G20 mineral deal pitch",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "critical",
+      "trendingScore": 1031
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/eu-sanctions-top-rwandan-mining-ceo-over-drc-mineral-trafficking",
+      "slug": null,
+      "title": "EU sanctions top Rwandan mining CEO over DR Congo mineral trafficking",
+      "summary": "In tonight's edition: The head of Rwanda's mines board is hit by EU sanctions ​over the trade in minerals trafficked from rebel-occupied areas of DR Congo. Also, UNESCO and Google have put out what they call the first t…",
+      "paragraphs": [
+        "In tonight's edition: The head of Rwanda's mines board is hit by EU sanctions ​over the trade in minerals trafficked from rebel-occupied areas of DR Congo. Also, UNESCO and Google have put out what they call the first t…"
+      ],
+      "url": "https://www.france24.com/en/eu-sanctions-top-rwandan-mining-ceo-over-drc-mineral-trafficking",
+      "externalUrl": "https://www.france24.com/en/eu-sanctions-top-rwandan-mining-ceo-over-drc-mineral-trafficking",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-14T21:19:27.000Z",
+      "updatedAt": "2026-12-14T21:19:27.000Z",
+      "imageUrl": "https://s.france24.com/media/display/c4e29458-f861-11f1-b0b5-a9ed2c28c102/w:1024/p:16x9/capture-e9185980.jpg",
+      "imageAlt": "EU sanctions top Rwandan mining CEO over DR Congo mineral trafficking",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 530
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crz9dln5z720o?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "Once a democratic darling, has Zambia under new president become a 'ruthless state'?",
+      "summary": "Opposition arrests and tensions with the Catholic Church fuel fears for Zambia's democratic future.",
+      "paragraphs": [
+        "Opposition arrests and tensions with the Catholic Church fuel fears for Zambia's democratic future."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/crz9dln5z720o?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/crz9dln5z720o?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-14T17:53:53.000Z",
+      "updatedAt": "2026-12-14T17:53:53.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a884/live/ecb310f0-f679-11f1-8195-9b194497d3ab.png",
+      "imageAlt": "Once a democratic darling, has Zambia under new president become a 'ruthless state'?",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 530
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
+      "slug": null,
+      "title": "HRW urges probe into alleged war crimes in Ethiopia's Tigray",
+      "summary": "First, Human Rights Watch is calling for an investigation into possible war crimes in Ethiopia's Tigray region. Next, Nairobi residents are urged to reduce water consumption or risk seeing the Kenyan capital run dry by…",
+      "paragraphs": [
+        "First, Human Rights Watch is calling for an investigation into possible war crimes in Ethiopia's Tigray region. Next, Nairobi residents are urged to reduce water consumption or risk seeing the Kenyan capital run dry by…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T21:21:54.000Z",
+      "updatedAt": "2026-12-11T21:21:54.000Z",
+      "imageUrl": "https://s.france24.com/media/display/67158ed2-f7be-11f1-81aa-250d84a13695/w:1024/p:16x9/capture-135d5cca.jpg",
+      "imageAlt": "HRW urges probe into alleged war crimes in Ethiopia's Tigray",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 530
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
+      "slug": null,
+      "title": "South Africa: Fate of refugees hangs in balance",
+      "summary": "A group of undocumented migrants in South Africa's Lindela Repatriation Centre await a key judgement from the Johannesburg High Court. Their hopes of being liberated from the centre rest on one claim - they are seeking…",
+      "paragraphs": [
+        "A group of undocumented migrants in South Africa's Lindela Repatriation Centre await a key judgement from the Johannesburg High Court. Their hopes of being liberated from the centre rest on one claim - they are seeking…"
+      ],
+      "url": "https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
+      "externalUrl": "https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T17:11:08.000Z",
+      "updatedAt": "2026-12-11T17:11:08.000Z",
+      "imageUrl": "https://s.france24.com/media/display/47375654-f584-11f1-8d6a-f11af202405b/w:1024/p:16x9/Montage-916-Anglo-00-00-24-03-Still001-jpg.jpeg",
+      "imageAlt": "South Africa: Fate of refugees hangs in balance",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 530
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/the-51/20261211-egypt-s-quiet-sexual-revolution",
+      "slug": null,
+      "title": "Egypt's quiet sexual revolution",
+      "summary": "With sex education absent from schools, Egyptians are going online to break taboos around sexuality, relying on influencers to give them critical information.",
+      "paragraphs": [
+        "With sex education absent from schools, Egyptians are going online to break taboos around sexuality, relying on influencers to give them critical information."
+      ],
+      "url": "https://www.france24.com/en/tv-shows/the-51/20261211-egypt-s-quiet-sexual-revolution",
+      "externalUrl": "https://www.france24.com/en/tv-shows/the-51/20261211-egypt-s-quiet-sexual-revolution",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T14:03:18.000Z",
+      "updatedAt": "2026-12-11T14:03:18.000Z",
+      "imageUrl": "https://s.france24.com/media/display/60861a7c-f567-11f1-84b9-f11af202405b/w:1024/p:16x9/egypt-5.jpg",
+      "imageAlt": "Egypt's quiet sexual revolution",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "critical",
+      "trendingScore": 1030
+    }
+  ],
+  "lastAttemptedAt": "2026-12-25T20:29:33.019Z",
+  "liveFetched": true,
+  "staleFallback": false,
+  "partialRefresh": false,
+  "sourceStatus": [
+    {
+      "id": "bbc-africa",
+      "status": "available",
+      "eligible": 10
+    },
+    {
+      "id": "france24-africa",
+      "status": "available",
+      "eligible": 19
+    }
+  ]
+}

@@ -7929,3 +7929,31 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .notice-dismiss { grid-area:1/2/3; }
   .archive-tools { padding:12px; }
 }
+
+#africa .live-wire-updated { white-space:normal; max-width:100%; }
+#latestNewsTitle, #africaTitle, .africa-analysis, .archive-bulletin h2 {
+  margin:0;
+  font-size:1.125rem;
+  font-weight:800;
+  color:var(--blue-dark);
+}
+.africa-analysis { margin:22px 0 10px; }
+.archive-bulletin {
+  margin:0 0 20px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 18px 6px;
+  background:var(--surface);
+}
+.archive-bulletin a {
+  display:block;
+  padding:12px 0;
+  font-size:1rem;
+  line-height:1.35;
+  font-weight:700;
+  overflow-wrap:anywhere;
+  color:inherit;
+}
+.archive-bulletin a + a { border-top:1px solid var(--line); }
+.archive-bulletin span { display:block; font-size:0.75rem; margin-bottom:3px; color:var(--blue-dark); }
+.archive-bulletin a:hover { text-decoration:underline; }

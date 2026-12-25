@@ -653,6 +653,32 @@ try {
         await refresh.click();
         await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled);
         assert.equal(await notice.isVisible(),false,'Dismissed notice should stay hidden for the same edition');
+        const africa = page.locator('#africaLiveGrid [data-africa-live="true"]');
+        assert.equal(await africa.count(), 4);
+        const edition = await (await page.request.get(origin+'/data/live-africa.json')).json();
+        const oldHeadline = await africa.first().locator('h3').textContent();
+        const africaRefresh = page.locator('#africaRefresh');
+        let africaDown = true;
+        await page.route('**/data/live-africa.json', route => africaDown
+          ? route.fulfill({status:503, body:'Offline'}) : route.fulfill({json:edition}));
+        await africaRefresh.click();
+        await page.waitForFunction(()=>document.querySelector('#africaUpdated').textContent.includes('unavailable'));
+        assert.equal(await africa.first().locator('h3').textContent(), oldHeadline);
+        africaDown = false;
+        const changedAt = Date.parse(edition.updatedAt) + 30000;
+        const africaTitle = 'QA regional emergency update';
+        edition.items.unshift({...edition.items[0], id:'qa-africa', priority:'critical',
+          title:africaTitle, publishedAt:new Date(changedAt).toISOString()});
+        edition.updatedAt = new Date(changedAt+30000).toISOString();
+        await africaRefresh.click();
+        await page.waitForFunction(()=>document.querySelector('#africaUpdated').textContent.includes('Breaking'));
+        assert.equal(await africa.first().locator('h3').textContent(), africaTitle);
+        await africa.first().locator('.msn-card-media-link').click();
+        await page.locator('#articleReaderModal').waitFor({state:'visible'});
+        assert.equal(await page.locator('#articleReaderTitle').innerText(), africaTitle);
+        await page.keyboard.press('Escape');
+        assert.equal(await xCard.getAttribute('data-qa-retained'),'true');
+        console.log('BROWSER_AFRICA outage, breaking edition, reader and resource cards passed');
         console.log('BROWSER_NEW_REPORT new edition, open, dismiss and repeat checks passed');
         console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, source status accurate, changed edition applied');
       }
@@ -807,7 +833,15 @@ try {
       assert.match(await page.locator('#archiveCount').textContent(),/No matching stories/);
       await page.locator('#archiveClear').click();
       assert.equal(await visible.count(),allCount);
+      const headlines = page.locator('.archive-bulletin');
+      await headlines.locator('a').first().waitFor({state:'visible'});
+      assert.equal(await headlines.locator('h2').textContent(),'Latest news');
+      await page.locator('[data-topic="africa"]').click();
+      assert.equal(await headlines.locator('h2').textContent(),'Latest from Africa');
+      assert.match(await headlines.locator('a').first().getAttribute('href'),/^https:\/\//);
+      await page.locator('#archiveClear').click();
       await page.locator('#archiveSearch').fill('Stokvels');
+      assert.equal(await headlines.isVisible(),false);
       assert.ok(await visible.count()>0 && await visible.count()<allCount);
       assert.ok(!page.url().includes('Stokvels'));
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Archive width '+width);

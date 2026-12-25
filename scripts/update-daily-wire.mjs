@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deduplicateRawArticles } from './generate-seo-pages.mjs';
-import { fetchWithTimeout, wpDate } from '../live-feed-resilience.js';
+import { compareNewsReports, fetchWithTimeout, wpDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -59,10 +59,10 @@ export const DEFAULT_BREAKING_WIRE_FEEDS = [
 ];
 
 const CRITICAL_SIGNAL_REGEX =
-  /\b(breaking|urgent|alert|critical|state of disaster|constitutional court|supreme court|impeachment|motion of no confidence|reserve bank|sarb|repo rate|sovereign debt|national grid|loadshedding|load shedding|blackout|water crisis|cholera|hospitalis|outbreak|emergency|presidential address|state security|espionage|spying|declassified|treason|bombshell|commission of inquiry|madlanga|matlanga|corruption|assassination)\b/i;
+  /\b(breaking|urgent|alert|critical|state of disaster|constitutional court|supreme court|impeachment|motion of no confidence|reserve bank|sarb|repo rate|sovereign debt|national grid|loadshedding|load shedding|blackout|water crisis|cholera|hospitalis|outbreak|emergency|presidential address|state security|espionage|spying|declassified|treason|bombshell|commission of inquiry|madlanga|matlanga|corruption|assassination|coup|earthquake|terror attack|mass shooting|flash floods?)\b/i;
 
 const HIGH_SIGNAL_REGEX =
-  /\b(parliament|parliamentary|cabinet|minister|treasury|budget|sars|tax|eskom|transnet|prasa|municipality|municipal|coalition|mayor|metro|tshwane|johannesburg|cape town|durban|ethekwini|gauteng|kwazulu-natal|eastern cape|limpopo|mpumalanga|free state|northern cape|north west|western cape|eff|anc|mk party|da\b|gnu|sadc|afcfta|brics|african union|high court|magistrate|court|ruling|judgment|tariff|inflation|cpi|gdp|unemployment|strike|protest|mining|beneficiation|supply chain|stokvel|bill\b|legislation|insourcing|energy|water|lenacapavir|hiv)\b/i;
+  /\b(parliament|parliamentary|cabinet|minister|treasury|budget|sars|tax|eskom|transnet|prasa|municipality|municipal|coalition|mayor|metro|tshwane|johannesburg|cape town|durban|ethekwini|gauteng|kwazulu-natal|eastern cape|limpopo|mpumalanga|free state|northern cape|north west|western cape|eff|anc|mk party|da\b|gnu|sadc|afcfta|brics|african union|high court|magistrate|court|ruling|judgment|tariff|inflation|cpi|gdp|unemployment|strike|protest|mining|beneficiation|supply chain|stokvel|bill\b|legislation|insourcing|energy|water|lenacapavir|hiv|elections?|president|ceasefire|fighting|conflict|war|floods?|landslides?|drought|rebels?|military|displaced|protests|attacks?|peace talks|sanctions|ebola|debt|economic growth|trade deal)\b/i;
 
 const NON_PRIORITY_DEMOTE_REGEX =
   /\b(horoscope|lottery|powerball|lotto results|celebrity|gossip|recipe|review:|black friday deal|gift guide|fashion week|tv guide)\b/i;
@@ -98,17 +98,6 @@ function parseValidDate(value) {
 function formatSouthAfricaDayKey(nowMs) {
   const sast = new Date(nowMs + 2 * 60 * 60 * 1000);
   return sast.toISOString().slice(0, 10);
-}
-
-function computeNextDailyUpdateIso(nowMs) {
-  const now = new Date(nowMs);
-  const next = new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 4, 0, 0, 0)
-  );
-  if (next.getTime() <= nowMs) {
-    next.setUTCDate(next.getUTCDate() + 1);
-  }
-  return next.toISOString();
 }
 
 export function normalizeWirePriority(rawPriority) {
@@ -235,7 +224,8 @@ export function parseRssItemsToWireCandidates(xml, feed) {
       externalUrl: safeUrl,
       publishedAt: parsedDate.toISOString(),
       updatedAt: parsedDate.toISOString(),
-      imageUrl: sanitizeImageUrl(enclosureImg, feed.defaultImageUrl),
+      imageUrl: sanitizeImageUrl(enclosureImg, feed.defaultImageUrl)
+        .replace(/^(https:\/\/ichef\.bbci\.co\.uk\/ace\/standard\/)240\//, '$1800/'),
       imageAlt: title,
       category: feed.category,
       desk: BREAKING_NEWS_WIRE_SOURCE,
@@ -432,7 +422,6 @@ export function selectCriticalHighLiveTrendingStatic(candidates, options = {}) {
     const extSafe = raw.externalUrl ? sanitizePublicLink(raw.externalUrl) : null;
 
     pool.push({
-      publishedMs: pubDate.getTime(),
       item: {
         id: String(raw.id || url),
         slug: raw.slug ? String(raw.slug).trim().toLowerCase() : null,
@@ -455,15 +444,7 @@ export function selectCriticalHighLiveTrendingStatic(candidates, options = {}) {
     });
   }
 
-  pool.sort((a, b) => {
-    if (a.item.priority !== b.item.priority) {
-      return a.item.priority === 'critical' ? -1 : 1;
-    }
-    if (b.item.trendingScore !== a.item.trendingScore) {
-      return b.item.trendingScore - a.item.trendingScore;
-    }
-    return b.publishedMs - a.publishedMs;
-  });
+  pool.sort((a, b) => compareNewsReports(a.item, b.item, nowMs));
 
   const deduplicated = [];
   const seenUrls = new Set();
@@ -521,21 +502,17 @@ export function selectCriticalHighLiveTrendingStatic(candidates, options = {}) {
     const pickedWire = wireItems.slice(0, targetPerDesk);
     const pickedIds = new Set([...pickedIntel, ...pickedWire].map((i) => i.id));
     const remainder = deduplicated.filter((i) => !pickedIds.has(i.id));
-    finalItems = [...pickedIntel, ...pickedWire, ...remainder].slice(0, limit).sort((a, b) => {
-      if (a.priority !== b.priority) return a.priority === 'critical' ? -1 : 1;
-      if (b.trendingScore !== a.trendingScore) return b.trendingScore - a.trendingScore;
-      return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
-    });
+    finalItems = [...pickedIntel, ...pickedWire, ...remainder].slice(0, limit)
+      .sort((a, b) => compareNewsReports(a, b, nowMs));
   } else {
     finalItems = deduplicated.slice(0, limit);
   }
   return {
     title: 'NEF123123 Live & Trending News',
-    updateCadence: 'daily',
+    updateCadence: '10 minutes',
     timezone: 'Africa/Johannesburg',
     dayKey: formatSouthAfricaDayKey(nowMs),
     updatedAt: new Date(nowMs).toISOString(),
-    nextDailyUpdateAt: computeNextDailyUpdateIso(nowMs),
     allowedPriorities: ['critical', 'high'],
     sources: [INTELLIGENCE_DESK_SOURCE, BREAKING_NEWS_WIRE_SOURCE],
     counts: {
@@ -661,16 +638,7 @@ function formatCardDate(iso) {
 
 export function pickDisplayedHomepageNews(snapshot, maxCards = 7) {
   const items = Array.isArray(snapshot?.items) ? snapshot.items : [];
-  if (items.length <= maxCards) return items;
-  const half = Math.ceil(maxCards / 2);
-  const intel = items.filter((i) => i.desk === INTELLIGENCE_DESK_SOURCE).slice(0, half);
-  const wire = items.filter((i) => i.desk === BREAKING_NEWS_WIRE_SOURCE).slice(0, half);
-  const used = new Set([...intel, ...wire].map((i) => i.id));
-  const fill = items.filter((i) => !used.has(i.id));
-  return [...intel, ...wire, ...fill].slice(0, maxCards).sort((a, b) => {
-    if (a.priority !== b.priority) return a.priority === 'critical' ? -1 : 1;
-    return (b.trendingScore || 0) - (a.trendingScore || 0);
-  });
+  return items.slice(0, maxCards);
 }
 
 export function renderLiveTrendingMsnCardsHtml(snapshot, maxCards = 7) {

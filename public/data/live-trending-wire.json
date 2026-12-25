@@ -1,10 +1,9 @@
 {
   "title": "NEF123123 Live & Trending News",
-  "updateCadence": "daily",
+  "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-25",
-  "updatedAt": "2026-12-25T17:14:04.565Z",
-  "nextDailyUpdateAt": "2026-12-26T04:00:00.000Z",
+  "updatedAt": "2026-12-25T20:30:03.784Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -15,207 +14,34 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 9,
-    "high": 15,
+    "critical": 7,
+    "high": 17,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 68,
+    "excludedNonPriority": 73,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
+      "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
       "slug": null,
-      "title": "BRIEF REPRIEVE: US, China agree to extend trade truce for 6 months despite chip tensions",
-      "summary": "A six-month extension of the US-China trade truce buys breathing room on tariffs and critical minerals, but Beijing is already weighing fresh rare earth export curbs – including an outright ban – if Donald Trump signs s…",
+      "title": "The small suburb in South Africa that was once richer than Monaco",
+      "summary": "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world.",
       "paragraphs": [
-        "A six-month extension of the US-China trade truce buys breathing room on tariffs and critical minerals, but Beijing is already weighing fresh rare earth export curbs – including an outright ban – if Donald Trump signs s…"
+        "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
+      "url": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
+      "externalUrl": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-24T15:23:54.000Z",
-      "updatedAt": "2026-12-24T15:23:54.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/jJ0UT9JQIJFbg1C_l3JO7tfHvH8=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/Brooks-trade.jpg",
-      "imageAlt": "BRIEF REPRIEVE: US, China agree to extend trade truce for 6 months despite chip tensions",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "publishedAt": "2026-12-25T15:00:00.000Z",
+      "updatedAt": "2026-12-25T15:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/11/IMG_3486.jpg",
+      "imageAlt": "The small suburb in South Africa that was once richer than Monaco",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1351
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
-      "slug": null,
-      "title": "LOCAL GOVERNMENT: Shot after exposing corruption, Kingsol Chabalala returns to clean up Emfuleni",
-      "summary": "Nearly a decade after surviving an attempt on his life, Democratic Alliance mayor Kingsol Chabalala takes charge of cash-strapped Emfuleni with a pledge to end graft.",
-      "paragraphs": [
-        "Nearly a decade after surviving an attempt on his life, Democratic Alliance mayor Kingsol Chabalala takes charge of cash-strapped Emfuleni with a pledge to end graft."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T19:45:56.000Z",
-      "updatedAt": "2026-12-23T19:45:56.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/RQHCYm0wUO5IvFnxOQuL-KJsuFo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Nonku-EmfuleniMayor3_478814.jpg",
-      "imageAlt": "LOCAL GOVERNMENT: Shot after exposing corruption, Kingsol Chabalala returns to clean up Emfuleni",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1322
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
-      "slug": null,
-      "title": "Truth Extractors : Madlanga Commission — an exercise in public accountability and transparency",
-      "summary": "How does a nation learn truth-telling in an age of shameless lies wrapped in political and economic rhetoric? As Aristotle observed, ‘for the things we have to learn before we can do them, we learn by doing them – we be…",
-      "paragraphs": [
-        "How does a nation learn truth-telling in an age of shameless lies wrapped in political and economic rhetoric? As Aristotle observed, ‘for the things we have to learn before we can do them, we learn by doing them – we be…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T19:35:55.000Z",
-      "updatedAt": "2026-12-23T19:35:55.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/CkiiSqD2jobINXHUIWUnIFxXXtU=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-Fazel-IGI-testimony4_791901.jpg",
-      "imageAlt": "Truth Extractors : Madlanga Commission — an exercise in public accountability and transparency",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1322
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
-      "slug": null,
-      "title": "R600k bribery plot: Lawyer and advocate granted R2k bail",
-      "summary": "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son.",
-      "paragraphs": [
-        "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-23T02:32:48.000Z",
-      "updatedAt": "2026-12-23T02:32:48.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Court-1200x900-1-3.jpg",
-      "imageAlt": "R600k bribery plot: Lawyer and advocate granted R2k bail",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1296
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Storms in five provinces, heatwave in the interior and cold in Eastern Cape",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Wednesday, 23 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Wednesday, 23 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-22T15:01:07.000Z",
-      "updatedAt": "2026-12-22T15:01:07.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-23-December-2026.jpg",
-      "imageAlt": "Weather alert: Storms in five provinces, heatwave in the interior and cold in Eastern Cape",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1279
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Warm to hot with storms, fire danger, damaging winds and heatwave",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 22 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Tuesday, 22 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-21T14:35:33.000Z",
-      "updatedAt": "2026-12-21T14:35:33.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-22-December-2026.jpg",
-      "imageAlt": "Weather alert: Warm to hot with storms, fire danger, damaging winds and heatwave",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1242
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
-      "slug": null,
-      "title": "Here’s why ConCourt allowed ANC candidates to contest elections",
-      "summary": "The party originally lost the case in the Electoral Court, but the Constitutional Court upheld its appeal.",
-      "paragraphs": [
-        "The party originally lost the case in the Electoral Court, but the Constitutional Court upheld its appeal."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-18T09:21:37.000Z",
-      "updatedAt": "2026-12-18T09:21:37.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ANC-F-1.jpg",
-      "imageAlt": "Here’s why ConCourt allowed ANC candidates to contest elections",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1126
-    },
-    {
-      "id": "desk:project-mayibuye-spy-operation",
-      "slug": "project-mayibuye-spy-operation",
-      "title": "Project Mayibuye Spy Operation: Declassified Records & Accountability",
-      "summary": "Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.",
-      "paragraphs": [
-        "Public disclosures and testimony surrounding the State Security Agency’s (SSA) covert \"Project Mayibuye\" operation have renewed national scrutiny over how South Africa’s intelligence services operated, how secret funds were authorised, and whether covert programmes strayed beyond their constitutional mandate.",
-        "Records cited in parliamentary oversight and inquiry proceedings indicate that Project Mayibuye operated within the SSA’s Special Operations structures, raising urgent questions from civil society, opposition parties, and legal analysts about domestic surveillance, political interference, and weak oversight controls.",
-        "Constitutional law experts and accountability advocates emphasise that Section 199 of South Africa’s Constitution prohibits security services from furthering any partisan political interest or prejudicing legitimate political activity, making independent parliamentary review and declassification essential to public trust.",
-        "Calls continue for full transparency, strengthened powers for the Inspector-General of Intelligence, and clear legislative safeguards to ensure state intelligence institutions protect national sovereignty and citizens’ constitutional rights rather than factional agendas."
-      ],
-      "url": "https://www.nef123123.co.za/news/project-mayibuye-spy-operation",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85",
-      "imageAlt": "Parliamentary accountability and legal oversight gavel representing public scrutiny",
-      "category": "SOUTH AFRICA · INVESTIGATIONS",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 News Desk · South Africa Oversight",
-      "priority": "critical",
-      "trendingScore": 1045
-    },
-    {
-      "id": "desk:malema-past-warning-south-africa-water-crisis",
-      "slug": "malema-past-warning-south-africa-water-crisis",
-      "title": "Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates",
-      "summary": "Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.",
-      "paragraphs": [
-        "Julius Malema previously told communities facing water shortages to demand help from the party they voted for. Now, as reported from the ground, the water crisis has become a serious concern for South Africans across multiple municipalities.",
-        "In Bronkhorstspruit, desperate residents are forced to fetch water from a local stream after a chlorine issue at the water treatment facility left over 500 people hospitalised with stomach cramps.",
-        "Since 20 October, the City of Tshwane has restricted residents in affected areas to using tap water only to flush toilets as municipal water supply and safety pressures mount.",
-        "Meanwhile, the City of Johannesburg is implementing Level 2 water restrictions starting on the 21st—banning the watering of gardens and hosing down of driveways to support strained reservoir levels while multiple areas remain without water."
-      ],
-      "url": "https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis",
-      "externalUrl": "https://www.facebook.com/share/v/1Drffe8xqh/",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/news/malema-water-crisis-warning.jpg",
-      "imageAlt": "NEF123123 video report featuring Julius Malema and Bronkhorstspruit residents facing a worsening water crisis",
-      "category": "NEF123123 NEWS | SOUTH AFRICA",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 · Facebook Video",
-      "priority": "critical",
-      "trendingScore": 1045
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 882
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -236,7 +62,70 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 878
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
+      "slug": null,
+      "title": "Bad news for petrol prices in South Africa in January",
+      "summary": "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January.",
+      "paragraphs": [
+        "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January."
+      ],
+      "url": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
+      "externalUrl": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T09:00:00.000Z",
+      "updatedAt": "2026-12-25T09:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/03/Petrol-price-pain-v2.jpg",
+      "imageAlt": "Bad news for petrol prices in South Africa in January",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 873
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
+      "slug": null,
+      "title": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
+      "summary": "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026.",
+      "paragraphs": [
+        "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026."
+      ],
+      "url": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
+      "externalUrl": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T05:27:48.000Z",
+      "updatedAt": "2026-12-25T05:27:48.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/DStv-4.jpg",
+      "imageAlt": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 867
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
+      "slug": null,
+      "title": "South Africa facing a major roadblock",
+      "summary": "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits.",
+      "paragraphs": [
+        "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits."
+      ],
+      "url": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
+      "externalUrl": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": "2026-12-25T05:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/09/Ramaphosa-gas.jpg",
+      "imageAlt": "South Africa facing a major roadblock",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 867
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
@@ -257,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 865
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
@@ -278,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 860
+      "trendingScore": 855
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-holocaust-centre-should-have-courage-of-jewish-hero-it-honours-and-speak-on-gaza/",
@@ -299,7 +188,112 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 860
+      "trendingScore": 855
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
+      "slug": null,
+      "title": "BRIEF REPRIEVE: US, China agree to extend trade truce for 6 months despite chip tensions",
+      "summary": "A six-month extension of the US-China trade truce buys breathing room on tariffs and critical minerals, but Beijing is already weighing fresh rare earth export curbs – including an outright ban – if Donald Trump signs s…",
+      "paragraphs": [
+        "A six-month extension of the US-China trade truce buys breathing room on tariffs and critical minerals, but Beijing is already weighing fresh rare earth export curbs – including an outright ban – if Donald Trump signs s…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T15:23:54.000Z",
+      "updatedAt": "2026-12-24T15:23:54.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/jJ0UT9JQIJFbg1C_l3JO7tfHvH8=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/Brooks-trade.jpg",
+      "imageAlt": "BRIEF REPRIEVE: US, China agree to extend trade truce for 6 months despite chip tensions",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1346
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
+      "slug": null,
+      "title": "LOCAL GOVERNMENT: Shot after exposing corruption, Kingsol Chabalala returns to clean up Emfuleni",
+      "summary": "Nearly a decade after surviving an attempt on his life, Democratic Alliance mayor Kingsol Chabalala takes charge of cash-strapped Emfuleni with a pledge to end graft.",
+      "paragraphs": [
+        "Nearly a decade after surviving an attempt on his life, Democratic Alliance mayor Kingsol Chabalala takes charge of cash-strapped Emfuleni with a pledge to end graft."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T19:45:56.000Z",
+      "updatedAt": "2026-12-23T19:45:56.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/RQHCYm0wUO5IvFnxOQuL-KJsuFo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Nonku-EmfuleniMayor3_478814.jpg",
+      "imageAlt": "LOCAL GOVERNMENT: Shot after exposing corruption, Kingsol Chabalala returns to clean up Emfuleni",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1317
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
+      "slug": null,
+      "title": "Truth Extractors : Madlanga Commission — an exercise in public accountability and transparency",
+      "summary": "How does a nation learn truth-telling in an age of shameless lies wrapped in political and economic rhetoric? As Aristotle observed, ‘for the things we have to learn before we can do them, we learn by doing them – we be…",
+      "paragraphs": [
+        "How does a nation learn truth-telling in an age of shameless lies wrapped in political and economic rhetoric? As Aristotle observed, ‘for the things we have to learn before we can do them, we learn by doing them – we be…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T19:35:55.000Z",
+      "updatedAt": "2026-12-23T19:35:55.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/CkiiSqD2jobINXHUIWUnIFxXXtU=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-Fazel-IGI-testimony4_791901.jpg",
+      "imageAlt": "Truth Extractors : Madlanga Commission — an exercise in public accountability and transparency",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1317
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
+      "slug": null,
+      "title": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand [VIDEO]",
+      "summary": "The mass shooting occurred in Toekomsrus in Gauteng.",
+      "paragraphs": [
+        "The mass shooting occurred in Toekomsrus in Gauteng."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T09:33:47.000Z",
+      "updatedAt": "2026-12-23T09:33:47.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Illegal-mining-shooting-zama-zamas-Toekomsrus-West-rand.jpg",
+      "imageAlt": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand [VIDEO]",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1302
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "slug": null,
+      "title": "R600k bribery plot: Lawyer and advocate granted R2k bail",
+      "summary": "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son.",
+      "paragraphs": [
+        "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-23T02:32:48.000Z",
+      "updatedAt": "2026-12-23T02:32:48.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Court-1200x900-1-3.jpg",
+      "imageAlt": "R600k bribery plot: Lawyer and advocate granted R2k bail",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1291
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/sbhale-mpisane-was-found-dead-in-brixton-police-open-murder-case/",
@@ -320,49 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 853
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/no-winners-or-losers-family-speaks-out-after-judgment-on-thando-mngomenis-cape-town-burial/",
-      "slug": null,
-      "title": "‘No winners or losers’: Family speaks out after judgment on Thando Mngomeni’s Cape Town burial",
-      "summary": "There are no winners or losers in a matter of this nature, the Mngomeni family said after receiving the judgment.",
-      "paragraphs": [
-        "There are no winners or losers in a matter of this nature, the Mngomeni family said after receiving the judgment."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/no-winners-or-losers-family-speaks-out-after-judgment-on-thando-mngomenis-cape-town-burial/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/no-winners-or-losers-family-speaks-out-after-judgment-on-thando-mngomenis-cape-town-burial/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T14:15:30.000Z",
-      "updatedAt": "2026-12-24T14:15:30.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Family-welcomes-judgment-Thando-Mngomeni-must-be-buried-in-Cape-Town.jpg",
-      "imageAlt": "‘No winners or losers’: Family speaks out after judgment on Thando Mngomeni’s Cape Town burial",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 850
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-weather-thunderstorms-and-up-to-33c-forecast-this-weekend/",
-      "slug": null,
-      "title": "Gauteng weather: Thunderstorms and up to 33°C forecast this weekend",
-      "summary": "Warm weather will continue after the weekend.",
-      "paragraphs": [
-        "Warm weather will continue after the weekend."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/gauteng-weather-thunderstorms-and-up-to-33c-forecast-this-weekend/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/gauteng-weather-thunderstorms-and-up-to-33c-forecast-this-weekend/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T12:35:26.000Z",
-      "updatedAt": "2026-12-24T12:35:26.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Heatwave-Thunderstorm-2-1-1200x800-1.jpg",
-      "imageAlt": "Gauteng weather: Thunderstorms and up to 33°C forecast this weekend",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 848
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -438,6 +390,29 @@
       "trendingScore": 545
     },
     {
+      "id": "desk:project-mayibuye-spy-operation",
+      "slug": "project-mayibuye-spy-operation",
+      "title": "Project Mayibuye Spy Operation: Declassified Records & Accountability",
+      "summary": "Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.",
+      "paragraphs": [
+        "Public disclosures and testimony surrounding the State Security Agency’s (SSA) covert \"Project Mayibuye\" operation have renewed national scrutiny over how South Africa’s intelligence services operated, how secret funds were authorised, and whether covert programmes strayed beyond their constitutional mandate.",
+        "Records cited in parliamentary oversight and inquiry proceedings indicate that Project Mayibuye operated within the SSA’s Special Operations structures, raising urgent questions from civil society, opposition parties, and legal analysts about domestic surveillance, political interference, and weak oversight controls.",
+        "Constitutional law experts and accountability advocates emphasise that Section 199 of South Africa’s Constitution prohibits security services from furthering any partisan political interest or prejudicing legitimate political activity, making independent parliamentary review and declassification essential to public trust.",
+        "Calls continue for full transparency, strengthened powers for the Inspector-General of Intelligence, and clear legislative safeguards to ensure state intelligence institutions protect national sovereignty and citizens’ constitutional rights rather than factional agendas."
+      ],
+      "url": "https://www.nef123123.co.za/news/project-mayibuye-spy-operation",
+      "isInternalArticle": true,
+      "publishedAt": "2026-04-15T08:00:00.000Z",
+      "updatedAt": "2026-04-15T08:00:00.000Z",
+      "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85",
+      "imageAlt": "Parliamentary accountability and legal oversight gavel representing public scrutiny",
+      "category": "SOUTH AFRICA · INVESTIGATIONS",
+      "desk": "NEF123123 Intelligence Desk",
+      "publisherName": "NEF123123 News Desk · South Africa Oversight",
+      "priority": "critical",
+      "trendingScore": 1045
+    },
+    {
       "id": "desk:da-invites-eff-mk-party-municipal-coalition-talks",
       "slug": "da-invites-eff-mk-party-municipal-coalition-talks",
       "title": "DA Makes U-Turn, Invites EFF and MK Party to Municipal Coalition Talks",
@@ -508,6 +483,30 @@
       "trendingScore": 545
     },
     {
+      "id": "desk:malema-past-warning-south-africa-water-crisis",
+      "slug": "malema-past-warning-south-africa-water-crisis",
+      "title": "Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates",
+      "summary": "Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.",
+      "paragraphs": [
+        "Julius Malema previously told communities facing water shortages to demand help from the party they voted for. Now, as reported from the ground, the water crisis has become a serious concern for South Africans across multiple municipalities.",
+        "In Bronkhorstspruit, desperate residents are forced to fetch water from a local stream after a chlorine issue at the water treatment facility left over 500 people hospitalised with stomach cramps.",
+        "Since 20 October, the City of Tshwane has restricted residents in affected areas to using tap water only to flush toilets as municipal water supply and safety pressures mount.",
+        "Meanwhile, the City of Johannesburg is implementing Level 2 water restrictions starting on the 21st—banning the watering of gardens and hosing down of driveways to support strained reservoir levels while multiple areas remain without water."
+      ],
+      "url": "https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis",
+      "externalUrl": "https://www.facebook.com/share/v/1Drffe8xqh/",
+      "isInternalArticle": true,
+      "publishedAt": "2026-04-15T08:00:00.000Z",
+      "updatedAt": "2026-04-15T08:00:00.000Z",
+      "imageUrl": "https://www.nef123123.co.za/assets/news/malema-water-crisis-warning.jpg",
+      "imageAlt": "NEF123123 video report featuring Julius Malema and Bronkhorstspruit residents facing a worsening water crisis",
+      "category": "NEF123123 NEWS | SOUTH AFRICA",
+      "desk": "NEF123123 Intelligence Desk",
+      "publisherName": "NEF123123 · Facebook Video",
+      "priority": "critical",
+      "trendingScore": 1045
+    },
+    {
       "id": "desk:land-resources-shared-prosperity",
       "slug": "land-resources-shared-prosperity",
       "title": "Land, resources and the promise of shared prosperity",
@@ -554,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-25T17:14:04.565Z",
+  "lastAttemptedAt": "2026-12-25T20:30:03.784Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -567,12 +566,12 @@
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 13
+      "eligible": 14
     },
     {
       "id": "businesstech-sa",
-      "status": "unavailable",
-      "eligible": 0
+      "status": "available",
+      "eligible": 4
     },
     {
       "id": "sabc-south-africa",
