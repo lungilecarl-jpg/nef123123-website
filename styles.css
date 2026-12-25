@@ -7503,9 +7503,11 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 :is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card,
     #africa .msn-feed-grid > article.msn-card,
-    #markets #globalMarketsNewsList .sport-news-item,
+    #markets .markets-panel-grid #globalMarketsNewsList .sport-news-item,
+    #markets .markets-panel-grid #globalMarketsNewsList .sport-news-item:first-child,
     #markets #realEstateNewsList .sport-news-item,
-    #sport #sportNewsList .sport-news-item,
+    #sport .sport-unified-shell #sportNewsList .sport-news-item,
+    #sport .sport-unified-shell #sportNewsList .sport-news-item:first-child,
     #sport #saOtherSportsList .sport-news-item,
     #sport .sport-bafana-spotlight) {
   position:relative; isolation:isolate; overflow:hidden;
@@ -7559,7 +7561,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
     flex:none; min-height:0; max-height:none; overflow:hidden;
     font-size:13px; line-height:1.4; font-weight:400; color:#f0f5fa; text-shadow:none;
   }
-  & p:empty { display:none; }
+  & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) > p:empty { display:none; }
   & :is(.msn-card-media-link,.msn-card-media-btn,.story-article-link):focus-visible {
     outline:3px solid #fff; outline-offset:-4px;
   }
