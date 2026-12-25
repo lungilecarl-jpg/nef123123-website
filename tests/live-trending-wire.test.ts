@@ -551,7 +551,7 @@ test('LT-5. Static daily updater, dist/ snapshot parity, daily workflow, and pre
   const latestNewsGridIdx = distHtml.indexOf('id="latestNewsMsnGrid"');
   const weatherSlotIdx = distHtml.indexOf('id="weather"');
   assert.ok(
-    heroStackIdx > -1 && adBoardIdx > heroStackIdx && saSlidesIdx > adBoardIdx && saSlidesIdx < latestNewsGridIdx,
+    heroStackIdx > latestNewsGridIdx && adBoardIdx > heroStackIdx && saSlidesIdx > adBoardIdx,
     'SA News Slides must appear inside hero-side-stack after AD Slide Board'
   );
   assert.ok(

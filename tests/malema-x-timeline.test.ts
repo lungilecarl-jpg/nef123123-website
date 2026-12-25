@@ -14,7 +14,7 @@ test('X timeline is one persistent resource next to EFF with an official direct 
     assert.equal(new Set(linkedPosts(matches[0][0])).size,2);
     assert.equal((matches[0][0].match(/class="malema-post"/g)||[]).length,2);
     const card=matches[0][0];
-    assert.ok(html.indexOf('<!-- LIVE_TRENDING_NEWS_END -->')<matches[0].index!,file);
+    assert.ok(html.indexOf('id="heroSlideTitle"') < matches[0].index! && matches[0].index! < html.indexOf('id="latest-news"'),file);
     assert.match(html,/<\/article>\s*<article\b[^>]*id="malemaXCard"/);
     assert.ok(card.includes('Julius Sello Malema')&&card.includes('https://x.com/Julius_S_Malema'));
     assert.ok(card.includes('id="malemaXLoad"')&&card.includes('id="malemaXStop"'));

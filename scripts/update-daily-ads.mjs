@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
+import { affiliateEdition, normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -248,13 +248,13 @@ export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = 7) {
     .join('\n\n');
 }
 
-export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath) {
+export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath, nowMs = Date.now()) {
   if (!fs.existsSync(indexPath)) return false;
   if (!snapshot?.hasLatestProducts || !Array.isArray(snapshot.items) || snapshot.items.length === 0) {
     return false;
   }
 
-  const products=normalizeAffiliateProducts(snapshot.items);
+  const products=affiliateEdition(snapshot.items,nowMs);
   if(products.length<7)return false;
   const html = fs.readFileSync(indexPath, 'utf8');
   let nextHtml = html.replace(/(<p id="adSnapshotMeta"[^>]*>)[^<]*(<\/p>)/,
@@ -359,7 +359,7 @@ export async function runDailyAdsUpdate(options = {}) {
         });
         if (res.ok) {
           const html = await res.text();
-          const items = parseAmazonTrendingProductsHtml(html, { maxItems: 12 });
+          const items = parseAmazonTrendingProductsHtml(html, { maxItems: 24 });
           if(normalizeAffiliateProducts(items).length>=7)snapshot = {
             sourceUrl,
             resolvedUrl: res.url || sourceUrl,
@@ -404,7 +404,7 @@ export async function runDailyAdsUpdate(options = {}) {
   fs.writeFileSync(publicAdsPath, payload, 'utf8');
 
   if (options.syncHtml !== false && snapshot.hasLatestProducts && snapshot.items.length > 0) {
-    syncIndexHtmlLiveTrendingAds(snapshot);
+    syncIndexHtmlLiveTrendingAds(snapshot, rootIndexPath, nowMs);
   }
 
   return snapshot;

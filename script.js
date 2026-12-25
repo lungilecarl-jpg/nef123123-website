@@ -1,3 +1,4 @@
+import { affiliateStyleSlides, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { storyShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
 import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
@@ -14,15 +15,25 @@ const publishedHost = window.location.hostname;
 
 // Keep the product link usable and its layout stable when the retailer image fails.
 const watchedAdImages=new WeakSet();
-function setAdImage(img,src,alt){
+function setAdImage(img,src,alt,sceneUrl=''){
   if(!img)return;
   const media=img.parentElement;
   if(!watchedAdImages.has(img)){
     watchedAdImages.add(img);
-    img.addEventListener('error',()=>media?.classList.add('ad-media-unavailable'));
+    img.addEventListener('error',()=>{
+      if(img.dataset.productFallback){
+        const fallback=img.dataset.productFallback;
+        delete img.dataset.productFallback;
+        img.src=fallback;
+      }else media?.classList.add('ad-media-unavailable');
+    });
     img.addEventListener('load',()=>media?.classList.remove('ad-media-unavailable'));
     if(img.complete&&!img.naturalWidth&&img.getAttribute('src'))media?.classList.add('ad-media-unavailable');
   }
+  if(sceneUrl&&sceneUrl!==src){
+    img.dataset.productFallback=src;
+    src=sceneUrl;
+  }else delete img.dataset.productFallback;
   if(src&&img.getAttribute('src')!==src){
     media?.classList.remove('ad-media-unavailable');
     img.setAttribute('src',src);
@@ -351,58 +362,7 @@ const heroSlides = [
     cta: 'Explore Trending Now',
     ariaLabel: 'Explore Amazon Trending Now picks on Amazon',
   },
-  {
-    href: 'https://www.amazon.com/dp/B0GLFLN11K?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
-    external: true,
-    img: 'https://m.media-amazon.com/images/I/61Or9fvOdNL._AC_UL640_QL65_.jpg',
-    imgPosition: 'center',
-    alt: 'Fisoew Women Wide Leg Baggy Drawstring Cotton Pants',
-    label: 'TRENDING PICK',
-    category: 'SPONSORED · AMAZON STREETWEAR',
-    title: 'Fisoew Wide-Leg Baggy Cotton Lounge Pants',
-    desc: 'Relaxed drawstring barrel cotton trousers with deep pockets — trending now in everyday streetwear and travel.',
-    cta: 'View on Amazon',
-    ariaLabel: 'View Fisoew Wide-Leg Baggy Cotton Lounge Pants on Amazon',
-  },
-  {
-    href: 'https://www.amazon.com/dp/B0H4GDT2WP?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
-    external: true,
-    img: 'https://m.media-amazon.com/images/I/813kmndibVL._AC_UL640_QL65_.jpg',
-    imgPosition: 'center',
-    alt: 'PRETTYGARDEN 2-Piece Sweater and Mini Skirt Outfit Set',
-    label: 'TRENDING PICK',
-    category: 'SPONSORED · SEASONAL STYLE',
-    title: 'PRETTYGARDEN 2-Piece Sweater & Mini Skirt Set',
-    desc: 'Long-sleeve crewneck knit pullover paired with a high-waist A-line skirt — featured on Amazon Trending Now.',
-    cta: 'View on Amazon',
-    ariaLabel: 'View PRETTYGARDEN 2-Piece Sweater and Mini Skirt Set on Amazon',
-  },
-  {
-    href: 'https://www.amazon.com/dp/B0GZPLF3K3?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
-    external: true,
-    img: 'https://m.media-amazon.com/images/I/81c1tnGK3jL._AC_UL640_QL65_.jpg',
-    imgPosition: 'center',
-    alt: 'Aelfric Eden Plaid Wide-Leg Baggy Cargo Trousers',
-    label: 'TRENDING PICK',
-    category: 'SPONSORED · Y2K CARGO',
-    title: 'Aelfric Eden Plaid Wide-Leg Cargo Trousers',
-    desc: 'Vintage Y2K baggy flannel barrel cargo trousers with utility pockets and detachable streetwear chain.',
-    cta: 'View on Amazon',
-    ariaLabel: 'View Aelfric Eden Plaid Wide-Leg Cargo Trousers on Amazon',
-  },
-  {
-    href: 'https://www.amazon.com/dp/B0H9S464NJ?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
-    external: true,
-    img: 'https://m.media-amazon.com/images/I/71qlba5VgnL._AC_UL640_QL65_.jpg',
-    imgPosition: 'center',
-    alt: 'Tankaneo Oversized Boyfriend Denim Jacket',
-    label: 'TRENDING PICK',
-    category: 'SPONSORED · OUTERWEAR',
-    title: 'Tankaneo Oversized Denim Boyfriend Jacket',
-    desc: 'Loose-fit casual jean coat with stand collar and snap-zip front — trending outerwear pick on Amazon.',
-    cta: 'View on Amazon',
-    ariaLabel: 'View Tankaneo Oversized Denim Boyfriend Jacket on Amazon',
-  },
+  ...affiliateStyleSlides,
   {
     href: '#markets',
     img: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1100&q=80',
@@ -4796,7 +4756,7 @@ document.addEventListener('keydown', (event) => {
       applyLinkAttrs(ctaLinkEl, slide);
 
       if (mediaLinkEl) mediaLinkEl.setAttribute('aria-label', `${slide.title} — ${slide.ctaLabel}`);
-      setAdImage(imgEl,slide.img,slide.alt);
+      setAdImage(imgEl,slide.img,slide.alt,slide.sceneUrl);
       if (badgeEl) badgeEl.textContent = slide.badge;
       if (countEl) countEl.textContent = `${adIdx + 1} / ${adSlides.length}`;
       if (dotEl) dotEl.textContent = slide.dot;
@@ -4829,10 +4789,10 @@ document.addEventListener('keydown', (event) => {
       if(!safeItems.length)return;
       const signature=JSON.stringify(safeItems);
       if(signature===adEditionSignature)return;
-      const currentHref=adSlides[adIdx]?.href;
+      const currentHref=adEditionSignature?adSlides[adIdx]?.href:null;
       const dynamicSlides=safeItems.map(item=>({
         badge:'SPONSORED · AFFILIATE',dot:'AD',brand:'SPONSORED | AMAZON AFFILIATE',
-        title:item.title,description:item.description,img:item.imageUrl,alt:item.imageAlt,
+        title:item.title,description:item.description,img:item.imageUrl,alt:item.imageAlt,sceneUrl:item.sceneUrl,
         href:item.url,external:true,offer:item.offer,priceFallback:'Check current price & deals',ctaLabel:'View on Amazon ↗',
       }));
       adEditionSignature=signature;
@@ -4908,7 +4868,7 @@ document.addEventListener('keydown', (event) => {
       }
 
       const img = card.querySelector('.ad-thumb img');
-      setAdImage(img,item.imageUrl,item.imageAlt||item.title);
+      setAdImage(img,item.imageUrl,item.imageAlt||item.title,item.sceneUrl);
 
       const badge = card.querySelector('.ad-brand-badge');
       if (badge) {
@@ -4941,7 +4901,7 @@ document.addEventListener('keydown', (event) => {
   function fetchLiveAdsSnapshot() {
     return loadPublishedSnapshot(getFeedJson, {
       hostname: publishedHost,
-      apiPath: '/api/ads/live-trending?limit=7',
+      apiPath: '/api/ads/live-trending?limit=20',
       snapshotPath: '/data/live-trending-ads.json',
       allowEmpty: true,
     });
@@ -4953,21 +4913,18 @@ document.addEventListener('keydown', (event) => {
   let adsSignature='';
   let lastAdsStamp=Date.parse(adsStatus?.dataset.retrievedAt||'')||0;
   adsGrid?.querySelectorAll('.ad-thumb img').forEach(img=>setAdImage(img,img.getAttribute('src'),img.getAttribute('alt')));
-  async function updateLiveTrendingAds(){
-    const [payload,offers]=await Promise.all([fetchLiveAdsSnapshot(),getFeedJson('/data/affiliate-offers.json').catch(()=>null)]);
-    const items=mergeAffiliateOffers(normalizeAffiliateProducts(payload?.items),offers);
-    const required=adsGrid?.querySelectorAll('a.affiliate-ad-card').length||7;
-    const stamp=Date.parse(payload?.updatedAt||'')||0;
-    if(!payload||payload.hasLatestProducts===false||items.length<required||stamp<lastAdsStamp){
-      if(adsStatus)adsStatus.textContent=lastAdsLabel+' · latest list unavailable';
-      return;
-    }
+  let savedAds=null, savedOffers=null, displayedSlot=null, deferred=false;
+  function showAdEdition(){
+    if(document.hidden||!savedAds)return;
+    const now=Date.now();
+    const items=mergeAffiliateOffers(affiliateEdition(savedAds.items,now),savedOffers,now);
     const signature=JSON.stringify(items);
     if(signature!==adsSignature){
-      // Don't change links beneath a visitor's pointer or keyboard focus.
+      // Never replace a destination under a pointer or focused keyboard link.
       const focused=document.activeElement;
       if(adsGrid?.contains(focused)||adBoard?.contains(focused)||
         adsGrid?.querySelector('a.affiliate-ad-card:hover')||adBoard?.matches(':hover')){
+        deferred=true;
         if(adsStatus)adsStatus.textContent=lastAdsLabel+' · product update deferred while browsing';
         return;
       }
@@ -4975,10 +4932,40 @@ document.addEventListener('keydown', (event) => {
       window.nefUpdateAdSlideBoard?.(items);
       adsSignature=signature;
     }
-    lastAdsStamp=Math.max(lastAdsStamp,stamp);
+    displayedSlot=affiliateSlot(now);
+    deferred=false;
+    if(adsStatus&&adsStatus.textContent!==lastAdsLabel)adsStatus.textContent=lastAdsLabel;
+  }
+  async function updateLiveTrendingAds(){
+    const [payload,offers]=await Promise.all([fetchLiveAdsSnapshot(),getFeedJson('/data/affiliate-offers.json').catch(()=>null)]);
+    const stamp=Date.parse(payload?.updatedAt||'')||0;
+    if(!payload||payload.hasLatestProducts===false||normalizeAffiliateProducts(payload.items).length<7||stamp<lastAdsStamp){
+      if(adsStatus)adsStatus.textContent=lastAdsLabel+' · latest list unavailable';
+      return;
+    }
+    savedAds=payload;
+    savedOffers=offers;
+    lastAdsStamp=stamp;
     if(adsStatus&&stamp)adsStatus.dataset.retrievedAt=new Date(stamp).toISOString();
     lastAdsLabel=affiliateSnapshotLabel(payload);
-    if(adsStatus&&adsStatus.textContent!==lastAdsLabel)adsStatus.textContent=lastAdsLabel;
+    showAdEdition();
+  }
+  // Rotate from the validated catalogue even when a scheduled publish is late.
+  function scheduleEdition(){
+    const now=Date.now();
+    window.setTimeout(()=>{
+      showAdEdition();
+      scheduleEdition();
+    },nextAffiliateChange(now)-now);
+  }
+  scheduleEdition();
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&(deferred||displayedSlot!==affiliateSlot()))showAdEdition();
+  });
+  for(const region of [adsGrid,adBoard]){
+    const retry=()=>{if(deferred)window.requestAnimationFrame(showAdEdition);};
+    region?.addEventListener('focusout',retry);
+    region?.addEventListener('pointerout',retry);
   }
   const refreshAds=createRefreshGate(updateLiveTrendingAds,{intervalMs:15*60*1000});
   startVisibleRefresh(refreshAds,15*60*1000);
@@ -5001,9 +4988,7 @@ document.addEventListener('keydown', (event) => {
   let currentPage = 0;
   let pageCount = 1;
   let searching = Boolean(searchInput?.value.trim());
-  const slidesAnchor =
-    document.getElementById('weather') ||
-    document.getElementById('effAssistanceCard') || document.getElementById('saNewsSlidesCard');
+  const slidesAnchor = document.getElementById('weather') || gridEl.querySelector('.hero-side-stack');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
   const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
 

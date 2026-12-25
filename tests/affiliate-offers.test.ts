@@ -66,3 +66,36 @@ test('Creator API integration is opt-in and uses fixed endpoints without storing
   assert.equal(requests.length,3);
   assert.ok(!JSON.stringify(result).includes('fixture-secret')&&!JSON.stringify(result).includes('fixture-token'));
 });
+
+import {affiliateEdition, nextAffiliateChange} from '../live-feed-resilience.js';
+import {selectProductScene} from '../scripts/amazon-creator-offers.mjs';
+
+test('Seven products change every six hours on SAST boundaries, even with the same saved feed',()=>{
+  const products=Array.from({length:12},(_,i)=>{
+    const asin='B0TEST'+String(i).padStart(4,'0');
+    return {...item,asin,url:'https://www.amazon.com/dp/'+asin+'?tag=nef123123-20'};
+  });
+  const start=Date.parse('2026-12-25T00:00:00+02:00');
+  const step=6*3600000;
+  const ids=(t:number)=>affiliateEdition(products,t).map(p=>p.asin);
+  for(let t=start;t<start+4*step;t+=step){
+    const seven=ids(t);
+    assert.equal(new Set(seven).size,7);
+    assert.deepEqual(ids(t+step-1),seven);
+    assert.equal(nextAffiliateChange(t),t+step);
+    assert.ok(ids(t+step).every(id=>!seven.includes(id)));
+    assert.ok(affiliateEdition(products,t).every(p=>new URL(p.url).searchParams.get('tag')==='nef123123-20'));
+  }
+  assert.deepEqual(affiliateEdition(products.slice(0,6)),[]);
+});
+
+test('Only same-product, fresh Amazon alternate photos are displayed',()=>{
+  const url='https://m.media-amazon.com/images/I/scene.jpg';
+  const variant=(url:string,width=720)=>({large:{url,width,height:480}});
+  const sceneUrl=selectProductScene({images:{variants:[variant('https://example.org/img.jpg'),variant(url,300),variant(url)]}});
+  assert.equal(sceneUrl,url);
+  const snapshot={checkedAt,items:[{asin,sceneUrl}]};
+  assert.equal(mergeAffiliateOffers([item],snapshot,now)[0].sceneUrl,url);
+  assert.equal(mergeAffiliateOffers([{...item,asin:'B0TEST0002'}],snapshot,now)[0].sceneUrl,'');
+  assert.equal(mergeAffiliateOffers([item],snapshot,now+86400000)[0].sceneUrl,'');
+});

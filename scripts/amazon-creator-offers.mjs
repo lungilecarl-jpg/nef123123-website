@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { normalizeAffiliateProducts, normalizeAffiliateOffer, AFFILIATE_OFFER_MAX_AGE_MS } from '../live-feed-resilience.js';
+import { affiliateEdition, affiliateImageUrl, normalizeAffiliateProducts, normalizeAffiliateOffer, AFFILIATE_OFFER_MAX_AGE_MS } from '../live-feed-resilience.js';
 
 const TOKEN_URLS={
   '3.1':'https://api.amazon.com/auth/o2/token',
@@ -39,6 +39,20 @@ export function selectCreatorOffer(item,checkedAt,fx){
   }
   return null;
 }
+// Only use wide alternative photos from the same Amazon listing.
+export function selectProductScene(item){
+  const variants=item?.images?.variants;
+  if(!Array.isArray(variants))return '';
+  for(const variant of variants){
+    const photo=variant?.large;
+    if(photo?.width>=400&&photo.height>=250&&photo.width>=photo.height*1.1&&photo.width<=photo.height*2){
+      const url=affiliateImageUrl(photo.url);
+      if(url)return url;
+    }
+  }
+  return '';
+}
+
 export async function fetchCreatorOffers(items,{env=process.env,fetchImpl=globalThis.fetch,now=Date.now()}={}){
   const checkedAt=new Date(now).toISOString();
   const result={checkedAt,items:[]};
@@ -59,13 +73,14 @@ export async function fetchCreatorOffers(items,{env=process.env,fetchImpl=global
     const [payload,fx]=await Promise.all([
       read(API_URL,{method:'POST',headers:{Authorization:'Bearer '+token.access_token,'Content-Type':'application/json','x-marketplace':'www.amazon.com'},
         body:JSON.stringify({itemIds:asins,itemIdType:'ASIN',marketplace:'www.amazon.com',partnerTag:'nef123123-20',
-          resources:['offersV2.listings.price','offersV2.listings.availability','offersV2.listings.condition','offersV2.listings.dealDetails','offersV2.listings.isBuyBoxWinner','offersV2.listings.violatesMAP','offersV2.listings.type']})}),
+          resources:['images.variants.large','offersV2.listings.price','offersV2.listings.availability','offersV2.listings.condition','offersV2.listings.dealDetails','offersV2.listings.isBuyBoxWinner','offersV2.listings.violatesMAP','offersV2.listings.type']})}),
       read(FX_URL).catch(()=>null)
     ]);
     for(const item of payload?.itemsResult?.items||[]){
       if(!asins.includes(item?.asin)||result.items.some(entry=>entry.asin===item.asin))continue;
       const offer=selectCreatorOffer(item,checkedAt,fx);
-      if(offer)result.items.push({asin:item.asin,offer});
+      const sceneUrl=selectProductScene(item);
+      if(offer||sceneUrl)result.items.push({asin:item.asin,offer,sceneUrl});
     }
   }catch{
     // Never log API responses or token errors that could contain secrets.
@@ -78,7 +93,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   const distPath=path.resolve('dist/data/live-trending-ads.json');
   const outputPath=path.resolve('dist/data/affiliate-offers.json');
   const saved=JSON.parse(fs.readFileSync(distPath,'utf8'));
-  const result=await fetchCreatorOffers(saved.items);
+  const result=await fetchCreatorOffers(affiliateEdition(saved.items));
   // Only the temporary Pages build artifact is enriched; the base product list
   // and its root/public parity and Git history remain unchanged.
   fs.writeFileSync(outputPath,JSON.stringify(result)+'\n','utf8');

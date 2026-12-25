@@ -11,7 +11,7 @@ test('PERF-1. Source and production homepage prioritize the hero and defer lower
   for (const file of ['index.html', 'dist/index.html']) {
     const tags = read(file).match(/<img\b[^>]*>/gi) || [];
     assert.ok(tags.length > 20, file);
-    const aboveFold = tags.filter((tag) => /\b(?:id="(?:heroSlideImg|adSlideImg|saNewsSlideImg)"|class="brand-logo-img")/.test(tag) && !/loading="lazy"/.test(tag));
+    const aboveFold = tags.filter((tag) => /\b(?:id="heroSlideImg"|class="(?:brand-logo-img|malema-x-photo)"|src="[^"]*eff-assistance-logo[^"]*")/.test(tag) && !/loading="lazy"/.test(tag));
     assert.equal(aboveFold.length, 4, file);
     const hero = tags.find((tag) => /id="heroSlideImg"/.test(tag))!;
     assert.match(hero, /fetchpriority="high"/);
