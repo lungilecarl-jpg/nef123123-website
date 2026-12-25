@@ -542,6 +542,28 @@ try {
         assert.equal(await xCard.count(),1);
         assert.equal(await xCard.getAttribute('data-qa-retained'),'true','Live wire refresh must preserve X card');
         assert.equal(await xCard.evaluate(el=>el.previousElementSibling?.id),'effAssistanceCard');
+        const notice = page.locator('#wireNotice');
+        assert.equal(await notice.isVisible(),false,'Old editions and headline edits do not trigger news notices');
+        const freshTitle='Test report about local schools and community libraries';
+        update.items.unshift({...changed,id:'qa-schools',slug:null,title:freshTitle,summary:'School library fixture',
+          paragraphs:['School library fixture'],priority:'critical',url:'https://example.com/qa-schools',
+          externalUrl:'https://example.com/qa-schools',publishedAt:new Date(Date.parse(update.updatedAt)+1000).toISOString()});
+        update.liveFetched=true;
+        update.staleFallback=false;
+        update.updatedAt=new Date(Date.parse(update.updatedAt)+60000).toISOString();
+        await refresh.click();
+        await notice.waitFor({state:'visible',timeout:5000});
+        assert.equal(await notice.locator('.notice-story').innerText(),freshTitle);
+        await notice.locator('.notice-story').click();
+        await page.locator('#articleReaderModal').waitFor({state:'visible'});
+        assert.equal(await page.locator('#articleReaderTitle').innerText(),freshTitle);
+        await page.keyboard.press('Escape');
+        await notice.locator('.notice-dismiss').click();
+        assert.equal(await notice.isVisible(),false);
+        await refresh.click();
+        await page.waitForFunction(()=>!document.getElementById('liveWireRefreshBtn').disabled);
+        assert.equal(await notice.isVisible(),false,'Dismissed notice should stay hidden for the same edition');
+        console.log('BROWSER_NEW_REPORT new edition, open, dismiss and repeat checks passed');
         console.log('BROWSER_NEWS_REFRESH outage retained, unchanged edition retained, source status accurate, changed edition applied');
       }
       if (width===768) {
@@ -673,6 +695,33 @@ try {
 
       }
       assert.equal(await page.locator('#join .nef-follow-links a').count(),4);
+      const sponsor = page.locator('#advertise .sponsor-action a');
+      const contact = new URL(await sponsor.getAttribute('href'));
+      assert.equal(contact.protocol,'mailto:');
+      assert.equal(contact.pathname,'info@nef123123.co.za');
+      assert.ok(contact.searchParams.get('body').includes('Campaign goal'));
+      assert.ok(await sponsor.evaluate(el=>el.getBoundingClientRect().height>=44));
+      const link=page.locator('.archive-shortcuts a[href="/news/?topic=parliament"]');
+      await link.click();
+      await page.locator('.archive-topics [aria-current="page"]').waitFor({state:'visible'});
+      const visible=page.locator('.archive-card:visible');
+      const allCount=await page.locator('.archive-card').count();
+      assert.ok(await visible.count()>0 && await visible.count()<allCount);
+      assert.ok(await visible.evaluateAll(items=>items.every(el=>el.dataset.topics.split(' ').includes('parliament'))));
+      await page.locator('[data-topic="economy"]').click();
+      assert.equal(new URL(page.url()).searchParams.get('topic'),'economy');
+      await page.goBack();
+      assert.equal(await page.locator('.archive-topics [aria-current="page"]').getAttribute('data-topic'),'parliament');
+      await page.locator('#archiveSearch').fill('zzzz-no-such-story');
+      assert.equal(await visible.count(),0);
+      assert.match(await page.locator('#archiveCount').textContent(),/No matching stories/);
+      await page.locator('#archiveClear').click();
+      assert.equal(await visible.count(),allCount);
+      await page.locator('#archiveSearch').fill('Stokvels');
+      assert.ok(await visible.count()>0 && await visible.count()<allCount);
+      assert.ok(!page.url().includes('Stokvels'));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Archive width '+width);
+      console.log('BROWSER_ARCHIVE '+width+'px topic, back, empty result, reset, search and sponsor link passed');
       const canonical='https://www.nef123123.co.za/news/stokvels-and-savings-circles';
       await page.addInitScript(()=>{
         Object.defineProperty(navigator,'share',{value:async payload=>{window.testPayload=payload}});
