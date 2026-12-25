@@ -250,6 +250,11 @@
       <div class="wire-refresh-row">
         <div id="liveWireUpdatedBadge" class="live-wire-updated" role="status" aria-live="polite">Saved news reports</div>
         <button type="button" id="liveWireRefreshBtn" class="wire-refresh-btn">Refresh news</button>
+        <nav class="wire-pages" id="wirePages" aria-label="Latest news pages" hidden>
+          <button type="button" id="wirePrev" aria-label="Previous headlines" aria-controls="latestNewsMsnGrid">‹</button>
+          <span id="wireRange" role="status" aria-live="polite" aria-atomic="true"></span>
+          <button type="button" id="wireNext" aria-label="Next headlines" aria-controls="latestNewsMsnGrid">›</button>
+        </nav>
       </div>
       <div id="wireNotice" class="wire-notice" hidden>
         <span role="status" aria-live="polite"></span>

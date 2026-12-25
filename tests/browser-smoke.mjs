@@ -70,6 +70,9 @@ try {
       await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:[{asin:data.items[0].asin,offer:quote}]}}));
     }
 
+    // Exercise a cold start when the wire JSON fails before hydration.
+    const unavailable=route=>route.fulfill({status:503,body:'Unavailable'});
+    if(width===320)await page.route('**/data/live-trending-wire.json',unavailable);
     try {
       const response=await page.goto(origin+'/',{waitUntil:'load'});
       assert.equal(response.status(),200);
@@ -77,6 +80,15 @@ try {
       await page.locator('#nefConsentBanner').waitFor({state:'visible'});
       await page.locator('#nefConsentBanner [data-consent-action="essential"]').click();
       await page.locator('#nefConsentBanner').waitFor({state:'hidden'});
+      if(width===320){
+        await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
+        const saved=page.locator('#latestNewsMsnGrid [data-live-trending-card="true"]');
+        assert.equal(await saved.count(),5);
+        assert.ok(await saved.locator('a.story-article-link[href^="https://"]').count()>0);
+        assert.equal(await page.locator('#wirePages').isVisible(),false);
+        await page.unroute('**/data/live-trending-wire.json',unavailable);
+        await page.locator('#liveWireRefreshBtn').evaluate(btn=>btn.click());
+      }
       await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge')?.textContent.includes('Saved wire'),null,{timeout:15000});
       const layout=await page.evaluate(()=>{
         const viewport=document.documentElement.clientWidth;
@@ -217,6 +229,39 @@ try {
       }));
       for(const probe of feedPhotos)assert.ok(probe.ok,'First photo or preview clipped in '+probe.id+' at '+width+'px');
       console.log('BROWSER_FEED_PHOTOS '+width+'px '+feedPhotos.length+' layout probes checked');
+
+      // Every edition item is reachable, including the short final page.
+      {
+        const pages=page.locator('#wirePages');
+        const cards=page.locator('#latestNewsMsnGrid [data-live-trending-card="true"]');
+        const ids=()=>cards.evaluateAll(els=>els.map(el=>el.dataset.wireId));
+        const front=await ids();
+        const total=Number((await page.locator('#wireRange').textContent()).split(' of ')[1]);
+        assert.ok(total>5);
+        const seen=[];
+        const requests=()=>feedRequests.filter(url=>url.endsWith('/live-trending-wire.json')).length;
+        const initialRequests=requests();
+        let offPageTitle;
+        for(let start=0;start<total;start+=5){
+          const visible=await ids();
+          assert.equal(visible.length,Math.min(total-start,5));
+          seen.push(...visible);
+          if(start===5)offPageTitle=await cards.first().locator('h3').textContent();
+          await page.locator('#wireNext').click();
+        }
+        assert.equal(new Set(seen).size,total);
+        assert.deepEqual(await ids(),front);
+        await page.locator('#wirePrev').click();
+        assert.deepEqual(await ids(),seen.slice(Math.floor((total-1)/5)*5));
+        await page.locator('#wireNext').click();
+        assert.equal(requests(),initialRequests);
+        await page.locator('#portalSearchInput').fill(offPageTitle);
+        assert.equal(await pages.isVisible(),false);
+        assert.ok(await cards.filter({hasText:offPageTitle}).first().isVisible());
+        await page.locator('#portalSearchClear').click();
+        assert.deepEqual(await ids(),front);
+        console.log('BROWSER_EDITION '+width+'px: '+total+' headlines, search and page restoration passed');
+      }
 
       // The permanent resource takes one news slot and remains usable on every viewport.
       const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');

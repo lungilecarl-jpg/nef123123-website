@@ -7307,6 +7307,34 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   cursor: pointer;
 }
 .wire-refresh-btn:disabled { cursor: wait; opacity: .72; }
+.wire-pages:not([hidden]) {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  color: var(--blue-dark);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wire-pages span { min-width: 6.5em; text-align: center; }
+.wire-pages button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font: 26px/1 Arial, sans-serif;
+  cursor: pointer;
+  color: inherit;
+}
+.wire-pages button:hover { background: var(--surface-sub); }
+@media (max-width: 760px) {
+  #latest-news .wire-refresh-row .live-wire-updated { flex-basis: 100%; }
+  .wire-refresh-btn { min-height: 44px; padding-inline: 7px; }
+  .wire-pages span { min-width: 5.7em; font-size: 12px; }
+}
+.wire-pages button:focus-visible,
 .wire-refresh-btn:focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 2px; }
 
 .market-source-note { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }

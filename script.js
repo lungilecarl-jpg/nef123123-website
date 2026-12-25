@@ -667,9 +667,11 @@ const searchClear = document.getElementById('portalSearchClear');
 const searchStatus = document.getElementById('searchStatus');
 let searchRefreshScheduled = false;
 
+let setWireSearchMode;
 function applyPortalSearch(scrollToMatch) {
-  const searchableItems = Array.from(document.querySelectorAll('[data-searchable]'));
   const query = searchInput.value.trim().toLowerCase();
+  setWireSearchMode?.(Boolean(query));
+  const searchableItems = Array.from(document.querySelectorAll('[data-searchable]'));
   searchClear.hidden = query.length === 0;
 
   if (!query) {
@@ -1335,6 +1337,7 @@ function deduplicateLiveNewsItems(items, extractor) {
 
   for (const item of items || []) {
     const info = extractor(item);
+    const forecastDate = info.forecastDate;
     const normTitle = normalizeLiveFeedText(info.title);
     if (!normTitle) continue;
     const normBody = normalizeLiveFeedText(info.body || '');
@@ -1354,6 +1357,9 @@ function deduplicateLiveNewsItems(items, extractor) {
         isDuplicate = true;
         break;
       }
+      // Recurring forecasts often reuse a template. Different explicit forecast
+      // dates are distinct reports, even when almost all summary words match.
+      if (forecastDate && prev.forecastDate && forecastDate !== prev.forecastDate) continue;
       const shJac = liveJaccard(bodyShingles, prev.bodyShingles);
       const bodyCos = liveCosine(bodyTokens, prev.bodyTokens);
       const headCos = liveCosine(titleTokens, prev.titleTokens);
@@ -1382,6 +1388,7 @@ function deduplicateLiveNewsItems(items, extractor) {
 
     accepted.push(item);
     acceptedSigs.push({
+      forecastDate,
       urlKey,
       normTitle,
       normBody,
@@ -4989,6 +4996,11 @@ document.addEventListener('keydown', (event) => {
   let wireSignature = '';
   let lastSnapshotTime = 0;
   let hasRenderedWire = false;
+  const pages = document.getElementById('wirePages');
+  const range = document.getElementById('wireRange');
+  let currentPage = 0;
+  let pageCount = 1;
+  let searching = Boolean(searchInput?.value.trim());
   const slidesAnchor =
     document.getElementById('weather') ||
     document.getElementById('effAssistanceCard') || document.getElementById('saNewsSlidesCard');
@@ -5258,20 +5270,30 @@ document.addEventListener('keydown', (event) => {
         return true;
       });
 
-    let filtered;
-    const maxDisplay = 5; // Reserve two permanent slots for EFF assistance and the X timeline.
-    if (activeDesk === 'all' && pool.length > maxDisplay) {
-      const half = Math.ceil(maxDisplay / 2);
-      const intelPick = pool.filter((i) => i.desk === INTELLIGENCE_DESK).slice(0, half);
-      const wirePick = pool.filter((i) => i.desk === BREAKING_WIRE).slice(0, half);
-      const used = new Set([...intelPick, ...wirePick].map((i) => i.id));
-      const fill = pool.filter((i) => !used.has(i.id));
-      filtered = [...intelPick, ...wirePick, ...fill].slice(0, maxDisplay).sort((a, b) => {
-        if (a.priority !== b.priority) return a.priority === 'critical' ? -1 : 1;
-        return (b.trendingScore || 0) - (a.trendingScore || 0);
-      });
-    } else {
-      filtered = pool.slice(0, maxDisplay);
+    // Keep the balanced front page. Remaining reports follow their original
+    // ranking, with each story appearing on exactly one page.
+    const pageSize = 5;
+    let ordered = pool;
+    if (activeDesk === 'all' && pool.length > pageSize) {
+      const half = Math.ceil(pageSize / 2);
+      const picks = [
+        ...pool.filter(i => i.desk === INTELLIGENCE_DESK).slice(0, half),
+        ...pool.filter(i => i.desk === BREAKING_WIRE).slice(0, half),
+      ];
+      const front = new Set(picks.slice(0, pageSize));
+      for (const item of pool) {
+        if (front.size === pageSize) break;
+        front.add(item);
+      }
+      ordered = [...pool.filter(item => front.has(item)), ...pool.filter(item => !front.has(item))];
+    }
+    pageCount = Math.max(1, Math.ceil(ordered.length / pageSize));
+    currentPage = Math.min(currentPage, pageCount - 1);
+    const start = currentPage * pageSize;
+    const filtered = searching ? ordered : ordered.slice(start, start + pageSize);
+    if (pages) {
+      pages.hidden = searching || pageCount === 1;
+      if (!pages.hidden) range.textContent = `${start + 1}–${start + filtered.length} of ${ordered.length}`;
     }
 
     clearRenderedWireCards();
@@ -5415,8 +5437,23 @@ document.addEventListener('keydown', (event) => {
     }
   }
 
+  function turnPage(step) {
+    currentPage = (currentPage + step + pageCount) % pageCount;
+    renderNewsCardsGrid();
+  }
+  document.getElementById('wirePrev')?.addEventListener('click', () => turnPage(-1));
+  document.getElementById('wireNext')?.addEventListener('click', () => turnPage(1));
+
+  // Search all loaded headlines. Clearing the search restores the reader's page.
+  setWireSearchMode = active => {
+    if (searching === active) return;
+    searching = active;
+    if (hasRenderedWire) renderNewsCardsGrid();
+  };
+
   deskButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
+      currentPage = 0;
       activeDesk = btn.dataset.wireDesk || 'all';
       deskButtons.forEach((b) => {
         const isActive = b === btn;
@@ -5429,6 +5466,7 @@ document.addEventListener('keydown', (event) => {
 
   priorityButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
+      currentPage = 0;
       activePriority = btn.dataset.wirePriority || 'all';
       priorityButtons.forEach((b) => {
         const isActive = b === btn;
@@ -5485,20 +5523,25 @@ document.addEventListener('keydown', (event) => {
     });
 
     const snapshotTime = Date.parse(snapshot?.updatedAt || '') || 0;
-    const hasPublishedWire = snapshot?.items?.some(item =>
-      item?.desk === BREAKING_WIRE && item.title && isVerifiedWirePhoto(item.imageUrl) &&
-      httpsUrl(item.externalUrl || item.url)
+    const publishedItems = (snapshot?.items || []).filter(item =>
+      typeof item?.title === 'string' && item.title.trim() && isVerifiedWirePhoto(item.imageUrl) &&
+      ['critical', 'high'].includes(classifyPriority(item)) &&
+      (item.desk === BREAKING_WIRE
+        ? httpsUrl(item.url) && (!item.externalUrl || httpsUrl(item.externalUrl))
+        : item.desk === INTELLIGENCE_DESK && item.isInternalArticle && item.slug &&
+          Object.values(articleCatalog).some(entry => entry.slug === item.slug))
     );
-    // A bad or older response must not replace a working edition.
-    if (hasRenderedWire && (!hasPublishedWire || snapshotTime < lastSnapshotTime)) {
-      if (badgeEl) badgeEl.textContent = lastWireLabel + ' · Refresh unavailable';
+    const hasPublishedWire = publishedItems.some(item => item.desk === BREAKING_WIRE);
+    // The HTML edition is already readable before the first successful request.
+    // Preserve it on an outage instead of falling back to unrelated archive cards.
+    if ((hasRenderedWire || gridEl.querySelector('[data-live-trending-card="true"]')) &&
+        (!hasPublishedWire || snapshotTime < lastSnapshotTime)) {
+      if (badgeEl) badgeEl.textContent = (lastWireLabel || 'Saved news reports') + ' · Refresh unavailable';
       return;
     }
 
     const combinedRaw = [
-      ...(Array.isArray(snapshot?.items) ? snapshot.items : []).filter((item) =>
-        isVerifiedWirePhoto(item?.imageUrl)
-      ),
+      ...publishedItems,
       ...buildCatalogIntelligenceItems(),
     ];
 
@@ -5539,10 +5582,16 @@ document.addEventListener('keydown', (event) => {
       deskItems.push(item);
     }
 
+    const forecastDay = item => {
+      const text = `${item.title} ${item.summary || ''}`;
+      if (!/\b(?:weather|forecast)\b/i.test(text)) return;
+      return text.match(/\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i)?.[0].toLowerCase();
+    };
     const wireItemsRaw = strictItems.filter((item) => item.desk === BREAKING_WIRE);
     const wireItemsDeduped =
       typeof deduplicateLiveNewsItems === 'function'
         ? deduplicateLiveNewsItems(wireItemsRaw, (item) => ({
+            forecastDate: forecastDay(item),
             title: item.title,
             body: item.summary || (item.paragraphs && item.paragraphs[0]) || '',
             url: item.externalUrl || item.url,
@@ -5559,13 +5608,13 @@ document.addEventListener('keydown', (event) => {
     });
 
     const signature = JSON.stringify(mergedUnique);
-    if (hasRenderedWire && signature !== wireSignature) {
+    if (signature !== wireSignature) {
       // A refreshed grid must not remove the trigger that an open reader will
       // return focus to, or move a story underneath an interacting visitor.
       const focused = document.activeElement?.closest?.('[data-live-trending-card="true"]');
       if (focused || notice?.contains(document.activeElement) || (articleReaderModal && !articleReaderModal.hidden) ||
           gridEl.querySelector('[data-live-trending-card="true"]:hover')) {
-        if (badgeEl) badgeEl.textContent = lastWireLabel + ' · New reports available; refresh when ready';
+        if (badgeEl) badgeEl.textContent = (lastWireLabel || 'Saved news reports') + ' · New reports available · Refresh when ready';
         return;
       }
     }
