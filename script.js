@@ -1,3 +1,4 @@
+import { storyShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
 import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
 const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
@@ -136,15 +137,6 @@ document.addEventListener('click', (event) => {
   }
 });
 mobileNavQuery.addEventListener?.('change', () => { setNavigationOpen(false); });
-
-document.getElementById('joinForm')?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const message = document.getElementById('formMessage');
-  if (!message) return;
-  message.textContent =
-    'Email newsletter signups are currently paused—your address was not stored or transmitted. Follow daily updates via /rss.xml, /atom.xml, /feed.json, or contact info@nef123123.co.za.';
-  message.classList.add('form-success');
-});
 
 const heroAmazonImg = '/assets/aistudio/image_a0935a15.png';
 
@@ -1442,6 +1434,12 @@ function openArticleReader(articleOrId, triggerEl, options = {}) {
   if (articleModalDot) articleModalDot.textContent = article.dot || 'N';
   if (articleModalCategory) articleModalCategory.textContent = article.category || 'NEF123123';
   if (articleReaderTitle) articleReaderTitle.textContent = article.title || '';
+  // A live wire brief may have no NEF article URL. Never reuse the last story's buttons.
+  articleReaderModal.querySelector('.story-share')?.remove();
+  if (articleReaderTitle && article.slug && Object.values(articleCatalog).some(entry => entry.slug === article.slug)) {
+    articleReaderTitle.insertAdjacentHTML('afterend', storyShareHtml(article.slug, article.title));
+    enableSharing(articleReaderModal.querySelector('.story-share'), article.title);
+  }
   if (articleModalMedia && articleModalImg) {
     if (article.img) {
       articleModalMedia.hidden = false;
