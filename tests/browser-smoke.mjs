@@ -606,6 +606,49 @@ try {
       throw error;
     } finally {await context.close();}
   }
+
+  // GitHub Pages can serve the raw root HTML as well as the Vite artifact.
+  // Verify native-browser ESM rather than allowing a bundler to hide unsupported
+  // static asset imports in the entry module.
+  {
+    const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+    try{
+      const page=await context.newPage(),errors=[];
+      page.on('pageerror',error=>errors.push(error.message));
+      const rawFiles=new Set(['/index.html','/script.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
+        '/src/assets/images/regenerated_image_1794523988514.jpg',
+        '/src/assets/images/fao-schwarz-store-b0d0vnini.jpg',
+        '/src/assets/images/malema-bombshell-names.jpg',
+        '/src/assets/images/regenerated_image_1794535449785.jpg',
+        '/src/assets/images/assets/aistudio/image_e921a8c9.png']);
+      let widgetCalls=0;
+      await page.route('**/*',route=>{
+        const url=new URL(route.request().url());
+        if(url.href==='https://platform.twitter.com/widgets.js'){
+          widgetCalls++;
+          return route.fulfill({contentType:'application/javascript',body:'window.twttr={ready:fn=>fn({widgets:{createTimeline:(src,host)=>{if(src.screenName!=="Julius_S_Malema")throw Error("Incorrect source");const frame=document.createElement("iframe");frame.srcdoc="<p>Widget test only</p>";host.append(frame);return Promise.resolve(frame)}}})};'});
+        }
+        if(url.origin!==origin)return route.abort('internetdisconnected');
+        if(url.pathname==='/sw.js')return route.fulfill({contentType:'application/javascript',body:'/* validation only */'});
+        if(url.pathname.startsWith('/api/'))return route.fulfill({status:404,body:'Not available'});
+        const raw=url.pathname==='/'?'/index.html':url.pathname;
+        if(rawFiles.has(raw))return route.fulfill({path:'.'+raw});
+        return route.continue();
+      });
+      await page.goto(origin+'/',{waitUntil:'load'});
+      await page.waitForFunction(()=>typeof window.nefAddDynamicHeroSlides==='function',null,{timeout:10000});
+      await page.locator('#nefConsentBanner [data-consent-action="essential"]').click();
+      await page.locator('#nefConsentBanner').waitFor({state:'hidden'});
+      assert.equal(widgetCalls,0,'Raw page must preserve the X opt-in');
+      await page.locator('#malemaXLoad').click();
+      await page.waitForFunction(()=>document.getElementById('malemaXStatus').textContent.includes('Timeline supplied by X'));
+      assert.equal(widgetCalls,1);
+      await page.locator('#malemaXStop').click();
+      assert.equal(await page.locator('#malemaXFrameHost iframe').count(),0);
+      assert.deepEqual(errors,[],'Uncaught errors on the native root page');
+      console.log('BROWSER_RAW_ROOT native ESM startup and X activation passed');
+    }finally{await context.close();}
+  }
   console.log('BROWSER_SMOKE_COMPLETE '+JSON.stringify(results));
 } finally {
   if(browser) await browser.close();
