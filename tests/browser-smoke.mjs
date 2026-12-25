@@ -190,16 +190,23 @@ try {
         const body=card.querySelector('.story-body,.sport-news-copy'),summary=body?.querySelector('p');
         const clickable=media.querySelector('a,button')||card.closest('a,button');
         return {title:heading.textContent,fullImage:m.height>=r.height*.9,overlaid:h.top>=m.top-1&&h.bottom<=m.bottom+2&&h.left>=r.left-1&&h.right<=r.right+1,
-          summaryHidden:!summary||getComputedStyle(summary).display==='none',clickable:!!clickable};
+          preview:(()=>{
+            if(card.matches('.msn-mini-slider-card'))return !summary||getComputedStyle(summary).display==='none';
+            const box=summary?.getBoundingClientRect();
+            const meta=body.querySelector('.msn-meta .category,.sport-news-meta');
+            return !!box&&box.height>0&&box.top>=h.bottom-1&&box.bottom<=r.bottom+1&&box.left>=r.left-1&&box.right<=r.right+1
+              &&meta?.getBoundingClientRect().height>0&&getComputedStyle(heading,'::after').width==='26px';
+          })(),clickable:!!clickable};
       }));
       for(const card of pictureCards){
-        assert.ok(card.fullImage&&card.overlaid&&card.summaryHidden&&card.clickable,'Picture-first card failed at '+width+'px: '+JSON.stringify(card));
+        assert.ok(card.fullImage&&card.overlaid&&card.preview&&card.clickable,'Picture-first card failed at '+width+'px: '+JSON.stringify(card));
       }
       console.log('BROWSER_PICTURE_HEADLINES '+width+'px '+pictureCards.length+' photo-first cards checked');
 
       // The permanent resource takes one news slot and remains usable on every viewport.
       const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');
       assert.equal(await assistance.count(),1);
+      assert.equal(await assistance.locator('a[href="https://effonline.org/"] img').count(),1);
       assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),5);
       assert.equal(await assistance.getAttribute('data-live-trending-card'),null);
       assert.equal(await assistance.locator('a[href="https://effonline.org/labour-desk/"]').count(),1);
