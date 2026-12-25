@@ -184,22 +184,44 @@ try {
       }
 
       // All editorial tiles use the image area for their full, legible headline.
-      const pictureCards=await page.locator('#latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card, #top-stories .msn-mini-slider-card, #realEstateNewsList .sport-news-item').evaluateAll(cards=>cards.map(card=>{
+      const pictureCards=await page.locator('#latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card, #top-stories .msn-mini-slider-card, :is(#realEstateNewsList,#globalMarketsNewsList,#sportNewsList,#saOtherSportsList) .sport-news-item').evaluateAll(cards=>cards.map(card=>{
         const r=card.getBoundingClientRect(),media=card.querySelector('.msn-card-media,.sport-news-thumb'),heading=card.querySelector('h3,h4');
         const m=media.getBoundingClientRect(),h=heading.getBoundingClientRect();
         const body=card.querySelector('.story-body,.sport-news-copy'),summary=body?.querySelector('p');
         const clickable=media.querySelector('a,button')||card.closest('a,button');
         return {title:heading.textContent,fullImage:m.height>=r.height*.9,overlaid:h.top>=m.top-1&&h.bottom<=m.bottom+2&&h.left>=r.left-1&&h.right<=r.right+1,
-          summaryHidden:!summary||getComputedStyle(summary).display==='none',clickable:!!clickable};
+          preview:(()=>{
+            if(card.matches('.msn-mini-slider-card'))return !summary||getComputedStyle(summary).display==='none';
+            const box=summary?.getBoundingClientRect();
+            const meta=body.querySelector('.msn-meta .category,.sport-news-meta');
+            return !!box&&box.height>0&&box.top>=h.bottom-1&&box.bottom<=r.bottom+1&&box.left>=r.left-1&&box.right<=r.right+1
+              &&meta?.getBoundingClientRect().height>0&&getComputedStyle(heading,'::after').width==='26px';
+          })(),clickable:!!clickable};
       }));
       for(const card of pictureCards){
-        assert.ok(card.fullImage&&card.overlaid&&card.summaryHidden&&card.clickable,'Picture-first card failed at '+width+'px: '+JSON.stringify(card));
+        assert.ok(card.fullImage&&card.overlaid&&card.preview&&card.clickable,'Picture-first card failed at '+width+'px: '+JSON.stringify(card));
       }
       console.log('BROWSER_PICTURE_HEADLINES '+width+'px '+pictureCards.length+' photo-first cards checked');
+
+      // External feeds are offline here. Exercise the first-item overrides with
+      // existing local article markup, and remove the probes before the next check.
+      const feedPhotos=await page.evaluate(()=>['globalMarketsNewsList','sportNewsList','saOtherSportsList'].map(id=>{
+        const probe=document.querySelector('#realEstateNewsList .sport-news-item').cloneNode(true);
+        const list=document.getElementById(id);
+        list.prepend(probe);
+        try {
+          const r=probe.getBoundingClientRect(),photo=probe.querySelector('.sport-news-thumb').getBoundingClientRect();
+          const summary=probe.querySelector('p').getBoundingClientRect();
+          return {id,ok:r.height>0&&photo.height>=r.height*.9&&summary.height>0&&summary.bottom<=r.bottom+1};
+        } finally { probe.remove(); }
+      }));
+      for(const probe of feedPhotos)assert.ok(probe.ok,'First photo or preview clipped in '+probe.id+' at '+width+'px');
+      console.log('BROWSER_FEED_PHOTOS '+width+'px '+feedPhotos.length+' layout probes checked');
 
       // The permanent resource takes one news slot and remains usable on every viewport.
       const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');
       assert.equal(await assistance.count(),1);
+      assert.equal(await assistance.locator('a[href="https://effonline.org/"] img').count(),1);
       assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),5);
       assert.equal(await assistance.getAttribute('data-live-trending-card'),null);
       assert.equal(await assistance.locator('a[href="https://effonline.org/labour-desk/"]').count(),1);
