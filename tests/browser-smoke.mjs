@@ -104,7 +104,8 @@ try {
       console.log('BROWSER_SMOKE_LAYOUT '+JSON.stringify({width,...layout}));
       assert.ok(layout.scrollWidth<=layout.viewport+1,'Horizontal page overflow: '+JSON.stringify({width,...layout}));
       assert.equal(await page.locator('link[rel="preload"][as="image"]').count(),0);
-      const premature=imageRequests.filter(url=>/\/assets\/(?:fao-schwarz-store-b0d0vnini|regenerated_image_1794523988514|malema-bombshell-names)-[A-Za-z0-9_-]+\.jpg(?:\?|$)|Onsite_Fallback_Banner_DT_2880x738_1/.test(url));
+      const cardPhoto=await page.locator('.malema-x-photo').evaluate(img=>img.src);
+      const premature=imageRequests.filter(url=>url!==cardPhoto&&/\/assets\/(?:fao-schwarz-store-b0d0vnini|regenerated_image_1794523988514|malema-bombshell-names)-[A-Za-z0-9_-]+\.jpg(?:\?|$)|Onsite_Fallback_Banner_DT_2880x738_1/.test(url));
       assert.deepEqual(premature,[],'Non-visible hero images were requested before the carousel moved');
       await page.locator('#heroSlideImg').waitFor({state:'visible'});
       const initialWidgets=await page.evaluate(()=>({
