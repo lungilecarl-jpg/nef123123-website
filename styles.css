@@ -4236,8 +4236,8 @@ footer {
 }
 
 #top-stories .msn-hero-card .hero-carousel-controls {
-  bottom: 10px;
-  padding: 4px 8px;
+  top: 7px; bottom: auto; width: max-content;
+  padding: 2px 5px;
   max-width: calc(100% - 12px);
 }
 
@@ -7509,24 +7509,21 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #top-stories .msn-hero-card .lead-copy .category,
 #top-stories .msn-hero-card .read-link { display: none; }
 #top-stories .msn-hero-card .lead-copy {
-  left: 18px; right: 18px; bottom: 60px; max-width: none;
+  left: 14px; right: 14px; bottom: 9px; max-width: none;
   text-shadow: 0 2px 8px #000;
 }
 #top-stories .msn-hero-card .lead-copy h2 {
-  font-size: clamp(19px, 2.15vw, 29px);
-  line-height: 1.2; margin: 0; overflow-wrap: anywhere;
-}
-#top-stories .msn-hero-card .image-shade {
-  background: linear-gradient(180deg, transparent 30%, rgba(5, 12, 19, .18) 49%, rgba(5, 12, 19, .97) 100%);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font-size: clamp(19px, 1.95vw, 25px);
+  line-height: 1.14; margin: 0; overflow-wrap: anywhere;
 }
 
-/* Same portrait, headline and compact preview as the Malema card.
-   Keep the text in flow so long wire headlines can increase the row height. */
+/* Keep three quarters of the photo clear. Captions can grow with larger user fonts. */
 :root {
   --preview-navy: #07111c;
   --preview-line: #34424f;
   --preview-accent: #a9cced;
-  --preview-shade: linear-gradient(transparent, rgba(5,13,20,.88) 60px, var(--preview-navy) 155px);
+  --preview-shade: linear-gradient(rgba(5,13,20,.88), var(--preview-navy) 16px);
   --preview-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 12L12 4M4 4h8v8' stroke='white' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 :is(#latest-news #latestNewsMsnGrid > .live-trending-msn-card,
@@ -7551,27 +7548,38 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   }
   & :is(.msn-card-media,.sport-news-thumb,.sport-spotlight-media)::after { display:none; }
   & :is(.msn-card-media,.sport-news-thumb,.sport-spotlight-media) img {
-    width:100%; height:100%; object-fit:cover; object-position:center 22%;
+    position:absolute; inset:0 0 auto; width:100%; height:80%;
+    object-fit:cover; object-position:center 25%;
   }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) {
     position:relative; inset:auto; z-index:2; width:100%;
-    display:flex; flex:0 0 auto; flex-direction:column; align-items:stretch;
-    margin:105px 0 0; padding:63px 13px 13px; gap:0;
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center;
+    flex:0 0 auto; min-height:88px; margin:0; padding:7px 12px; gap:3px 8px;
     background:var(--preview-shade); color:#fff; text-align:left;
     pointer-events:none; overflow-wrap:anywhere;
   }
   & :is(.msn-source-dot,.story-read-btn,.sport-spotlight-cta) { display:none; }
   & :is(.msn-meta,.msn-meta .category,.sport-news-meta,.sport-spotlight-tag,.live-wire-date-tag) {
     display:block; padding:0; margin:0; border:0; background:none;
-    white-space:normal; font-size:11px; line-height:1.3; font-weight:750;
+    min-width:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+    font-size:11px; line-height:1.2; font-weight:750;
     letter-spacing:.025em; color:var(--preview-accent);
   }
-  & :is(h3,h4) {
-    position:relative; display:block; margin:5px 0 0; padding:0 34px 0 0;
+  & :is(.sport-news-meta,.sport-spotlight-tag) { grid-column:1/-1; }
+  & .story-card-actions {
+    grid-area:1/2; display:block; margin:0; min-height:0; padding:0; border:0; background:none;
+  }
+  & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) :is(h3,h4) {
+    grid-column:1/-1; position:relative; display:block; margin:0; padding:0 34px 0 0;
     overflow:visible; -webkit-line-clamp:unset;
-    font-size:clamp(17px,1.35vw,19px); font-weight:800; line-height:1.2;
+    font-size:clamp(16px,1.2vw,17px); font-weight:800; line-height:1.17;
     color:white; text-shadow:0 1px 6px #000; overflow-wrap:anywhere;
   }
+  & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) :is(h3 a,h3:not(:has(a)),h4) {
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+    overflow:hidden;
+  }
+  & :is(h3:not(:has(a)),h4) { min-height:28px; }
   & h3 a { color:inherit; pointer-events:auto; }
   & h3 a:hover { text-decoration:underline; }
   & :is(h3,h4)::after {
@@ -7580,14 +7588,11 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
     background:var(--preview-arrow) center no-repeat; pointer-events:none;
   }
   &:is(:hover,:focus-within) :is(h3,h4)::after { background-color:#21517c; }
-  & .story-card-actions {
-    display:block; margin:6px 0 0; min-height:0; padding:0; border:0; background:none;
-  }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) > p {
-    order:1; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3;
-    margin:11px 0 0; padding:10px 0 0; border-top:1px solid var(--preview-line);
-    flex:none; min-height:0; max-height:none; overflow:hidden;
-    font-size:13px; line-height:1.4; font-weight:400; color:#f0f5fa; text-shadow:none;
+    grid-column:1/-1; display:block; margin:0; padding:0; border:0;
+    min-width:0; min-height:0; max-height:none; overflow:hidden;
+    white-space:nowrap; text-overflow:ellipsis;
+    font-size:13px; line-height:1.2; font-weight:400; color:#f0f5fa; text-shadow:none;
   }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) > p:empty { display:none; }
   & :is(.msn-card-media-link,.msn-card-media-btn,.story-article-link):focus-visible {
@@ -7677,7 +7682,6 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #top-stories .hero-side-stack > .msn-mini-slider-card { height:320px; }
 }
 @media (max-width: 680px) {
-  #top-stories .msn-hero-card .lead-copy { bottom:56px; }
   #top-stories .msn-hero-card .lead-copy h2 { font-size:21px; }
   #top-stories .hero-side-stack > .msn-mini-slider-card { height:310px; min-height:310px; }
   #news-ads .affiliate-ad-grid > .affiliate-ad-card,
@@ -7746,13 +7750,25 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #top-stories .msn-hero-card .lead-copy .category,
 #top-stories #saNewsSlidesCard .story-body .msn-meta,
 #top-stories #saNewsSlidesCard .story-body .msn-meta .category {
-  display:block; margin:0 0 5px; padding:0; border:0; background:none;
+  display:block; margin:0; padding:0; border:0; background:none;
   color:#d1e8ff; font-size:11px; font-weight:750; letter-spacing:.025em;
-  line-height:1.3; white-space:normal; text-shadow:0 1px 5px black;
+  line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 5px black;
 }
 #top-stories #saNewsSlidesCard .msn-source-dot { display:none; }
 #top-stories .msn-hero-card .image-shade {
-  background:linear-gradient(transparent 25%,rgba(5,13,20,.86) 71%,var(--preview-navy));
+  background:linear-gradient(transparent 66%,rgba(5,13,20,.85) 75%,var(--preview-navy));
+}
+#top-stories .hero-side-stack > #saNewsSlidesCard {
+  & .msn-mini-slider-media::after { display:none; }
+  & .msn-mini-dots { top:7px; bottom:auto; width:max-content; max-width:calc(100% - 96px); }
+  & .story-body {
+    padding:7px 12px; min-height:25%; justify-content:center; gap:3px;
+    background:var(--preview-shade);
+  }
+  & .story-body h3 {
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+    line-height:1.16; overflow:hidden;
+  }
 }
 #top-stories .hero-side-stack > .msn-mini-slider-card .story-body {
   background:linear-gradient(transparent,rgba(5,13,20,.9) 36px,var(--preview-navy));

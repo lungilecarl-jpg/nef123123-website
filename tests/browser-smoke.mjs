@@ -195,24 +195,35 @@ try {
         assert.equal(await page.locator('#mainNav').isVisible(),true);
       }
 
-      // All editorial tiles use the image area for their full, legible headline.
+      // Keep captions within the bottom quarter, allowing for rounding and font metrics.
       const pictureCards=await page.locator('#latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card, #top-stories .msn-mini-slider-card, :is(#realEstateNewsList,#globalMarketsNewsList,#sportNewsList,#saOtherSportsList) .sport-news-item').evaluateAll(cards=>cards.map(card=>{
         const r=card.getBoundingClientRect(),media=card.querySelector('.msn-card-media,.sport-news-thumb'),heading=card.querySelector('h3,h4');
         const m=media.getBoundingClientRect(),h=heading.getBoundingClientRect();
         const body=card.querySelector('.story-body,.sport-news-copy'),summary=body?.querySelector('p');
+        const caption=body.getBoundingClientRect(),image=media.querySelector('img')?.getBoundingClientRect();
         const clickable=media.querySelector('a,button')||card.closest('a,button');
         return {title:heading.textContent,fullImage:m.height>=r.height*.9,overlaid:h.top>=m.top-1&&h.bottom<=m.bottom+2&&h.left>=r.left-1&&h.right<=r.right+1,
           preview:(()=>{
+            if(card.id!=='adSlideBoardCard'){
+              if(caption.top<r.top+r.height*.74||caption.bottom>r.bottom+1)return false;
+              if(image&&(image.top>m.top+1||image.bottom<caption.top-1))return false;
+              if(h.height>2*parseFloat(getComputedStyle(heading).lineHeight)+1)return false;
+            }
             if(card.matches('.msn-mini-slider-card'))return !summary||getComputedStyle(summary).display==='none';
             const box=summary?.getBoundingClientRect();
             const meta=body.querySelector('.msn-meta .category,.sport-news-meta');
-            return !!box&&box.height>0&&box.top>=h.bottom-1&&box.bottom<=r.bottom+1&&box.left>=r.left-1&&box.right<=r.right+1
+            return !!box&&box.height>0&&box.height<=parseFloat(getComputedStyle(summary).lineHeight)+1&&box.top>=h.bottom-1&&box.bottom<=r.bottom+1&&box.left>=r.left-1&&box.right<=r.right+1
               &&meta?.getBoundingClientRect().height>0&&getComputedStyle(heading,'::after').width==='26px';
           })(),clickable:!!clickable};
       }));
       for(const card of pictureCards){
         assert.ok(card.fullImage&&card.overlaid&&card.preview&&card.clickable,'Picture-first card failed at '+width+'px: '+JSON.stringify(card));
       }
+      assert.ok(await page.locator('.msn-hero-card').evaluate(card=>{
+        const r=card.getBoundingClientRect(),caption=card.querySelector('.lead-copy').getBoundingClientRect();
+        const controls=card.querySelector('.hero-carousel-controls').getBoundingClientRect();
+        return caption.top>=r.top+r.height*.74&&controls.bottom<=caption.top;
+      }),'Featured headline or controls cover the photo at '+width+'px');
       console.log('BROWSER_PICTURE_HEADLINES '+width+'px '+pictureCards.length+' photo-first cards checked');
 
       // External feeds are offline here. Exercise the first-item overrides with
@@ -224,7 +235,8 @@ try {
         try {
           const r=probe.getBoundingClientRect(),photo=probe.querySelector('.sport-news-thumb').getBoundingClientRect();
           const summary=probe.querySelector('p').getBoundingClientRect();
-          return {id,ok:r.height>0&&photo.height>=r.height*.9&&summary.height>0&&summary.bottom<=r.bottom+1};
+          const caption=probe.querySelector('.sport-news-copy').getBoundingClientRect();
+          return {id,ok:r.height>0&&photo.height>=r.height*.9&&caption.top>=r.top+r.height*.74&&summary.height>0&&summary.bottom<=r.bottom+1};
         } finally { probe.remove(); }
       }));
       for(const probe of feedPhotos)assert.ok(probe.ok,'First photo or preview clipped in '+probe.id+' at '+width+'px');
