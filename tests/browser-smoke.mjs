@@ -38,7 +38,10 @@ try {
   for (const [width,height,mobile] of [[320,720,true],[390,844,true],[768,1024,false],[1366,900,false]]) {
     const context = await browser.newContext({
       viewport: { width, height }, deviceScaleFactor:1, isMobile:mobile, hasTouch:mobile,
-      reducedMotion:'reduce', locale:'en-ZA', timezoneId:'Africa/Johannesburg', serviceWorkers:'block',
+      reducedMotion:'reduce', locale:'en-ZA', timezoneId:'Africa/Johannesburg',
+      // Playwright's service-worker blocker injects a Navigator shim into opaque-origin
+      // sandboxed frames. The X fixture instead blocks any service-worker script by route.
+      serviceWorkers:width===390?'allow':'block',
     });
     const page = await context.newPage();
     const errors=[], imageRequests=[], feedRequests=[], xRequests=[];
@@ -54,6 +57,7 @@ try {
       const url=new URL(route.request().url());
       if(url.origin!==origin) return route.abort('internetdisconnected');
       if(url.pathname.startsWith('/api/')) return route.fulfill({status:404,body:'Not available on static hosting'});
+      if(url.pathname==='/sw.js')return route.fulfill({contentType:'application/javascript',body:'/* no service worker in browser validation */'});
       return route.continue();
     });
 
