@@ -4863,8 +4863,69 @@ footer {
   padding: 0;
 }
 
-#news-ads .ads-showcase-panel > .panel-subhead {
-  display: none;
+#news-ads .storefront-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.storefront-heading h3, .storefront-products {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+.storefront-heading span {
+  font-size: 11px;
+  letter-spacing: .05em;
+  font-weight: 800;
+  color: var(--blue-dark);
+}
+.storefront-disclosure {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.amazon-stores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.amazon-stores a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(115deg, #0b3358, #0e5686);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.amazon-stores small {
+  grid-column: 1;
+  color: #ddecfa;
+  font-weight: 500;
+  font-size: 14px;
+}
+.amazon-stores [aria-hidden] {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: #ffcb68;
+  font-size: 24px;
+}
+.amazon-stores a:is(:hover, :focus-visible) span:first-child { text-decoration: underline; }
+.amazon-stores a:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 3px; }
+.storefront-products { margin-bottom: 4px; font-size: 16px; }
+#news-ads .ad-commercial-disclosure { margin: 12px 0 0; }
+@media (max-width: 520px) {
+  .amazon-stores { gap: 8px; }
+  .amazon-stores a { padding: 12px 9px; font-size: 15px; gap: 4px 2px; }
+  .amazon-stores [aria-hidden] { grid-row: 1; font-size: 16px; }
+  .amazon-stores small { grid-column: 1 / -1; font-size: 12px; }
 }
 
 #news-ads .affiliate-ad-grid {

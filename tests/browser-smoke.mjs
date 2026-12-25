@@ -118,6 +118,19 @@ try {
       if(initialWidgets.sport>initialWidgets.height+600)assert.equal(initialSportCalls,0,'Offscreen sport started requesting scores');
       if(initialWidgets.markets>initialWidgets.height+600)assert.equal(initialMarketCalls,0,'Offscreen markets started requesting prices');
       console.log('BROWSER_DEFERRED_WIDGETS '+JSON.stringify({width,initialSportCalls,initialMarketCalls,...initialWidgets}));
+      const stores=page.locator('#news-ads .amazon-stores a');
+      assert.equal(await stores.count(),2);
+      const [uk,us]=await stores.evaluateAll(links=>links.map(a=>{
+        const r=a.getBoundingClientRect();
+        return {href:a.href,text:a.innerText,top:r.top,width:r.width,height:r.height,
+          fits:a.scrollWidth<=a.clientWidth+1, safe:a.target==='_blank'&&a.relList.contains('sponsored')&&a.relList.contains('noopener')};
+      }));
+      assert.equal(uk.href,'https://link.amazon/B07rRjGJP');
+      assert.equal(us.href,'https://link.amazon/B0fHX002w');
+      assert.match(uk.text,/Amazon UK[\s\S]*GBP/);
+      assert.match(us.text,/Amazon US[\s\S]*USD/);
+      assert.ok(uk.top===us.top && Math.abs(uk.width-us.width)<1);
+      assert.ok([uk,us].every(s=>s.fits && s.safe && s.height>=44));
       const placements=await page.locator('#liveTrendingAdsGrid .affiliate-ad-card').evaluateAll(cards=>cards.map(card=>{
         const pic=card.querySelector('img'),heading=card.querySelector('h4'),price=card.querySelector('.ad-offer-price');
         const r=card.getBoundingClientRect(),h=heading.getBoundingClientRect(),p=price.getBoundingClientRect(),im=pic.getBoundingClientRect();
