@@ -16,7 +16,13 @@ test('X timeline is one persistent resource next to EFF with an official direct 
     assert.ok(card.includes('Julius Sello Malema')&&card.includes('https://x.com/Julius_S_Malema'));
     assert.ok(card.includes('id="malemaXLoad"')&&card.includes('id="malemaXStop"'));
     assert.ok(!card.includes('<iframe')&&!card.includes('data-live-trending-card'));
+    assert.match(card,/<a\b[^>]*id="malemaXProfileLink"[^>]*href="https:\/\/x\.com\/Julius_S_Malema"[^>]*>[\s\S]*?<img\b[^>]*src="\/assets\/malema-x-portrait\.jpg"[\s\S]*?<h3\b[^>]*>Julius Sello Malema<\/h3>[\s\S]*?<\/a>/);
+    assert.match(card,/<div\b[^>]*id="malemaXTimeline"[^>]*hidden/);
   }
+  const photo=fs.readFileSync('public/assets/malema-x-portrait.jpg');
+  assert.ok(photo[0]===0xff&&photo[1]===0xd8&&photo.length>10000,'Expected a real JPEG photograph');
+  assert.deepEqual(fs.readFileSync('assets/malema-x-portrait.jpg'),photo);
+  assert.deepEqual(fs.readFileSync('dist/assets/malema-x-portrait.jpg'),photo);
   const wrapper=fs.readFileSync('public/x-malema-timeline.html','utf8');
   assert.equal(fs.readFileSync('x-malema-timeline.html','utf8'),wrapper);
   assert.equal(fs.readFileSync('dist/x-malema-timeline.html','utf8'),wrapper);

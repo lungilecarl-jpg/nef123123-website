@@ -239,6 +239,35 @@ try {
       if(width>680)assert.equal(adjacent.y,adjacent.ey,'EFF and X should share a row');
       else assert.ok(adjacent.y>=adjacent.eb-1,'EFF and X stacked in sequence');
       await xCard.evaluate(el=>el.dataset.qaRetained='true');
+      const xProfile=xCard.locator('#malemaXProfileLink');
+      const xPhoto=xProfile.locator('img');
+      assert.equal(await xProfile.getAttribute('href'),'https://x.com/Julius_S_Malema');
+      assert.equal(await xProfile.getAttribute('target'),'_blank');
+      assert.equal(await xProfile.locator('h3').innerText(),'Julius Sello Malema');
+      assert.equal(await xCard.locator('#malemaXTimeline').isVisible(),false);
+      await xPhoto.scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>document.querySelector('#malemaXProfileLink img').naturalWidth>0);
+      const portraitLayout=await xProfile.evaluate(link=>{
+        const card=link.closest('article').getBoundingClientRect(),r=link.getBoundingClientRect();
+        const photo=link.querySelector('img').getBoundingClientRect();
+        const points=[[.5,.35],[.5,.65],[.15,.85],[.85,.85]];
+        return {full:Math.abs(r.width-card.width)<=3&&Math.abs(r.height-card.height)<=3,
+          photoCovers:Math.abs(photo.width-r.width)<=1&&Math.abs(photo.height-r.height)<=1,
+          clickable:points.every(([x,y])=>link.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)))};
+      });
+      assert.equal(portraitLayout.full,true,'Portrait link should fill the collapsed X card');
+      assert.equal(portraitLayout.photoCovers,true,'Image should fill the clickable portrait');
+      // Validate real navigation without making an external request.
+      if(width===390){
+        await context.route('https://x.com/Julius_S_Malema',route=>route.fulfill({contentType:'text/html',body:'<title>Official X profile destination fixture</title>'}));
+        const popupPromise=page.waitForEvent('popup');
+        await xProfile.click({position:{x:Math.round((await xProfile.boundingBox()).width/2),y:140}});
+        const popup=await popupPromise;
+        await popup.waitForURL('https://x.com/Julius_S_Malema');
+        assert.equal(await popup.title(),'Official X profile destination fixture');
+        await popup.close();
+      }
+      console.log('BROWSER_X_PORTRAIT '+JSON.stringify({width,...portraitLayout}));
 
       if(width===390){
         // Isolated mock of the official widget: verifies activation and refresh
