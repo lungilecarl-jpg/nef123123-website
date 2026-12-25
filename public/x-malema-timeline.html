@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Julius Sello Malema · X public timeline</title>
+  <style>
+    html,body{margin:0;padding:0;min-height:100%;background:#fff;color:#14232c;font:14px/1.45 system-ui,sans-serif}
+    #host{width:100%;min-height:100%} #message{padding:12px;text-align:center}
+    #message a{color:#075e9d;font-weight:650} [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <div id="message" role="status">Connecting to X… <a href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer">Open profile on X</a></div>
+  <script>
+    (() => {
+      const host=document.getElementById('host'),message=document.getElementById('message');
+      let settled=false;
+      function send(state){
+        window.parent.postMessage({source:'nef-malema-x-timeline',state},'*');
+      }
+      function unavailable(){
+        if(settled)return;settled=true;
+        message.firstChild.textContent='The timeline is unavailable. ';
+        send('unavailable');
+      }
+      const timeout=setTimeout(unavailable,12000);
+      const script=document.createElement('script');
+      script.src='https://platform.twitter.com/widgets.js';
+      script.async=true;
+      script.referrerPolicy='no-referrer';
+      script.onerror=()=>{clearTimeout(timeout);unavailable();};
+      script.onload=()=>{
+        if(!window.twttr?.ready){clearTimeout(timeout);unavailable();return;}
+        window.twttr.ready(api=>{
+          if(!api.widgets?.createTimeline){clearTimeout(timeout);unavailable();return;}
+          try{
+            Promise.resolve(api.widgets.createTimeline(
+              {sourceType:'profile',screenName:'Julius_S_Malema'},
+              host,{height:Math.max(175,window.innerHeight),theme:'light',dnt:true,showReplies:true,chrome:'noheader nofooter noborders'}
+            )).then(node=>{
+              if(settled)return;
+              clearTimeout(timeout);
+              if(!node||!host.querySelector('iframe')){unavailable();return;}
+              settled=true;message.hidden=true;send('embedded');
+            }).catch(()=>{clearTimeout(timeout);unavailable();});
+          }catch{clearTimeout(timeout);unavailable();}
+        });
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

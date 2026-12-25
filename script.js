@@ -4992,8 +4992,8 @@ document.addEventListener('keydown', (event) => {
   let lastSnapshotTime = 0;
   let hasRenderedWire = false;
   const slidesAnchor =
-    document.getElementById('effAssistanceCard') ||
-    document.getElementById('weather') || document.getElementById('saNewsSlidesCard');
+    document.getElementById('weather') ||
+    document.getElementById('effAssistanceCard') || document.getElementById('saNewsSlidesCard');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
   const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
 
@@ -5261,7 +5261,7 @@ document.addEventListener('keydown', (event) => {
       });
 
     let filtered;
-    const maxDisplay = 6; // Reserve one of the seven news slots for EFF contact information.
+    const maxDisplay = 5; // Reserve two permanent slots for EFF assistance and the X timeline.
     if (activeDesk === 'all' && pool.length > maxDisplay) {
       const half = Math.ceil(maxDisplay / 2);
       const intelPick = pool.filter((i) => i.desk === INTELLIGENCE_DESK).slice(0, half);
@@ -5631,3 +5631,76 @@ document.addEventListener('keydown', (event) => {
     (event.shiftKey ? last : first).focus();
   }
 });
+
+
+// Visitor-activated official X profile timeline. No X requests happen until the
+// visitor chooses to load the frame. Removing it stops the third-party widget.
+(() => {
+  const card=document.getElementById('malemaXCard');
+  if(!card)return;
+  const intro=document.getElementById('malemaXIntro');
+  const host=document.getElementById('malemaXFrameHost');
+  const status=document.getElementById('malemaXStatus');
+  const loadBtn=document.getElementById('malemaXLoad');
+  const refreshBtn=document.getElementById('malemaXRefresh');
+  const stopBtn=document.getElementById('malemaXStop');
+  const refreshMs=3*60*1000;
+  let active=false,frame=null,deadline=null,lastCheck=0,loading=false;
+
+  function report(text){status.textContent=text;}
+  function clearDeadline(){if(deadline!==null){clearTimeout(deadline);deadline=null;}}
+  function loadTimeline(){
+    if(!active)return;
+    clearDeadline();
+    loading=true;
+    lastCheck=Date.now();
+    report('Connecting to X…');
+    const next=document.createElement('iframe');
+    next.title='Public X posts by Julius Sello Malema';
+    next.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    next.referrerPolicy='no-referrer';
+    next.src='/x-malema-timeline.html?refresh='+lastCheck;
+    frame=next;
+    host.replaceChildren(next);
+    deadline=setTimeout(()=>{
+      if(frame!==next||!active)return;
+      loading=false;
+      report('X has not supplied a timeline. Open the profile or try Refresh.');
+    },15000);
+  }
+  function enable(){
+    active=true;intro.hidden=true;host.hidden=false;refreshBtn.hidden=false;stopBtn.hidden=false;
+    loadTimeline();
+    refreshBtn.focus();
+  }
+  function disable(restoreFocus=true){
+    if(!active)return;
+    active=false;loading=false;clearDeadline();frame=null;host.replaceChildren();host.hidden=true;
+    intro.hidden=false;refreshBtn.hidden=true;stopBtn.hidden=true;
+    report('X content loads only when requested.');
+    if(restoreFocus)loadBtn.focus();
+  }
+  window.addEventListener('nef:consent-updated',()=>disable(false));
+  window.addEventListener('message',event=>{
+    // Sandboxed frames have an opaque origin: accept status only from our current frame.
+    if(!active||!frame||event.source!==frame.contentWindow||event.data?.source!=='nef-malema-x-timeline')return;
+    if(event.data.state==='embedded'){
+      clearDeadline();loading=false;
+      report('Timeline supplied by X · refreshes every 3 min when visible.');
+    }else if(event.data.state==='unavailable'){
+      clearDeadline();loading=false;
+      report('X timeline unavailable. Open the profile or try Refresh.');
+    }
+  });
+  function refreshIfVisible(){
+    if(!active||loading||document.hidden||!isElementInViewport(card)||Date.now()-lastCheck<refreshMs)return;
+    // Don't interrupt a visitor actively reading or clicking within the timeline.
+    if(document.activeElement===frame||card.matches(':hover')||card.contains(document.activeElement))return;
+    loadTimeline();
+  }
+  loadBtn.addEventListener('click',enable);
+  refreshBtn.addEventListener('click',loadTimeline);
+  stopBtn.addEventListener('click',()=>disable());
+  window.setInterval(refreshIfVisible,30000);
+  document.addEventListener('visibilitychange',refreshIfVisible);
+})();
