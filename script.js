@@ -5639,6 +5639,7 @@ document.addEventListener('keydown', (event) => {
   const card=document.getElementById('malemaXCard');
   if(!card)return;
   const intro=document.getElementById('malemaXIntro');
+  const timeline=document.getElementById('malemaXTimeline');
   const host=document.getElementById('malemaXFrameHost');
   const status=document.getElementById('malemaXStatus');
   const loadBtn=document.getElementById('malemaXLoad');
@@ -5669,13 +5670,15 @@ document.addEventListener('keydown', (event) => {
     },15000);
   }
   function enable(){
-    active=true;intro.hidden=true;host.hidden=false;refreshBtn.hidden=false;stopBtn.hidden=false;
+    active=true;intro.hidden=true;timeline.hidden=false;host.hidden=false;refreshBtn.hidden=false;stopBtn.hidden=false;
+    loadBtn.setAttribute('aria-expanded','true');
     loadTimeline();
     refreshBtn.focus();
   }
   function disable(restoreFocus=true){
     if(!active)return;
-    active=false;loading=false;clearDeadline();frame=null;host.replaceChildren();host.hidden=true;
+    active=false;loading=false;clearDeadline();frame=null;host.replaceChildren();host.hidden=true;timeline.hidden=true;
+    loadBtn.setAttribute('aria-expanded','false');
     intro.hidden=false;refreshBtn.hidden=true;stopBtn.hidden=true;
     report('X content loads only when requested.');
     if(restoreFocus)loadBtn.focus();

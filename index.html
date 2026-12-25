@@ -394,28 +394,31 @@
           </div>
         </article>
         <article class="msn-card malema-x-card" id="malemaXCard" data-searchable aria-labelledby="malemaXTitle">
-          <header class="malema-x-head">
-            <span class="malema-x-mark" aria-hidden="true">X</span>
-            <div>
-              <h3 id="malemaXTitle">Julius Sello Malema</h3>
-              <a href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer" class="malema-x-handle">@Julius_S_Malema</a>
-            </div>
-          </header>
-          <div class="malema-x-content" id="malemaXTimeline">
+          <div class="malema-x-portrait">
+            <!-- Photograph shared on X by Unisa Black Forum: https://x.com/unisablackforum ; https://pbs.twimg.com/media/HF7HuKDW0AAnrL9.jpg -->
+            <a class="malema-x-profile" id="malemaXProfileLink" href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer" aria-label="Open Julius Sello Malema's official X profile (opens in a new tab)">
+              <img class="malema-x-photo" src="/assets/malema-x-portrait.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+              <div class="malema-x-caption">
+                <span class="malema-x-kicker">X · Live updates</span>
+                <h3 id="malemaXTitle">Julius Sello Malema</h3>
+                <span class="malema-x-handle">@Julius_S_Malema</span>
+                <span class="malema-x-open-icon" aria-hidden="true">↗</span>
+              </div>
+            </a>
             <div class="malema-x-intro" id="malemaXIntro">
-              <strong>Live X updates</strong>
-              <p>See the public timeline directly from X, including posts as X makes them available.</p>
-              <button type="button" class="malema-x-load" id="malemaXLoad" aria-controls="malemaXTimeline">Load live feed</button>
-              <small>Loading the feed connects to X, which may receive device and browsing information.</small>
+              <button type="button" class="malema-x-load" id="malemaXLoad" aria-controls="malemaXTimeline" aria-expanded="false" aria-describedby="malemaXPrivacy" title="Connect to X to load the live feed">Load live feed</button>
+              <span id="malemaXPrivacy" class="malema-x-sr-only">Loading the feed connects to X, which may receive device and browsing information.</span>
             </div>
-            <div class="malema-x-frame-host" id="malemaXFrameHost" hidden></div>
           </div>
-          <div class="malema-x-status" id="malemaXStatus" role="status" aria-live="polite">X content loads only when requested.</div>
-          <footer class="malema-x-actions">
-            <a href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer">Open profile ↗</a>
-            <button type="button" id="malemaXRefresh" hidden aria-label="Refresh Julius Malema X updates">Refresh</button>
-            <button type="button" id="malemaXStop" hidden aria-label="Stop loading X content">Hide feed</button>
-          </footer>
+          <div class="malema-x-content" id="malemaXTimeline" hidden>
+            <div class="malema-x-frame-host" id="malemaXFrameHost" hidden></div>
+            <div class="malema-x-status" id="malemaXStatus" role="status" aria-live="polite">X content loads only when requested.</div>
+            <footer class="malema-x-actions">
+              <a href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer">Open profile ↗</a>
+              <button type="button" id="malemaXRefresh" hidden aria-label="Refresh Julius Malema X updates">Refresh</button>
+              <button type="button" id="malemaXStop" hidden aria-label="Stop loading X content">Hide feed</button>
+            </footer>
+          </div>
         </article>
       </div>
     </section>
