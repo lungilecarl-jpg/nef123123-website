@@ -1519,7 +1519,10 @@ if (isDirectExecution) {
   const rootAdsPath = path.join(rootDir, 'data', 'live-trending-ads.json');
   const publicAdsPath = path.join(publicWireDir, 'live-trending-ads.json');
   if (fs.existsSync(rootAdsPath)) {
-    writeFileIfChanged(publicAdsPath, fs.readFileSync(rootAdsPath, 'utf8'));
+    const adsJson = fs.readFileSync(rootAdsPath, 'utf8');
+    writeFileIfChanged(publicAdsPath, adsJson);
+    const { syncIndexHtmlLiveTrendingAds } = await import('./update-daily-ads.mjs');
+    syncIndexHtmlLiveTrendingAds(JSON.parse(adsJson));
   } else {
     const { runDailyAdsUpdate } = await import('./update-daily-ads.mjs');
     await runDailyAdsUpdate({ skipNetwork: true });

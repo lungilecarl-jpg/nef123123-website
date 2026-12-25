@@ -357,33 +357,120 @@ export function affiliateOfferDisplay(raw,now=Date.now()){
     checked:'Price checked '+checked+' SAST'+(zar?' · FX '+offer.zarRateDate:'')};
 }
 export function mergeAffiliateOffers(items,offerSnapshot,now=Date.now()){
+  const age=now-Date.parse(offerSnapshot?.checkedAt);
   const byAsin=new Map((Array.isArray(offerSnapshot?.items)?offerSnapshot.items:[])
-    .filter(entry=>/^[A-Z0-9]{10}$/.test(entry?.asin||'')).map(entry=>[entry.asin,normalizeAffiliateOffer(entry.offer,now)]));
-  return (Array.isArray(items)?items:[]).map(item=>({...item,offer:byAsin.get(item.asin)||null}));
+    .filter(entry=>/^[A-Z0-9]{10}$/.test(entry?.asin||'')).map(entry=>[entry.asin,entry]));
+  return (Array.isArray(items)?items:[]).map(item=>{
+    const match=byAsin.get(item.asin);
+    const sceneUrl=age>=0&&age<86400000?affiliateImageUrl(match?.sceneUrl):'';
+    return {...item,offer:normalizeAffiliateOffer(match?.offer,now),sceneUrl};
+  });
 }
 
 const affiliateTag='nef123123-20';
 const affiliateProductHosts=new Set(['www.amazon.com','amazon.com']);
 const affiliateImageHosts=new Set(['m.media-amazon.com','images-na.ssl-images-amazon.com','images-eu.ssl-images-amazon.com']);
+export function affiliateImageUrl(raw){
+  return httpsUrl(raw,affiliateImageHosts);
+}
 // The saved list may only direct readers to the intended Associates storefront.
 export function normalizeAffiliateProducts(items,max=7){
   if(!Array.isArray(items))return [];
   const seen=new Set(),out=[];
   for(const item of items){
     const asin=String(item?.asin||'').toUpperCase();
-    const url=httpsUrl(item?.url,affiliateProductHosts),imageUrl=httpsUrl(item?.imageUrl,affiliateImageHosts);
+    const url=httpsUrl(item?.url,affiliateProductHosts),imageUrl=affiliateImageUrl(item?.imageUrl);
     const title=cleanFeedText(item?.title,180);
     if(!/^[A-Z0-9]{10}$/.test(asin)||seen.has(asin)||!url||!imageUrl||!title)continue;
     const parsed=new URL(url);
     if(parsed.pathname.replace(/\/$/,'')!=='/dp/'+asin||parsed.searchParams.getAll('tag').length!==1||parsed.searchParams.get('tag')!==affiliateTag)continue;
     seen.add(asin);
-    out.push({asin,title,url,imageUrl,imageAlt:cleanFeedText(item.imageAlt,180)||title,
+    out.push({asin,title,url,imageUrl,sceneUrl:affiliateImageUrl(item.sceneUrl),imageAlt:cleanFeedText(item.imageAlt,180)||title,
       fullTitle:cleanFeedText(item.fullTitle,500)||title,description:cleanFeedText(item.description,220)||title,
       offer:normalizeAffiliateOffer(item.offer)});
     if(out.length>=max)break;
   }
   return out;
 }
+// Reuse the existing storefront picks alongside the live catalogue.
+export const affiliateStyleSlides = [
+  {
+    href: 'https://www.amazon.com/dp/B0GLFLN11K?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
+    external: true,
+    img: 'https://m.media-amazon.com/images/I/61Or9fvOdNL._AC_UL640_QL65_.jpg',
+    imgPosition: 'center',
+    alt: 'Fisoew Women Wide Leg Baggy Drawstring Cotton Pants',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · AMAZON STREETWEAR',
+    title: 'Fisoew Wide-Leg Baggy Cotton Lounge Pants',
+    desc: 'Relaxed drawstring barrel cotton trousers with deep pockets — trending now in everyday streetwear and travel.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View Fisoew Wide-Leg Baggy Cotton Lounge Pants on Amazon',
+  },
+  {
+    href: 'https://www.amazon.com/dp/B0H4GDT2WP?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
+    external: true,
+    img: 'https://m.media-amazon.com/images/I/813kmndibVL._AC_UL640_QL65_.jpg',
+    imgPosition: 'center',
+    alt: 'PRETTYGARDEN 2-Piece Sweater and Mini Skirt Outfit Set',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · SEASONAL STYLE',
+    title: 'PRETTYGARDEN 2-Piece Sweater & Mini Skirt Set',
+    desc: 'Long-sleeve crewneck knit pullover paired with a high-waist A-line skirt — featured on Amazon Trending Now.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View PRETTYGARDEN 2-Piece Sweater and Mini Skirt Set on Amazon',
+  },
+  {
+    href: 'https://www.amazon.com/dp/B0GZPLF3K3?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
+    external: true,
+    img: 'https://m.media-amazon.com/images/I/81c1tnGK3jL._AC_UL640_QL65_.jpg',
+    imgPosition: 'center',
+    alt: 'Aelfric Eden Plaid Wide-Leg Baggy Cargo Trousers',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · Y2K CARGO',
+    title: 'Aelfric Eden Plaid Wide-Leg Cargo Trousers',
+    desc: 'Vintage Y2K baggy flannel barrel cargo trousers with utility pockets and detachable streetwear chain.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View Aelfric Eden Plaid Wide-Leg Cargo Trousers on Amazon',
+  },
+  {
+    href: 'https://www.amazon.com/dp/B0H9S464NJ?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl',
+    external: true,
+    img: 'https://m.media-amazon.com/images/I/71qlba5VgnL._AC_UL640_QL65_.jpg',
+    imgPosition: 'center',
+    alt: 'Tankaneo Oversized Boyfriend Denim Jacket',
+    label: 'TRENDING PICK',
+    category: 'SPONSORED · OUTERWEAR',
+    title: 'Tankaneo Oversized Denim Boyfriend Jacket',
+    desc: 'Loose-fit casual jean coat with stand collar and snap-zip front — trending outerwear pick on Amazon.',
+    cta: 'View on Amazon',
+    ariaLabel: 'View Tankaneo Oversized Denim Boyfriend Jacket on Amazon',
+  },
+];
+
+const AD_PERIOD_MS=6*60*60*1000;
+const SAST_OFFSET_MS=2*60*60*1000;
+export function affiliateSlot(now=Date.now()){
+  return Math.floor((now+SAST_OFFSET_MS)/AD_PERIOD_MS);
+}
+export function nextAffiliateChange(now=Date.now()){
+  return (affiliateSlot(now)+1)*AD_PERIOD_MS-SAST_OFFSET_MS;
+}
+
+// Share one selection between static rendering, Amazon offers and the browser.
+export function affiliateEdition(items,now=Date.now()){
+  const pool=normalizeAffiliateProducts(items,24);
+  if(pool.length<7)return [];
+  const styles=normalizeAffiliateProducts(affiliateStyleSlides.map(slide=>({
+    asin:new URL(slide.href).pathname.split('/').pop(),url:slide.href,
+    title:slide.title,description:slide.desc,imageUrl:slide.img,imageAlt:slide.alt
+  }))).filter(pick=>!pool.some(product=>product.asin===pick.asin));
+  const total=pool.length+styles.length;
+  styles.forEach((pick,i)=>pool.splice(Math.floor((i+.5)*total/styles.length),0,pick));
+  const start=(affiliateSlot(now)*(total===7?1:7))%total;
+  return Array.from({length:7},(_,i)=>pool[(start+i)%total]);
+}
+
 export function affiliateSnapshotLabel(snapshot, now=Date.now()){
   const stamp=Date.parse(snapshot?.updatedAt||'');
   if(!Number.isFinite(stamp)||stamp>now+300000)return 'Saved product picks · check retailer for current prices';

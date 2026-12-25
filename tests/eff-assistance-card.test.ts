@@ -10,7 +10,7 @@ test('EFF assistance is one persistent, searchable news tile in source and produ
     const html=fs.readFileSync(file,'utf8');
     const matches=[...html.matchAll(/<article\b[^>]*id="effAssistanceCard"[^>]*>[\s\S]*?<\/article>/g)];
     assert.equal(matches.length,1,file);
-    assert.ok(html.indexOf('<!-- LIVE_TRENDING_NEWS_END -->') < matches[0].index!,file);
+    assert.ok(html.indexOf('id="heroSlideTitle"') < matches[0].index! && matches[0].index! < html.indexOf('id="latest-news"'),file);
     assert.ok(matches[0][0].includes('data-searchable'),file);
     assert.ok(!matches[0][0].includes('data-live-trending-card'),file);
     for(const value of ['https://effonline.org/labour-desk/', 'https://effonline.org/eff-membership/', 'mailto:info@effonline.org', 'tel:+27114032313', 'Winnie Madikizela Mandela House', '119 Marshall Street, Marshall Town', 'Johannesburg, Gauteng, South Africa', '/assets/eff-assistance-logo.png']){

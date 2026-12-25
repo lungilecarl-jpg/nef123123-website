@@ -47,7 +47,7 @@ export function bindSwipeNavigation(surface, previous, next) {
 }
 
 export function bindCardDepth(motionAllowed) {
-  const selector = '.msn-hero-card, #latest-news .msn-card, #africa .msn-card, #top-stories .msn-mini-slider-card';
+  const selector = '.msn-hero-card, #latest-news .msn-card, #africa .msn-card, #latest-news .msn-mini-slider-card, #top-stories .msn-card';
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let active = null, rect = null, frame = 0, x = 0, y = 0;
   const reset = () => {

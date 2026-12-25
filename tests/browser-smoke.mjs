@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { preview } from 'vite';
+import { affiliateEdition } from '../live-feed-resilience.js';
 
 const modulePath = process.env.NEF_PLAYWRIGHT_MODULE;
 if (!modulePath) throw new Error('NEF_PLAYWRIGHT_MODULE must point to the isolated Playwright install');
@@ -67,7 +68,7 @@ try {
       const stamp=new Date().toISOString(),next=new Date(Date.now()+3600000).toISOString();
       const quote={source:'amazon-creators-api',currency:'USD',amount:99.95,discountPercent:25,
         checkedAt:stamp,validUntil:next,zarRate:18,zarRateDate:stamp.slice(0,10)};
-      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:data.items.slice(0,2).map(({asin})=>({asin,offer:quote}))}}));
+      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:affiliateEdition(data.items).slice(0,2).map(({asin})=>({asin,offer:quote}))}}));
     }
 
     // Exercise a cold start when the wire JSON fails before hydration.
@@ -121,13 +122,15 @@ try {
         const r=card.getBoundingClientRect(),h=heading.getBoundingClientRect(),p=price.getBoundingClientRect(),im=pic.getBoundingClientRect();
         const fits=box=>box.top>=r.top-2&&box.bottom<=r.bottom+2&&box.left>=r.left-2&&box.right<=r.right+2&&box.height>0;
         const caption=card.querySelector('.ad-copy').getBoundingClientRect();
-        return {fit:getComputedStyle(pic).objectFit,visible:fits(h)&&fits(p)&&fits(caption)&&im.height>=r.height*.74
+        return {studio:getComputedStyle(pic.parentElement).backgroundImage.includes('gradient')&&getComputedStyle(pic).mixBlendMode==='darken',
+          fit:getComputedStyle(pic).objectFit,visible:fits(h)&&fits(p)&&fits(caption)&&im.height>=r.height*.74
           &&Math.abs(im.bottom-caption.top)<=1&&h.top>=caption.top&&p.bottom<=caption.bottom+1,
           summaryHidden:getComputedStyle(card.querySelector('.ad-copy p')).display==='none',
           imageClickable:pic.closest('a')===card,href:card.getAttribute('href'),rel:card.getAttribute('rel'),label:card.querySelector('.ad-brand-badge')?.textContent};
       }));
       assert.equal(placements.length,7);
       for(const item of placements){
+        assert.equal(item.studio,true,'Use a coloured product backdrop');
         assert.equal(item.fit,'contain');
         assert.equal(item.visible,true,'Advertisement heading or price clipped at '+width+'px');
         assert.equal(item.summaryHidden,true);
@@ -211,7 +214,7 @@ try {
       }
 
       // Keep captions within the bottom quarter, allowing for rounding and font metrics.
-      const pictureCards=await page.locator('#latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card, #top-stories .msn-mini-slider-card, :is(#realEstateNewsList,#globalMarketsNewsList,#sportNewsList,#saOtherSportsList) .sport-news-item').evaluateAll(cards=>cards.map(card=>{
+      const pictureCards=await page.locator('#latestNewsMsnGrid > .live-trending-msn-card, #africa .msn-feed-grid > article.msn-card, #latest-news .msn-mini-slider-card, :is(#realEstateNewsList,#globalMarketsNewsList,#sportNewsList,#saOtherSportsList) .sport-news-item').evaluateAll(cards=>cards.map(card=>{
         const r=card.getBoundingClientRect(),media=card.querySelector('.msn-card-media,.sport-news-thumb'),heading=card.querySelector('h3,h4');
         const m=media.getBoundingClientRect(),h=heading.getBoundingClientRect();
         const body=card.querySelector('.story-body,.sport-news-copy'),summary=body?.querySelector('p');
@@ -288,8 +291,11 @@ try {
         console.log('BROWSER_EDITION '+width+'px: '+total+' headlines, search and page restoration passed');
       }
 
-      // The permanent resource takes one news slot and remains usable on every viewport.
-      const assistance=page.locator('#latestNewsMsnGrid > #effAssistanceCard');
+      // The permanent resources follow the headline on every viewport.
+      const topCards=await page.locator('#top-stories .msn-bento-hero > article').evaluateAll(cards=>
+        cards.map(card=>card.id||card.querySelector('h2')?.id));
+      assert.deepEqual(topCards,['heroSlideTitle','effAssistanceCard','malemaXCard']);
+      const assistance=page.locator('#top-stories .msn-bento-hero > #effAssistanceCard');
       assert.equal(await assistance.count(),1);
       assert.equal(await assistance.locator('a[href="https://effonline.org/"] img').count(),1);
       assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),5);
@@ -326,7 +332,7 @@ try {
       await assistance.evaluate(el=>el.dataset.qaRetained='true');
 
       // The independent X resource is immediately after EFF, not a rotating story.
-      const xCard=page.locator('#latestNewsMsnGrid > #malemaXCard');
+      const xCard=page.locator('#top-stories .msn-bento-hero > #malemaXCard');
       assert.equal(await xCard.count(),1);
       assert.equal(await xCard.getAttribute('data-live-trending-card'),null);
       assert.equal(await xCard.evaluate(el=>el.previousElementSibling?.id),'effAssistanceCard');
