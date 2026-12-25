@@ -3,7 +3,7 @@
   "updateCadence": "daily",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-25",
-  "updatedAt": "2026-12-25T11:15:39.986Z",
+  "updatedAt": "2026-12-25T17:14:04.565Z",
   "nextDailyUpdateAt": "2026-12-26T04:00:00.000Z",
   "allowedPriorities": [
     "critical",
@@ -42,7 +42,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1360
+      "trendingScore": 1351
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -63,7 +63,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1331
+      "trendingScore": 1322
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -84,7 +84,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1331
+      "trendingScore": 1322
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
@@ -105,7 +105,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1305
+      "trendingScore": 1296
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-23-december-2026/",
@@ -126,7 +126,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1288
+      "trendingScore": 1279
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-22-december-2026/",
@@ -147,7 +147,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1251
+      "trendingScore": 1242
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/ancs-missed-submit-click-back-concourt-explaination-election-ruling/",
@@ -168,7 +168,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1135
+      "trendingScore": 1126
     },
     {
       "id": "desk:project-mayibuye-spy-operation",
@@ -218,6 +218,27 @@
       "trendingScore": 1045
     },
     {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "slug": null,
+      "title": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
+      "summary": "The court ruled that the department would be liable for any damages eventually proved.",
+      "paragraphs": [
+        "The court ruled that the department would be liable for any damages eventually proved."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T12:27:14.000Z",
+      "updatedAt": "2026-12-25T12:27:14.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Western-Cape-High-Court-negligence-abalone-poacher.jpg",
+      "imageAlt": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 883
+    },
+    {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
       "slug": null,
       "title": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
@@ -236,7 +257,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 870
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
@@ -257,7 +278,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 860
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-holocaust-centre-should-have-courage-of-jewish-hero-it-honours-and-speak-on-gaza/",
@@ -278,7 +299,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 860
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/sbhale-mpisane-was-found-dead-in-brixton-police-open-murder-case/",
@@ -299,7 +320,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 862
+      "trendingScore": 853
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/no-winners-or-losers-family-speaks-out-after-judgment-on-thando-mngomenis-cape-town-burial/",
@@ -320,7 +341,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 858
+      "trendingScore": 850
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/gauteng-weather-thunderstorms-and-up-to-33c-forecast-this-weekend/",
@@ -341,28 +362,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 856
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
-      "slug": null,
-      "title": "In pictures: Hot and unbothered, Cape Town gets into summer mode",
-      "summary": "While some might describe this week’s Cape Town weather as blistering and blustery, many Capetonians are clearly of the sunny and breezy persuasion, as these images from beaches around the city show there’s plenty of su…",
-      "paragraphs": [
-        "While some might describe this week’s Cape Town weather as blistering and blustery, many Capetonians are clearly of the sunny and breezy persuasion, as these images from beaches around the city show there’s plenty of su…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-24-hot-and-unbothered-cape-town-gets-into-summer-mode/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T10:48:43.000Z",
-      "updatedAt": "2026-12-24T10:48:43.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/WXxfTvBZ3BlwiuzDaZiAEJ6uWro=/800x0/smart/filters:strip_exif()/file/attachments/orphans/David-Beaches2_672592.jpg",
-      "imageAlt": "In pictures: Hot and unbothered, Cape Town gets into summer mode",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 853
+      "trendingScore": 847
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -554,7 +554,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-25T11:15:39.986Z",
+  "lastAttemptedAt": "2026-12-25T17:14:04.565Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
