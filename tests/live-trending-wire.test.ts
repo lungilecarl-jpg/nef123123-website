@@ -495,7 +495,7 @@ test('LT-5. Static daily updater, dist/ snapshot parity, daily workflow, and pre
     sources: string[];
     items: Array<{ priority: string; desk: string; imageUrl: string }>;
   };
-  assert.equal(parsedSnap.updateCadence, 'daily');
+  assert.equal(parsedSnap.updateCadence, '10 minutes');
   assert.deepEqual(parsedSnap.allowedPriorities, ['critical', 'high']);
   assert.ok(parsedSnap.items.length >= 4);
   for (const item of parsedSnap.items) {

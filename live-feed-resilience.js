@@ -478,3 +478,16 @@ export function affiliateSnapshotLabel(snapshot, now=Date.now()){
     timeZone:'Africa/Johannesburg',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'
   })+' SAST'+(snapshot.staleFallback?' · saved list':'');
 }
+
+// Keep older analysis searchable without letting it displace today's alerts.
+// Within a freshness window, surface Critical before High, then newest first.
+export function compareNewsReports(a, b, nowMs) {
+  const published = item => Date.parse(item.publishedAt) || 0;
+  const band = item => {
+    const hours = (nowMs - published(item)) / 3600000;
+    return hours < 6 ? 0 : hours < 24 ? 1 : hours < 72 ? 2 : 3;
+  };
+  return band(a) - band(b) ||
+    (band(a) < 3 ? Number(b.priority === 'critical') - Number(a.priority === 'critical') : 0) ||
+    published(b) - published(a);
+}
