@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { linkedPosts, postMarkup, previewText, refreshPostPreviews } from '../scripts/malema-posts.mjs';
+import { linkedPosts, postMarkup, previewText, refreshPostPreviews, activitySnapshot, refreshFromX } from '../scripts/malema-posts.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -19,7 +19,7 @@ test('X timeline is one persistent resource next to EFF with an official direct 
     assert.ok(card.includes('Julius Sello Malema')&&card.includes('https://x.com/Julius_S_Malema'));
     assert.ok(card.includes('id="malemaXLoad"')&&card.includes('id="malemaXStop"'));
     assert.ok(!card.includes('<iframe')&&!card.includes('data-live-trending-card'));
-    assert.match(card,/<a\b[^>]*id="malemaXProfileLink"[^>]*href="https:\/\/x\.com\/Julius_S_Malema"[^>]*>[\s\S]*?<img\b[^>]*src="\/assets\/malema-x-portrait\.jpg"[\s\S]*?<h3\b[^>]*>Julius Sello Malema<\/h3>[\s\S]*?<\/a>/);
+    assert.match(card,/<a\b[^>]*id="malemaXProfileLink"[^>]*href="https:\/\/x\.com\/Julius_S_Malema"[^>]*>[\s\S]*?<img\b[^>]*src="[^"]+\.jpg"[\s\S]*?<h3\b[^>]*>Julius Sello Malema<\/h3>[\s\S]*?<\/a>/);
     assert.match(card,/<div\b[^>]*id="malemaXTimeline"[^>]*hidden/);
   }
   const photo=fs.readFileSync('public/assets/malema-x-portrait.jpg');
@@ -76,4 +76,42 @@ test('Daily X excerpts require confirmed authorship, stay ordered and survive ou
   const fromArticle=await refreshPostPreviews(html,[{items:[{title:'Malema',url:article}]}],{nowMs,
     fetchImpl:async(url:string)=>url===article?new Response(candidate):Response.json(data)});
   assert.equal(fromArticle,updated);
+});
+
+test('Confirmed posts and reposts advance the portrait once, outages and duplicates preserve it',async()=>{
+  const html=fs.readFileSync('index.html','utf8');
+  const now=Date.parse('2030-01-01T12:00:00Z');
+  const id=(minutes:number)=>String(BigInt(now-minutes*60000-1288834974657)<<22n);
+  const owner='7654321';
+  const first={id:id(2),author_id:owner,text:'Check <this> & that'};
+  const again={id:id(1),author_id:owner,text:'RT @original: News update',referenced_tweets:[{type:'retweeted',id:id(5)}]};
+  let responses=[first];
+  let calls=0;
+  const get=async(url:string,options:any)=>{
+    calls++;
+    assert.equal(new URL(url).origin,'https://api.x.com');
+    assert.equal(options.redirect,'error');
+    assert.equal(options.headers.Authorization,'Bearer fake-test');
+    if(url.includes('/by/username/'))return Response.json({data:{id:owner,username:'Julius_S_Malema'}});
+    assert.equal(new URL(url).pathname,'/2/users/'+owner+'/tweets');
+    assert.equal(new URL(url).searchParams.has('exclude'),false);
+    assert.ok(new URL(url).searchParams.get('since_id'));
+    return Response.json({data:responses});
+  };
+  const opts={token:'fake-test',fetchImpl:get,nowMs:now};
+  assert.equal(await refreshFromX(html,{...opts,token:''}),html);
+  assert.equal(calls,0);
+  const one=await refreshFromX(html,opts);
+  assert.notEqual(activitySnapshot(one).photo,activitySnapshot(html).photo);
+  assert.ok(one.includes('Check &lt;this&gt; &amp; that'));
+  assert.equal(await refreshFromX(one,opts),one);
+  responses=[again,{...first,id:id(0),author_id:'9999'}];
+  const two=await refreshFromX(one,opts);
+  const data=activitySnapshot(two);
+  assert.notEqual(data.photo,activitySnapshot(one).photo);
+  assert.deepEqual(data.posts.map(p=>p.id),[again.id,first.id]);
+  assert.equal(data.posts[0].text,'Reposted @original: News update');
+  assert.equal(await refreshFromX(two,opts),two);
+  assert.ok(!two.includes('fake-test'));
+  await assert.rejects(refreshFromX(two,{...opts,fetchImpl:async()=>new Response(null,{status:429})}));
 });

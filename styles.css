@@ -7786,6 +7786,8 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   position:absolute; inset:0; width:100%; height:100%; display:block;
   object-fit:cover; object-position:62% 25%;
 }
+.malema-x-photo[src*="bombshell-names"] { object-position:89% center; }
+.malema-x-photo[src*="1794523988514"] { object-position:45% center; }
 .malema-x-caption {
   position:absolute; inset:auto 0 0; z-index:1; padding:4px 42px 2px 12px;
   background:var(--preview-shade); line-height:13px;

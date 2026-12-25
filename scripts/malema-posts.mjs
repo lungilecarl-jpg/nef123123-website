@@ -32,7 +32,12 @@ export function previewText(data,id) {
   if (!body) return '';
   const text = plain(body.replace(/<a\b[^>]*>pic\.twitter\.com\/[^<]*<\/a>/gi,'')
     .replace(/<[^>]*>/g,' ').replace(/https?:\/\/\S+/g,''));
-  if (!text || /^RT\s+@/i.test(text)) return '';
+  return excerptText(text);
+}
+
+function excerptText(raw) {
+  const text=raw.replace(/^RT\s+@/i,'Reposted @').replace(/\s+/g,' ').trim();
+  if(!text)return '';
   const words = text.split(' ');
   let excerpt = '';
   for (const word of words.slice(0,22)) {
@@ -49,7 +54,8 @@ export function postMarkup(id,text) {
   if (!/^\d{19}$/.test(id) || !text) throw Error('Invalid post preview');
   const date = new Date(timestamp(id)+7200000);
   const label = date.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][date.getUTCMonth()]+' '+date.getUTCFullYear();
-  return '<a class="malema-post" href="'+profile+'/status/'+id+'" target="_blank" rel="noopener noreferrer"><time datetime="'+date.toISOString().slice(0,10)+'">'+label+'</time><span>“'+escape(text)+'”</span><b aria-hidden="true">↗</b></a>';
+  const labelText=text.startsWith('Reposted ')?escape(text):'“'+escape(text)+'”';
+  return '<a class="malema-post" href="'+profile+'/status/'+id+'" target="_blank" rel="noopener noreferrer"><time datetime="'+date.toISOString().slice(0,10)+'">'+label+'</time><span>'+labelText+'</span><b aria-hidden="true">↗</b></a>';
 }
 
 export async function refreshPostPreviews(html,results,{fetchImpl=globalThis.fetch,nowMs=Date.now()}={}) {
@@ -82,7 +88,63 @@ export async function refreshPostPreviews(html,results,{fetchImpl=globalThis.fet
     const text=previewText(data,id);
     if(text)rows.set(id,postMarkup(id,text));
   }));
-  const next=[...rows.keys()].sort(byNewest).slice(0,2).map(id=>rows.get(id));
-  if(next.length<2 || next.every(row=>current.includes(row))) return html;
-  return html.slice(0,before+start.length)+'\n            '+next.join('\n            ')+'\n            '+html.slice(after);
+  return renderActivity(html,rows);
+}
+
+// Rotate on a new latest ID only. The same post keeps the same picture across
+// page loads and retries. These are existing editorial portraits on the site.
+const portraits=['/assets/malema-x-portrait.jpg','/src/assets/images/regenerated_image_1794523988514.jpg','/assets/news/malema-bombshell-names.jpg','/assets/news/malema-court-venue.jpg'];
+const photoPattern=/(<img class="malema-x-photo" src=")([^"]+)(")/;
+function renderActivity(html,rows){
+  const before=html.indexOf(start),after=html.indexOf(end);
+  if(before<0||after<before)return html;
+  const current=html.slice(before+start.length,after);
+  const ids=[...rows.keys()].sort(byNewest).slice(0,2);
+  const next=ids.map(id=>rows.get(id));
+  if(next.length<2||next.every(row=>current.includes(row)))return html;
+  const updated=html.slice(0,before+start.length)+'\n            '+next.join('\n            ')+'\n            '+html.slice(after);
+  if(ids[0] <= (linkedPosts(current)[0]||''))return updated;
+  return updated.replace(photoPattern,(_,open,previous,close)=>
+    open+portraits[(portraits.indexOf(previous)+1)%portraits.length]+close);
+}
+
+export function activitySnapshot(html){
+  const block=html.split(start)[1]?.split(end)[0]||'';
+  const posts=[];
+  for(const [row] of block.matchAll(/<a class="malema-post" [^>]*>[\s\S]*?<\/a>/g)){
+    const id=linkedPosts(row)[0];
+    const match=row.match(/<time datetime="([0-9-]+)">([^<]+)<\/time><span>([^<]+)<\/span>/);
+    if(id&&match)posts.push({id,date:match[1],label:match[2],text:plain(match[3])});
+  }
+  return {photo:portraits.indexOf(html.match(photoPattern)?.[2]),posts};
+}
+
+// Server-side only. X includes replies, quotes and reposts when no exclusions
+// are set. Authenticate only to api.x.com and never pass a token to a publisher.
+export async function refreshFromX(html,{token,fetchImpl=globalThis.fetch,nowMs=Date.now()}={}){
+  if(!token)return html;
+  const current=html.split(start)[1]?.split(end)[0];
+  if(!current)return html;
+  const rows=new Map();
+  for(const [row] of current.matchAll(/<a class="malema-post" [^>]*>[\s\S]*?<\/a>/g)){
+    const id=linkedPosts(row)[0];
+    if(id)rows.set(id,row);
+  }
+  const latest=[...rows.keys()].sort(byNewest)[0];
+  const read=path=>fetchWithTimeout('https://api.x.com/2/'+path,{
+    fetchImpl,redirect:'error',headers:{Authorization:'Bearer '+token}
+  });
+  const user=(await read('users/by/username/Julius_S_Malema')).data;
+  if(user?.username?.toLowerCase()!=='julius_s_malema'||!/^\d+$/.test(user.id))throw Error('Unverified X account');
+  const params=new URLSearchParams({'tweet.fields':'author_id,referenced_tweets','max_results':'10'});
+  if(latest)params.set('since_id',latest);
+  const timeline=await read('users/'+user.id+'/tweets?'+params);
+  for(const post of timeline?.data||[]){
+    if(post?.author_id!==user.id||!/^\d{19}$/.test(post.id)||post.id<=latest||timestamp(post.id)>nowMs)continue;
+    const repost=post.referenced_tweets?.some(ref=>ref.type==='retweeted');
+    const text=excerptText(String(post.text||'').replace(/https?:\/\/\S+/g,''));
+    const description=repost&&!text.startsWith('Reposted ')?'Reposted on X'+(text?' · '+text:''):text;
+    rows.set(post.id,postMarkup(post.id,description||'View media on X'));
+  }
+  return renderActivity(html,rows);
 }

@@ -5706,6 +5706,35 @@ document.addEventListener('keydown', (event) => {
 });
 
 
+// Keep open pages in sync with our own published card without loading X.
+(() => {
+  const card=document.getElementById('malemaXCard');
+  if(!card)return;
+  const links=[...card.querySelectorAll('.malema-post')];
+  const photo=card.querySelector('.malema-x-photo');
+  const pictures=['/assets/malema-x-portrait.jpg',regeneratedImg,'/assets/news/malema-bombshell-names.jpg','/assets/news/malema-court-venue.jpg'];
+  if(links.length!==2||!photo)return;
+  let latest=links[0].href.split('/').pop();
+  const check=createRefreshGate(async()=>{
+    const activity=await getFeedJson('/data/malema-activity.json',{cache:'no-cache',timeout:4500});
+    const posts=activity?.posts;
+    if(!Array.isArray(posts)||posts.length!==2||!Number.isInteger(activity.photo)||!pictures[activity.photo]||
+      !posts.every(p=>/^\d{19}$/.test(p?.id)&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&typeof p.label==='string'&&typeof p.text==='string')||
+      posts[0].id<=latest||posts[1].id>=posts[0].id)return;
+    if(links.some(link=>link.matches(':hover,:focus')))return;
+    for(const [index,post] of posts.entries()){
+      const link=links[index],time=link.querySelector('time');
+      link.href='https://x.com/Julius_S_Malema/status/'+post.id;
+      time.dateTime=post.date;
+      time.textContent=post.label;
+      link.querySelector('span').textContent=post.text;
+    }
+    latest=posts[0].id;
+    photo.src=pictures[activity.photo];
+  },{intervalMs:60000});
+  startVisibleRefresh(check,60000,{target:card,margin:0});
+})();
+
 // Visitor-activated official X profile timeline. No X requests happen until the
 // visitor chooses to load the frame. Removing it stops the third-party widget.
 (() => {
