@@ -248,15 +248,28 @@ try {
       await xPhoto.scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector('#malemaXProfileLink img').naturalWidth>0);
       const portraitLayout=await xProfile.evaluate(link=>{
-        const card=link.closest('article').getBoundingClientRect(),r=link.getBoundingClientRect();
+        const card=link.closest('.malema-x-portrait').getBoundingClientRect(),r=link.getBoundingClientRect();
         const photo=link.querySelector('img').getBoundingClientRect();
         const points=[[.5,.35],[.5,.65],[.15,.85],[.85,.85]];
         return {full:Math.abs(r.width-card.width)<=3&&Math.abs(r.height-card.height)<=3,
           photoCovers:Math.abs(photo.width-r.width)<=1&&Math.abs(photo.height-r.height)<=1,
           clickable:points.every(([x,y])=>link.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)))};
       });
-      assert.equal(portraitLayout.full,true,'Portrait link should fill the collapsed X card');
+      assert.equal(portraitLayout.full,true,'Profile link should fill the entire portrait above the post links');
       assert.equal(portraitLayout.photoCovers,true,'Image should fill the clickable portrait');
+      const previews=xCard.locator('.malema-post');
+      assert.equal(await previews.count(),2);
+      const postLinks=await previews.evaluateAll(links=>links.map(a=>({
+        url:a.href,excerpt:a.querySelector('span').textContent,day:a.querySelector('time').dateTime,
+        fits:a.scrollWidth<=a.clientWidth+1 && a.scrollHeight<=a.clientHeight+1
+      })));
+      assert.ok(postLinks[0].day>=postLinks[1].day);
+      for (const post of postLinks) {
+        assert.match(post.url,/^https:\/\/x\.com\/Julius_S_Malema\/status\/\d{19}$/);
+        assert.ok(post.fits && post.excerpt.length>2);
+      }
+      assert.equal(await previews.first().isVisible(),true);
+      console.log('BROWSER_X_EXCERPTS '+width+'px: two visible, dated post links');
       // Validate real navigation without making an external request.
       if(width===390){
         await context.route('https://x.com/Julius_S_Malema',route=>route.fulfill({contentType:'text/html',body:'<title>Official X profile destination fixture</title>'}));
@@ -266,6 +279,14 @@ try {
         await popup.waitForURL('https://x.com/Julius_S_Malema');
         assert.equal(await popup.title(),'Official X profile destination fixture');
         await popup.close();
+        for (const [i,post] of postLinks.entries()) {
+          await context.route(post.url,route=>route.fulfill({contentType:'text/html',body:'<title>X destination fixture</title>'}));
+          const opened=page.waitForEvent('popup');
+          await previews.nth(i).click();
+          const destination=await opened;
+          await destination.waitForURL(post.url);
+          await destination.close();
+        }
       }
       console.log('BROWSER_X_PORTRAIT '+JSON.stringify({width,...portraitLayout}));
 
@@ -290,6 +311,7 @@ try {
         await page.locator('#malemaXRefresh').click();
         await page.waitForFunction(()=>document.getElementById('malemaXStatus').textContent.includes('timeline unavailable'));
         assert.equal(widgetCalls,2);
+        assert.equal(await previews.last().isVisible(),true);
         assert.equal(await xCard.locator('a[href="https://x.com/Julius_S_Malema"]').last().isVisible(),true);
         await page.locator('#malemaXStop').click();
         assert.equal(await xCard.locator('iframe').count(),0);

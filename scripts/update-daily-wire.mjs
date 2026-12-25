@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { linkedPosts, refreshPostPreviews } from './malema-posts.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -572,7 +573,8 @@ export async function fetchWireFeeds(feeds = DEFAULT_BREAKING_WIRE_FEEDS, {
         ? parseWpJsonPostsToWireCandidates(raw, feed)
         : parseRssItemsToWireCandidates(raw, feed);
       const eligible = selectCriticalHighLiveTrendingStatic(items, { nowMs, limit: 40 }).items.length;
-      return { id: feed.id, status: eligible ? 'available' : 'no-eligible-reports', eligible, items };
+      const linkedPostIds=linkedPosts(typeof raw==='string' ? raw : JSON.stringify(raw));
+      return { id: feed.id, status: eligible ? 'available' : 'no-eligible-reports', eligible, items, linkedPostIds };
     } catch {
       return { id: feed.id, status: 'unavailable', eligible: 0, items: [] };
     }
@@ -774,6 +776,15 @@ export async function runDailyWireUpdate(options = {}) {
   fs.writeFileSync(publicWirePath, payload, 'utf8');
   if (options.syncHtml !== false) {
     syncIndexHtmlLiveTrendingCards(snapshot);
+    if (options.skipNetwork !== true && sourceResults.length) {
+      try {
+        const html = fs.readFileSync(rootIndexPath,'utf8');
+        const updated = await refreshPostPreviews(html,sourceResults,{fetchImpl:options.fetchImpl,nowMs});
+        if (updated !== html) fs.writeFileSync(rootIndexPath,updated,'utf8');
+      } catch {
+        console.warn('X post check unavailable. Keeping the saved excerpts.');
+      }
+    }
   }
   if (options.syncAds === true) {
     const { runDailyAdsUpdate } = await import('./update-daily-ads.mjs');

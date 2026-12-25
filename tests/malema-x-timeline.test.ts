@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { linkedPosts, postMarkup, previewText, refreshPostPreviews } from '../scripts/malema-posts.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -10,6 +11,8 @@ test('X timeline is one persistent resource next to EFF with an official direct 
     const html=fs.readFileSync(file,'utf8');
     const matches=[...html.matchAll(/<article\b[^>]*id="malemaXCard"[^>]*>[\s\S]*?<\/article>/g)];
     assert.equal(matches.length,1,file);
+    assert.equal(new Set(linkedPosts(matches[0][0])).size,2);
+    assert.equal((matches[0][0].match(/class="malema-post"/g)||[]).length,2);
     const card=matches[0][0];
     assert.ok(html.indexOf('<!-- LIVE_TRENDING_NEWS_END -->')<matches[0].index!,file);
     assert.match(html,/<\/article>\s*<article\b[^>]*id="malemaXCard"/);
@@ -42,4 +45,35 @@ test('Daily regeneration preserves all X card markup and the resource pair',()=>
     assert.ok(card(original));assert.equal(card(next),card(original));
     assert.equal((next.match(/data-live-trending-card="true"/g)||[]).length,5);
   }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+});
+
+test('Daily X excerpts require confirmed authorship, stay ordered and survive outages',async()=>{
+  const ids=['2132437799106179292','2127803898433789966','2126312073898631455'];
+  const root='https://x.com/Julius_S_Malema';
+  const [newest,middle,oldest]=ids;
+  const html='before<!-- MALEMA_POSTS_START -->'+postMarkup(middle,'fixture B')+postMarkup(oldest,'fixture C')+'<!-- MALEMA_POSTS_END -->after';
+  const candidate=root+'/status/'+newest;
+  const data={author_url:root,url:candidate,html:'<blockquote><p>Fixture &amp; &lt;test&gt; <a href="https://t.co/test">pic.twitter.com/test</a></p></blockquote>'};
+  assert.equal(previewText({...data,author_url:'https://x.com/other'},newest),'');
+  assert.equal(previewText({...data,url:root+'/status/'+middle},newest),'');
+  assert.equal(previewText(data,newest),'Fixture & <test>');
+  assert.deepEqual(linkedPosts('https://x.com/other/status/'+newest),[]);
+  const results=[{linkedPostIds:[newest,newest,middle,oldest]}];
+  const nowMs=Date.parse('2026-12-25T00:00:00Z');
+  let calls=0;
+  const updated=await refreshPostPreviews(html,results,{nowMs,fetchImpl:async(url:string)=>{
+    calls++;
+    assert.equal(new URL(url).hostname,'publish.twitter.com');
+    return Response.json(data);
+  }});
+  assert.equal(calls,1);
+  assert.deepEqual(linkedPosts(updated),[newest,middle]);
+  assert.ok(updated.includes('Fixture &amp; &lt;test&gt;'));
+  assert.ok(updated.includes('14 Dec 2026'));
+  assert.equal(await refreshPostPreviews(html,results,{nowMs,fetchImpl:async()=>new Response('Unavailable',{status:429})}),html);
+  assert.equal(await refreshPostPreviews(html,results,{nowMs,fetchImpl:async()=>Response.json({...data,author_url:'https://x.com/other'})}),html);
+  const article='https://www.citizen.co.za/news/fixture/';
+  const fromArticle=await refreshPostPreviews(html,[{items:[{title:'Malema',url:article}]}],{nowMs,
+    fetchImpl:async(url:string)=>url===article?new Response(candidate):Response.json(data)});
+  assert.equal(fromArticle,updated);
 });
