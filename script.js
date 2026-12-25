@@ -1,10 +1,10 @@
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
 import { propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
-import regeneratedImg from './src/assets/images/regenerated_image_1794523988514.jpg';
-import faoSchwarzImg from './src/assets/images/fao-schwarz-store-b0d0vnini.jpg';
-import malemaBombshellNamesImg from './src/assets/images/malema-bombshell-names.jpg';
-import partnerDeskImg from './src/assets/images/regenerated_image_1794535449785.jpg';
-import coalitionFallbackImg from './src/assets/images/assets/aistudio/image_e921a8c9.png';
+const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
+const faoSchwarzImg = new URL('./src/assets/images/fao-schwarz-store-b0d0vnini.jpg', import.meta.url).href;
+const malemaBombshellNamesImg = new URL('./src/assets/images/malema-bombshell-names.jpg', import.meta.url).href;
+const partnerDeskImg = new URL('./src/assets/images/regenerated_image_1794535449785.jpg', import.meta.url).href;
+const coalitionFallbackImg = new URL('./src/assets/images/assets/aistudio/image_e921a8c9.png', import.meta.url).href;
 
 const feedClient = createJsonFeedClient();
 const getFeedJson = feedClient.get;
