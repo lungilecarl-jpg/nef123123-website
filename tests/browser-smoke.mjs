@@ -320,6 +320,14 @@ try {
       assert.equal(await assistance.locator('a[href="tel:+27114032313"]').count(),1);
       await assistance.scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector('#effAssistanceCard img').naturalWidth>0);
+      const emblem=assistance.locator('.eff-emblem');
+      const emblemMotion=()=>emblem.evaluate(el=>getComputedStyle(el).animationName);
+      assert.equal(await emblemMotion(),'none','Reduced motion should keep the EFF emblem still');
+      assert.ok(await emblem.evaluate(el=>{
+        const image=el.getBoundingClientRect(),frame=el.parentElement.getBoundingClientRect();
+        return image.width>0&&image.height>0&&image.left>=frame.left&&image.right<=frame.right&&
+          image.top>=frame.top&&image.bottom<=frame.bottom;
+      }),'EFF emblem clipped at '+width+'px');
       const contactToggle=assistance.locator('summary');
       assert.ok(await assistance.evaluate(card=>{
         const r=card.getBoundingClientRect(),logo=card.querySelector('.eff-assistance-identity').getBoundingClientRect();
@@ -783,6 +791,7 @@ try {
         const toggle=page.locator('#portalMotionToggle');
         await page.emulateMedia({reducedMotion:'no-preference'});
         await page.waitForFunction(()=>document.documentElement.dataset.portalMotion==='enabled');
+        assert.equal(await emblemMotion(),'eff-float');
         const hero=page.locator('#top-stories .msn-hero-card');
         await hero.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
         await page.mouse.move(1,1);
@@ -804,6 +813,7 @@ try {
         await page.waitForFunction(()=>!document.querySelector('.msn-hero-card')?.classList.contains('nef-depth-active'));
         await toggle.click();
         assert.equal(await toggle.innerText(),'Resume');
+        assert.equal(await emblemMotion(),'none');
         assert.equal(await page.locator('html').getAttribute('data-portal-motion'),'paused');
         assert.equal(await page.evaluate(()=>sessionStorage.getItem('nef123123.motion.paused')),'1');
         const pausedBox=await hero.boundingBox();

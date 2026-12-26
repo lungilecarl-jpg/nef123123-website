@@ -192,13 +192,40 @@
 
         <article class="msn-card eff-assistance-card" id="effAssistanceCard" data-searchable aria-labelledby="effAssistanceTitle">
           <a class="eff-assistance-identity" href="https://effonline.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit the official EFF website">
-            <!-- EFF logo: https://seeklogo.com/vector-logo/342603/economic-freedom-fighters (same mark used by effonline.org). -->
-            <img src="/assets/eff-assistance-logo.png" alt="Economic Freedom Fighters (EFF) logo" width="600" height="600" loading="eager" decoding="async">
+            <canvas class="eff-fabric" width="600" height="450" aria-hidden="true"></canvas>
+            <span class="eff-emblem">
+              <svg class="eff-casting" viewBox="0 0 600 350" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="eff-gold" x2="100%" y2="32%">
+                    <stop stop-color="#fff0a8"/><stop offset=".14" stop-color="#96621d"/>
+                    <stop offset=".27" stop-color="#fff3bd"/><stop offset=".42" stop-color="#e79a35"/>
+                    <stop offset=".56" stop-color="#ffefa3"/><stop offset=".73" stop-color="#ac6916"/>
+                    <stop offset=".9" stop-color="#fff2b9"/><stop offset="1" stop-color="#cf8d27"/>
+                  </linearGradient>
+                  <linearGradient id="eff-enamel" x2=".2" y2="1">
+                    <stop stop-color="#fff"/><stop offset=".52" stop-color="#fffdf6"/>
+                    <stop offset="1" stop-color="#e5ded1"/>
+                  </linearGradient>
+                  <path id="eff-rim" d="M17 228 L77 171 Q81 166 89 166 L63 166 Q18 153 42 91 Q69 23 142 26 L224 49 Q249 55 259 79 L270 94 L368 39 Q398 25 410 55 Q417 79 393 94 L333 129 H555 Q581 129 581 155 V272 Q581 302 555 302 H307 Q291 302 285 286 L281 280 L258 307 Q252 321 230 321 H187 Q165 322 157 297 L139 216 L111 226 L28 245 Q9 250 17 228 Z"/>
+                </defs>
+                <g stroke-linejoin="round">
+                  <use href="#eff-rim" transform="translate(0 12)" fill="#6b3615" stroke="#542807" stroke-width="13"/>
+                  <use href="#eff-rim" transform="translate(0 6)" fill="url(#eff-gold)" stroke="url(#eff-gold)" stroke-width="14"/>
+                  <use href="#eff-rim" transform="translate(0 2)" fill="#704119" stroke="#704119" stroke-width="12"/>
+                  <use href="#eff-rim" fill="#fff5d8" stroke="url(#eff-gold)" stroke-width="13"/>
+                  <use href="#eff-rim" fill="url(#eff-enamel)" stroke="#fff" stroke-width="3"/>
+                </g>
+              </svg>
+              <span class="eff-ink">
+                <!-- EFF logo: https://seeklogo.com/vector-logo/342603/economic-freedom-fighters (same mark used by effonline.org). -->
+                <img src="/assets/eff-assistance-logo.png" alt="Economic Freedom Fighters (EFF) logo" width="600" height="600" loading="eager" decoding="async">
+              </span>
+            </span>
           </a>
           <div class="eff-assistance-copy">
             <div class="eff-assistance-heading">
               <h3 id="effAssistanceTitle">EFF assistance</h3>
-              <a href="tel:+27114032313">011 403 2313</a>
+              <a href="tel:+27114032313"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4a2 2 0 0 0-2 2c1 9 8 16 17 17a2 2 0 0 0 2-2v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2Z"/></svg>011 403 2313</a>
             </div>
             <div class="eff-assistance-links" role="group" aria-label="Official EFF services">
               <a href="https://effonline.org/labour-desk/" target="_blank" rel="noopener noreferrer">Labour Desk <span aria-hidden="true">↗</span></a>

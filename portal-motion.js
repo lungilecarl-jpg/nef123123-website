@@ -95,3 +95,73 @@ export function bindCardDepth(motionAllowed) {
   finePointer.addEventListener('change', reset);
   return reset;
 }
+
+// Draw a curved sash and light the whole fabric together so the folds cross the seams.
+function paintFabric(ctx, t) {
+  const wave = Math.sin(t);
+  ctx.fillStyle = '#d30a22';
+  ctx.fillRect(0, 0, 600, 450);
+  function band(offset, colour) {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.moveTo(0, 360 + 20 * wave + offset);
+    ctx.bezierCurveTo(180, 240 + 50 * wave + offset, 380, 375 + 44 * Math.cos(t) + offset,
+      600, 152 - 30 * wave + offset);
+    ctx.lineTo(600, 450);
+    ctx.lineTo(0, 450);
+    ctx.fill();
+  }
+  band(0, '#ffc761');
+  band(4, '#15151b');
+  band(63, '#ffcf6c');
+  band(67, '#007c4a');
+
+  const light = ctx.createLinearGradient(-60 + 35 * wave, 0, 580, 350 + 50 * Math.cos(t));
+  const folds = [
+    [0, '#230007cc'], [.075, '#ffe9d940'], [.105, '#fff6ed66'], [.15, '#fff4da00'],
+    [.22, '#17000caa'], [.245, '#13000cb8'], [.32, '#23000900'], [.375, '#fff4ef52'],
+    [.42, '#fff4e000'], [.53, '#19000bb8'], [.61, '#10000900'], [.675, '#fff9ef59'],
+    [.72, '#fff6eb00'], [.79, '#10000aaa'], [.88, '#15001200'], [.935, '#fff7ed4a'], [1, '#12001399'],
+  ];
+  for (const [position, colour] of folds) {
+    const ripple = .021 * Math.sin(position * 17 - t);
+    light.addColorStop(position === 0 || position === 1 ? position : position + ripple, colour);
+  }
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, 600, 450);
+}
+
+export function bindEffFabric(canvas, motionAllowed) {
+  const ctx = canvas?.getContext('2d', { alpha: false });
+  if (!ctx) return () => {};
+  let visible = !('IntersectionObserver' in window);
+  let timer, last, phase = 0;
+  function draw() {
+    const now = performance.now();
+    phase += Math.min(100, now - last) * .0007;
+    last = now;
+    paintFabric(ctx, phase);
+    // Slow folds only need 16 frames per second.
+    timer = setTimeout(draw, 62);
+  }
+  function sync() {
+    clearTimeout(timer);
+    if (!visible || document.hidden) return;
+    if (!canvas.dataset.ready) {
+      paintFabric(ctx, phase);
+      canvas.dataset.ready = 'true';
+    }
+    if (motionAllowed()) {
+      last = performance.now();
+      timer = setTimeout(draw, 62);
+    }
+  }
+  if (!visible) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', sync);
+  return sync;
+}
