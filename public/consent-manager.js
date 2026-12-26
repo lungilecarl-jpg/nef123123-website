@@ -216,7 +216,7 @@
     }
 
     if (adsGranted) {
-      loadAdSenseScript();
+      if (currentScript?.getAttribute('data-no-ads') == null) loadAdSenseScript();
     } else if (options.clearDisabledCookies !== false && clearedCookies.length === 0) {
       clearedCookies = clearFirstPartyGoogleCookies();
     }

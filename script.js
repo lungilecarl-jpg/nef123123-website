@@ -1,6 +1,6 @@
 import { affiliateStyleSlides, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
-import { storyShareHtml, enableSharing } from './story-sharing.js';
+import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
 import { compareNewsReports, propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
 const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
@@ -1395,6 +1395,22 @@ const articleModalSource = document.getElementById('articleModalSource');
 let lastReaderTrigger = null;
 let activeEditorialSlug = null;
 
+// Share only links included in the deployed edition. A browser fallback
+// or a failed lookup must leave the original publisher link usable.
+let readerVersion = 0;
+async function addPublishedReportLink(article, version) {
+  try {
+    const links = await getFeedJson('/data/report-links.json', { cache:'no-cache' });
+    if (version !== readerVersion || articleReaderModal.hidden) return;
+    const html = reportShareHtml(links?.[article.reportUrl], article.title);
+    if (!html) return;
+    articleReaderTitle.insertAdjacentHTML('afterend', html);
+    enableSharing(articleReaderModal.querySelector('.story-share'), article.title);
+  } catch {
+    // The report and its source are independent of the sharing lookup.
+  }
+}
+
 function openArticleReader(articleOrId, triggerEl, options = {}) {
   const article =
     typeof articleOrId === 'string' ? articleCatalog[articleOrId] : articleOrId;
@@ -1404,10 +1420,13 @@ function openArticleReader(articleOrId, triggerEl, options = {}) {
   if (articleModalCategory) articleModalCategory.textContent = article.category || 'NEF123123';
   if (articleReaderTitle) articleReaderTitle.textContent = article.title || '';
   // A live wire brief may have no NEF article URL. Never reuse the last story's buttons.
+  readerVersion++;
   articleReaderModal.querySelector('.story-share')?.remove();
   if (articleReaderTitle && article.slug && Object.values(articleCatalog).some(entry => entry.slug === article.slug)) {
     articleReaderTitle.insertAdjacentHTML('afterend', storyShareHtml(article.slug, article.title));
     enableSharing(articleReaderModal.querySelector('.story-share'), article.title);
+  } else if (articleReaderTitle && article.reportUrl && !article.slug) {
+    addPublishedReportLink(article, readerVersion);
   }
   if (articleModalMedia && articleModalImg) {
     if (article.img) {
@@ -5204,6 +5223,7 @@ document.addEventListener('keydown', (event) => {
       openArticleReader(
         {
           slug: item.slug || undefined,
+          reportUrl: item.url,
           dot: item.priority === 'critical' ? 'CR' : 'HI',
           category: `${item.priority.toUpperCase()} · ${item.desk.toUpperCase()}`,
           title: item.title,
@@ -5628,6 +5648,7 @@ document.addEventListener('keydown', (event) => {
           cta: 'Read Dispatch',
           ariaLabel: `Read ${item.priority} wire report: ${item.title}`,
           readerArticle: {
+            reportUrl: item.url,
             dot: item.priority === 'critical' ? 'CR' : 'HI',
             category: `${item.priority.toUpperCase()} · ${item.desk.toUpperCase()}`,
             title: item.title,

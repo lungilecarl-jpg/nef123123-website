@@ -4,7 +4,15 @@ import { addReaderSave } from './saved-stories.js';
 // Never pass on a reader's query string, referral codes or fragment.
 export function storyShareHtml(slug, title) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug || '')) return '';
-  const url = 'https://www.nef123123.co.za/news/' + slug;
+  return shareControls('https://www.nef123123.co.za/news/' + slug, title);
+}
+
+export function reportShareHtml(id, title) {
+  if (typeof id !== 'string' || !/^[0-9a-f]{20}$/.test(id)) return '';
+  return shareControls('https://www.nef123123.co.za/brief/' + id + '/', title);
+}
+
+function shareControls(url, title) {
   const campaign = (source) => url + '?utm_source=' + source + '&utm_medium=social&utm_campaign=reader_share';
   const wa = encodeURIComponent(title + '\n' + campaign('whatsapp'));
   const fb = encodeURIComponent(campaign('facebook'));

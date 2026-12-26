@@ -8090,3 +8090,31 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   text-decoration:underline; text-underline-offset:4px;
 }
 #amazonDealsTitle { scroll-margin-top:160px; }
+
+/* Direct links to reports published by other newsrooms. */
+.brief-page { background:var(--surface-sub); color:var(--ink); }
+.brief-page main { max-width:780px; margin:0 auto; padding:22px clamp(12px,4vw,32px) 54px; }
+.brief-page main > .brand { display:inline-flex; margin:0 0 20px; }
+.brief-page article {
+  border:1px solid var(--line); border-top:5px solid var(--blue-dark); border-radius:12px;
+  padding:clamp(16px,4vw,32px); background:var(--surface); box-shadow:var(--portal-shadow);
+}
+.brief-info { font:800 13px/1.4 system-ui,sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--blue-dark); }
+.brief-page h1 { font:700 clamp(24px,5vw,39px)/1.16 'Playfair Display',Georgia,serif; margin:10px 0 14px; overflow-wrap:anywhere; }
+.brief-page p { font:400 15px/1.5 system-ui,sans-serif; color:var(--muted); }
+.brief-page article img { width:100%; max-height:345px; object-fit:cover; border-radius:9px; margin-top:18px; }
+.brief-original {
+  display:block; padding:14px; margin:20px 0 10px; text-align:center; border-radius:9px;
+  color:#fff; background:var(--blue-dark); font-weight:750;
+}
+.brief-page .brief-note { font-size:13px; }
+.brief-page nav { display:flex; gap:8px; flex-wrap:wrap; margin:18px 0; }
+.brief-page nav a {
+  flex:auto; padding:13px; border-radius:9px; text-align:center; color:var(--deep);
+  background:var(--surface); font-weight:700; border:1px solid var(--line-strong);
+}
+.brief-page a:hover { text-decoration:underline; }
+.brief-page #openConsentSettingsBtn {
+  background:none; color:var(--muted); border:none; min-height:44px;
+  text-decoration:underline; font-size:14px; cursor:pointer;
+}
