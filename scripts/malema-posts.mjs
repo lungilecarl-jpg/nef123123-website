@@ -1,6 +1,6 @@
 // News feeds supply candidate URLs only. X oEmbed must confirm the post and
 // author. Never put third-party HTML or executable widgets in the saved card.
-import { fetchWithTimeout } from '../live-feed-resilience.js';
+import { fetchWithTimeout, MALEMA_PORTRAITS as portraits, malemaPortraitAt } from '../live-feed-resilience.js';
 
 const profile = 'https://x.com/Julius_S_Malema';
 const articleHosts = new Set(['www.citizen.co.za','www.dailymaverick.co.za','www.sabcnews.com','businesstech.co.za']);
@@ -91,9 +91,8 @@ export async function refreshPostPreviews(html,results,{fetchImpl=globalThis.fet
   return renderActivity(html,rows);
 }
 
-// Rotate on a new latest ID only. The same post keeps the same picture across
-// page loads and retries. These are existing editorial portraits on the site.
-const portraits=['/assets/malema-x-portrait.jpg','/src/assets/images/regenerated_image_1794523988514.jpg','/assets/news/malema-bombshell-names.jpg','/assets/news/malema-court-venue.jpg'];
+// The stored picture is the activity offset. Only confirmed new X activity
+// advances it. The independent clock must never be written back to the feed.
 const photoPattern=/(<img class="malema-x-photo" src=")([^"]+)(")/;
 function renderActivity(html,rows){
   const before=html.indexOf(start),after=html.indexOf(end);
@@ -106,6 +105,17 @@ function renderActivity(html,rows){
   if(ids[0] <= (linkedPosts(current)[0]||''))return updated;
   return updated.replace(photoPattern,(_,open,previous,close)=>
     open+portraits[(portraits.indexOf(previous)+1)%portraits.length]+close);
+}
+
+// Preselect the right local photo for initial paint without changing the source
+// index.html. Preserve the offset so the browser can correct stale builds.
+export function renderTimedPortrait(html, now=Date.now()){
+  return html.replace(photoPattern, (match, open, src, close) => {
+    const base=portraits.indexOf(src);
+    if(base<0)return match;
+    const {index}=malemaPortraitAt(base,now);
+    return open+portraits[index]+close+' data-portrait-base="'+base+'"';
+  });
 }
 
 export function activitySnapshot(html){

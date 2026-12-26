@@ -1,4 +1,4 @@
-import { affiliateStyleSlides, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
+import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
@@ -5769,8 +5769,42 @@ document.addEventListener('keydown', (event) => {
   if(!card)return;
   const links=[...card.querySelectorAll('.malema-post')];
   const photo=card.querySelector('.malema-x-photo');
-  const pictures=['/assets/malema-x-portrait.jpg',regeneratedImg,'/assets/news/malema-bombshell-names.jpg','/assets/news/malema-court-venue.jpg'];
-  if(links.length!==2||!photo)return;
+  if(!photo)return;
+  // Vite fingerprints the source image. The other three are public files.
+  const pictures=MALEMA_PORTRAITS.map(path=>path.startsWith('/src/') ? regeneratedImg : path);
+  const initial=photo.getAttribute('src');
+  let base=Number(photo.dataset.portraitBase ?? MALEMA_PORTRAITS.indexOf(initial));
+  if(!Number.isInteger(base)||!pictures[base])base=0;
+
+  // Keep the clock independent of X, connectivity and the visibility of the
+  // news feed. Recompute from wall time after the browser sleeps or restores.
+  let timer, revision=0;
+  function rotatePortrait(){
+    clearTimeout(timer);
+    const now=Date.now();
+    const {index,nextChange}=malemaPortraitAt(base,now);
+    timer=setTimeout(rotatePortrait,nextChange-now);
+    const version=++revision;
+    function show(offset){
+      if(version!==revision||offset>=pictures.length)return;
+      const url=new URL(pictures[(index+offset)%pictures.length],document.baseURI).href;
+      if(photo.src===url && photo.naturalWidth>0)return;
+      // Avoid replacing a working photo with a broken one during an outage.
+      const candidate=new Image();
+      candidate.onload=()=>{
+        if(version===revision && photo.src!==url)photo.src=url;
+      };
+      candidate.onerror=()=>show(offset+1);
+      candidate.src=url;
+    }
+    show(0);
+  }
+  rotatePortrait();
+  window.addEventListener('pageshow',rotatePortrait);
+  window.addEventListener('online',rotatePortrait);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)rotatePortrait();});
+
+  if(links.length!==2)return;
   let latest=links[0].href.split('/').pop();
   const check=createRefreshGate(async()=>{
     const activity=await getFeedJson('/data/malema-activity.json',{cache:'no-cache',timeout:4500});
@@ -5787,7 +5821,8 @@ document.addEventListener('keydown', (event) => {
       link.querySelector('span').textContent=post.text;
     }
     latest=posts[0].id;
-    photo.src=pictures[activity.photo];
+    base=activity.photo;
+    rotatePortrait();
   },{intervalMs:60000});
   startVisibleRefresh(check,60000,{target:card,margin:0});
 })();
