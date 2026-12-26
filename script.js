@@ -1,7 +1,7 @@
 import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
-import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
+import { bindSwipeNavigation, bindCardDepth, bindEffFabric } from './portal-motion.js';
 import { compareNewsReports, propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
 const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
 const faoSchwarzImg = new URL('./src/assets/images/fao-schwarz-store-b0d0vnini.jpg', import.meta.url).href;
@@ -544,10 +544,13 @@ try { motionPaused = sessionStorage.getItem('nef123123.motion.paused') === '1'; 
 const prefersReducedMotion = () => reducedMotionQuery?.matches === true || motionPaused;
 const resetCardDepth = bindCardDepth(() => !prefersReducedMotion());
 
+const syncEffFabric = bindEffFabric(document.querySelector('#effAssistanceCard .eff-fabric'), () => !prefersReducedMotion());
+
 function syncMotionPreference() {
   const systemReduced = reducedMotionQuery?.matches === true;
   document.documentElement.dataset.portalMotion = prefersReducedMotion() ? 'paused' : 'enabled';
   resetCardDepth();
+  syncEffFabric();
   if (motionToggle) {
     motionToggle.disabled = systemReduced;
     motionToggle.textContent = systemReduced ? 'Motion off' : motionPaused ? 'Resume' : 'Pause';
