@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T06:42:15.692Z",
+  "updatedAt": "2026-12-26T10:45:39.440Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -14,11 +14,11 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 7,
-    "high": 17,
+    "critical": 6,
+    "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 66,
+    "excludedNonPriority": 65,
     "duplicatesBlocked": 0
   },
   "items": [
@@ -41,7 +41,91 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1388
+      "trendingScore": 1382
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "slug": null,
+      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
+      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
+      "paragraphs": [
+        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:25:03.000Z",
+      "updatedAt": "2026-12-26T10:25:03.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
+      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "slug": null,
+      "title": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
+      "summary": "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people.",
+      "paragraphs": [
+        "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:54:01.000Z",
+      "updatedAt": "2026-12-26T09:54:01.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/DRC-Floods.jpg",
+      "imageAlt": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "slug": null,
+      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
+      "paragraphs": [
+        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:28:34.000Z",
+      "updatedAt": "2026-12-26T09:28:34.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
+      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 888
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "slug": null,
+      "title": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "summary": "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party",
+      "paragraphs": [
+        "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T07:01:00.000Z",
+      "updatedAt": "2026-12-26T07:01:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Zuma-1200x800-1.jpg",
+      "imageAlt": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 884
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
@@ -62,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 883
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
@@ -83,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 886
+      "trendingScore": 879
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
@@ -104,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 860
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -124,27 +208,6 @@
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 863
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
-      "slug": null,
-      "title": "Bad news for petrol prices in South Africa in January",
-      "summary": "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January.",
-      "paragraphs": [
-        "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January."
-      ],
-      "url": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
-      "externalUrl": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T09:00:00.000Z",
-      "updatedAt": "2026-12-25T09:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/03/Petrol-price-pain-v2.jpg",
-      "imageAlt": "Bad news for petrol prices in South Africa in January",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
       "priority": "high",
       "trendingScore": 857
     },
@@ -167,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1331
+      "trendingScore": 1325
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -188,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1302
+      "trendingScore": 1296
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -209,28 +272,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1301
+      "trendingScore": 1295
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
+      "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
       "slug": null,
-      "title": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand [VIDEO]",
-      "summary": "The mass shooting occurred in Toekomsrus in Gauteng.",
+      "title": "Bad news for petrol prices in South Africa in January",
+      "summary": "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January.",
       "paragraphs": [
-        "The mass shooting occurred in Toekomsrus in Gauteng."
+        "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
+      "url": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
+      "externalUrl": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-23T09:33:47.000Z",
-      "updatedAt": "2026-12-23T09:33:47.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Illegal-mining-shooting-zama-zamas-Toekomsrus-West-rand.jpg",
-      "imageAlt": "Several dead in suspected zama zama mass shooting on Joburg’s West Rand [VIDEO]",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "publishedAt": "2026-12-25T09:00:00.000Z",
+      "updatedAt": "2026-12-25T09:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/03/Petrol-price-pain-v2.jpg",
+      "imageAlt": "Bad news for petrol prices in South Africa in January",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1286
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 851
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
@@ -251,70 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 852
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
-      "slug": null,
-      "title": "South Africa facing a major roadblock",
-      "summary": "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits.",
-      "paragraphs": [
-        "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits."
-      ],
-      "url": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
-      "externalUrl": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T05:00:00.000Z",
-      "updatedAt": "2026-12-25T05:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/09/Ramaphosa-gas.jpg",
-      "imageAlt": "South Africa facing a major roadblock",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 851
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "slug": null,
-      "title": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
-      "summary": "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini.",
-      "paragraphs": [
-        "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T03:58:02.000Z",
-      "updatedAt": "2026-12-25T03:58:02.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Limpopo-Dagga.jpg",
-      "imageAlt": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 850
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
-      "slug": null,
-      "title": "CHRISTMAS EVE KILLING: Police follow leads after Shauwn Mkhize’s influencer stepdaughter is murdered in Joburg",
-      "summary": "Sbahle Mpisane, stepdaughter of Shauwn Mkhize, has been found stabbed to death in Johannesburg, months after posting online about an apparent stalker she feared might kill her.",
-      "paragraphs": [
-        "Sbahle Mpisane, stepdaughter of Shauwn Mkhize, has been found stabbed to death in Johannesburg, months after posting online about an apparent stalker she feared might kill her."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T21:06:32.000Z",
-      "updatedAt": "2026-12-24T21:06:32.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/tnfGiyxQNN_jTlwSh1443J1skXA=/800x0/smart/filters:strip_exif()/file/attachments/orphans/caryn-sbahle-killed1_466862.jpg",
-      "imageAlt": "CHRISTMAS EVE KILLING: Police follow leads after Shauwn Mkhize’s influencer stepdaughter is murdered in Joburg",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 840
+      "trendingScore": 846
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-26T06:42:15.692Z",
+  "lastAttemptedAt": "2026-12-26T10:45:39.440Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -561,7 +561,7 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 33
+      "eligible": 34
     },
     {
       "id": "dailymaverick-sa",
