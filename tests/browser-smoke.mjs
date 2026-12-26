@@ -119,18 +119,21 @@ try {
       if(initialWidgets.markets>initialWidgets.height+600)assert.equal(initialMarketCalls,0,'Offscreen markets started requesting prices');
       console.log('BROWSER_DEFERRED_WIDGETS '+JSON.stringify({width,initialSportCalls,initialMarketCalls,...initialWidgets}));
       const stores=page.locator('#news-ads .amazon-stores a');
-      assert.equal(await stores.count(),2);
-      const [uk,us]=await stores.evaluateAll(links=>links.map(a=>{
+      assert.equal(await stores.count(),3);
+      const [uk,us,de]=await stores.evaluateAll(links=>links.map(a=>{
         const r=a.getBoundingClientRect();
         return {href:a.href,text:a.innerText,top:r.top,width:r.width,height:r.height,
           fits:a.scrollWidth<=a.clientWidth+1, safe:a.target==='_blank'&&a.relList.contains('sponsored')&&a.relList.contains('noopener')};
       }));
       assert.equal(uk.href,'https://www.amazon.co.uk/deals?tag=nef123123-21');
       assert.equal(us.href,'https://link.amazon/B0fHX002w');
+      assert.equal(de.href,'https://www.amazon.de/deals?tag=nef12312302-21');
       assert.match(uk.text,/Amazon UK[\s\S]*GBP/);
       assert.match(us.text,/Amazon US[\s\S]*USD/);
-      assert.ok(uk.top===us.top && Math.abs(uk.width-us.width)<1);
-      assert.ok([uk,us].every(s=>s.fits && s.safe && s.height>=44));
+      assert.match(de.text,/Amazon Germany[\s\S]*EUR/);
+      if(width<=680) assert.ok(uk.top+uk.height<=us.top && us.top+us.height<=de.top);
+      else assert.ok(uk.top===us.top && us.top===de.top);
+      assert.ok([uk,us,de].every(s=>s.fits && s.safe && s.height>=44 && Math.abs(s.width-uk.width)<1));
       const placements=await page.locator('#liveTrendingAdsGrid .affiliate-ad-card').evaluateAll(cards=>cards.map(card=>{
         const pic=card.querySelector('img'),heading=card.querySelector('h4'),price=card.querySelector('.ad-offer-price');
         const r=card.getBoundingClientRect(),h=heading.getBoundingClientRect(),p=price.getBoundingClientRect(),im=pic.getBoundingClientRect();
@@ -1128,6 +1131,7 @@ try {
       const events=()=>page.evaluate(()=>window.dataLayer.filter(cmd=>cmd[0]==='event').map(cmd=>[cmd[1],cmd[2]]));
       await page.goto(origin+'/?utm_source=facebook&utm_medium=social&utm_campaign=weekly_brief#news-ads');
       const uk=page.locator('.amazon-stores a').first();
+      const de=page.getByRole('link',{name:/Amazon Germany/});
       await uk.click();
       assert.deepEqual(await events(),[]);
       await page.evaluate(()=>window.nefConsent.setConsent({analytics:false,advertising:true}));
@@ -1136,7 +1140,8 @@ try {
       await page.evaluate(()=>window.nefConsent.setConsent({analytics:true,advertising:false}));
       await uk.focus();
       await page.keyboard.press('Enter');
-      await page.locator('.amazon-stores a small').last().click();
+      await page.getByRole('link',{name:/Amazon US Shop deals/}).click();
+      await de.click();
       const product=page.locator('#liveTrendingAdsGrid a').first();
       const asin=new URL(await product.getAttribute('href')).pathname.split('/')[2];
       await product.locator('h4').click();
@@ -1147,13 +1152,15 @@ try {
       assert.deepEqual(await events(),[
         ['amazon_uk_click',{send_to,placement:'storefront'}],
         ['amazon_us_click',{send_to,placement:'storefront'}],
+        ['amazon_de_click',{send_to,placement:'storefront'}],
         ['amazon_us_click',{send_to,placement:'product_grid',product_asin:asin}],
         ['sponsor_email_click',{send_to,placement:'sponsor_panel'}],
         ['social_profile_click',{send_to,social_platform:'facebook'}],
       ]);
       await page.evaluate(()=>window.nefConsent.withdrawConsent());
       await uk.click();
-      assert.equal((await events()).length,5);
+      await de.click();
+      assert.equal((await events()).length,6);
       await page.goto(origin+'/contact.html');
       await page.evaluate(()=>window.nefConsent.setConsent({analytics:true,advertising:false}));
       await page.locator('a[data-sponsor-email]').click();

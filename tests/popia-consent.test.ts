@@ -572,6 +572,7 @@ test('POPIA-4. Privacy policy, newsletter disclosure, and commercial affiliate d
   assert.match(privacyHtml, /newsletter subscription storage is currently paused/i);
   assert.match(privacyHtml, /nef123123-20/);
   assert.match(privacyHtml, /nef123123-21/);
+  assert.match(privacyHtml, /nef12312302-21/);
   assert.equal(/popia certified|legally certified|100% popla compliant seal/i.test(privacyHtml), false);
 
   // Homepage commercial & newsletter disclosure checks
