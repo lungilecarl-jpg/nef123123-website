@@ -517,7 +517,13 @@ test('P2-16. Homepage SEO brand identity, single WebSite JSON-LD schema, and can
   }
   assert.equal(websiteNodes.length, 1, 'Homepage must contain exactly one WebSite structured data node');
   assert.equal(websiteNodes[0].name, 'NEF123123');
-  assert.deepEqual(websiteNodes[0].alternateName, ['Navigant Economic Freedom', 'nef123123.co.za']);
+  assert.equal(websiteNodes[0].alternateName, 'Navigant Economic Freedom');
+  const headings = [...indexHtml.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.deepEqual(headings.map(match => match[1].replace(/<[^>]+>/g, '').trim()), ['NEF123123']);
+  const publisher = JSON.parse(ldMatches[0][1])['@graph'].find((node: Record<string, unknown>) =>
+    node['@type'] === 'NewsMediaOrganization');
+  assert.equal(publisher.name, websiteNodes[0].name);
+  assert.equal(publisher.alternateName, websiteNodes[0].alternateName);
   assert.equal(websiteNodes[0].url, 'https://www.nef123123.co.za/');
 
   // Helper using node:http so raw Host headers are transmitted (fetch strips Host as a forbidden header)

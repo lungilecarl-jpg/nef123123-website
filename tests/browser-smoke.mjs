@@ -78,6 +78,14 @@ try {
       const response=await page.goto(origin+'/',{waitUntil:'load'});
       assert.equal(response.status(),200);
       await page.waitForFunction(()=>typeof window.nefAddDynamicHeroSlides==='function');
+      // The client refreshes JSON-LD on startup. Keep the domain out of display names.
+      const siteNames=await page.locator('#structuredData').evaluate(el=>
+        JSON.parse(el.textContent)['@graph'].filter(node=>node['@type']==='WebSite')
+          .map(node=>[node.name,node.alternateName,node.url]));
+      assert.deepEqual(siteNames,[['NEF123123','Navigant Economic Freedom','https://www.nef123123.co.za/']]);
+      const masthead=page.locator('header h1');
+      assert.equal(await masthead.innerText(),'NEF123123');
+      assert.ok(await masthead.isVisible());
       await page.locator('#nefConsentBanner').waitFor({state:'visible'});
       await page.locator('#nefConsentBanner [data-consent-action="essential"]').click();
       await page.locator('#nefConsentBanner').waitFor({state:'hidden'});
