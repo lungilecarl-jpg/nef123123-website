@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-27",
-  "updatedAt": "2026-12-26T22:21:33.070Z",
+  "updatedAt": "2026-12-26T23:45:34.098Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,7 +18,7 @@
     "high": 20,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 67,
+    "excludedNonPriority": 74,
     "duplicatesBlocked": 0
   },
   "items": [
@@ -41,7 +41,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1365
+      "trendingScore": 1363
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
+      "slug": null,
+      "title": "The South African who went to Harvard and runs the country’s finances",
+      "summary": "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances.",
+      "paragraphs": [
+        "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances."
+      ],
+      "url": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
+      "externalUrl": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T14:00:00.000Z",
+      "updatedAt": "2026-12-26T14:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/Duncan-Pieterse.jpeg",
+      "imageAlt": "The South African who went to Harvard and runs the country’s finances",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 875
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
@@ -62,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 872
+      "trendingScore": 870
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -83,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 871
+      "trendingScore": 869
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
@@ -104,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 871
+      "trendingScore": 869
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
@@ -125,7 +146,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 865
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
+      "slug": null,
+      "title": "Taxpayers in South Africa could be slapped with a R13 billion bill, and a diesel ban is coming",
+      "summary": "Here are five important things happening in and affecting South Africa on Saturday, 26 December 2026.",
+      "paragraphs": [
+        "Here are five important things happening in and affecting South Africa on Saturday, 26 December 2026."
+      ],
+      "url": "https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
+      "externalUrl": "https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T06:09:45.000Z",
+      "updatedAt": "2026-12-26T06:09:45.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2023/11/Godongwana-money-e1798264830863.jpg",
+      "imageAlt": "Taxpayers in South Africa could be slapped with a R13 billion bill, and a diesel ban is coming",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 864
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
@@ -146,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 865
+      "trendingScore": 863
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
@@ -167,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 862
+      "trendingScore": 860
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -188,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1308
+      "trendingScore": 1305
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
@@ -209,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 841
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -230,49 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 839
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
-      "slug": null,
-      "title": "Bad news for petrol prices in South Africa in January",
-      "summary": "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January.",
-      "paragraphs": [
-        "While petrol price recoveries are still in the black, they are no longer large enough to counter the reversal of National Treasury’s tax relief in January."
-      ],
-      "url": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
-      "externalUrl": "https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T09:00:00.000Z",
-      "updatedAt": "2026-12-25T09:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/03/Petrol-price-pain-v2.jpg",
-      "imageAlt": "Bad news for petrol prices in South Africa in January",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 834
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
-      "slug": null,
-      "title": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
-      "summary": "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026.",
-      "paragraphs": [
-        "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026."
-      ],
-      "url": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
-      "externalUrl": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T05:27:48.000Z",
-      "updatedAt": "2026-12-25T05:27:48.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/DStv-4.jpg",
-      "imageAlt": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 837
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 826
+      "trendingScore": 824
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 816
+      "trendingScore": 814
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-26T22:21:33.070Z",
+  "lastAttemptedAt": "2026-12-26T23:45:34.098Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -570,8 +570,8 @@
     },
     {
       "id": "businesstech-sa",
-      "status": "unavailable",
-      "eligible": 0
+      "status": "available",
+      "eligible": 3
     },
     {
       "id": "sabc-south-africa",

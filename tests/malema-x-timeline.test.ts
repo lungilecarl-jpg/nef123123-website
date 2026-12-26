@@ -44,7 +44,7 @@ test('Daily regeneration preserves all X card markup and the resource pair',()=>
     fs.writeFileSync(file,original);syncIndexHtmlLiveTrendingCards(snapshot,file);
     const next=fs.readFileSync(file,'utf8'),card=(html:string)=>html.match(/<article\b[^>]*id="malemaXCard"[^>]*>[\s\S]*?<\/article>/)?.[0];
     assert.ok(card(original));assert.equal(card(next),card(original));
-    assert.equal((next.match(/data-live-trending-card="true"/g)||[]).length,5);
+    assert.equal((next.match(/data-live-trending-card="true"/g)||[]).length,9);
   }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
 
