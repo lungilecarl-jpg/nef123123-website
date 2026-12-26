@@ -125,7 +125,7 @@ try {
         return {href:a.href,text:a.innerText,top:r.top,width:r.width,height:r.height,
           fits:a.scrollWidth<=a.clientWidth+1, safe:a.target==='_blank'&&a.relList.contains('sponsored')&&a.relList.contains('noopener')};
       }));
-      assert.equal(uk.href,'https://link.amazon/B07rRjGJP');
+      assert.equal(uk.href,'https://www.amazon.co.uk/deals?tag=nef123123-21');
       assert.equal(us.href,'https://link.amazon/B0fHX002w');
       assert.match(uk.text,/Amazon UK[\s\S]*GBP/);
       assert.match(us.text,/Amazon US[\s\S]*USD/);

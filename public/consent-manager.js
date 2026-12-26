@@ -629,7 +629,7 @@
   // Keep reporting independent of navigation. Only send fixed labels and
   // validated product identifiers, never link text, email bodies or raw URLs.
   const storeLinks = new Map([
-    ['https://link.amazon/B07rRjGJP', 'amazon_uk_click'],
+    ['https://www.amazon.co.uk/deals?tag=nef123123-21', 'amazon_uk_click'],
     ['https://link.amazon/B0fHX002w', 'amazon_us_click'],
   ]);
   const profileLinks = new Map([
