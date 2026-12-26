@@ -7521,66 +7521,54 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   :is(.sa-re-tab, .weather-city-tab, .sport-unified-head .sport-tab) { min-height: 44px; }
 }
 
-/* Keep the assistance controls still while the flag and enamel move independently. */
+/* Studio lighting stays behind the original EFF mark, clear of the contact controls. */
 #top-stories #effAssistanceCard {
   container-type:inline-size;
-  background:#10151a; border:1px solid #321619;
-  box-shadow:0 5px 16px #32121921,0 1px 3px #260c0e30;
+  background:#10151a; border:1px solid #b5b5b5;
+  box-shadow:0 5px 16px #16181b21,0 1px 3px #16181b30;
 }
 .eff-assistance-identity {
   display:flex; align-items:center; justify-content:center;
   flex:1 0 265px; position:relative; isolation:isolate; overflow:hidden;
   perspective:750px;
   background:
-    linear-gradient(145deg,#fff6 0%,transparent 18%,#14000a96 33%,transparent 48%,#1a000c9e 63%,#fff2 80%,#0006),
-    linear-gradient(159deg,#7c0012,#ec122e 42%,#ac0018 66%,#ffcb63 66.4%,#140e12 66.9%,#080609 76%,#e3af52 76.4%,#006d43 77%,#003523);
-}
-.eff-fabric {
-  position:absolute; inset:0; height:100%; width:100%; pointer-events:none;
-  opacity:0; transition:opacity .25s;
-}
-.eff-fabric[data-ready] { opacity:1; }
-.eff-assistance-identity::before {
-  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(transparent 83%,#030b1094),radial-gradient(ellipse at center,transparent 52%,#1d000437);
+    radial-gradient(ellipse 75% 72% at 50% 48%,#fff 8%,#fafafa 43%,transparent 100%),
+    linear-gradient(#aeaeae,#dedede 52%,#bebebe);
 }
 .eff-emblem {
-  position:relative; display:block; z-index:2; pointer-events:none;
-  width:min(89%,380px); aspect-ratio:600/350;
-  transform-style:preserve-3d;
-  transform:translateY(-3px) rotateX(6deg) rotateY(-8deg) rotateZ(-5deg);
-}
-.eff-casting, .eff-ink {
-  position:absolute; inset:0; display:block; width:100%; height:100%;
-}
-.eff-casting { filter:drop-shadow(0 4px 3px #2806058c) drop-shadow(0 13px 11px #120205a6); }
-.eff-ink {
-  /* Clip just the unused white margin of the original square logo. */
-  clip-path:polygon(4% 66%,14% 49%,18% 48%,11% 46%,6% 38%,8% 26%,14% 14%,19% 10%,26% 8%,38% 16%,44% 29%,63% 12%,67% 15%,67% 21%,51% 38%,95% 38%,96% 42%,96% 83%,49% 83%,48% 73%,40% 90%,29% 90%,24% 57%,18% 63%,4% 69%);
+  position:relative; display:block; pointer-events:none;
+  width:min(97%,390px); aspect-ratio:600/270; bottom:16px;
+  /* Blend the PNG's white margins into the studio without changing the artwork. */
   mix-blend-mode:multiply;
 }
-.eff-ink img { display:block; width:100%; height:100%; object-fit:cover; }
-.eff-ink::after {
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(115deg,transparent 40%,#fff7 49%,#fffa 50%,transparent 59%);
-  transform:translateX(-125%);
+.eff-emblem img {
+  display:block; width:100%; height:100%; object-fit:cover;
+}
+.eff-emblem::before, .eff-emblem::after {
+  content:""; position:absolute; left:0; width:100%; pointer-events:none;
+}
+.eff-emblem::before {
+  top:82%; height:37%;
+  background:radial-gradient(ellipse closest-side at 46% 50%,#191a1c42,transparent 98%);
+}
+.eff-emblem::after {
+  top:99%; height:100%;
+  background:center / cover no-repeat url('/assets/eff-assistance-logo.png');
+  transform-origin:top; transform:scaleY(-.86) translateY(-100%);
+  filter:blur(2.5px);
+  mask-image:linear-gradient(to top,#0009,transparent 45%);
 }
 @keyframes eff-float {
-  0%,100% { transform:translate3d(0,-3px,0) rotateX(6deg) rotateY(-8deg) rotateZ(-5deg); }
-  50% { transform:translate3d(0,-9px,12px) rotateX(-4deg) rotateY(5deg) rotateZ(-3deg); }
-}
-@keyframes eff-glint {
-  0%,65% { transform:translateX(-125%); }
-  94%,100% { transform:translateX(125%); }
+  0%,100% { transform:rotateY(-4deg) rotateX(2deg); }
+  50% { transform:translate3d(0,-4px,9px) rotateY(4deg) rotateX(-2deg); }
 }
 @media (prefers-reduced-motion:no-preference) {
   html[data-portal-motion="enabled"] .eff-emblem {
     transition:rotate .2s,translate .2s; animation:eff-float 8s ease-in-out infinite;
   }
-  html[data-portal-motion="enabled"] .eff-ink::after { animation:eff-glint 8s ease-in-out infinite; }
   html[data-portal-motion="enabled"] #effAssistanceCard.nef-depth-active .eff-emblem {
-    rotate: y calc(var(--nef-tilt-y,0deg)*2);
-    translate: calc(100px * tan(var(--nef-tilt-y,0deg))) calc(-90px * tan(var(--nef-tilt-x,0deg)));
+    rotate:y calc(var(--nef-tilt-y,0deg)*2);
+    translate:calc(70px * tan(var(--nef-tilt-y,0deg))) calc(-60px * tan(var(--nef-tilt-x,0deg)));
   }
 }
 .eff-assistance-copy {
