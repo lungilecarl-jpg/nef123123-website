@@ -16,8 +16,8 @@ the following **GitHub Actions repository secrets**:
 Optionally set the GitHub Actions repository variable
 `AMAZON_CREATORS_CREDENTIAL_VERSION` to the issued credential version
 (`3.1` by default; `3.2` or `3.3` supported). Do not put secrets in source,
-browser code, chat messages, or committed data. The store tag remains
-`nef123123-20`. Run the normal Deploy NEF123123 to GitHub Pages workflow after
+browser code, chat messages, or committed data. The US product feed and API use
+`nef123123-20`. The separate UK deals link uses `nef123123-21`. Run the normal Deploy NEF123123 to GitHub Pages workflow after
 configuring credentials.
 
 The deploy job requests matching new, available, unrestricted featured offers
