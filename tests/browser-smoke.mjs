@@ -964,6 +964,54 @@ try {
     } finally {await context.close();}
   }
 
+  // Only public reports present in the deployed lookup may use a NEF share URL.
+  {
+    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+    try {
+      const external=[];
+      await ctx.route('**/*',route=>{
+        const url=new URL(route.request().url());
+        if(url.origin!==origin){external.push(url.href);return route.abort('internetdisconnected')}
+        if(url.pathname.startsWith('/api/'))return route.fulfill({status:404,body:'Static hosting'});
+        return route.continue();
+      });
+      const home=await ctx.newPage();
+      await home.goto(origin+'/');
+      await home.locator('#nefConsentBanner [data-consent-action="essential"]').click();
+      const links=await (await home.request.get(origin+'/data/report-links.json')).json();
+      const report=await ctx.newPage();
+      for(const grid of ['#latestNewsMsnGrid','#africaLiveGrid']){
+        const card=home.locator(grid+' [data-desk="Breaking News Wire"][data-wire-id] .msn-card-media-link').first();
+        await card.waitFor();
+        const source=await card.getAttribute('href');
+        assert.match(links[source],/^[a-f0-9]{20}$/);
+        await card.click();
+        const share=home.locator('#articleReaderModal .story-share');
+        await share.waitFor();
+        const canonical='https://www.nef123123.co.za/brief/'+links[source]+'/';
+        assert.equal(await share.getAttribute('data-url'),canonical);
+        assert.equal(await share.locator('[data-save-story]').count(),0);
+        const fb=new URL(await share.locator('.share-fb').getAttribute('href'));
+        const tracked=fb.searchParams.get('u');
+        assert.equal(tracked,canonical+'?utm_source=facebook&utm_medium=social&utm_campaign=reader_share');
+        await report.goto(tracked.replace('https://www.nef123123.co.za',origin));
+        assert.equal(await report.locator('h1').innerText(),await home.locator('#articleReaderTitle').innerText());
+        assert.equal(await report.locator('meta[property="og:url"]').getAttribute('content'),canonical);
+        const original=new URL(await report.locator('.brief-original').getAttribute('href'));
+        assert.equal(original.origin+original.pathname,new URL(source).origin+new URL(source).pathname);
+        assert.ok(await report.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        assert.equal(await report.locator('script[data-nef-consent-script]').count(),0);
+        await home.keyboard.press('Escape');
+        await home.locator('#articleReaderModal').waitFor({state:'hidden'});
+      }
+      await report.evaluate(()=>window.nefConsent.acceptAll());
+      assert.equal(await report.locator('script[data-nef-consent-script="ga4"]').count(),1);
+      assert.equal(await report.locator('script[data-nef-consent-script="adsense"]').count(),0);
+      assert.ok(!external.some(url=>url.startsWith('https://www.facebook.com/sharer/')));
+      console.log('BROWSER_REPORT_LINKS both sections, share target, publisher, preview and consent passed');
+    } finally {await ctx.close()}
+  }
+
   // Block every external request, including Analytics. Inspect the commands
   // queued for GA4 without sending test traffic, email or affiliate clicks.
   {
