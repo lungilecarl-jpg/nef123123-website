@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T02:21:08.631Z",
+  "updatedAt": "2026-12-26T06:42:15.692Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,10 +18,73 @@
     "high": 17,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 67,
+    "excludedNonPriority": 66,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "slug": null,
+      "title": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
+      "summary": "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression.",
+      "paragraphs": [
+        "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T05:30:00.000Z",
+      "updatedAt": "2026-12-26T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/3AMJxHWjG12dExFNldoTUlbDfJs=/800x0/smart/filters:strip_exif()/file/attachments/3002/ElizabethHolmesinYouCanSeeEverything_A24_389498.jpg",
+      "imageAlt": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1388
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+      "slug": null,
+      "title": "THE CONVERSATION: Three new laws put SA’s public service to the accountability test",
+      "summary": "President Cyril Ramaphosa’s signing of the Public Service Commission Act completes a trio of laws aimed at professionalising South Africa’s public service. By shifting administrative powers away from ministers and exten…",
+      "paragraphs": [
+        "President Cyril Ramaphosa’s signing of the Public Service Commission Act completes a trio of laws aimed at professionalising South Africa’s public service. By shifting administrative powers away from ministers and exten…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T06:00:00.000Z",
+      "updatedAt": "2026-12-26T06:00:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/UfMYKwZQn8gMVxTNLTd_oTij62g=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/04/MC-Pensioners-Estelle_4.jpg",
+      "imageAlt": "THE CONVERSATION: Three new laws put SA’s public service to the accountability test",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "slug": null,
+      "title": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "summary": "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town.",
+      "paragraphs": [
+        "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T03:44:33.000Z",
+      "updatedAt": "2026-12-26T03:44:33.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Rassie-Erasmus-1.jpg",
+      "imageAlt": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 886
+    },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
       "slug": null,
@@ -41,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 873
+      "trendingScore": 866
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -62,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 863
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
@@ -83,70 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 864
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
-      "slug": null,
-      "title": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
-      "summary": "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026.",
-      "paragraphs": [
-        "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026."
-      ],
-      "url": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
-      "externalUrl": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T05:27:48.000Z",
-      "updatedAt": "2026-12-25T05:27:48.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/DStv-4.jpg",
-      "imageAlt": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 859
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
-      "slug": null,
-      "title": "South Africa facing a major roadblock",
-      "summary": "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits.",
-      "paragraphs": [
-        "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits."
-      ],
-      "url": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
-      "externalUrl": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T05:00:00.000Z",
-      "updatedAt": "2026-12-25T05:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/09/Ramaphosa-gas.jpg",
-      "imageAlt": "South Africa facing a major roadblock",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 858
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "slug": null,
-      "title": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
-      "summary": "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini.",
-      "paragraphs": [
-        "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T03:58:02.000Z",
-      "updatedAt": "2026-12-25T03:58:02.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Limpopo-Dagga.jpg",
-      "imageAlt": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 857
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -167,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1338
+      "trendingScore": 1331
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -188,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1308
+      "trendingScore": 1302
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -209,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1308
+      "trendingScore": 1301
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/several-dead-mass-shooting-joburgs-west-rand/",
@@ -230,28 +230,70 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1293
+      "trendingScore": 1286
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
       "slug": null,
-      "title": "R600k bribery plot: Lawyer and advocate granted R2k bail",
-      "summary": "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son.",
+      "title": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
+      "summary": "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026.",
       "paragraphs": [
-        "They face corruption charges linked to an alleged attempt to secure the release of Beninese national Capo Chichi and his son."
+        "Here are five important things happening in and affecting South Africa on Friday, 25 December 2026."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/bribery-plot-lawyer-and-advocate-granted-bail/",
+      "url": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
+      "externalUrl": "https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-23T02:32:48.000Z",
-      "updatedAt": "2026-12-23T02:32:48.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Court-1200x900-1-3.jpg",
-      "imageAlt": "R600k bribery plot: Lawyer and advocate granted R2k bail",
+      "publishedAt": "2026-12-25T05:27:48.000Z",
+      "updatedAt": "2026-12-25T05:27:48.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/DStv-4.jpg",
+      "imageAlt": "DStv facing existential threat in South Africa, and the ANC ship is sinking",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 852
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
+      "slug": null,
+      "title": "South Africa facing a major roadblock",
+      "summary": "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits.",
+      "paragraphs": [
+        "A wave of credit rating upgrades has brightened the outlook for African borrowers, but billions in debt repayments and high borrowing costs threaten to blunt the benefits."
+      ],
+      "url": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
+      "externalUrl": "https://businesstech.co.za/news/trending/889342/south-africa-facing-a-major-roadblock/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": "2026-12-25T05:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/09/Ramaphosa-gas.jpg",
+      "imageAlt": "South Africa facing a major roadblock",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 851
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
+      "slug": null,
+      "title": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
+      "summary": "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini.",
+      "paragraphs": [
+        "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T03:58:02.000Z",
+      "updatedAt": "2026-12-25T03:58:02.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Limpopo-Dagga.jpg",
+      "imageAlt": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1282
+      "priority": "high",
+      "trendingScore": 850
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-police-follow-leads-after-shauwn-mkhizes-influencer-stepdaughter-is-murdered-in-joburg/",
@@ -272,49 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 846
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-holocaust-centre-should-have-courage-of-jewish-hero-it-honours-and-speak-on-gaza/",
-      "slug": null,
-      "title": "CHILDREN FROM THE ASHES OP-ED: Holocaust centre should have courage of Jewish hero it honours and speak on Gaza",
-      "summary": "As Cape Town’s Jewish Museum and Holocaust and Genocide Centre honour the ‘children from the ashes’ of Eastern Europe, their refusal to acknowledge the children living and dying in the ashes of Gaza betrays the promise…",
-      "paragraphs": [
-        "As Cape Town’s Jewish Museum and Holocaust and Genocide Centre honour the ‘children from the ashes’ of Eastern Europe, their refusal to acknowledge the children living and dying in the ashes of Gaza betrays the promise…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-24-holocaust-centre-should-have-courage-of-jewish-hero-it-honours-and-speak-on-gaza/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-24-holocaust-centre-should-have-courage-of-jewish-hero-it-honours-and-speak-on-gaza/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T21:03:20.000Z",
-      "updatedAt": "2026-12-24T21:03:20.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/bYiqwQ_KVKslsqoFX_eTu2G1WdA=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Op-ed-Favish-ChildrenoftheAshes6_774072.jpg",
-      "imageAlt": "CHILDREN FROM THE ASHES OP-ED: Holocaust centre should have courage of Jewish hero it honours and speak on Gaza",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 846
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/sbhale-mpisane-was-found-dead-in-brixton-police-open-murder-case/",
-      "slug": null,
-      "title": "Sbahle Mpisane found dead in Brixton, police open murder case",
-      "summary": "Johannesburg police opened a murder case after finding the body of a 33-year-old woman believed to be Sbahle Mpisane in the Joe Slovo area of Brixton.",
-      "paragraphs": [
-        "Johannesburg police opened a murder case after finding the body of a 33-year-old woman believed to be Sbahle Mpisane in the Joe Slovo area of Brixton."
-      ],
-      "url": "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/sbhale-mpisane-was-found-dead-in-brixton-police-open-murder-case/",
-      "externalUrl": "https://www.citizen.co.za/lifestyle/entertainment/celebrity-news/sbhale-mpisane-was-found-dead-in-brixton-police-open-murder-case/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T16:30:37.000Z",
-      "updatedAt": "2026-12-24T16:30:37.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/sbahle-mpisane-shot-dead-brixton-breaking-news-the-citizen.jpg",
-      "imageAlt": "Sbahle Mpisane found dead in Brixton, police open murder case",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 839
+      "trendingScore": 840
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-26T02:21:08.631Z",
+  "lastAttemptedAt": "2026-12-26T06:42:15.692Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -561,7 +561,7 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 32
+      "eligible": 33
     },
     {
       "id": "dailymaverick-sa",
