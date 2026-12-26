@@ -1,5 +1,7 @@
 import {createJsonFeedClient, createRefreshGate, startVisibleRefresh, httpsUrl} from '../live-feed-resilience.js';
 
+import {readSavedStories, saveButton, paintSaveButton, onListChange} from '../saved-stories.js';
+
 // A failed script must leave the complete archive readable. Search stays on this device.
 const controls = document.querySelector('.archive-tools');
 const search = document.getElementById('archiveSearch');
@@ -13,6 +15,27 @@ const stories = [...document.querySelectorAll('.archive-card')].map(card => ({
   text: normalize([card.dataset.topics, ...[...card.querySelectorAll('h2, p, .archive-card-cat')]
     .map(node => node.textContent)].join(' '))
 }));
+
+const savedTab = controls.querySelector('[data-topic="saved"]');
+const savedHint = document.getElementById('savedHint');
+for (const story of stories) {
+  const heading = story.card.querySelector('h2 a');
+  story.slug = heading.pathname.split('/').pop();
+  story.button = saveButton(story.slug, heading.textContent.trim(), ok => {
+    if (!ok) {
+      count.textContent = 'Unable to update saved stories. Check browser storage and try again.';
+      return;
+    }
+    const visible = stories.filter(item => !item.card.hidden);
+    const index = visible.indexOf(story);
+    render();
+    if (story.card.hidden) {
+      // Keep keyboard focus in the list when a saved card disappears.
+      (visible[index + 1]?.button || visible[index - 1]?.button || savedTab).focus();
+    }
+  });
+  story.card.append(story.button);
+}
 
 // Publisher dispatches are separate from the searchable NEF123123 archive.
 const bulletin = document.createElement('section');
@@ -56,11 +79,25 @@ function render() {
   }
   const topic = active.dataset.topic;
   showBulletin(topic);
+  const saved = readSavedStories();
+  const savedCount = stories.filter(item => saved?.has(item.slug)).length;
+  savedTab.textContent = 'Saved (' + savedCount + ')';
+  const savedOnly = topic === 'saved';
+  savedHint.hidden = !savedOnly;
   const terms = normalize(search.value).split(' ');
   let shown = 0;
   for (const item of stories) {
-    item.card.hidden = !!(topic && !item.topics.includes(topic)) || !terms.every(term => item.text.includes(term));
+    paintSaveButton(item.button, saved);
+    const inTopic = savedOnly ? saved?.has(item.slug) : !topic || item.topics.includes(topic);
+    item.card.hidden = !inTopic || !terms.every(term => item.text.includes(term));
     if (!item.card.hidden) shown++;
+  }
+  if (savedOnly) {
+    count.textContent = !saved ? 'Browser storage is unavailable. Check your browser settings.'
+      : !savedCount ? 'No saved stories yet. Choose All stories and tap Save on a report.'
+      : !shown ? 'No saved stories match this search. Try another keyword.'
+      : shown + (shown === 1 ? ' saved story' : ' saved stories');
+    return;
   }
   count.textContent = shown ? shown + (shown === 1 ? ' story' : ' stories') +
     (topic ? ' in ' + active.textContent : ' in the archive') : 'No matching stories. Try another keyword or reset the filters.';
@@ -77,6 +114,7 @@ function selectTopic(topic) {
 topics.forEach(link => link.addEventListener('click', event => {
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  if (link === savedTab) search.value = '';
   selectTopic(link.dataset.topic);
 }));
 search.addEventListener('input', render);
@@ -86,7 +124,7 @@ reset.addEventListener('click', () => {
   search.focus();
 });
 window.addEventListener('popstate', render);
-window.addEventListener('pageshow', render);
+onListChange(render);
 render();
 controls.hidden = false;
 

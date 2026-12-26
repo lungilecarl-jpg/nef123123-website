@@ -1,3 +1,5 @@
+import { addReaderSave } from './saved-stories.js';
+
 // Shared by the static page generator and the homepage reader.
 // Never pass on a reader's query string, referral codes or fragment.
 export function storyShareHtml(slug, title) {
@@ -23,6 +25,7 @@ export function enableSharing(group, title) {
   const manual = group.querySelector('input');
   const copy = group.querySelector('[data-copy]');
   const native = group.querySelector('[data-native]');
+  addReaderSave(group, title);
   copy.hidden = false;
   copy.addEventListener('click', async () => {
     try {

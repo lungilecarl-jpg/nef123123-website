@@ -8058,3 +8058,35 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 .archive-bulletin a + a { border-top:1px solid var(--line); }
 .archive-bulletin span { display:block; font-size:0.75rem; margin-bottom:3px; color:var(--blue-dark); }
 .archive-bulletin a:hover { text-decoration:underline; }
+
+/* Reading list controls. Keep the image link and save action independent. */
+.archive-shortcuts [data-saved-link][hidden], #savedHint[hidden] { display:none; }
+.archive-card { position:relative; }
+[data-save-story] { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.archive-card [data-save-story] {
+  position:absolute; top:9px; right:9px;
+  min-height:44px; padding:8px 13px;
+  border:1px solid var(--line-strong); border-radius:22px;
+  background:#fff; color:#103a60; cursor:pointer;
+  font:700 14px/1.2 system-ui,sans-serif; box-shadow:0 2px 10px #08182733;
+}
+.archive-card [data-save-story]:focus-visible { outline:3px solid #f0a625; outline-offset:2px; }
+.archive-card [data-save-story]:hover { text-decoration:underline; }
+.archive-card [data-save-story].is-saved, .story-share [data-save-story].is-saved {
+  background:#103a60; color:white; border-color:white;
+}
+[data-save-story].is-saved svg { fill:currentColor; }
+#savedHint { margin:8px 0 0; color:var(--muted); font-size:14px; }
+#savedHint a { color:var(--deep); font-weight:700; text-decoration:underline; }
+.archive-commercial {
+  display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  padding:20px; border-radius:12px; margin-top:24px; background:#103a60; color:white;
+}
+.archive-commercial strong {
+  font:700 12px/1.4 system-ui,sans-serif; text-transform:uppercase; color:#bfe0ff; letter-spacing:.06em;
+}
+.archive-commercial a {
+  display:flex; align-items:center; min-height:44px; font-weight:700; color:white;
+  text-decoration:underline; text-underline-offset:4px;
+}
+#amazonDealsTitle { scroll-margin-top:160px; }
