@@ -156,7 +156,7 @@ export function renderDynamicArticleHtml(
           '@type': 'NewsMediaOrganization',
           '@id': `${OFFICIAL_SITE_ORIGIN}/#organization`,
           name: 'NEF123123',
-          alternateName: ['Navigant Economic Freedom', 'nef123123.co.za'],
+          alternateName: 'Navigant Economic Freedom',
           url: `${OFFICIAL_SITE_ORIGIN}/`,
           logo: {
             '@type': 'ImageObject',

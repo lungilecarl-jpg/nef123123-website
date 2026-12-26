@@ -188,6 +188,8 @@ input:focus-visible {
   align-items: baseline;
 }
 
+h1.brand-mark { margin:0; display:block; }
+
 .brand-mark .mark-nef {
   color: var(--red);
 }
@@ -6112,7 +6114,7 @@ footer {
   margin: 0 0 3px;
 }
 
-.nef-unified-hero-head h1 {
+.nef-unified-hero-head h2 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(20px, 2.1vw, 27px);
   line-height: 1.15;
@@ -6120,7 +6122,7 @@ footer {
   color: #ffffff;
 }
 
-.nef-unified-hero-head h1 span {
+.nef-unified-hero-head h2 span {
   color: var(--gold-light);
 }
 

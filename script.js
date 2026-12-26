@@ -826,7 +826,7 @@ function applyPageSeo({ title, description, canonicalUrl, ogType, image, article
       publisher: {
         '@type': 'NewsMediaOrganization',
         name: 'NEF123123',
-        alternateName: ['Navigant Economic Freedom', 'nef123123.co.za'],
+        alternateName: 'Navigant Economic Freedom',
         logo: {
           '@type': 'ImageObject',
           url: `${OFFICIAL_SITE_ORIGIN}/favicon.png`,
@@ -843,7 +843,7 @@ function applyPageSeo({ title, description, canonicalUrl, ogType, image, article
           '@type': 'NewsMediaOrganization',
           '@id': `${OFFICIAL_SITE_ORIGIN}/#organization`,
           name: 'NEF123123',
-          alternateName: ['Navigant Economic Freedom', 'nef123123.co.za'],
+          alternateName: 'Navigant Economic Freedom',
           url: `${OFFICIAL_SITE_ORIGIN}/`,
           logo: {
             '@type': 'ImageObject',
@@ -860,7 +860,7 @@ function applyPageSeo({ title, description, canonicalUrl, ogType, image, article
           '@type': 'WebSite',
           '@id': `${OFFICIAL_SITE_ORIGIN}/#website`,
           name: 'NEF123123',
-          alternateName: ['Navigant Economic Freedom', 'nef123123.co.za'],
+          alternateName: 'Navigant Economic Freedom',
           url: `${OFFICIAL_SITE_ORIGIN}/`,
           description: HOME_SEO.description,
           publisher: {
