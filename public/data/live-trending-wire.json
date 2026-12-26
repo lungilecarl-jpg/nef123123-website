@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T10:45:39.440Z",
+  "updatedAt": "2026-12-26T13:47:38.024Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -23,27 +23,6 @@
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "slug": null,
-      "title": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
-      "summary": "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression.",
-      "paragraphs": [
-        "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T05:30:00.000Z",
-      "updatedAt": "2026-12-26T05:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/3AMJxHWjG12dExFNldoTUlbDfJs=/800x0/smart/filters:strip_exif()/file/attachments/3002/ElizabethHolmesinYouCanSeeEverything_A24_389498.jpg",
-      "imageAlt": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1382
-    },
-    {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
       "slug": null,
       "title": "SA warns Trump against military action as Cuba braces for possible US attack",
@@ -62,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 885
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -83,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 884
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
@@ -104,7 +83,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 888
+      "trendingScore": 884
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "slug": null,
+      "title": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
+      "summary": "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression.",
+      "paragraphs": [
+        "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T05:30:00.000Z",
+      "updatedAt": "2026-12-26T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/3AMJxHWjG12dExFNldoTUlbDfJs=/800x0/smart/filters:strip_exif()/file/attachments/3002/ElizabethHolmesinYouCanSeeEverything_A24_389498.jpg",
+      "imageAlt": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1378
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
@@ -125,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 880
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
@@ -146,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 878
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
@@ -167,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 875
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
@@ -188,28 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 860
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
-      "slug": null,
-      "title": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
-      "summary": "The court ruled that the department would be liable for any damages eventually proved.",
-      "paragraphs": [
-        "The court ruled that the department would be liable for any damages eventually proved."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T12:27:14.000Z",
-      "updatedAt": "2026-12-25T12:27:14.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Western-Cape-High-Court-negligence-abalone-poacher.jpg",
-      "imageAlt": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -230,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1325
+      "trendingScore": 1320
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -251,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1296
+      "trendingScore": 1291
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -272,7 +251,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1295
+      "trendingScore": 1291
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "slug": null,
+      "title": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
+      "summary": "The court ruled that the department would be liable for any damages eventually proved.",
+      "paragraphs": [
+        "The court ruled that the department would be liable for any damages eventually proved."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T12:27:14.000Z",
+      "updatedAt": "2026-12-25T12:27:14.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Western-Cape-High-Court-negligence-abalone-poacher.jpg",
+      "imageAlt": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 852
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 847
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 842
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-26T10:45:39.440Z",
+  "lastAttemptedAt": "2026-12-26T13:47:38.024Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,

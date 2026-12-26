@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T00:36:24.069Z",
+  "updatedAt": "2026-12-26T13:47:38.024Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -17,10 +17,73 @@
     "high": 18,
     "intelligenceDesk": 0,
     "breakingWire": 24,
-    "excludedNonPriority": 36,
+    "excludedNonPriority": 35,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "slug": null,
+      "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+      "summary": "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…",
+      "paragraphs": [
+        "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "externalUrl": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:12:49.000Z",
+      "updatedAt": "2026-12-26T10:12:49.000Z",
+      "imageUrl": "https://s.france24.com/media/display/c8138f82-010e-11f2-8275-dda51d11c6f2/w:1024/p:16x9/AP26329472702714.jpg",
+      "imageAlt": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Sebastien Kitsa Musayi, AP",
+      "priority": "critical",
+      "trendingScore": 1385
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "summary": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
+      "paragraphs": [
+        "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T08:34:20.000Z",
+      "updatedAt": "2026-12-26T08:34:20.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7fa6/live/9b1275a0-0101-11f2-9db5-ed6319a9baa4.jpg",
+      "imageAlt": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 882
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
+      "slug": null,
+      "title": "Boko Haram attack kills more than 50 Chadian soldiers",
+      "summary": "A Boko Haram attack on a Chadian military patrol in the Lake Chad region killed 56 soldiers and wounded 145, the army said on Friday. Army spokesman General Chanane Issakha Acheikh said more than 200 of the group’s mili…",
+      "paragraphs": [
+        "A Boko Haram attack on a Chadian military patrol in the Lake Chad region killed 56 soldiers and wounded 145, the army said on Friday. Army spokesman General Chanane Issakha Acheikh said more than 200 of the group’s mili…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
+      "externalUrl": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T07:15:13.000Z",
+      "updatedAt": "2026-12-26T07:15:13.000Z",
+      "imageUrl": "https://s.france24.com/media/display/fdc85f1c-00fb-11f2-b51c-b345180e84f4/w:1024/p:16x9/AFP-20260507-B23Q2JB-v1-HighRes-ChadArmedForces.jpg",
+      "imageAlt": "Boko Haram attack kills more than 50 Chadian soldiers",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Joris Bolomey, AFP",
+      "priority": "high",
+      "trendingScore": 880
+    },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
       "slug": null,
@@ -40,7 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 862
     },
     {
       "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
@@ -61,49 +124,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 874
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
-      "slug": null,
-      "title": "Santa visits war-torn Goma, DRC",
-      "summary": "Meanwhile, in conflict-ravaged eastern Democratic Republic of the Congo, residents of Goma were treated to some Christmas cheer as Santa Claus made a special visit to the city to distribute gifts. Laurent Berstecher rep…",
-      "paragraphs": [
-        "Meanwhile, in conflict-ravaged eastern Democratic Republic of the Congo, residents of Goma were treated to some Christmas cheer as Santa Claus made a special visit to the city to distribute gifts. Laurent Berstecher rep…"
-      ],
-      "url": "https://www.france24.com/en/santa-visits-war-torn-goma-drc",
-      "externalUrl": "https://www.france24.com/en/santa-visits-war-torn-goma-drc",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T11:37:59.000Z",
-      "updatedAt": "2026-12-25T11:37:59.000Z",
-      "imageUrl": "https://s.france24.com/media/display/796f2aa2-0056-11f2-bad0-b345180e84f4/w:1024/p:16x9/EN-20261225-121029-121159-CS.jpg",
-      "imageAlt": "Santa visits war-torn Goma, DRC",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "high",
-      "trendingScore": 871
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
-      "slug": null,
-      "title": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
-      "summary": "Days of flooding in Kinshasa have killed at least 115 people, authorities said on Thursday. The floods, which began on Monday and were caused by heavy rain, have affected at least 5,600 households and left 12 people mis…",
-      "paragraphs": [
-        "Days of flooding in Kinshasa have killed at least 115 people, authorities said on Thursday. The floods, which began on Monday and were caused by heavy rain, have affected at least 5,600 households and left 12 people mis…"
-      ],
-      "url": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
-      "externalUrl": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T10:38:01.000Z",
-      "updatedAt": "2026-12-25T10:38:01.000Z",
-      "imageUrl": "https://s.france24.com/media/display/404370cc-0046-11f2-b1fc-c96e65c7c051/w:1024/p:16x9/2026-12-24T231836Z-909499058-RC2LEPARKXQX-RTRMADP-3-CONGO-FLOODS.jpg",
-      "imageAlt": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "© Arsene Mpiana, Reuters",
-      "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 854
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
@@ -124,28 +145,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1336
+      "trendingScore": 1316
     },
     {
-      "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+      "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
       "slug": null,
-      "title": "Kenya declares end of Ebola outbreak after 42 days without new case",
-      "summary": "Kenya's government declared the country Ebola-free on Wednesday after 42 days without any new infections following the discharge of its last patient. The outbreak started in October after ‌an infected traveller arrived…",
+      "title": "Santa visits war-torn Goma, DRC",
+      "summary": "Meanwhile, in conflict-ravaged eastern Democratic Republic of the Congo, residents of Goma were treated to some Christmas cheer as Santa Claus made a special visit to the city to distribute gifts. Laurent Berstecher rep…",
       "paragraphs": [
-        "Kenya's government declared the country Ebola-free on Wednesday after 42 days without any new infections following the discharge of its last patient. The outbreak started in October after ‌an infected traveller arrived…"
+        "Meanwhile, in conflict-ravaged eastern Democratic Republic of the Congo, residents of Goma were treated to some Christmas cheer as Santa Claus made a special visit to the city to distribute gifts. Laurent Berstecher rep…"
       ],
-      "url": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
-      "externalUrl": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+      "url": "https://www.france24.com/en/santa-visits-war-torn-goma-drc",
+      "externalUrl": "https://www.france24.com/en/santa-visits-war-torn-goma-drc",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-23T13:44:43.000Z",
-      "updatedAt": "2026-12-23T13:44:43.000Z",
-      "imageUrl": "https://s.france24.com/media/display/92e6f880-fed4-11f1-8583-c96e65c7c051/w:1024/p:16x9/2026-12-23T091417Z-253141562-RC2JDPAL3BDT-RTRMADP-3-HEALTH-EBOLA-KENYA.jpg",
-      "imageAlt": "Kenya declares end of Ebola outbreak after 42 days without new case",
+      "publishedAt": "2026-12-25T11:37:59.000Z",
+      "updatedAt": "2026-12-25T11:37:59.000Z",
+      "imageUrl": "https://s.france24.com/media/display/796f2aa2-0056-11f2-bad0-b345180e84f4/w:1024/p:16x9/EN-20261225-121029-121159-CS.jpg",
+      "imageAlt": "Santa visits war-torn Goma, DRC",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Monicah Mwangi, Reuters",
-      "priority": "critical",
-      "trendingScore": 1302
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 851
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "slug": null,
+      "title": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
+      "summary": "Days of flooding in Kinshasa have killed at least 115 people, authorities said on Thursday. The floods, which began on Monday and were caused by heavy rain, have affected at least 5,600 households and left 12 people mis…",
+      "paragraphs": [
+        "Days of flooding in Kinshasa have killed at least 115 people, authorities said on Thursday. The floods, which began on Monday and were caused by heavy rain, have affected at least 5,600 households and left 12 people mis…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "externalUrl": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T10:38:01.000Z",
+      "updatedAt": "2026-12-25T10:38:01.000Z",
+      "imageUrl": "https://s.france24.com/media/display/404370cc-0046-11f2-b1fc-c96e65c7c051/w:1024/p:16x9/2026-12-24T231836Z-909499058-RC2LEPARKXQX-RTRMADP-3-CONGO-FLOODS.jpg",
+      "imageAlt": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "© Arsene Mpiana, Reuters",
+      "priority": "high",
+      "trendingScore": 849
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
@@ -166,7 +208,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 832
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -187,28 +229,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 836
+      "trendingScore": 816
     },
     {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
+      "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
       "slug": null,
-      "title": "Nigeria blacklists suspected financiers of terror groups and freezes their accounts",
-      "summary": "Nigeria sanctions those suspected of financing jihadist groups Ansaru and Iswap as well as Ipob separatists.",
+      "title": "Kenya declares end of Ebola outbreak after 42 days without new case",
+      "summary": "Kenya's government declared the country Ebola-free on Wednesday after 42 days without any new infections following the discharge of its last patient. The outbreak started in October after ‌an infected traveller arrived…",
       "paragraphs": [
-        "Nigeria sanctions those suspected of financing jihadist groups Ansaru and Iswap as well as Ipob separatists."
+        "Kenya's government declared the country Ebola-free on Wednesday after 42 days without any new infections following the discharge of its last patient. The outbreak started in October after ‌an infected traveller arrived…"
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
+      "url": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
+      "externalUrl": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-23T16:21:39.000Z",
-      "updatedAt": "2026-12-23T16:21:39.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/901d/live/96d001a0-feeb-11f1-857b-116d6e26972c.png",
-      "imageAlt": "Nigeria blacklists suspected financiers of terror groups and freezes their accounts",
+      "publishedAt": "2026-12-23T13:44:43.000Z",
+      "updatedAt": "2026-12-23T13:44:43.000Z",
+      "imageUrl": "https://s.france24.com/media/display/92e6f880-fed4-11f1-8583-c96e65c7c051/w:1024/p:16x9/2026-12-23T091417Z-253141562-RC2JDPAL3BDT-RTRMADP-3-HEALTH-EBOLA-KENYA.jpg",
+      "imageAlt": "Kenya declares end of Ebola outbreak after 42 days without new case",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "BBC News Africa",
-      "priority": "high",
-      "trendingScore": 806
+      "publisherName": "© Monicah Mwangi, Reuters",
+      "priority": "critical",
+      "trendingScore": 1282
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -229,7 +271,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Andrew Caballero-Reynolds, AFP",
       "priority": "high",
-      "trendingScore": 784
+      "trendingScore": 764
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -250,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1256
+      "trendingScore": 1237
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -271,7 +313,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Daniel Beloumou Olomo, AFP",
       "priority": "high",
-      "trendingScore": 751
+      "trendingScore": 731
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -292,7 +334,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 741
+      "trendingScore": 721
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -313,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 695
+      "trendingScore": 675
     },
     {
       "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
@@ -334,7 +376,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1169
+      "trendingScore": 1149
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
@@ -355,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 602
+      "trendingScore": 582
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
@@ -376,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 597
+      "trendingScore": 577
     },
     {
       "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
@@ -397,7 +439,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 561
+      "trendingScore": 542
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-s-ambassador-to-us-fields-fallout-from-g20-mineral-deal-pitch",
@@ -482,51 +524,9 @@
       "publisherName": "France 24 Africa",
       "priority": "high",
       "trendingScore": 530
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
-      "slug": null,
-      "title": "South Africa: Fate of refugees hangs in balance",
-      "summary": "A group of undocumented migrants in South Africa's Lindela Repatriation Centre await a key judgement from the Johannesburg High Court. Their hopes of being liberated from the centre rest on one claim - they are seeking…",
-      "paragraphs": [
-        "A group of undocumented migrants in South Africa's Lindela Repatriation Centre await a key judgement from the Johannesburg High Court. Their hopes of being liberated from the centre rest on one claim - they are seeking…"
-      ],
-      "url": "https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
-      "externalUrl": "https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-11T17:11:08.000Z",
-      "updatedAt": "2026-12-11T17:11:08.000Z",
-      "imageUrl": "https://s.france24.com/media/display/47375654-f584-11f1-8d6a-f11af202405b/w:1024/p:16x9/Montage-916-Anglo-00-00-24-03-Still001-jpg.jpeg",
-      "imageAlt": "South Africa: Fate of refugees hangs in balance",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "high",
-      "trendingScore": 530
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/tv-shows/the-51/20261211-egypt-s-quiet-sexual-revolution",
-      "slug": null,
-      "title": "Egypt's quiet sexual revolution",
-      "summary": "With sex education absent from schools, Egyptians are going online to break taboos around sexuality, relying on influencers to give them critical information.",
-      "paragraphs": [
-        "With sex education absent from schools, Egyptians are going online to break taboos around sexuality, relying on influencers to give them critical information."
-      ],
-      "url": "https://www.france24.com/en/tv-shows/the-51/20261211-egypt-s-quiet-sexual-revolution",
-      "externalUrl": "https://www.france24.com/en/tv-shows/the-51/20261211-egypt-s-quiet-sexual-revolution",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-11T14:03:18.000Z",
-      "updatedAt": "2026-12-11T14:03:18.000Z",
-      "imageUrl": "https://s.france24.com/media/display/60861a7c-f567-11f1-84b9-f11af202405b/w:1024/p:16x9/egypt-5.jpg",
-      "imageAlt": "Egypt's quiet sexual revolution",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "critical",
-      "trendingScore": 1030
     }
   ],
-  "lastAttemptedAt": "2026-12-26T00:36:24.069Z",
+  "lastAttemptedAt": "2026-12-26T13:47:38.024Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": false,
@@ -539,7 +539,7 @@
     {
       "id": "france24-africa",
       "status": "available",
-      "eligible": 19
+      "eligible": 20
     }
   ]
 }
