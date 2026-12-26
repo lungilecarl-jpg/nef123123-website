@@ -4056,6 +4056,46 @@ footer {
   margin: 26px 0 12px;
 }
 
+.read-on {
+  margin: 24px 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface-sub);
+}
+.read-on-story {
+  display: grid;
+  grid-template-columns: clamp(72px, 20vw, 144px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 2vw, 20px);
+  padding: 12px;
+  color: var(--deep);
+  font: 700 clamp(17px, 2vw, 21px)/1.28 'Playfair Display', Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.read-on-story img {
+  width: 100%;
+  aspect-ratio: 1.24;
+  border-radius: 7px;
+  object-fit: cover;
+}
+.read-on-story small {
+  display: block;
+  margin-bottom: 5px;
+  font: 800 12px/1.4 'DM Sans', sans-serif;
+  color: var(--blue-dark);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.read-on-follow {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid var(--line-strong);
+  font: 700 14px/1.5 'DM Sans', sans-serif;
+  color: var(--blue-dark);
+}
+.read-on a:is(:hover, :focus-visible) { text-decoration: underline; }
+
 .news-article-actions {
   display: flex;
   flex-wrap: wrap;

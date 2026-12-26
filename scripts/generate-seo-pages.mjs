@@ -417,6 +417,24 @@ function escapeXml(value) {
     .replace(/'/g, '&apos;');
 }
 
+// Editorial choices keep the end-of-story link moving through a topic
+// instead of repeatedly sending readers between two similar reports.
+const nextReport = new Map([
+  ['african-owned-supply-chains', 'continental-value-addition-local-manufacturing'],
+  ['continental-value-addition-local-manufacturing', 'who-owns-future-of-african-development'],
+  ['who-owns-future-of-african-development', 'african-future-dignity-self-determination'],
+  ['african-future-dignity-self-determination', 'land-resources-shared-prosperity'],
+  ['land-resources-shared-prosperity', 'stokvels-and-savings-circles'],
+  ['stokvels-and-savings-circles', 'african-owned-supply-chains'],
+  ['malema-past-warning-south-africa-water-crisis', 'da-invites-eff-mk-party-municipal-coalition-talks'],
+  ['da-invites-eff-mk-party-municipal-coalition-talks', 'malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails'],
+  ['malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails', 'malema-challenges-helen-zille-court-venue'],
+  ['malema-challenges-helen-zille-court-venue', 'project-mayibuye-spy-operation'],
+  ['project-mayibuye-spy-operation', 'eff-omphile-maotwe-insourcing-bill-parliament'],
+  ['eff-omphile-maotwe-insourcing-bill-parliament', 'eff-sihle-lonzi-weekly-parliament-youth-initiative'],
+  ['eff-sihle-lonzi-weekly-parliament-youth-initiative', 'malema-past-warning-south-africa-water-crisis'],
+]);
+
 function buildArticleHtml(article) {
   const canonicalUrl = `${OFFICIAL_ORIGIN}/news/${article.slug}`;
   const baseTopics = new Set((article.topics || []).map((t) => String(t).toLowerCase()));
@@ -434,8 +452,16 @@ function buildArticleHtml(article) {
       return { item, score, idx };
     })
     .sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx))
-    .slice(0, 6)
     .map((entry) => entry.item);
+  const next = related.find(item => item.slug === nextReport.get(article.slug)) || related[0];
+  const nextHtml = next ? `
+          <nav class="read-on" aria-label="Continue reading">
+            <a class="read-on-story" href="/news/${next.slug}">
+              <img src="${escapeHtml(next.img)}" loading="lazy" decoding="async" alt="">
+              <span><small>Read next <span aria-hidden="true">→</span></small>${escapeHtml(next.title)}</span>
+            </a>
+            <a class="read-on-follow" href="https://www.facebook.com/Nef1231231" target="_blank" rel="noopener noreferrer">Follow NEF123123 on Facebook <span aria-hidden="true">↗</span></a>
+          </nav>` : '';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -525,7 +551,7 @@ function buildArticleHtml(article) {
     ? `\n          <a class="news-article-btn" href="${escapeHtml(article.externalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.externalLabel || 'Read original source →')}</a>`
     : '';
 
-  const relatedHtml = related
+  const relatedHtml = related.filter(item => item !== next).slice(0, 6)
     .map(
       (item) => `            <li>
               <a href="/news/${item.slug}">
@@ -688,6 +714,7 @@ ${bodyHtml}
             Published by <strong>NEF123123 — Navigant Economic Freedom</strong> under our <a href="/editorial-policy">Editorial Policy</a>. For factual corrections, reader feedback, or right-of-reply requests, please <a href="/contact">contact our desk</a>.
           </div>
 
+${nextHtml}
           <div class="news-article-actions">
             <a class="news-article-btn news-article-btn-secondary" href="/news/">← All NEF123123 News</a>${externalButtonHtml}
           </div>

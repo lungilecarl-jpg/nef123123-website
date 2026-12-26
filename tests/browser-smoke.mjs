@@ -889,6 +889,17 @@ try {
       await group.locator('[data-copy]').click();
       await group.locator('input').waitFor({state:'visible'});
       assert.equal(await group.locator('input').inputValue(),canonical);
+      const nextStory=page.locator('.read-on-story');
+      assert.equal(await nextStory.getAttribute('href'),'/news/african-owned-supply-chains');
+      assert.equal(await page.locator('.read-on-follow').getAttribute('href'),'https://www.facebook.com/Nef1231231');
+      assert.ok(await page.locator('.read-on').evaluate(el=>[...el.querySelectorAll('a')].every(a=>{
+        const b=a.getBoundingClientRect();
+        return b.left>=0 && b.right<=innerWidth+1 && b.height>=44 && a.scrollWidth<=a.clientWidth+1;
+      })), 'Read next controls fit at '+width+'px');
+      await nextStory.click();
+      await page.waitForURL(origin+'/news/african-owned-supply-chains');
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
+        'https://www.nef123123.co.za/news/african-owned-supply-chains');
       console.log('BROWSER_STORY_SHARE '+width+'px direct links, native share and clipboard fallback passed');
       assert.deepEqual(errors,[],'Uncaught browser errors at '+width+'px: '+errors.join('; '));
       const result={width,height,mobile,scrollWidth:layout.scrollWidth,viewport:layout.viewport,domContentLoadedMs:layout.domContentLoadedMs,loadMs:layout.loadMs,deferredHeroRequests:premature.length,checks:'passed'};
@@ -951,6 +962,23 @@ try {
       await page.locator('a[data-sponsor-email]').click();
       await page.locator('a[href="mailto:info@nef123123.co.za"]').first().click();
       assert.deepEqual(await events(),[['sponsor_email_click',{send_to,placement:'contact'}]]);
+      await page.evaluate(()=>window.nefConsent.essentialOnly());
+      await page.goto(origin+'/news/malema-past-warning-south-africa-water-crisis?utm_source=facebook&utm_medium=social&utm_campaign=water&utm_content=post_a');
+      const nextLink=page.locator('.read-on-story'), share=page.locator('.story-share .share-fb');
+      await nextLink.click();
+      await share.click();
+      assert.deepEqual(await events(),[]);
+      await page.evaluate(()=>window.nefConsent.setConsent({analytics:true,advertising:false}));
+      await nextLink.click();
+      await share.click();
+      await page.locator('.read-on-follow').click();
+      await page.evaluate(()=>window.nefConsent.withdrawConsent());
+      await nextLink.click();
+      assert.deepEqual(await events(),[
+        ['story_continue_click',{send_to,placement:'article_end',next_story:'da-invites-eff-mk-party-municipal-coalition-talks'}],
+        ['story_facebook_share_click',{send_to,placement:'article'}],
+        ['social_profile_click',{send_to,social_platform:'facebook'}],
+      ]);
       console.log('BROWSER_GROWTH opt-in, withdrawal, store, product, sponsor and social events passed');
     } finally { await context.close(); }
   }

@@ -353,7 +353,7 @@
         createEl(
           'span',
           '',
-          'Measures visits, traffic sources and clicks on Amazon, sponsorship email and social profile links. Analytics loads only with your permission.'
+          'Measures visits, traffic sources and clicks on related stories, sharing buttons, Amazon, sponsorship email and social profile links. Analytics loads only with your permission.'
         )
       );
       const analyticsInput = createEl('input', 'nef-consent-checkbox');
@@ -649,6 +649,15 @@
     const href = link.href;
     if (link.matches('[data-sponsor-email]') && href.startsWith('mailto:info@nef123123.co.za?')) {
       record('sponsor_email_click', { placement: link.closest('#advertise') ? 'sponsor_panel' : 'contact' });
+    } else if (link.matches('.read-on-story, .news-related-list a') &&
+               link.origin === location.origin && /^\/news\/[a-z0-9-]+$/.test(link.pathname)) {
+      record('story_continue_click', {
+        placement: link.matches('.read-on-story') ? 'article_end' : 'sidebar',
+        next_story: link.pathname.slice(6),
+      });
+    } else if (link.matches('.story-share a.share-fb') &&
+               href.startsWith('https://www.facebook.com/sharer/sharer.php?')) {
+      record('story_facebook_share_click', { placement: link.closest('#articleReaderModal') ? 'reader' : 'article' });
     } else if (profileLinks.has(href)) {
       record('social_profile_click', { social_platform: profileLinks.get(href) });
     } else if (link.relList.contains('sponsored')) {
