@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T16:24:00.776Z",
+  "updatedAt": "2026-12-26T18:29:28.632Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,31 +18,10 @@
     "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 66,
+    "excludedNonPriority": 67,
     "duplicatesBlocked": 0
   },
   "items": [
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "slug": null,
-      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
-      "paragraphs": [
-        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T10:25:03.000Z",
-      "updatedAt": "2026-12-26T10:25:03.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
-      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 881
-    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
       "slug": null,
@@ -62,7 +41,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1374
+      "trendingScore": 1371
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "slug": null,
+      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
+      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
+      "paragraphs": [
+        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:25:03.000Z",
+      "updatedAt": "2026-12-26T10:25:03.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
+      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 878
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -83,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 877
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
@@ -104,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 876
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
@@ -125,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 876
+      "trendingScore": 873
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
@@ -146,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 871
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
@@ -167,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 871
+      "trendingScore": 868
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -188,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1316
+      "trendingScore": 1313
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -209,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1287
+      "trendingScore": 1284
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -230,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1287
+      "trendingScore": 1284
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 849
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 848
+      "trendingScore": 845
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 840
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 838
+      "trendingScore": 834
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-26T16:24:00.776Z",
+  "lastAttemptedAt": "2026-12-26T18:29:28.632Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -561,7 +561,7 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 33
+      "eligible": 32
     },
     {
       "id": "dailymaverick-sa",

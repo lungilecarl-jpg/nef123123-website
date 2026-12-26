@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T13:47:38.024Z",
+  "updatedAt": "2026-12-26T18:29:28.632Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -17,10 +17,52 @@
     "high": 18,
     "intelligenceDesk": 0,
     "breakingWire": 24,
-    "excludedNonPriority": 35,
+    "excludedNonPriority": 34,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "slug": null,
+      "title": "Boko Haram attacks kill 56 in Chad",
+      "summary": "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…",
+      "paragraphs": [
+        "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…"
+      ],
+      "url": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "externalUrl": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T16:56:53.000Z",
+      "updatedAt": "2026-12-26T16:56:53.000Z",
+      "imageUrl": "https://s.france24.com/media/display/a0432aa2-014b-11f2-b1b2-dda51d11c6f2/w:1024/p:16x9/EN-20261226-160139-160337-CS.jpg",
+      "imageAlt": "Boko Haram attacks kill 56 in Chad",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 888
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "summary": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
+      "paragraphs": [
+        "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T15:19:58.000Z",
+      "updatedAt": "2026-12-26T15:19:58.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7fa6/live/9b1275a0-0101-11f2-9db5-ed6319a9baa4.jpg",
+      "imageAlt": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 885
+    },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
       "slug": null,
@@ -40,28 +82,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Sebastien Kitsa Musayi, AP",
       "priority": "critical",
-      "trendingScore": 1385
-    },
-    {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-      "slug": null,
-      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-      "summary": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
-      "paragraphs": [
-        "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T08:34:20.000Z",
-      "updatedAt": "2026-12-26T08:34:20.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/7fa6/live/9b1275a0-0101-11f2-9db5-ed6319a9baa4.jpg",
-      "imageAlt": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "BBC News Africa",
-      "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 1378
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
@@ -82,7 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Joris Bolomey, AFP",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 873
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
@@ -103,28 +124,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 862
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
-      "slug": null,
-      "title": "Ndjili River overflows banks, causing landslides",
-      "summary": "At least 115 people have been killed by severe flooding in the Democratic Republic of Congo’s capital, Kinshasa, this week, according to authorities. Torrential rain began on Monday and continued into Thursday, triggeri…",
-      "paragraphs": [
-        "At least 115 people have been killed by severe flooding in the Democratic Republic of Congo’s capital, Kinshasa, this week, according to authorities. Torrential rain began on Monday and continued into Thursday, triggeri…"
-      ],
-      "url": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
-      "externalUrl": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T13:54:41.000Z",
-      "updatedAt": "2026-12-25T13:54:41.000Z",
-      "imageUrl": "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
-      "imageAlt": "Ndjili River overflows banks, causing landslides",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "high",
-      "trendingScore": 854
+      "trendingScore": 855
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
@@ -145,7 +145,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1316
+      "trendingScore": 1309
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "slug": null,
+      "title": "Ndjili River overflows banks, causing landslides",
+      "summary": "At least 115 people have been killed by severe flooding in the Democratic Republic of Congo’s capital, Kinshasa, this week, according to authorities. Torrential rain began on Monday and continued into Thursday, triggeri…",
+      "paragraphs": [
+        "At least 115 people have been killed by severe flooding in the Democratic Republic of Congo’s capital, Kinshasa, this week, according to authorities. Torrential rain began on Monday and continued into Thursday, triggeri…"
+      ],
+      "url": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "externalUrl": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T13:54:41.000Z",
+      "updatedAt": "2026-12-25T13:54:41.000Z",
+      "imageUrl": "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
+      "imageAlt": "Ndjili River overflows banks, causing landslides",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 847
     },
     {
       "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
@@ -166,7 +187,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 844
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
@@ -187,7 +208,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Arsene Mpiana, Reuters",
       "priority": "high",
-      "trendingScore": 849
+      "trendingScore": 842
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
@@ -208,7 +229,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 832
+      "trendingScore": 825
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -229,7 +250,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 816
+      "trendingScore": 809
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
@@ -250,7 +271,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Monicah Mwangi, Reuters",
       "priority": "critical",
-      "trendingScore": 1282
+      "trendingScore": 1275
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -271,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Andrew Caballero-Reynolds, AFP",
       "priority": "high",
-      "trendingScore": 764
+      "trendingScore": 757
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -292,7 +313,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1237
+      "trendingScore": 1230
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -313,7 +334,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Daniel Beloumou Olomo, AFP",
       "priority": "high",
-      "trendingScore": 731
+      "trendingScore": 724
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -334,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 721
+      "trendingScore": 714
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -355,7 +376,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 675
+      "trendingScore": 668
     },
     {
       "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
@@ -376,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1149
+      "trendingScore": 1142
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
@@ -397,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 582
+      "trendingScore": 575
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
@@ -418,7 +439,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 577
+      "trendingScore": 570
     },
     {
       "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
@@ -439,7 +460,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 542
+      "trendingScore": 535
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-s-ambassador-to-us-fields-fallout-from-g20-mineral-deal-pitch",
@@ -503,30 +524,9 @@
       "publisherName": "BBC News Africa",
       "priority": "high",
       "trendingScore": 530
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
-      "slug": null,
-      "title": "HRW urges probe into alleged war crimes in Ethiopia's Tigray",
-      "summary": "First, Human Rights Watch is calling for an investigation into possible war crimes in Ethiopia's Tigray region. Next, Nairobi residents are urged to reduce water consumption or risk seeing the Kenyan capital run dry by…",
-      "paragraphs": [
-        "First, Human Rights Watch is calling for an investigation into possible war crimes in Ethiopia's Tigray region. Next, Nairobi residents are urged to reduce water consumption or risk seeing the Kenyan capital run dry by…"
-      ],
-      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
-      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-11T21:21:54.000Z",
-      "updatedAt": "2026-12-11T21:21:54.000Z",
-      "imageUrl": "https://s.france24.com/media/display/67158ed2-f7be-11f1-81aa-250d84a13695/w:1024/p:16x9/capture-135d5cca.jpg",
-      "imageAlt": "HRW urges probe into alleged war crimes in Ethiopia's Tigray",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "high",
-      "trendingScore": 530
     }
   ],
-  "lastAttemptedAt": "2026-12-26T13:47:38.024Z",
+  "lastAttemptedAt": "2026-12-26T18:29:28.632Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": false,
@@ -539,7 +539,7 @@
     {
       "id": "france24-africa",
       "status": "available",
-      "eligible": 20
+      "eligible": 21
     }
   ],
   "focus": {
