@@ -513,6 +513,14 @@ try {
       assert.equal(await page.locator('#articleReaderModal .story-share').getAttribute('data-url'),
         'https://www.nef123123.co.za'+new URL(page.url()).pathname);
       assert.equal(await page.evaluate(()=>document.activeElement.id),'closeArticleModal');
+      const modalSave=page.locator('#articleReaderModal [data-save-story]');
+      await modalSave.click();
+      const shortcut=page.locator('.archive-shortcuts [data-saved-link]');
+      assert.equal(await shortcut.textContent(),'Saved (1)');
+      assert.ok(await shortcut.isVisible());
+      await modalSave.click();
+      assert.ok(await shortcut.isHidden());
+      await page.locator('#closeArticleModal').focus();
       await page.keyboard.press('Shift+Tab');
       assert.equal(await page.evaluate(()=>document.activeElement.id),'closeArticleModalFooter');
       await page.keyboard.press('Tab');
@@ -896,6 +904,51 @@ try {
         const b=a.getBoundingClientRect();
         return b.left>=0 && b.right<=innerWidth+1 && b.height>=44 && a.scrollWidth<=a.clientWidth+1;
       })), 'Read next controls fit at '+width+'px');
+      const save=group.locator('[data-save-story]');
+      const savedLink=group.locator('[data-saved-link]');
+      assert.equal(await savedLink.textContent(),'Saved (0)');
+      await save.click();
+      assert.equal(await savedLink.textContent(),'Saved (1)');
+      // An incoming referral, query string and anchor never enter the saved list.
+      assert.equal(await page.evaluate(()=>localStorage.getItem('nef.saved-stories.v1')),
+        '["stokvels-and-savings-circles"]');
+      await savedLink.click();
+      await page.waitForURL(origin+'/news/?topic=saved');
+      await page.locator('[data-topic="saved"][aria-current="page"]').waitFor();
+      assert.equal(await visible.count(),1);
+      assert.equal(await visible.locator('h2 a').getAttribute('href'),'/news/stokvels-and-savings-circles');
+      assert.ok(await headlines.isHidden());
+      assert.deepEqual(await page.locator('.archive-commercial a').evaluateAll(links=>links.map(a=>a.hash)),
+        ['#amazonDealsTitle','#advertise']);
+      await page.locator('#archiveSearch').fill('missing-query');
+      assert.equal(await visible.count(),0);
+      await page.locator('#archiveClear').click();
+      await visible.first().locator('[data-save-story]').click();
+      await page.locator('[data-topic="saved"]').click();
+      assert.equal(await visible.count(),2);
+      await page.reload();
+      await page.locator('[data-topic="saved"][aria-current="page"]').waitFor();
+      assert.equal(await visible.count(),2);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Saved width '+width);
+      await visible.first().locator('[data-save-story]').click();
+      assert.equal(await visible.count(),1);
+      assert.equal(await page.evaluate(()=>document.activeElement.dataset.saveStory),'stokvels-and-savings-circles');
+      await page.keyboard.press('Enter');
+      assert.equal(await visible.count(),0);
+      assert.match(await page.locator('#archiveCount').textContent(),/No saved stories/);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('nef.saved-stories.v1')),null);
+      await page.goto(origin+'/news/stokvels-and-savings-circles');
+      await page.evaluate(()=>{
+        const set=Storage.prototype.setItem;
+        Storage.prototype.setItem=function(key,value){
+          if(key==='nef.saved-stories.v1')throw new DOMException('Storage full','QuotaExceededError');
+          return set.call(this,key,value);
+        };
+      });
+      await save.click();
+      assert.match(await group.locator('[role="status"]').textContent(),/Could not update/);
+      assert.equal(await savedLink.textContent(),'Saved (0)');
+      console.log('BROWSER_READING_LIST '+width+'px modal, archive, search, persistence, removal and blocked storage passed');
       await nextStory.click();
       await page.waitForURL(origin+'/news/african-owned-supply-chains');
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
@@ -991,7 +1044,7 @@ try {
     try{
       const page=await context.newPage(),errors=[];
       page.on('pageerror',error=>errors.push(error.message));
-      const rawFiles=new Set(['/index.html','/script.js','/story-sharing.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
+      const rawFiles=new Set(['/index.html','/script.js','/saved-stories.js','/story-sharing.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
         '/src/assets/images/regenerated_image_1794523988514.jpg',
         '/src/assets/images/fao-schwarz-store-b0d0vnini.jpg',
         '/src/assets/images/malema-bombshell-names.jpg',
