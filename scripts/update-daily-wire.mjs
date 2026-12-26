@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deduplicateRawArticles } from './generate-seo-pages.mjs';
-import { compareNewsReports, fetchWithTimeout, wpDate } from '../live-feed-resilience.js';
+import { LATEST_NEWS_PAGE_SIZE, compareNewsReports, fetchWithTimeout, wpDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -636,12 +636,12 @@ function formatCardDate(iso) {
   });
 }
 
-export function pickDisplayedHomepageNews(snapshot, maxCards = 7) {
+export function pickDisplayedHomepageNews(snapshot, maxCards = LATEST_NEWS_PAGE_SIZE) {
   const items = Array.isArray(snapshot?.items) ? snapshot.items : [];
   return items.slice(0, maxCards);
 }
 
-export function renderLiveTrendingMsnCardsHtml(snapshot, maxCards = 7) {
+export function renderLiveTrendingMsnCardsHtml(snapshot, maxCards = LATEST_NEWS_PAGE_SIZE) {
   const selected = pickDisplayedHomepageNews(snapshot, maxCards);
   return selected
     .map((item) => {
@@ -695,7 +695,7 @@ export function syncIndexHtmlLiveTrendingCards(snapshot, indexPath = rootIndexPa
   }
 
   // Reserve the EFF assistance and Julius Malema X resource tiles outside these markers.
-  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot, 5);
+  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot);
   let nextHtml =
     html.slice(0, startIdx + startMarker.length) +
     '\n' +

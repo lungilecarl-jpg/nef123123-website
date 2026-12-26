@@ -595,6 +595,8 @@ export function affiliateSnapshotLabel(snapshot, now=Date.now()){
   })+' SAST'+(snapshot.staleFallback?' · saved list':'');
 }
 
+export const LATEST_NEWS_PAGE_SIZE = 9;
+
 // Keep older analysis searchable without letting it displace today's alerts.
 // Within a freshness window, surface Critical before High, then newest first.
 export function compareNewsReports(a, b, nowMs) {

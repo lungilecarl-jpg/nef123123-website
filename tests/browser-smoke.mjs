@@ -92,7 +92,7 @@ try {
       if(width===320){
         await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
         const saved=page.locator('#latestNewsMsnGrid [data-live-trending-card="true"]');
-        assert.equal(await saved.count(),5);
+        assert.equal(await saved.count(),9);
         assert.ok(await saved.locator('a.story-article-link[href^="https://"]').count()>0);
         assert.equal(await page.locator('#wirePages').isVisible(),false);
         await page.unroute('**/data/live-trending-wire.json',unavailable);
@@ -212,14 +212,19 @@ try {
       // Their active state must be exposed, and carousel shortcuts must remain tappable.
       await page.waitForFunction(()=>document.querySelector('#saNewsSlideDots button')&&document.querySelector('#adSlideDots button'));
       // The NEF slide uses the original round mark, without its square photo corners.
-      const studio=await page.locator('#adSlideBoardCard').evaluate(async card=>{
-        const dots=card.querySelectorAll('#adSlideDots button');
-        const current=card.querySelector('#adSlideDots [aria-pressed="true"]');
+      // Nine stories place the lazy-loaded slide below the mobile preload range.
+      const adBoard=page.locator('#adSlideBoardCard');
+      const priorSlide=await adBoard.locator('#adSlideDots button').evaluateAll(dots=>
+        dots.findIndex(dot=>dot.getAttribute('aria-pressed')==='true'));
+      const priorHref=await page.locator('#adSlideMediaLink').getAttribute('href');
+      await adBoard.locator('#adSlideDots button').last().click();
+      await page.waitForFunction(()=>{
+        const logo=document.querySelector('#adSlideImg');
+        return logo.complete && logo.naturalWidth>0 && logo.currentSrc===logo.src;
+      },null,{timeout:10000});
+      const studio=await adBoard.evaluate(card=>{
         const media=card.querySelector('#adSlideMediaLink');
         const logo=card.querySelector('#adSlideImg');
-        const original=media.href;
-        dots[dots.length-1].click();
-        await logo.decode();
         const mark=logo.getBoundingClientRect(), frame=media.getBoundingClientRect();
         const reflection=getComputedStyle(media,'::after');
         const result={
@@ -229,9 +234,11 @@ try {
           floor:getComputedStyle(media).backgroundImage.includes('radial-gradient'),
           reflected:reflection.backgroundImage.includes(logo.currentSrc) && reflection.maskImage!=='none',
         };
-        current.click();
-        return {...result,restored:media.href===original && getComputedStyle(media,'::after').backgroundImage==='none'};
+        return result;
       });
+      await adBoard.locator('#adSlideDots button').nth(priorSlide).click();
+      studio.restored=await page.locator('#adSlideMediaLink').evaluate((media,href)=>
+        media.getAttribute('href')===href && getComputedStyle(media,'::after').backgroundImage==='none',priorHref);
       assert.deepEqual(studio,{local:true,round:true,centered:true,floor:true,reflected:true,restored:true},
         'The Advertise Here logo must stay round and its reflection must clear on product slides at '+width);
       const controlAudit=await page.evaluate(()=>{
@@ -329,22 +336,22 @@ try {
         const ids=()=>cards.evaluateAll(els=>els.map(el=>el.dataset.wireId));
         const front=await ids();
         const total=Number((await page.locator('#wireRange').textContent()).split(' of ')[1]);
-        assert.ok(total>5);
+        assert.ok(total>9);
         const seen=[];
         const requests=()=>feedRequests.filter(url=>url.endsWith('/live-trending-wire.json')).length;
         const initialRequests=requests();
         let offPageTitle;
-        for(let start=0;start<total;start+=5){
+        for(let start=0;start<total;start+=9){
           const visible=await ids();
-          assert.equal(visible.length,Math.min(total-start,5));
+          assert.equal(visible.length,Math.min(total-start,9));
           seen.push(...visible);
-          if(start===5)offPageTitle=await cards.first().locator('h3').textContent();
+          if(start===9)offPageTitle=await cards.first().locator('h3').textContent();
           await page.locator('#wireNext').click();
         }
         assert.equal(new Set(seen).size,total);
         assert.deepEqual(await ids(),front);
         await page.locator('#wirePrev').click();
-        assert.deepEqual(await ids(),seen.slice(Math.floor((total-1)/5)*5));
+        assert.deepEqual(await ids(),seen.slice(Math.floor((total-1)/9)*9));
         await page.locator('#wireNext').click();
         assert.equal(requests(),initialRequests);
         await page.locator('#portalSearchInput').fill(offPageTitle);
@@ -362,7 +369,7 @@ try {
       const assistance=page.locator('#top-stories .msn-bento-hero > #effAssistanceCard');
       assert.equal(await assistance.count(),1);
       assert.equal(await assistance.locator('a[href="https://effonline.org/"] img').count(),1);
-      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),5);
+      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),9);
       assert.equal(await assistance.getAttribute('data-live-trending-card'),null);
       assert.equal(await assistance.locator('a[href="https://effonline.org/labour-desk/"]').count(),1);
       assert.equal(await assistance.locator('a[href="https://effonline.org/eff-membership/"]').count(),1);

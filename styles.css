@@ -7844,6 +7844,10 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #news-ads .affiliate-ad-grid > .affiliate-ad-card:has(.ad-offer-checked:not([hidden])) {
     min-height:355px;
   }
+  /* Leave room for a two-line price and timestamp on narrow cards. */
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy:has(.ad-offer-checked:not([hidden])) {
+    padding-block:4px;
+  }
 }
 #news-ads #liveTrendingAdsGrid [data-market="uk"] .ad-brand-badge { background:#79274a; }
 #news-ads #liveTrendingAdsGrid [data-market="de"] .ad-brand-badge { background:#005445; }

@@ -35,6 +35,6 @@ test('Scheduled news refresh reserves both resource slots and preserves the EFF 
     assert.ok(getCard(original));
     assert.equal(getCard(regenerated),getCard(original));
     const region=regenerated.split('<!-- LIVE_TRENDING_NEWS_START -->')[1].split('<!-- LIVE_TRENDING_NEWS_END -->')[0];
-    assert.equal((region.match(/data-live-trending-card="true"/g)||[]).length,5);
+    assert.equal((region.match(/data-live-trending-card="true"/g)||[]).length,9);
   } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
 });
