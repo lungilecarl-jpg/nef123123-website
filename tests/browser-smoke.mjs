@@ -900,6 +900,61 @@ try {
     } finally {await context.close();}
   }
 
+  // Block every external request, including Analytics. Inspect the commands
+  // queued for GA4 without sending test traffic, email or affiliate clicks.
+  {
+    const context=await browser.newContext({serviceWorkers:'block'});
+    try {
+      await context.route('**/*',route=>{
+        const url=new URL(route.request().url());
+        if(url.origin!==origin)return route.abort('internetdisconnected');
+        if(url.pathname.startsWith('/api/'))return route.fulfill({status:404,body:'Static site'});
+        return route.continue();
+      });
+      const page=await context.newPage();
+      await page.addInitScript(()=>{
+        // Cancel navigation after the document has handled the user's click.
+        window.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
+        window.addEventListener('auxclick',e=>e.preventDefault());
+      });
+      const events=()=>page.evaluate(()=>window.dataLayer.filter(cmd=>cmd[0]==='event').map(cmd=>[cmd[1],cmd[2]]));
+      await page.goto(origin+'/?utm_source=facebook&utm_medium=social&utm_campaign=weekly_brief#news-ads');
+      const uk=page.locator('.amazon-stores a').first();
+      await uk.click();
+      assert.deepEqual(await events(),[]);
+      await page.evaluate(()=>window.nefConsent.setConsent({analytics:false,advertising:true}));
+      await uk.click();
+      assert.deepEqual(await events(),[]);
+      await page.evaluate(()=>window.nefConsent.setConsent({analytics:true,advertising:false}));
+      await uk.focus();
+      await page.keyboard.press('Enter');
+      await page.locator('.amazon-stores a small').last().click();
+      const product=page.locator('#liveTrendingAdsGrid a').first();
+      const asin=new URL(await product.getAttribute('href')).pathname.split('/')[2];
+      await product.locator('h4').click();
+      await page.locator('#advertise .sponsor-action a').click();
+      await page.locator('.nef-follow-links a').first().click({button:'middle'});
+      await uk.evaluate(el=>el.click());
+      const send_to='G-LRM7QXKF2Q';
+      assert.deepEqual(await events(),[
+        ['amazon_uk_click',{send_to,placement:'storefront'}],
+        ['amazon_us_click',{send_to,placement:'storefront'}],
+        ['amazon_us_click',{send_to,placement:'product_grid',product_asin:asin}],
+        ['sponsor_email_click',{send_to,placement:'sponsor_panel'}],
+        ['social_profile_click',{send_to,social_platform:'facebook'}],
+      ]);
+      await page.evaluate(()=>window.nefConsent.withdrawConsent());
+      await uk.click();
+      assert.equal((await events()).length,5);
+      await page.goto(origin+'/contact.html');
+      await page.evaluate(()=>window.nefConsent.setConsent({analytics:true,advertising:false}));
+      await page.locator('a[data-sponsor-email]').click();
+      await page.locator('a[href="mailto:info@nef123123.co.za"]').first().click();
+      assert.deepEqual(await events(),[['sponsor_email_click',{send_to,placement:'contact'}]]);
+      console.log('BROWSER_GROWTH opt-in, withdrawal, store, product, sponsor and social events passed');
+    } finally { await context.close(); }
+  }
+
   // GitHub Pages can serve the raw root HTML as well as the Vite artifact.
   // Verify native-browser ESM rather than allowing a bundler to hide unsupported
   // static asset imports in the entry module.

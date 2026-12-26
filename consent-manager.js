@@ -353,7 +353,7 @@
         createEl(
           'span',
           '',
-          'Measures aggregate page visits and readership trends. No Google Analytics script is requested unless this toggle is enabled.'
+          'Measures visits, traffic sources and clicks on Amazon, sponsorship email and social profile links. Analytics loads only with your permission.'
         )
       );
       const analyticsInput = createEl('input', 'nef-consent-checkbox');
@@ -626,9 +626,50 @@
     }
   }
 
+  // Keep reporting independent of navigation. Only send fixed labels and
+  // validated product identifiers, never link text, email bodies or raw URLs.
+  const storeLinks = new Map([
+    ['https://link.amazon/B07rRjGJP', 'amazon_uk_click'],
+    ['https://link.amazon/B0fHX002w', 'amazon_us_click'],
+  ]);
+  const profileLinks = new Map([
+    ['https://www.facebook.com/Nef1231231', 'facebook'],
+    ['https://www.instagram.com/nef123123/', 'instagram'],
+    ['https://www.youtube.com/@NEF12312', 'youtube'],
+    ['https://www.tiktok.com/@NEF123123', 'tiktok'],
+  ]);
+
+  function measureLink(event) {
+    if (!event.isTrusted || event.defaultPrevented || !gaConfigured ||
+        window['ga-disable-' + GA_ID] || typeof window.gtag !== 'function' ||
+        (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target?.closest?.('a[href]');
+    if (!link || !readStoredState()?.analytics) return;
+    const record = (name, fields) => window.gtag('event', name, { send_to: GA_ID, ...fields });
+    const href = link.href;
+    if (link.matches('[data-sponsor-email]') && href.startsWith('mailto:info@nef123123.co.za?')) {
+      record('sponsor_email_click', { placement: link.closest('#advertise') ? 'sponsor_panel' : 'contact' });
+    } else if (profileLinks.has(href)) {
+      record('social_profile_click', { social_platform: profileLinks.get(href) });
+    } else if (link.relList.contains('sponsored')) {
+      if (storeLinks.has(href) && link.closest('.amazon-stores')) {
+        record(storeLinks.get(href), { placement: 'storefront' });
+        return;
+      }
+      const product = /^https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(href);
+      if (!product || new URL(href).searchParams.get('tag') !== 'nef123123-20') return;
+      const placement = link.closest('#liveTrendingAdsGrid') ? 'product_grid'
+        : link.closest('#adSlideBoardCard') ? 'ad_slider'
+        : link.id === 'heroSlideLink' ? 'hero' : '';
+      if (placement) record('amazon_us_click', { placement, product_asin: product[1] });
+    }
+  }
+
   function bindGlobalEvents() {
     if (window.__nefConsentEventsBound) return;
     window.__nefConsentEventsBound = true;
+    document.addEventListener('click', measureLink);
+    document.addEventListener('auxclick', measureLink);
 
     document.addEventListener('click', (event) => {
       const target = event && event.target;
