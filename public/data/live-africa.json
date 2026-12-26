@@ -2,8 +2,8 @@
   "title": "NEF123123 Africa",
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-25",
-  "updatedAt": "2026-12-25T20:29:33.019Z",
+  "dayKey": "2026-12-26",
+  "updatedAt": "2026-12-26T00:36:24.069Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -17,7 +17,7 @@
     "high": 18,
     "intelligenceDesk": 0,
     "breakingWire": 24,
-    "excludedNonPriority": 35,
+    "excludedNonPriority": 36,
     "duplicatesBlocked": 0
   },
   "items": [
@@ -40,7 +40,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 888
+      "trendingScore": 882
     },
     {
       "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
@@ -61,7 +61,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 874
     },
     {
       "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
@@ -82,7 +82,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 877
+      "trendingScore": 871
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
@@ -103,28 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Arsene Mpiana, Reuters",
       "priority": "high",
-      "trendingScore": 875
-    },
-    {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "slug": null,
-      "title": "DR Congo floods kill at least 115 in Kinshasa",
-      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
-      "paragraphs": [
-        "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-24T23:14:26.000Z",
-      "updatedAt": "2026-12-24T23:14:26.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/18ac/live/65202da0-0009-11f2-83aa-1be806eb3ef7.jpg",
-      "imageAlt": "DR Congo floods kill at least 115 in Kinshasa",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "BBC News Africa",
-      "priority": "high",
-      "trendingScore": 858
+      "trendingScore": 869
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
@@ -145,7 +124,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1342
+      "trendingScore": 1336
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
@@ -166,7 +145,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Monicah Mwangi, Reuters",
       "priority": "critical",
-      "trendingScore": 1308
+      "trendingScore": 1302
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "DR Congo floods kill at least 115 in Kinshasa",
+      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+      "paragraphs": [
+        "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-24T23:14:26.000Z",
+      "updatedAt": "2026-12-24T23:14:26.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/18ac/live/65202da0-0009-11f2-83aa-1be806eb3ef7.jpg",
+      "imageAlt": "DR Congo floods kill at least 115 in Kinshasa",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News Africa",
+      "priority": "high",
+      "trendingScore": 852
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -187,7 +187,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 836
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cw1mm9vyv0yzo?at_medium=RSS&at_campaign=rss",
@@ -208,7 +208,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 812
+      "trendingScore": 806
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -229,7 +229,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Andrew Caballero-Reynolds, AFP",
       "priority": "high",
-      "trendingScore": 790
+      "trendingScore": 784
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -250,7 +250,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1263
+      "trendingScore": 1256
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -271,7 +271,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Daniel Beloumou Olomo, AFP",
       "priority": "high",
-      "trendingScore": 757
+      "trendingScore": 751
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -292,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 747
+      "trendingScore": 741
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -313,7 +313,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 701
+      "trendingScore": 695
     },
     {
       "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
@@ -334,7 +334,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1175
+      "trendingScore": 1169
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
@@ -355,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 608
+      "trendingScore": 602
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
@@ -376,7 +376,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 603
+      "trendingScore": 597
     },
     {
       "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
@@ -397,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 568
+      "trendingScore": 561
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-s-ambassador-to-us-fields-fallout-from-g20-mineral-deal-pitch",
@@ -418,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1031
+      "trendingScore": 1030
     },
     {
       "id": "france24-africa:https://www.france24.com/en/eu-sanctions-top-rwandan-mining-ceo-over-drc-mineral-trafficking",
@@ -526,7 +526,7 @@
       "trendingScore": 1030
     }
   ],
-  "lastAttemptedAt": "2026-12-25T20:29:33.019Z",
+  "lastAttemptedAt": "2026-12-26T00:36:24.069Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": false,
