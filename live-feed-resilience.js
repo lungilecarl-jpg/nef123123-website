@@ -448,6 +448,27 @@ export const affiliateStyleSlides = [
   },
 ];
 
+// Index order also identifies the published X activity offset.
+export const MALEMA_PORTRAITS = Object.freeze([
+  '/assets/malema-x-portrait.jpg',
+  '/src/assets/images/regenerated_image_1794523988514.jpg',
+  '/assets/news/malema-bombshell-names.jpg',
+  '/assets/news/malema-court-venue.jpg',
+]);
+const PORTRAIT_PERIOD_MS = 8 * 60 * 60 * 1000;
+const PORTRAIT_START = Date.parse('2026-12-26T00:00:00+02:00');
+
+// Use a continuous 8-hour count. Resetting at midnight would skip one of
+// the four photos. The same instant selects the same portrait worldwide.
+export function malemaPortraitAt(base, now=Date.now()) {
+  const slot = Math.floor((now - PORTRAIT_START) / PORTRAIT_PERIOD_MS);
+  const size = MALEMA_PORTRAITS.length;
+  return {
+    index: ((slot + base) % size + size) % size,
+    nextChange: PORTRAIT_START + (slot + 1) * PORTRAIT_PERIOD_MS,
+  };
+}
+
 const AD_PERIOD_MS=6*60*60*1000;
 const SAST_OFFSET_MS=2*60*60*1000;
 export function affiliateSlot(now=Date.now()){

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import { activitySnapshot } from './scripts/malema-posts.mjs';
+import { activitySnapshot, renderTimedPortrait } from './scripts/malema-posts.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const newsDir = path.resolve(__dirname, 'news');
@@ -72,6 +72,10 @@ export default defineConfig({
   plugins: [
     {
       name: 'nef123123-clean-news-urls',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) { return renderTimedPortrait(html); },
+      },
       generateBundle(){
         const activity=activitySnapshot(fs.readFileSync(path.join(__dirname,'index.html'),'utf8'));
         this.emitFile({type:'asset',fileName:'data/malema-activity.json',source:JSON.stringify(activity)});

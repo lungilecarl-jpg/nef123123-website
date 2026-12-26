@@ -964,6 +964,65 @@ try {
     } finally {await context.close();}
   }
 
+  // Advance the browser clock only. No waiting on the live X account or interaction
+  // with a real social network is necessary to verify an eight-hour rollover.
+  {
+    const ctx=await browser.newContext({viewport:{width:390,height:844},timezoneId:'America/New_York',serviceWorkers:'block'});
+    try {
+      const page=await ctx.newPage();
+      const snapshot=await (await page.request.get(origin+'/data/malema-activity.json')).json();
+      let activity=null;
+      await page.route('**/*',route=>{
+        const url=new URL(route.request().url());
+        if(url.origin!==origin)return route.abort('internetdisconnected');
+        if(url.pathname==='/data/malema-activity.json')return activity
+          ? route.fulfill({json:activity}):route.fulfill({status:503,body:'Unavailable'});
+        if(url.pathname.startsWith('/api/'))return route.fulfill({status:404,body:'Static hosting'});
+        return route.continue();
+      });
+      const start=Date.parse('2026-12-26T08:00:00+02:00');
+      const period=8*60*60*1000;
+      await page.clock.install({time:new Date(start-120000)});
+      await page.clock.pauseAt(new Date(start-60000));
+      await page.goto(origin+'/');
+      await page.evaluate(()=>window.nefConsent.essentialOnly());
+      const card=page.locator('#malemaXCard');
+      const names=['malema-x-portrait','1794523988514','malema-bombshell-names','malema-court-venue'];
+      const expectPicture=async step=>{
+        const expected=names[(snapshot.photo+step)%names.length];
+        await page.waitForFunction(name=>{
+          const img=document.querySelector('#malemaXCard .malema-x-photo');
+          return img?.currentSrc.includes(name)&&img.complete&&img.naturalWidth>0;
+        },expected,{timeout:10000});
+        assert.equal(await card.locator('iframe').count(),0);
+      };
+      const posts=await card.locator('.malema-post').allTextContents();
+      await expectPicture(0);
+      await page.clock.fastForward(60000);
+      await expectPicture(1);
+      await page.clock.fastForward(period);
+      await expectPicture(2);
+      await page.clock.fastForward(period);
+      await expectPicture(3);
+      await page.reload();
+      await expectPicture(3);
+      await page.clock.setSystemTime(new Date(start+3*period));
+      await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+      await expectPicture(4);
+      assert.deepEqual(await card.locator('.malema-post').allTextContents(),posts);
+      const newer={...snapshot.posts[0],id:String(BigInt(snapshot.posts[0].id)+1n),text:'Test post'};
+      activity={photo:(snapshot.photo+1)%4,posts:[newer,snapshot.posts[0]]};
+      await card.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      await page.clock.fastForward(61000);
+      await expectPicture(5);
+      assert.equal(await card.locator('.malema-post span').first().textContent(),newer.text);
+      await page.clock.fastForward(period);
+      await expectPicture(6);
+      assert.equal(await card.locator('.malema-post span').first().textContent(),newer.text);
+      console.log('BROWSER_PORTRAIT_CLOCK all four images, SAST, outage, reload, resume, new X activity and next timed change passed');
+    } finally {await ctx.close()}
+  }
+
   // Only public reports present in the deployed lookup may use a NEF share URL.
   {
     const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});

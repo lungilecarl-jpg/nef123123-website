@@ -1,5 +1,6 @@
 import test from 'node:test';
-import { linkedPosts, postMarkup, previewText, refreshPostPreviews, activitySnapshot, refreshFromX } from '../scripts/malema-posts.mjs';
+import { renderTimedPortrait, linkedPosts, postMarkup, previewText, refreshPostPreviews, activitySnapshot, refreshFromX } from '../scripts/malema-posts.mjs';
+import { malemaPortraitAt, MALEMA_PORTRAITS } from "../live-feed-resilience.js";
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -114,4 +115,31 @@ test('Confirmed posts and reposts advance the portrait once, outages and duplica
   assert.equal(await refreshFromX(two,opts),two);
   assert.ok(!two.includes('fake-test'));
   await assert.rejects(refreshFromX(two,{...opts,fetchImpl:async()=>new Response(null,{status:429})}));
+});
+
+test('Portrait rotation follows midnight, 08:00 and 16:00 SAST even when X is unavailable',()=>{
+  const start=Date.parse('2026-12-26T00:00:00+02:00');
+  const period=8*60*60*1000;
+  const html=fs.readFileSync('index.html','utf8');
+  assert.equal(new Set(MALEMA_PORTRAITS).size,4);
+  for(const [base,src] of MALEMA_PORTRAITS.entries()){
+    const local=src.startsWith('/src/')?src.slice(1):'public'+src;
+    assert.ok(fs.statSync(local).size>10000,local);
+    const source=html.replace(/(class="malema-x-photo" src=")[^"]+/, '$1'+src);
+    for(let slot=-1;slot<12;slot++){
+      const at=start+slot*period;
+      const {index,nextChange}=malemaPortraitAt(base,at);
+      assert.equal(index,(slot+base+4)%4);
+      assert.equal(nextChange,at+period);
+      assert.equal(malemaPortraitAt(base,nextChange-1).index,index);
+      assert.notEqual(malemaPortraitAt(base,nextChange).index,index);
+      assert.notEqual(malemaPortraitAt((base+1)%4,at).index,index);
+      const rendered=renderTimedPortrait(source,at);
+      assert.ok(rendered.includes('class="malema-x-photo" src="'+MALEMA_PORTRAITS[index]+'" data-portrait-base="'+base+'"'));
+      assert.deepEqual(linkedPosts(rendered),linkedPosts(source));
+    }
+  }
+  const built=fs.readFileSync('dist/index.html','utf8');
+  assert.ok(built.includes('data-portrait-base="'+activitySnapshot(html).photo+'"'));
+  assert.deepEqual(JSON.parse(fs.readFileSync('dist/data/malema-activity.json','utf8')),activitySnapshot(html));
 });
