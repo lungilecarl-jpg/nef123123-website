@@ -374,7 +374,7 @@ export function affiliateImageUrl(raw){
   return httpsUrl(raw,affiliateImageHosts);
 }
 // The saved list may only direct readers to the intended Associates storefront.
-export function normalizeAffiliateProducts(items,max=7){
+export function normalizeAffiliateProducts(items,max=7,now=Date.now()){
   if(!Array.isArray(items))return [];
   const seen=new Set(),out=[];
   for(const item of items){
@@ -387,7 +387,7 @@ export function normalizeAffiliateProducts(items,max=7){
     seen.add(asin);
     out.push({asin,title,url,imageUrl,sceneUrl:affiliateImageUrl(item.sceneUrl),imageAlt:cleanFeedText(item.imageAlt,180)||title,
       fullTitle:cleanFeedText(item.fullTitle,500)||title,description:cleanFeedText(item.description,220)||title,
-      offer:normalizeAffiliateOffer(item.offer)});
+      offer:normalizeAffiliateOffer(item.offer,now)});
     if(out.length>=max)break;
   }
   return out;
@@ -545,6 +545,33 @@ export function nextAffiliateChange(now=Date.now()){
   return (affiliateSlot(now)+1)*AD_PERIOD_MS-SAST_OFFSET_MS;
 }
 
+export const AFFILIATE_CARD_LIMIT=8;
+const affiliateMarkets=[
+  {market:'us',name:'US'},
+  {market:'uk',name:'UK',host:'www.amazon.co.uk',tag:'nef123123-21',currency:'GBP'},
+  {market:'de',name:'Germany',host:'www.amazon.de',tag:'nef12312302-21',currency:'EUR'},
+];
+
+// The source catalogue verifies US listings only. Search the local store by
+// model or product name instead of assuming an ASIN or price applies abroad.
+export function affiliateGrid(items,now=Date.now()){
+  const slot=affiliateSlot(now);
+  return normalizeAffiliateProducts(items,AFFILIATE_CARD_LIMIT,now).map((item,index)=>{
+    const store=affiliateMarkets[(slot+index)%affiliateMarkets.length];
+    const market=store.market;
+    const badge='Amazon '+store.name+' · Ad';
+    if(market==='us')return {...item,market,badge,label:'Shop '+item.title+' on Amazon US',fallback:'Check price · USD'};
+    const words=item.title.replace(/[,|…]/g,' ').trim().split(/\s+/);
+    const model=/^(?=.*[0-9])[a-z][a-z0-9-]{3,}$/i.test(words[1]||'');
+    const target=new URL('https://'+store.host+'/s');
+    target.searchParams.set('k',words.slice(0,model?2:6).join(' '));
+    target.searchParams.set('tag',store.tag);
+    return {...item,market,badge,url:target.href,offer:null,
+      label:'Search Amazon '+store.name+' for '+item.title,
+      fallback:'Search '+store.name+' · '+store.currency};
+  });
+}
+
 // Share one selection between static rendering, Amazon offers and the browser.
 export function affiliateEdition(items,now=Date.now()){
   const pool=normalizeAffiliateProducts(items,24);
@@ -555,8 +582,9 @@ export function affiliateEdition(items,now=Date.now()){
   }))).filter(pick=>!pool.some(product=>product.asin===pick.asin));
   const total=pool.length+styles.length;
   styles.forEach((pick,i)=>pool.splice(Math.floor((i+.5)*total/styles.length),0,pick));
-  const start=(affiliateSlot(now)*(total===7?1:7))%total;
-  return Array.from({length:7},(_,i)=>pool[(start+i)%total]);
+  const size=Math.min(total,AFFILIATE_CARD_LIMIT);
+  const start=(affiliateSlot(now)*(total===size?1:size))%total;
+  return Array.from({length:size},(_,i)=>pool[(start+i)%total]);
 }
 
 export function affiliateSnapshotLabel(snapshot, now=Date.now()){

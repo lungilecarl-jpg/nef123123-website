@@ -68,7 +68,7 @@ try {
       const stamp=new Date().toISOString(),next=new Date(Date.now()+3600000).toISOString();
       const quote={source:'amazon-creators-api',currency:'USD',amount:99.95,discountPercent:25,
         checkedAt:stamp,validUntil:next,zarRate:18,zarRateDate:stamp.slice(0,10)};
-      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:affiliateEdition(data.items).slice(0,2).map(({asin})=>({asin,offer:quote}))}}));
+      await page.route('**/data/affiliate-offers.json',route=>route.fulfill({json:{items:affiliateEdition(data.items).map(({asin})=>({asin,offer:quote}))}}));
     }
 
     // Exercise a cold start when the wire JSON fails before hydration.
@@ -139,32 +139,48 @@ try {
         const r=card.getBoundingClientRect(),h=heading.getBoundingClientRect(),p=price.getBoundingClientRect(),im=pic.getBoundingClientRect();
         const fits=box=>box.top>=r.top-2&&box.bottom<=r.bottom+2&&box.left>=r.left-2&&box.right<=r.right+2&&box.height>0;
         const caption=card.querySelector('.ad-copy').getBoundingClientRect();
-        return {studio:getComputedStyle(pic.parentElement).backgroundImage.includes('gradient')&&getComputedStyle(pic).mixBlendMode==='darken',
+        return {market:card.dataset.market,price:price.textContent,studio:getComputedStyle(pic.parentElement).backgroundImage.includes('gradient')&&getComputedStyle(pic).mixBlendMode==='darken',
           fit:getComputedStyle(pic).objectFit,visible:fits(h)&&fits(p)&&fits(caption)&&im.height>=r.height*.74
           &&Math.abs(im.bottom-caption.top)<=1&&h.top>=caption.top&&p.bottom<=caption.bottom+1,
           summaryHidden:getComputedStyle(card.querySelector('.ad-copy p')).display==='none',
           imageClickable:pic.closest('a')===card,href:card.getAttribute('href'),rel:card.getAttribute('rel'),label:card.querySelector('.ad-brand-badge')?.textContent};
       }));
-      assert.equal(placements.length,7);
+      assert.equal(placements.length,8);
+      const marketDetails={
+        us:['www.amazon.com','nef123123-20','US','USD'],
+        uk:['www.amazon.co.uk','nef123123-21','UK','GBP'],
+        de:['www.amazon.de','nef12312302-21','Germany','EUR']
+      };
+      const counts=Object.keys(marketDetails).map(key=>placements.filter(card=>card.market===key).length);
+      const usCount=counts[0];
+      assert.deepEqual(counts.sort(),[2,3,3]);
       for(const item of placements){
         assert.equal(item.studio,true,'Use a coloured product backdrop');
         assert.equal(item.fit,'contain');
         assert.equal(item.visible,true,'Advertisement heading or price clipped at '+width+'px');
         assert.equal(item.summaryHidden,true);
         assert.equal(item.imageClickable,true);
-        assert.ok(item.href.includes('tag=nef123123-20')&&item.rel.includes('sponsored'));
-        assert.equal(item.label,'AMAZON · AFFILIATE');
+        const [host,tag,name,currency]=marketDetails[item.market];
+        const url=new URL(item.href);
+        assert.equal(url.origin,'https://'+host);
+        assert.deepEqual(url.searchParams.getAll('tag'),[tag]);
+        assert.ok(item.rel.includes('sponsored'));
+        assert.equal(item.label,'Amazon '+name+' · Ad');
+        if(item.market!=='us'){
+          assert.ok(url.pathname==='/s'&&url.searchParams.get('k'));
+          assert.equal(item.price,'Search '+name+' · '+currency);
+        }else assert.match(url.pathname,/^\/dp\/[A-Z0-9]{10}$/);
       }
       if(width===390){
         const cols=await page.locator('#liveTrendingAdsGrid').evaluate(el=>getComputedStyle(el).gridTemplateColumns);
         assert.equal(cols.trim().split(/\s+/).length,2,'Compact mobile affiliate grid');
-        const price=page.locator('#liveTrendingAdsGrid .ad-offer-price').first();
-        await page.waitForFunction(()=>document.querySelector('#liveTrendingAdsGrid .ad-offer-price').textContent.includes('$99.95 USD'));
+        const price=page.locator('#liveTrendingAdsGrid [data-market="us"] .ad-offer-price').first();
+        await page.waitForFunction(()=>document.querySelector('#liveTrendingAdsGrid [data-market="us"] .ad-offer-price').textContent.includes('$99.95 USD'));
         assert.match(await price.innerText(),/R1,799\.10 ZAR/);
-        assert.equal(await page.locator('#liveTrendingAdsGrid .ad-offer-discount').first().innerText(),'25% off');
-        assert.equal(await page.locator('#liveTrendingAdsGrid .ad-offer-discount').first().isVisible(),true);
+        assert.equal(await page.locator('#liveTrendingAdsGrid [data-market="us"] .ad-offer-discount').first().innerText(),'25% off');
+        assert.equal(await page.locator('#liveTrendingAdsGrid [data-market="us"] .ad-offer-discount').first().isVisible(),true);
         assert.match(await page.locator('#adSlidePrice').innerText(),/\$99\.95 USD/);
-        await page.waitForFunction(()=>document.querySelectorAll('#liveTrendingAdsGrid .ad-offer-checked:not([hidden])').length===2);
+        await page.waitForFunction(count=>document.querySelectorAll('#liveTrendingAdsGrid .ad-offer-checked:not([hidden])').length===count,usCount);
         const priced=await page.locator('#adSlideBoardCard,#liveTrendingAdsGrid .affiliate-ad-card:has(.ad-offer-checked:not([hidden]))').evaluateAll(cards=>cards.map(card=>{
           const r=card.getBoundingClientRect(),caption=card.querySelector('.ad-copy,.story-body').getBoundingClientRect();
           const dots=card.querySelector('.msn-mini-dots')?.getBoundingClientRect();
@@ -176,13 +192,13 @@ try {
               return b.height>0&&b.left>=r.left&&b.right<=r.right&&b.bottom<=r.bottom&&el.scrollHeight<=el.clientHeight+1;
             });
         }));
-        assert.deepEqual(priced,[true,true,true],'Offer details or product photo obscured');
+        assert.deepEqual(priced,Array(usCount+1).fill(true),'Offer details or product photo obscured');
         const originalLink=await page.locator('#adSlideMediaLink').getAttribute('href');
         await page.evaluate(()=>window.nefUpdateAdSlideBoard([{asin:'B0TEST0001',title:'QA invalid affiliate',url:'https://example.com/dp/B0TEST0001?tag=nef123123-20',imageUrl:'https://m.media-amazon.com/images/I/photo.jpg'}]));
         assert.equal(await page.locator('#adSlideMediaLink').getAttribute('href'),originalLink);
 
       }
-      console.log('BROWSER_AD_PLACEMENTS '+width+' seven clear product cards passed');
+      console.log('BROWSER_AD_PLACEMENTS '+width+' eight US, UK and German cards passed');
 
       // Button groups modify one shared view rather than switching between tab panels.
       // Their active state must be exposed, and carousel shortcuts must remain tappable.
@@ -1131,7 +1147,7 @@ try {
       const events=()=>page.evaluate(()=>window.dataLayer.filter(cmd=>cmd[0]==='event').map(cmd=>[cmd[1],cmd[2]]));
       await page.goto(origin+'/?utm_source=facebook&utm_medium=social&utm_campaign=weekly_brief#news-ads');
       const uk=page.locator('.amazon-stores a').first();
-      const de=page.getByRole('link',{name:/Amazon Germany/});
+      const de=page.locator('.amazon-stores').getByRole('link',{name:/Amazon Germany/});
       await uk.click();
       assert.deepEqual(await events(),[]);
       await page.evaluate(()=>window.nefConsent.setConsent({analytics:false,advertising:true}));
@@ -1142,9 +1158,11 @@ try {
       await page.keyboard.press('Enter');
       await page.getByRole('link',{name:/Amazon US Shop deals/}).click();
       await de.click();
-      const product=page.locator('#liveTrendingAdsGrid a').first();
+      const product=page.locator('#liveTrendingAdsGrid a[data-market=us]').first();
       const asin=new URL(await product.getAttribute('href')).pathname.split('/')[2];
       await product.locator('h4').click();
+      await page.locator('#liveTrendingAdsGrid a[data-market=uk]').first().click();
+      await page.locator('#liveTrendingAdsGrid a[data-market=de]').first().click();
       await page.locator('#advertise .sponsor-action a').click();
       await page.locator('.nef-follow-links a').first().click({button:'middle'});
       await uk.evaluate(el=>el.click());
@@ -1154,13 +1172,15 @@ try {
         ['amazon_us_click',{send_to,placement:'storefront'}],
         ['amazon_de_click',{send_to,placement:'storefront'}],
         ['amazon_us_click',{send_to,placement:'product_grid',product_asin:asin}],
+        ['amazon_uk_click',{send_to,placement:'product_grid'}],
+        ['amazon_de_click',{send_to,placement:'product_grid'}],
         ['sponsor_email_click',{send_to,placement:'sponsor_panel'}],
         ['social_profile_click',{send_to,social_platform:'facebook'}],
       ]);
       await page.evaluate(()=>window.nefConsent.withdrawConsent());
       await uk.click();
       await de.click();
-      assert.equal((await events()).length,6);
+      assert.equal((await events()).length,8);
       await page.goto(origin+'/contact.html');
       await page.evaluate(()=>window.nefConsent.setConsent({analytics:true,advertising:false}));
       await page.locator('a[data-sponsor-email]').click();

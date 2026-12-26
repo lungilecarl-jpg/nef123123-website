@@ -7782,7 +7782,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child,
 #news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) {
   position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:flex-end;
-  height:auto; min-height:355px; padding:0; overflow:hidden; background:#fff;
+  grid-column:auto; height:auto; min-height:355px; padding:0; overflow:hidden; background:#fff;
 }
 #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child .ad-thumb,
 #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child) .ad-thumb,
@@ -7839,10 +7839,12 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #news-ads .affiliate-ad-grid > .affiliate-ad-card h4 { font-size:14px; }
 }
 @media (min-width:380px) and (max-width:680px) {
-  #news-ads .affiliate-ad-grid > .affiliate-ad-card:not(:first-child):has(.ad-offer-checked:not([hidden])) {
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card:has(.ad-offer-checked:not([hidden])) {
     min-height:355px;
   }
 }
+#news-ads #liveTrendingAdsGrid [data-market="uk"] .ad-brand-badge { background:#79274a; }
+#news-ads #liveTrendingAdsGrid [data-market="de"] .ad-brand-badge { background:#005445; }
 /* Studio colours behind catalogue photos. Wide Amazon photos keep their scenery. */
 #liveTrendingAdsGrid .affiliate-ad-card:nth-child(3n+2) { --studio-edge:#e1a380; --studio-light:#fff0d9; }
 #liveTrendingAdsGrid .affiliate-ad-card:nth-child(3n) { --studio-edge:#72b2a5; --studio-light:#e4f8ed; }

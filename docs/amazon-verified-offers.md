@@ -1,5 +1,11 @@
 # Verified Amazon prices in NEF123123
 
+The advertising grid shares up to eight product cards across Amazon US, UK and
+Germany. Every six hours the store with two cards rotates. Each store receives
+eight placements over three complete editions. The source catalogue and the
+separate slider use US listings. UK and German cards search the local store
+by model or name with its own tracking ID. Only US listings can show US offers.
+
 The homepage displays only an authorized Amazon Creators API price, not a price
 scraped from a trending-products page. Product links remain functional when
 credentials are absent, a price is restricted/unavailable, or the quote expires.

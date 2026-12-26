@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { affiliateEdition, normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
+import { AFFILIATE_CARD_LIMIT, affiliateGrid, affiliateEdition, normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -225,20 +225,20 @@ export function parseAmazonTrendingProductsHtml(html, options = {}) {
   return products;
 }
 
-export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = 7) {
-  const selected = normalizeAffiliateProducts(items,maxCards);
+export function renderLiveTrendingAdsCardsHtml(items = [], maxCards = AFFILIATE_CARD_LIMIT, nowMs = Date.now()) {
+  const selected = affiliateGrid(items,nowMs).slice(0,maxCards);
   return selected
     .map((item, idx) => {
       const idAttr = idx === 4 ? ' id="partnerAffiliatesCard"' : '';
       return [
-        `              <a class="affiliate-ad-card"${idAttr} href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer sponsored" title="${escapeHtml(item.fullTitle || item.title)}" aria-label="${escapeHtml(`Shop ${item.title} on Amazon`)}" data-live-ad-asin="${escapeHtml(item.asin)}" data-searchable>`,
+        `              <a class="affiliate-ad-card"${idAttr} href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer sponsored" title="${escapeHtml(item.fullTitle || item.title)}" aria-label="${escapeHtml(item.label)}" data-market="${item.market}" data-live-ad-asin="${escapeHtml(item.asin)}" data-searchable>`,
         '                <div class="ad-thumb">',
         `                  <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt || item.title)}" referrerpolicy="no-referrer" loading="lazy" decoding="async">`,
         '                </div>',
         '                <div class="ad-copy">',
-        `                  <span class="ad-brand-badge">AMAZON · AFFILIATE</span>`,
+        `                  <span class="ad-brand-badge">${escapeHtml(item.badge)}</span>`,
         `                  <h4>${escapeHtml(item.title)}</h4>`,
-        '                  <span class="ad-offer-details"><span class="ad-offer-price">Check current price &amp; deals</span><span class="ad-offer-discount" hidden></span><span class="ad-offer-checked" hidden></span></span>',
+        `                  <span class="ad-offer-details"><span class="ad-offer-price">${escapeHtml(item.fallback)}</span><span class="ad-offer-discount" hidden></span><span class="ad-offer-checked" hidden></span></span>`,
         `                  <p>${escapeHtml(item.description)}</p>`,
         '                  <span class="ad-cta">View on Amazon <b>→</b></span>',
         '                </div>',
@@ -265,7 +265,7 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
   const startIdx = nextHtml.indexOf(startMarker);
   const endIdx = nextHtml.indexOf(endMarker);
   if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx && snapshot.items.length >= 7) {
-    const cardsHtml = renderLiveTrendingAdsCardsHtml(products, 7);
+    const cardsHtml = renderLiveTrendingAdsCardsHtml(products, AFFILIATE_CARD_LIMIT, nowMs);
     nextHtml =
       nextHtml.slice(0, startIdx + startMarker.length) +
       '\n' +

@@ -67,10 +67,10 @@ test('Creator API integration is opt-in and uses fixed endpoints without storing
   assert.ok(!JSON.stringify(result).includes('fixture-secret')&&!JSON.stringify(result).includes('fixture-token'));
 });
 
-import {affiliateEdition, nextAffiliateChange} from '../live-feed-resilience.js';
+import {affiliateEdition, affiliateGrid, nextAffiliateChange} from '../live-feed-resilience.js';
 import {selectProductScene} from '../scripts/amazon-creator-offers.mjs';
 
-test('Seven products change every six hours on SAST boundaries, even with the same saved feed',()=>{
+test('Eight products change every six hours on SAST boundaries, even with the same saved feed',()=>{
   const products=Array.from({length:12},(_,i)=>{
     const asin='B0TEST'+String(i).padStart(4,'0');
     return {...item,asin,url:'https://www.amazon.com/dp/'+asin+'?tag=nef123123-20'};
@@ -79,11 +79,11 @@ test('Seven products change every six hours on SAST boundaries, even with the sa
   const step=6*3600000;
   const ids=(t:number)=>affiliateEdition(products,t).map(p=>p.asin);
   for(let t=start;t<start+4*step;t+=step){
-    const seven=ids(t);
-    assert.equal(new Set(seven).size,7);
-    assert.deepEqual(ids(t+step-1),seven);
+    const current=ids(t);
+    assert.equal(new Set(current).size,8);
+    assert.deepEqual(ids(t+step-1),current);
     assert.equal(nextAffiliateChange(t),t+step);
-    assert.ok(ids(t+step).every(id=>!seven.includes(id)));
+    assert.ok(ids(t+step).every(id=>!current.includes(id)));
     assert.ok(affiliateEdition(products,t).every(p=>new URL(p.url).searchParams.get('tag')==='nef123123-20'));
   }
   assert.deepEqual(affiliateEdition(products.slice(0,6)),[]);
@@ -98,4 +98,42 @@ test('Only same-product, fresh Amazon alternate photos are displayed',()=>{
   assert.equal(mergeAffiliateOffers([item],snapshot,now)[0].sceneUrl,url);
   assert.equal(mergeAffiliateOffers([{...item,asin:'B0TEST0002'}],snapshot,now)[0].sceneUrl,'');
   assert.equal(mergeAffiliateOffers([item],snapshot,now+86400000)[0].sceneUrl,'');
+});
+
+test('All three stores share eight cards equally over three six-hour editions',()=>{
+  const stores = {
+    us: ['www.amazon.com','nef123123-20'],
+    uk: ['www.amazon.co.uk','nef123123-21'],
+    de: ['www.amazon.de','nef12312302-21'],
+  };
+  const totals={us:0,uk:0,de:0};
+  const products=Array.from({length:10},(_,i)=>{
+    const asin='B0TEST'+String(i).padStart(4,'0');
+    return {...item,asin,title:'Sony WH-CH530 Wireless Headphones',url:'https://www.amazon.com/dp/'+asin+'?tag=nef123123-20',offer:quote()};
+  });
+  for(let i=0;i<3;i++){
+    const counts={us:0,uk:0,de:0};
+    const grid=affiliateGrid(products,now+i*6*3600000);
+    assert.equal(grid.length,8);
+    for(const card of grid){
+      const key=card.market as keyof typeof stores;
+      const [host,tag]=stores[key];
+      const url=new URL(card.url);
+      assert.equal(url.origin,'https://'+host);
+      assert.deepEqual(url.searchParams.getAll('tag'),[tag]);
+      if(key==='us'){
+        assert.equal(url.pathname,'/dp/'+card.asin);
+        if(i===0)assert.equal(card.offer.amount,60);
+      }else{
+        assert.equal(url.pathname,'/s');
+        assert.equal(url.searchParams.get('k'),'Sony WH-CH530');
+        assert.equal(card.offer,null);
+      }
+      counts[key]++;
+      totals[key]++;
+    }
+    assert.deepEqual(Object.values(counts).sort(),[2,3,3]);
+  }
+  assert.deepEqual(totals,{us:8,uk:8,de:8});
+  assert.deepEqual(affiliateGrid([{...item,url:item.url+'&tag=wrong'}],now),[]);
 });
