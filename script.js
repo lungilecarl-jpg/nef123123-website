@@ -1,4 +1,4 @@
-import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
+import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
@@ -4881,7 +4881,8 @@ document.addEventListener('keydown', (event) => {
 
       card.setAttribute('href', item.url);
       card.setAttribute('title', item.fullTitle || item.title);
-      card.setAttribute('aria-label', `Shop ${item.title} on Amazon`);
+      card.setAttribute('aria-label', item.label);
+      card.dataset.market = item.market;
       card.setAttribute('target', '_blank');
       card.setAttribute('rel', 'noopener noreferrer sponsored');
       if (item.asin) {
@@ -4893,7 +4894,7 @@ document.addEventListener('keydown', (event) => {
 
       const badge = card.querySelector('.ad-brand-badge');
       if (badge) {
-        badge.textContent = 'AMAZON · AFFILIATE';
+        badge.textContent = item.badge;
       }
 
       const titleEl = card.querySelector('h4');
@@ -4906,7 +4907,7 @@ document.addEventListener('keydown', (event) => {
         descEl.textContent = item.description || item.fullTitle || item.title;
       }
 
-      updateOfferView(card.querySelector('.ad-offer-price'),card.querySelector('.ad-offer-discount'),card.querySelector('.ad-offer-checked'),item.offer);
+      updateOfferView(card.querySelector('.ad-offer-price'),card.querySelector('.ad-offer-discount'),card.querySelector('.ad-offer-checked'),item.offer,item.fallback);
 
       const ctaEl = card.querySelector('.ad-cta');
       if (ctaEl && ctaEl.textContent.trim() !== 'View on Amazon →') {
@@ -4939,7 +4940,8 @@ document.addEventListener('keydown', (event) => {
     if(document.hidden||!savedAds)return;
     const now=Date.now();
     const items=mergeAffiliateOffers(affiliateEdition(savedAds.items,now),savedOffers,now);
-    const signature=JSON.stringify(items);
+    const gridItems=affiliateGrid(items,now);
+    const signature=JSON.stringify([items,gridItems]);
     if(signature!==adsSignature){
       // Never replace a destination under a pointer or focused keyboard link.
       const focused=document.activeElement;
@@ -4949,7 +4951,7 @@ document.addEventListener('keydown', (event) => {
         if(adsStatus)adsStatus.textContent=lastAdsLabel+' · product update deferred while browsing';
         return;
       }
-      applyLiveTrendingItemsToAdsGrid(items);
+      applyLiveTrendingItemsToAdsGrid(gridItems);
       window.nefUpdateAdSlideBoard?.(items);
       adsSignature=signature;
     }

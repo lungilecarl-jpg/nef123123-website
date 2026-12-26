@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { affiliateEdition, affiliateImageUrl, normalizeAffiliateProducts, normalizeAffiliateOffer, AFFILIATE_OFFER_MAX_AGE_MS } from '../live-feed-resilience.js';
+import { AFFILIATE_CARD_LIMIT, affiliateEdition, affiliateImageUrl, normalizeAffiliateProducts, normalizeAffiliateOffer, AFFILIATE_OFFER_MAX_AGE_MS } from '../live-feed-resilience.js';
 
 const TOKEN_URLS={
   '3.1':'https://api.amazon.com/auth/o2/token',
@@ -58,7 +58,7 @@ export async function fetchCreatorOffers(items,{env=process.env,fetchImpl=global
   const result={checkedAt,items:[]};
   const clientId=env.AMAZON_CREATORS_CLIENT_ID,clientSecret=env.AMAZON_CREATORS_CLIENT_SECRET;
   const tokenUrl=TOKEN_URLS[env.AMAZON_CREATORS_CREDENTIAL_VERSION||'3.1'];
-  const asins=normalizeAffiliateProducts(items,7).map(item=>item.asin);
+  const asins=normalizeAffiliateProducts(items,AFFILIATE_CARD_LIMIT).map(item=>item.asin);
   if(!clientId||!clientSecret||!tokenUrl||!asins.length)return result;
   const read=async(url,options={})=>{
     const res=await fetchImpl(url,{...options,redirect:'error',signal:AbortSignal.timeout(10000)});

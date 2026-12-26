@@ -666,6 +666,16 @@
         record(storeLinks.get(href), { placement: 'storefront' });
         return;
       }
+      if (link.closest('#liveTrendingAdsGrid') && link.pathname === '/s') {
+        const query = new URL(href).searchParams;
+        if (!query.get('k')?.trim() || query.getAll('tag').length !== 1) return;
+        if (link.origin === 'https://www.amazon.co.uk' && query.get('tag') === 'nef123123-21') {
+          record('amazon_uk_click', { placement: 'product_grid' });
+        } else if (link.origin === 'https://www.amazon.de' && query.get('tag') === 'nef12312302-21') {
+          record('amazon_de_click', { placement: 'product_grid' });
+        }
+        return;
+      }
       const product = /^https:\/\/www\.amazon\.com\/dp\/([A-Z0-9]{10})(?:[/?#]|$)/.exec(href);
       if (!product || new URL(href).searchParams.get('tag') !== 'nef123123-20') return;
       const placement = link.closest('#liveTrendingAdsGrid') ? 'product_grid'

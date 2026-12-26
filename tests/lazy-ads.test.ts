@@ -32,7 +32,7 @@ test('LAZY-2. Affiliate updates preserve the correct Amazon product, Associates 
 test('LAZY-3. Generated placements keep clear affiliate labels and omit unverified scarcity claims',()=>{
   const items=Array.from({length:7},(_,i)=>product(i));
   const html=renderLiveTrendingAdsCardsHtml(items);
-  assert.equal((html.match(/AMAZON · AFFILIATE/g)||[]).length,7);
+  assert.equal((html.match(/Amazon (?:US|UK|Germany) · Ad/g)||[]).length,7);
   assert.equal((html.match(/noopener noreferrer sponsored/g)||[]).length,7);
   assert.doesNotMatch(html,/95% OFF|Limited time deal/);
   assert.match(affiliateSnapshotLabel({updatedAt:'2026-12-20T12:00:00Z',staleFallback:true},Date.parse('2026-12-24T00:00:00Z')),/SAST · saved list/);
