@@ -203,6 +203,29 @@ try {
       // Button groups modify one shared view rather than switching between tab panels.
       // Their active state must be exposed, and carousel shortcuts must remain tappable.
       await page.waitForFunction(()=>document.querySelector('#saNewsSlideDots button')&&document.querySelector('#adSlideDots button'));
+      // The NEF slide uses the original round mark, without its square photo corners.
+      const studio=await page.locator('#adSlideBoardCard').evaluate(async card=>{
+        const dots=card.querySelectorAll('#adSlideDots button');
+        const current=card.querySelector('#adSlideDots [aria-pressed="true"]');
+        const media=card.querySelector('#adSlideMediaLink');
+        const logo=card.querySelector('#adSlideImg');
+        const original=media.href;
+        dots[dots.length-1].click();
+        await logo.decode();
+        const mark=logo.getBoundingClientRect(), frame=media.getBoundingClientRect();
+        const reflection=getComputedStyle(media,'::after');
+        const result={
+          local:media.getAttribute('href')==='/contact' && !media.hasAttribute('target'),
+          round:getComputedStyle(logo).borderRadius==='50%' && Math.abs(mark.width-mark.height)<1,
+          centered:Math.abs(mark.left+mark.right-frame.left-frame.right)<2,
+          floor:getComputedStyle(media).backgroundImage.includes('radial-gradient'),
+          reflected:reflection.backgroundImage.includes(logo.currentSrc) && reflection.maskImage!=='none',
+        };
+        current.click();
+        return {...result,restored:media.href===original && getComputedStyle(media,'::after').backgroundImage==='none'};
+      });
+      assert.deepEqual(studio,{local:true,round:true,centered:true,floor:true,reflected:true,restored:true},
+        'The Advertise Here logo must stay round and its reflection must clear on product slides at '+width);
       const controlAudit=await page.evaluate(()=>{
         const groups=['.hero-dots','#adSlideDots','#saNewsSlideDots','#saPropertyTabs','.sport-league-tabs','#saOtherSportTabs','#weatherCityTabs'];
         return groups.map(selector=>{

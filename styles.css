@@ -7861,6 +7861,43 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   padding:0; object-fit:contain; object-position:center;
 }
 
+
+/* Clip the original NEF medallion only on the in-house advertising slide. */
+#latest-news #adSlideBoardCard #adSlideMediaLink[href="/contact"] {
+  --emblem-top: 6.5%;
+  --emblem-size: 51%;
+  --floor: calc(var(--emblem-top) + var(--emblem-size));
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 21% 1.6% at 50% var(--floor),#191b224a,transparent),
+    radial-gradient(ellipse 42% 5% at 45% var(--floor),#25272936,transparent),
+    radial-gradient(ellipse 70% 49% at 50% 38%,#fff 5%,#f9f9f9 42%,transparent),
+    linear-gradient(#bcbcbc,#e1e1e1 44%,#bbb 75%);
+}
+#latest-news #adSlideBoardCard #adSlideMediaLink[href="/contact"] img,
+#latest-news #adSlideBoardCard #adSlideMediaLink[href="/contact"]:not(.ad-media-unavailable)::after {
+  position:absolute; top:var(--emblem-top); left:50%; translate:-50% 0;
+  width:auto; height:var(--emblem-size); aspect-ratio:1; padding:0;
+  border-radius:50%; pointer-events:none;
+}
+#latest-news #adSlideBoardCard #adSlideMediaLink[href="/contact"]:not(.ad-media-unavailable)::after {
+  content:""; top:var(--floor);
+  background:center / cover no-repeat url('./src/assets/images/regenerated_image_1794535449785.jpg');
+  transform-origin:top; transform:scaleY(-.82) translateY(-100%);
+  filter:blur(2px);
+  mask-image:linear-gradient(to top,#0009,transparent 36%);
+}
+#latest-news #adSlideMediaLink[href="/contact"] ~ #adSlideDots {
+  background:transparent;
+}
+#latest-news #adSlideMediaLink[href="/contact"] ~ #adSlideDots .msn-mini-dot::before {
+  background:#536476;
+}
+#latest-news #adSlideMediaLink[href="/contact"] ~ #adSlideDots .msn-mini-dot.active::before {
+  background:#0d223b;
+}
+
 /* Resource and data panels retain their own controls and legible live values. */
 #latest-news #weather, #top-stories #effAssistanceCard,
 #latest-news #weatherCompactTrigger, #markets #marketsCompactTrigger {
