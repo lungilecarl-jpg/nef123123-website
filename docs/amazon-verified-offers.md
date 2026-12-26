@@ -17,8 +17,9 @@ Optionally set the GitHub Actions repository variable
 `AMAZON_CREATORS_CREDENTIAL_VERSION` to the issued credential version
 (`3.1` by default; `3.2` or `3.3` supported). Do not put secrets in source,
 browser code, chat messages, or committed data. The US product feed and API use
-`nef123123-20`. The separate UK deals link uses `nef123123-21`. Run the normal Deploy NEF123123 to GitHub Pages workflow after
-configuring credentials.
+`nef123123-20`. The UK and German deals buttons use `nef123123-21` and
+`nef12312302-21` respectively. Run the normal Deploy NEF123123 to GitHub Pages
+workflow after configuring credentials.
 
 The deploy job requests matching new, available, unrestricted featured offers
 in USD, publishes an indicative ZAR conversion from Frankfurter when available,

@@ -4927,7 +4927,7 @@ footer {
 }
 .amazon-stores {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
@@ -4961,11 +4961,15 @@ footer {
 .amazon-stores a:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 3px; }
 .storefront-products { margin-bottom: 4px; font-size: 16px; }
 #news-ads .ad-commercial-disclosure { margin: 12px 0 0; }
-@media (max-width: 520px) {
+@media (max-width: 900px) {
   .amazon-stores { gap: 8px; }
-  .amazon-stores a { padding: 12px 9px; font-size: 15px; gap: 4px 2px; }
-  .amazon-stores [aria-hidden] { grid-row: 1; font-size: 16px; }
-  .amazon-stores small { grid-column: 1 / -1; font-size: 12px; }
+  .amazon-stores a { padding: 12px 14px; font-size: 16px; gap: 2px 6px; }
+  .amazon-stores [aria-hidden] { font-size: 20px; }
+  .amazon-stores small { font-size: 13px; }
+}
+@media (max-width: 680px) {
+  .amazon-stores { grid-template-columns: 1fr; }
+  .amazon-stores a { padding-block: 9px; }
 }
 
 #news-ads .affiliate-ad-grid {

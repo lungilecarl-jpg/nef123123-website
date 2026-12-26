@@ -631,6 +631,7 @@
   const storeLinks = new Map([
     ['https://www.amazon.co.uk/deals?tag=nef123123-21', 'amazon_uk_click'],
     ['https://link.amazon/B0fHX002w', 'amazon_us_click'],
+    ['https://www.amazon.de/deals?tag=nef12312302-21', 'amazon_de_click'],
   ]);
   const profileLinks = new Map([
     ['https://www.facebook.com/Nef1231231', 'facebook'],
