@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-26",
-  "updatedAt": "2026-12-26T13:47:38.024Z",
+  "updatedAt": "2026-12-26T16:24:00.776Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,7 +18,7 @@
     "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 65,
+    "excludedNonPriority": 66,
     "duplicatesBlocked": 0
   },
   "items": [
@@ -41,49 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 885
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "slug": null,
-      "title": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
-      "summary": "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people.",
-      "paragraphs": [
-        "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T09:54:01.000Z",
-      "updatedAt": "2026-12-26T09:54:01.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/DRC-Floods.jpg",
-      "imageAlt": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 884
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "slug": null,
-      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
-      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
-      "paragraphs": [
-        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T09:28:34.000Z",
-      "updatedAt": "2026-12-26T09:28:34.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
-      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 881
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
@@ -104,7 +62,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1378
+      "trendingScore": 1374
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "slug": null,
+      "title": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
+      "summary": "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people.",
+      "paragraphs": [
+        "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:54:01.000Z",
+      "updatedAt": "2026-12-26T09:54:01.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/DRC-Floods.jpg",
+      "imageAlt": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 880
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "slug": null,
+      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
+      "paragraphs": [
+        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:28:34.000Z",
+      "updatedAt": "2026-12-26T09:28:34.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
+      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 880
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
@@ -125,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 876
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
@@ -146,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 874
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
@@ -167,28 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 875
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
-      "slug": null,
-      "title": "The small suburb in South Africa that was once richer than Monaco",
-      "summary": "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world.",
-      "paragraphs": [
-        "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world."
-      ],
-      "url": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
-      "externalUrl": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T15:00:00.000Z",
-      "updatedAt": "2026-12-25T15:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/11/IMG_3486.jpg",
-      "imageAlt": "The small suburb in South Africa that was once richer than Monaco",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 871
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -209,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1320
+      "trendingScore": 1316
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-shot-after-exposing-corruption-kingsol-chabalala-returns-to-clean-up-emfuleni/",
@@ -230,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1291
+      "trendingScore": 1287
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-23-madlanga-commission-an-exercise-in-public-accountability-and-transparency/",
@@ -251,7 +230,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1291
+      "trendingScore": 1287
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
+      "slug": null,
+      "title": "The small suburb in South Africa that was once richer than Monaco",
+      "summary": "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world.",
+      "paragraphs": [
+        "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world."
+      ],
+      "url": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
+      "externalUrl": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T15:00:00.000Z",
+      "updatedAt": "2026-12-25T15:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/11/IMG_3486.jpg",
+      "imageAlt": "The small suburb in South Africa that was once richer than Monaco",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 852
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 848
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/energy/889368/bad-news-for-petrol-prices-in-south-africa-in-january/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 843
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889366/dstv-facing-existential-threat-in-south-africa-and-the-anc-ship-is-sinking/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 838
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-26T13:47:38.024Z",
+  "lastAttemptedAt": "2026-12-26T16:24:00.776Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -561,7 +561,7 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 34
+      "eligible": 33
     },
     {
       "id": "dailymaverick-sa",
