@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { africaEdition } from '../live-feed-resilience.js';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -16,20 +17,27 @@ export const AFRICA_FEEDS = [
 // Skip deployments for clock changes, feed counts and decaying scores alone.
 export function editionKey(snapshot) {
   return JSON.stringify({
+    focus: snapshot.focus?.ids,
     status: snapshot.sourceStatus.map(s => [s.id, s.status]),
     items: snapshot.items.map(({trendingScore, ...report}) => report),
   });
 }
 
 export function syncAfrica(html, snapshot) {
-  const start = '<!-- AFRICA_NEWS_START -->';
-  const end = '<!-- AFRICA_NEWS_END -->';
-  const from = html.indexOf(start);
-  const to = html.indexOf(end);
-  if (from < 0 || to <= from) throw new Error('Missing Africa report markers');
-  const cards = renderLiveTrendingMsnCardsHtml(snapshot, 4)
-    .replaceAll('data-live-trending-card="true"', 'data-africa-live="true"');
-  return html.slice(0, from + start.length) + '\n' + cards + '\n        ' + html.slice(to);
+  const lead = snapshot.items.slice(0, 4);
+  const focus = snapshot.focus
+    ? snapshot.focus.ids.map(id => snapshot.items.find(item => item.id === id)).filter(Boolean)
+    : africaEdition(snapshot.items, Date.parse(snapshot.updatedAt)).focus;
+  for (const [section, attribute, items] of [['NEWS','live',lead], ['FOCUS','focus',focus]]) {
+    const start = `<!-- AFRICA_${section}_START -->`;
+    const end = `<!-- AFRICA_${section}_END -->`;
+    const from = html.indexOf(start), to = html.indexOf(end);
+    if (from < 0 || to <= from) throw new Error('Missing Africa ' + section + ' markers');
+    const cards = renderLiveTrendingMsnCardsHtml({items}, 4)
+      .replaceAll('data-live-trending-card="true"', `data-africa-${attribute}="true"`);
+    html = html.slice(0, from + start.length) + '\n' + cards + '\n        ' + html.slice(to);
+  }
+  return html;
 }
 
 export async function refreshBreakingNews({dir = root, nowMs = Date.now(), fetchImpl = globalThis.fetch} = {}) {
@@ -46,6 +54,23 @@ export async function refreshBreakingNews({dir = root, nowMs = Date.now(), fetch
     const snapshot = buildResilientWireSnapshot(
       regional ? [] : canonicalCatalogToDeskCandidates(catalog), results, previous, nowMs
     );
+    if (regional && snapshot.items.length) {
+      // If a publisher returns a truncated feed, keep recent published stories
+      // available for the focus row without displacing the incoming leads.
+      const current = new Set(snapshot.items.map(item => item.id));
+      if (previous?.focus?.ids.length && snapshot.items.length < 12) {
+        for (const item of previous.items) {
+          if (snapshot.items.length >= 12) break;
+          if (current.has(item.id) || nowMs - Date.parse(item.publishedAt) > 7*86400000) continue;
+          snapshot.items.push(item);
+          snapshot.counts.total++;
+          snapshot.counts.breakingWire++;
+          snapshot.counts[item.priority]++;
+        }
+      }
+      const selectionTime = snapshot.staleFallback ? Date.parse(snapshot.updatedAt) : nowMs;
+      snapshot.focus = africaEdition(snapshot.items, selectionTime, previous?.focus).history;
+    }
     console.log(name, snapshot.sourceStatus);
     if (!snapshot.items.length || (previous && editionKey(previous) === editionKey(snapshot))) continue;
     if (regional) {

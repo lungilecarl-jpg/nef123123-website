@@ -569,7 +569,7 @@ try {
         }
         const controls=[
           page.locator('#saNewsSlideMediaBtn'),
-          page.locator('#openAfricaDignityImage'),
+          page.locator('#africaFocusGrid .msn-card-media-link').first(),
           page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .story-article-link').first(),
           page.locator('#latestNewsMsnGrid [data-live-trending-card="true"] .msn-card-media-link').first(),
         ];
@@ -582,10 +582,11 @@ try {
           await page.locator('#articleReaderModal').waitFor({state:'hidden'});
           assert.equal(await trigger.evaluate(el=>document.activeElement===el),true,'Article reader must restore focus to its activating control');
         }
-        await page.locator('#openAfricaDignityImage').click({position:{x:20,y:25}});
+        await page.locator('#africaFocusGrid .msn-card-media-link').first().click({position:{x:20,y:25}});
         await page.locator('#articleReaderModal').waitFor({state:'visible'});
         await page.keyboard.press('Escape');
-        assert.equal(await page.evaluate(()=>document.activeElement.id),'openAfricaDignityImage');
+        assert.ok(await page.locator('#africaFocusGrid .msn-card-media-link').first()
+          .evaluate(el=>el===document.activeElement));
         console.log('BROWSER_ACCESSIBLE_CARD_ACTIONS keyboard and pointer passed');
       }
 
@@ -685,6 +686,9 @@ try {
         const africa = page.locator('#africaLiveGrid [data-africa-live="true"]');
         assert.equal(await africa.count(), 4);
         const edition = await (await page.request.get(origin+'/data/live-africa.json')).json();
+        const features = page.locator('#africaFocusGrid [data-africa-focus="true"]');
+        assert.equal(await features.count(),4);
+        const beforeFocus = await features.locator('h3').allTextContents();
         const oldHeadline = await africa.first().locator('h3').textContent();
         const africaRefresh = page.locator('#africaRefresh');
         let africaDown = true;
@@ -693,6 +697,7 @@ try {
         await africaRefresh.click();
         await page.waitForFunction(()=>document.querySelector('#africaUpdated').textContent.includes('unavailable'));
         assert.equal(await africa.first().locator('h3').textContent(), oldHeadline);
+        assert.deepEqual(await features.locator('h3').allTextContents(),beforeFocus);
         africaDown = false;
         const changedAt = Date.parse(edition.updatedAt) + 30000;
         const africaTitle = 'QA regional emergency update';
@@ -981,10 +986,18 @@ try {
     try {
       const page=await ctx.newPage();
       const snapshot=await (await page.request.get(origin+'/data/malema-activity.json')).json();
+      // Keep the rollover test independent of how many stories the publishers have today.
+      const regional=await (await page.request.get(origin+'/data/live-africa.json')).json();
+      regional.items=Array.from({length:16},(_,i)=>({
+        ...regional.items[0], id:'qa-focus-'+i, title:'Regional update '+i, summary:'Report',
+        url:'https://example.com/africa/'+i, imageUrl:'https://example.com/'+i+'.jpg',
+      }));
+      delete regional.focus;
       let activity=null;
       await page.route('**/*',route=>{
         const url=new URL(route.request().url());
         if(url.origin!==origin)return route.abort('internetdisconnected');
+        if(url.pathname==='/data/live-africa.json')return route.fulfill({json:regional});
         if(url.pathname==='/data/malema-activity.json')return activity
           ? route.fulfill({json:activity}):route.fulfill({status:503,body:'Unavailable'});
         if(url.pathname.startsWith('/api/'))return route.fulfill({status:404,body:'Static hosting'});
@@ -1008,8 +1021,22 @@ try {
       };
       const posts=await card.locator('.malema-post').allTextContents();
       await expectPicture(0);
+      await page.waitForFunction(()=>document.querySelector('#africaFocusStatus')?.textContent.includes('08:00'));
+      const photos=()=>page.locator('#africaFocusGrid img').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('src')));
+      const before=await photos();
+      assert.equal(before.length,4);
       await page.clock.fastForward(60000);
       await expectPicture(1);
+      await page.waitForFunction(()=>document.querySelector('#africaFocusStatus')?.textContent.includes('16:00'));
+      const after=await photos();
+      assert.equal(after.length,4);
+      assert.ok(after.every(src=>!before.includes(src)), 'Focus photos must change at the SAST boundary');
+      const rows=await page.locator('#africaFocusGrid article').evaluateAll(cards=>cards.map(card=>[
+        card.querySelector('h3').textContent, card.querySelector('img').getAttribute('src'),
+        card.querySelector('.msn-card-media-link').href
+      ]));
+      assert.ok(rows.every(([title,img,href])=>regional.items.some(item=>item.title===title&&item.imageUrl===img&&item.url===href)));
+      console.log('BROWSER_AFRICA_FOCUS four matched photos, links and headlines rotated at 08:00 SAST');
       await page.clock.fastForward(period);
       await expectPicture(2);
       await page.clock.fastForward(period);
@@ -1049,7 +1076,7 @@ try {
       await home.locator('#nefConsentBanner [data-consent-action="essential"]').click();
       const links=await (await home.request.get(origin+'/data/report-links.json')).json();
       const report=await ctx.newPage();
-      for(const grid of ['#latestNewsMsnGrid','#africaLiveGrid']){
+      for(const grid of ['#latestNewsMsnGrid','#africaLiveGrid','#africaFocusGrid']){
         const card=home.locator(grid+' [data-desk="Breaking News Wire"][data-wire-id] .msn-card-media-link').first();
         await card.waitFor();
         const source=await card.getAttribute('href');
@@ -1077,7 +1104,7 @@ try {
       assert.equal(await report.locator('script[data-nef-consent-script="ga4"]').count(),1);
       assert.equal(await report.locator('script[data-nef-consent-script="adsense"]').count(),0);
       assert.ok(!external.some(url=>url.startsWith('https://www.facebook.com/sharer/')));
-      console.log('BROWSER_REPORT_LINKS both sections, share target, publisher, preview and consent passed');
+      console.log('BROWSER_REPORT_LINKS news, Africa and focus, share target, publisher, preview and consent passed');
     } finally {await ctx.close()}
   }
 

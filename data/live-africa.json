@@ -541,5 +541,21 @@
       "status": "available",
       "eligible": 20
     }
-  ]
+  ],
+  "focus": {
+    "slot": 62441,
+    "ids": [
+      "bbc-africa:https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+      "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
+      "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc"
+    ],
+    "images": [
+      "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/84de/live/9291de50-ff91-11f1-857b-116d6e26972c.png",
+      "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
+      "https://s.france24.com/media/display/8a2c52d4-fe4e-11f1-afdf-c96e65c7c051/w:1024/p:16x9/1869f64c43500a73a3b402c2784a3557b4c0c2e6.jpg",
+      "https://s.france24.com/media/display/796f2aa2-0056-11f2-bad0-b345180e84f4/w:1024/p:16x9/EN-20261225-121029-121159-CS.jpg"
+    ],
+    "previous": []
+  }
 }

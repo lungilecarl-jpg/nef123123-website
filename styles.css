@@ -8097,7 +8097,16 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   font-weight:800;
   color:var(--blue-dark);
 }
-.africa-analysis { margin:22px 0 10px; }
+.africa-focus-heading { margin-top:22px; }
+#africaFocusGrid .focus-photo-unavailable img { opacity:0; }
+#africaFocusGrid .focus-photo-unavailable {
+  background:radial-gradient(ellipse at top left,#226c76,#123552 65%);
+}
+#africaFocusGrid .focus-photo-unavailable::before {
+  content:"AFRICA IN FOCUS"; position:absolute; inset:35% 0 auto;
+  text-align:center; color:#fff; font-weight:800; letter-spacing:.12em; pointer-events:none;
+}
+#africa-in-focus { scroll-margin-top:100px; }
 .archive-bulletin {
   margin:0 0 20px;
   border:1px solid var(--line);
