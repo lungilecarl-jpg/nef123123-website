@@ -660,7 +660,7 @@ function buildArticleHtml(article) {
     <nav class="main-nav" id="mainNav">
       <div class="wrap nav-inner">
         <a href="/">Home</a>
-        <a class="active" href="/news/">News</a>
+        <a class="active" href="/#top-stories">News</a>
         <a href="/#africa">Africa</a>
         <a href="/#markets">Markets</a>
         <a href="/#sport">Sport</a>
@@ -935,7 +935,7 @@ function buildNewsArchiveHtml() {
     <nav class="main-nav" id="mainNav">
       <div class="wrap nav-inner">
         <a href="/">Home</a>
-        <a class="active" href="/news/">News</a>
+        <a class="active" href="/#top-stories">News</a>
         <a href="/#africa">Africa</a>
         <a href="/#markets">Markets</a>
         <a href="/#sport">Sport</a>

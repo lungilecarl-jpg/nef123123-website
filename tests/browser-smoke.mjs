@@ -409,6 +409,25 @@ try {
         assert.ok(await cards.filter({hasText:offPageTitle}).first().isVisible());
         await page.locator('#portalSearchClear').click();
         assert.deepEqual(await ids(),front);
+        // News opens the existing 16 cards before Africa, including the lead and resources.
+        const newsLink=page.locator('#mainNav').getByRole('link',{name:'News',exact:true});
+        const openingCards=page.locator('#top-stories [data-searchable]:visible, #latest-news [data-searchable]:visible');
+        const openNews=async()=>{
+          if (mobile) await page.locator('#menuToggle').click();
+          await newsLink.click();
+          await page.waitForURL('**/#top-stories');
+          assert.equal(await openingCards.count(),16);
+          assert.deepEqual(await ids(),front);
+          assert.equal(await page.locator('#portalSearchInput').inputValue(),'');
+          assert.equal(await page.locator('#heroMode').textContent(),'Features');
+          if (mobile) assert.equal(await page.locator('#mainNav').isVisible(),false);
+        };
+        await page.locator('#heroMode').click();
+        await page.locator('#wireNext').click();
+        await openNews();
+        await page.locator('#portalSearchInput').fill(offPageTitle);
+        await openNews();
+        assert.equal(await page.locator('.archive-shortcuts a[href="/news/"]').count(),1);
         console.log('BROWSER_EDITION '+width+'px: '+total+' headlines, search and page restoration passed');
       }
 
