@@ -62,3 +62,16 @@ test('A push must be displayed before confirmation and notification clicks stay 
   }
   assert.deepEqual(actions.slice(-2),[origin+'/brief/test/',origin+'/']);
 });
+
+test('Branch-root alert links stay readable during a Pages deployment',()=>{
+  const raw=JSON.parse(fs.readFileSync('data/news-alerts.json','utf8'));
+  const built=JSON.parse(fs.readFileSync('dist/data/news-alerts.json','utf8'));
+  assert.deepEqual(raw,built);
+  for (const {path} of raw) {
+    if (!path.startsWith('/brief/')) continue;
+    const page=fs.readFileSync('.'+path+'index.html','utf8');
+    assert.ok(page.includes('href="/styles.css"'));
+    const bundled=fs.readFileSync('dist'+path+'index.html','utf8');
+    assert.equal(page===bundled.replace(/\/assets\/styles-[\w-]+\.css/,'/styles.css'),true,path);
+  }
+});
