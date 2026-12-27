@@ -142,3 +142,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify opted-in readers after the reports are public
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          for batch in {1..200}; do
+            reply=$(curl --fail --silent --show-error --retry 2 --retry-all-errors --max-time 40 \
+              --request POST 'https://nef123123-news-alerts.docilebasin512.chatgpt.site/refresh')
+            if jq -e '.busy' <<<"$reply" >/dev/null; then sleep 11; continue; fi
+            jq -e '.ok' <<<"$reply" >/dev/null || exit 1
+            jq -e '.more' <<<"$reply" >/dev/null || exit 0
+          done
+          echo "::warning::Remaining alerts will be picked up by the next scheduled check."

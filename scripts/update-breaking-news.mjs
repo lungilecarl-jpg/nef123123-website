@@ -87,4 +87,23 @@ export async function refreshBreakingNews({dir = root, nowMs = Date.now(), fetch
   return changed;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await refreshBreakingNews();
+// Retry previous deliveries even when the next feed check finds no changes.
+// Only the production schedule may wake the sender. The sender always reads
+// its own copy of the published edition and accepts no caller-supplied text.
+async function retryNewsAlerts() {
+  if (process.env.GITHUB_REPOSITORY !== 'lungilecarl-jpg/nef123123-website' ||
+      process.env.GITHUB_REF !== 'refs/heads/main' || process.env.GITHUB_ACTIONS !== 'true') return;
+  const signal = AbortSignal.timeout(45000);
+  try {
+    for (let i=0;i<100;i++) {
+      const response = await fetch('https://nef123123-news-alerts.docilebasin512.chatgpt.site/refresh',
+        {method:'POST',redirect:'error',signal});
+      if (!response.ok) throw Error('Alert service unavailable');
+      if (!(await response.json()).more) break;
+    }
+  } catch { console.warn('::warning::Delivery check deferred to next news refresh.'); }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await Promise.all([refreshBreakingNews(),retryNewsAlerts()]);
+}

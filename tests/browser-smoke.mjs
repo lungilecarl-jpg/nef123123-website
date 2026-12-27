@@ -36,6 +36,53 @@ try {
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
 
+  // No real users, subscriptions or notifications during CI.
+  {
+    const context=await browser.newContext({viewport:{width:360,height:800},reducedMotion:'reduce'});
+    const page=await context.newPage();
+    const calls=[];
+    await page.addInitScript(()=>{
+      window.permissionRequests=0;
+      Object.defineProperty(window,'Notification',{value:{
+        permission:'default',requestPermission:async()=>{window.permissionRequests++;return 'granted';}
+      }});
+      Object.defineProperty(window,'PushManager',{value:{}});
+      const reg={pushManager:{getSubscription:async()=>null,subscribe:async options=>{
+        if(!options.userVisibleOnly || options.applicationServerKey.length!==65)throw Error('Invalid push configuration');
+        return {endpoint:'https://example.org/fixture',unsubscribe:async()=>true};
+      }}};
+      Object.defineProperty(navigator,'serviceWorker',{value:{
+        getRegistration:async()=>null,register:async()=>reg,ready:Promise.resolve(reg)
+      }});
+    });
+    await page.route('**/*',route=>{
+      const url=new URL(route.request().url());
+      if(url.origin===origin)return route.continue();
+      if(url.origin!=='https://nef123123-news-alerts.docilebasin512.chatgpt.site')return route.abort();
+      const path=url.pathname;
+      calls.push(path);
+      return route.fulfill({headers:{'access-control-allow-origin':'*'},
+        json:path==='/key'?{key:Buffer.alloc(65,4).toString('base64url')}:
+          path==='/enable'?{pending:true}:{active:path==='/status'}});
+    });
+    try {
+      await page.goto(origin+'/');
+      await page.locator('#nefConsentBanner [data-consent-action="essential"]').click();
+      await page.locator('#newsAlerts').click();
+      await page.locator('#alertEnable').waitFor({state:'visible'});
+      assert.equal(await page.evaluate(()=>window.permissionRequests),0);
+      assert.deepEqual(calls,[]);
+      await page.locator('#alertEnable').click();
+      await page.waitForFunction(()=>document.querySelector('#newsAlerts span').textContent==='Alerts on',null,{timeout:10000});
+      assert.equal(await page.evaluate(()=>window.permissionRequests),1);
+      await page.locator('#alertDisable').click();
+      await page.waitForFunction(()=>document.getElementById('newsAlertStatus').textContent.includes('Alerts are off'));
+      assert.deepEqual(calls,['/key','/enable','/status','/disable']);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      console.log('BROWSER_NEWS_ALERTS opt-in, delivery confirmation, mobile layout and opt-out passed');
+    } finally {await context.close();}
+  }
+
   for (const [width,height,mobile] of [[320,720,true],[390,844,true],[768,1024,false],[1366,900,false]]) {
     const context = await browser.newContext({
       viewport: { width, height }, deviceScaleFactor:1, isMobile:mobile, hasTouch:mobile,

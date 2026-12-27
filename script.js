@@ -1,3 +1,4 @@
+import './news-alerts.js';
 import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';

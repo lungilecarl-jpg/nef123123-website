@@ -45,18 +45,34 @@ export function reportRecord(item, region) {
     region, image:photo && photos.has(photo.hostname) ? photo.href : ''};
 }
 
-export function collectReports(previous, editions) {
+// Preserve a change timestamp across builds. A photo, score or position change
+// must never regenerate alerts for an unchanged story.
+function contentId(id, title, summary) {
+  const content = [title,summary].map(text => String(text || '').normalize('NFKC')
+    .toLowerCase().replace(/\s+/g,' ').trim());
+  return createHash('sha256').update(JSON.stringify([id,...content])).digest('hex').slice(0,20);
+}
+
+export function collectReports(previous, editions, now = Date.now()) {
   const links = new Map();
   const current = {};
   for (const record of previous) {
     const validated = reportRecord({...record, desk:'Breaking News Wire', priority:'high'}, record.region);
     if (!validated || validated.id !== record.id) throw Error('Invalid saved publisher link');
+    if (/^[a-f0-9]{20}$/.test(record.revision)) validated.revision = record.revision;
+    if (Number.isFinite(Date.parse(record.changedAt))) validated.changedAt = record.changedAt;
     links.set(record.id, validated);
   }
   for (const [region, items] of editions) {
     for (const item of items) {
       const record = reportRecord(item,region);
       if (!record) continue;
+      const prior = links.get(record.id);
+      record.revision = contentId(record.id,record.title,item.summary);
+      record.priority = item.priority;
+      const changed = prior && (prior.revision ? prior.revision !== record.revision : prior.title !== record.title);
+      if (changed) record.changedAt = new Date(now).toISOString();
+      else if (prior?.changedAt) record.changedAt = prior.changedAt;
       links.set(record.id,record);
       current[item.url] = record.id;
     }
@@ -108,6 +124,21 @@ export function reportPage(record, css, current) {
 </html>\n`;
 }
 
+export function newsAlerts(links,active,catalog) {
+  const alerts = [...links.values()].filter(row => active.has(row.id)).map(row => ({
+    id:row.revision, path:'/brief/'+row.id+'/', title:row.title, priority:row.priority,
+    publishedAt:row.changedAt || row.publishedAt, updated:!!row.changedAt
+  }));
+  for(const article of catalog) {
+    if (!/^[a-z0-9-]+$/.test(article.slug) || !article.title) continue;
+    const updated = Date.parse(article.updatedDate) > Date.parse(article.publishedDate);
+    alerts.push({id:contentId(article.slug,article.title,article.paragraphs?.join(' ')),
+      path:'/news/'+article.slug, title:article.title, priority:'high', updated,
+      publishedAt:updated ? article.updatedDate : article.publishedDate});
+  }
+  return alerts.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+}
+
 function run() {
   const archive = path.join(root,'data/report-links.json');
   const previous = fs.existsSync(archive) ? JSON.parse(fs.readFileSync(archive,'utf8')) : [];
@@ -118,8 +149,8 @@ function run() {
   const {links,current} = collectReports(previous,editions);
   if (process.argv.includes('--remember')) {
     // One short record per report, no article text, images or visitor data.
-    const records = [...links.values()].map(({id,url,title,publishedAt,region}) =>
-      JSON.stringify({id,url,title,publishedAt,region}));
+    const records = [...links.values()].map(({id,url,title,publishedAt,region,revision,changedAt}) =>
+      JSON.stringify({id,url,title,publishedAt,region,revision,changedAt}));
     fs.writeFileSync(archive,'[\n'+records.join(',\n')+'\n]\n');
     return;
   }
@@ -128,6 +159,8 @@ function run() {
     .match(/href="(\/assets\/styles-[\w-]+\.css)"/)?.[1];
   if (!css) throw Error('Article stylesheet is missing');
   const active = new Set(Object.values(current));
+  const catalog = JSON.parse(fs.readFileSync(path.join(root,'data/articles-catalog.json'),'utf8'));
+  fs.writeFileSync(path.join(dist,'data/news-alerts.json'),JSON.stringify(newsAlerts(links,active,catalog)));
   for (const record of links.values()) {
     const dir = path.join(dist,'brief',record.id);
     fs.mkdirSync(dir,{recursive:true});
