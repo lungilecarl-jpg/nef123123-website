@@ -47,7 +47,7 @@ test('PERF-3. Dynamic card images are lazy before URLs are assigned; carousels r
     assert.equal(statements[0], name + ".loading = 'lazy';");
     assert.equal(statements[1], name + ".decoding = 'async';");
   }
-  assert.match(js, /preserveInitialImage: true/);
+  assert.match(js, /heroImg\.getAttribute\('src'\) !== safeImg/);
   assert.match(js, /if \(!document\.hidden && !prefersReducedMotion\(\)\)/);
   assert.match(js, /if \(!isPaused && !document\.hidden && !prefersReducedMotion\(\)\)/);
   assert.match(js, /if \(!adPaused && !document\.hidden && !prefersReducedMotion\(\)\)/);

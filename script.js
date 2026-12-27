@@ -2,7 +2,7 @@ import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid
 import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
-import { LATEST_NEWS_PAGE_SIZE, africaEdition, compareNewsReports, propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
+import { LATEST_NEWS_PAGE_SIZE, africaEdition, compareNewsReports, propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, selectNewsSlides, rankNewsSlides, newsCaption, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
 const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
 const faoSchwarzImg = new URL('./src/assets/images/fao-schwarz-store-b0d0vnini.jpg', import.meta.url).href;
 const malemaBombshellNamesImg = new URL('./src/assets/images/malema-bombshell-names.jpg', import.meta.url).href;
@@ -153,8 +153,8 @@ mobileNavQuery.addEventListener?.('change', () => { setNavigationOpen(false); })
 
 const heroAmazonImg = '/assets/aistudio/image_a0935a15.png';
 
-// Master Site-Wide Randomized Hero Carousel — rotates randomly across ALL website news, Africa, videos, deals, hubs & live SA feeds
-const heroSlides = [
+// The mixed feature collection is available by choice, separate from the news edition.
+const featureSlides = [
   {
     href: '/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails',
     articleId: 'malemaFiresBackZille',
@@ -416,9 +416,15 @@ const heroSlides = [
 ];
 
 let currentSlide = 0;
+let newsSlides = [];
+let heroSlides = newsSlides;
+let showingFeatures = false;
+let pendingNews = null;
+let updateNationalSlides;
+const heroMode = document.getElementById('heroMode');
 let heroShuffleQueue = [];
 const heroHistory = [];
-const insertDynamicHeroSlide = createBoundedHeroDeck(heroSlides, 24);
+const insertDynamicHeroSlide = createBoundedHeroDeck(featureSlides, 24);
 const heroCard = document.querySelector('#top-stories .msn-hero-card');
 const heroLink = document.getElementById('heroSlideLink');
 const heroImg = document.getElementById('heroSlideImg');
@@ -439,7 +445,7 @@ function shuffleArray(indices) {
 }
 
 function refillHeroShuffleQueue(excludeIdx = -1) {
-  const allIndices = heroSlides.map((_, idx) => idx);
+  const allIndices = featureSlides.map((_, idx) => idx);
   heroShuffleQueue = shuffleArray(allIndices);
   if (excludeIdx >= 0 && heroShuffleQueue.length > 1 && heroShuffleQueue[0] === excludeIdx) {
     const swapPos = 1 + Math.floor(Math.random() * (heroShuffleQueue.length - 1));
@@ -447,7 +453,8 @@ function refillHeroShuffleQueue(excludeIdx = -1) {
   }
 }
 
-function pullNextRandomSlideIndex() {
+function nextHeroIndex() {
+  if (!showingFeatures) return currentSlide + 1;
   if (heroShuffleQueue.length === 0) {
     refillHeroShuffleQueue(currentSlide);
   }
@@ -457,7 +464,7 @@ function pullNextRandomSlideIndex() {
 function renderSlide(index, options = {}) {
   if (!heroSlides.length) return;
   const nextIdx = ((index % heroSlides.length) + heroSlides.length) % heroSlides.length;
-  if (options.recordHistory && nextIdx !== currentSlide) {
+  if (showingFeatures && options.recordHistory && nextIdx !== currentSlide) {
     heroHistory.push(currentSlide);
     if (heroHistory.length > 40) heroHistory.shift();
   }
@@ -476,19 +483,26 @@ function renderSlide(index, options = {}) {
     const safeImg = slide.img || regeneratedImg;
     heroImg.setAttribute('referrerpolicy', /^https:\/\//i.test(safeImg) ? 'no-referrer' : '');
     heroImg.onerror = () => {
-      if (heroImg.getAttribute('src') !== regeneratedImg) {
-        heroImg.setAttribute('src', regeneratedImg);
-      }
+      heroImg.onerror = null;
+      heroImg.src = '/assets/nef123123-logo.svg';
+      heroImg.alt = 'NEF123123';
     };
-    // Retain the server-rendered image for the matching initial story. Subsequent slides load normally.
-    if (!options.preserveInitialImage || !heroImg.getAttribute('src')) {
-      heroImg.setAttribute('src', safeImg);
-    }
+    // Keep the pre-rendered lead photo if it already matches this story.
     heroImg.setAttribute('alt', slide.alt || slide.title);
+    if (heroImg.getAttribute('src') !== safeImg) heroImg.setAttribute('src', safeImg);
+    if (heroImg.complete && !heroImg.naturalWidth) heroImg.onerror();
     heroImg.classList.toggle('hero-img-top', slide.imgPosition === 'center top');
   }
+  if (heroLink) {
+    const fields = {publishedAt:slide.pubDate, publisher:slide.label,
+      priority:slide.priority, reportUrl:slide.readerArticle?.reportUrl};
+    for (const [key,value] of Object.entries(fields)) {
+      if (value) heroLink.dataset[key] = value;
+      else delete heroLink.dataset[key];
+    }
+  }
   if (heroLabel) heroLabel.textContent = slide.label || 'NEF123123';
-  if (heroCategory) heroCategory.textContent = slide.category || 'NEF123123 PORTAL';
+  if (heroCategory) heroCategory.textContent = slide.articleId ? 'FROM THE ARCHIVE' : slide.category || 'NEF123123 PORTAL';
   if (heroTitle) heroTitle.textContent = slide.title;
   if (heroDesc) heroDesc.textContent = slide.desc || '';
   if (heroCta) {
@@ -510,7 +524,7 @@ function renderSlide(index, options = {}) {
 window.nefAddDynamicHeroSlides = function addDynamicHeroSlides(incomingSlides) {
   if (!Array.isArray(incomingSlides) || incomingSlides.length === 0) return;
   incomingSlides.forEach((item) => {
-    const result = insertDynamicHeroSlide(item, currentSlide);
+    const result = insertDynamicHeroSlide(item, showingFeatures ? currentSlide : -1);
     if (!result) return;
     const newIndex = result.index;
     if (result.replaced) {
@@ -576,7 +590,7 @@ function startHeroAuto() {
   heroAutoTimer = setInterval(() => {
     if (!document.hidden && !prefersReducedMotion()) {
       if (!isElementInViewport(heroCard) || heroCard?.contains(document.activeElement) || heroCard?.matches(':hover')) return;
-      renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
+      renderSlide(nextHeroIndex(), { recordHistory: true });
     }
   }, 5500);
 }
@@ -587,40 +601,102 @@ heroCard?.addEventListener('focusin', stopHeroAuto);
 heroCard?.addEventListener('focusout', startHeroAuto);
 
 document.getElementById('heroPrev')?.addEventListener('click', () => {
-  const prevIdx = heroHistory.length > 0 ? heroHistory.pop() : pullNextRandomSlideIndex();
+  const prevIdx = !showingFeatures ? currentSlide - 1 : heroHistory.length > 0 ? heroHistory.pop() : nextHeroIndex();
   renderSlide(prevIdx, { recordHistory: false });
   startHeroAuto();
 });
 document.getElementById('heroNext')?.addEventListener('click', () => {
-  renderSlide(pullNextRandomSlideIndex(), { recordHistory: true });
+  renderSlide(nextHeroIndex(), { recordHistory: true });
   startHeroAuto();
 });
 bindSwipeNavigation(heroLink,
   () => document.getElementById('heroPrev')?.click(),
   () => document.getElementById('heroNext')?.click());
-heroDots.forEach((dot) => {
+const heroDotGroup = heroCard?.querySelector('.hero-dots');
+heroDots.forEach(dot => {
   const index = Number(dot.dataset.slide);
-  if (!Number.isInteger(index) || index < 0 || index >= heroSlides.length) return;
-  dot.setAttribute('aria-label', `Show featured story ${index + 1}: ${heroSlides[index].title}`);
   dot.addEventListener('click', () => {
-    heroShuffleQueue = heroShuffleQueue.filter((queued) => queued !== index);
-    renderSlide(index, { recordHistory: true });
+    if (showingFeatures) heroShuffleQueue = heroShuffleQueue.filter(i => i !== index);
+    renderSlide(index, {recordHistory:true});
     startHeroAuto();
   });
 });
 
-// Show the pre-rendered lead story first rather than downloading two competing hero images.
-// The slideshow remains randomized after the first story.
-const initialHeroIndex = heroSlides.findIndex((slide) => slide.href === heroLink?.getAttribute('href'));
-if (initialHeroIndex >= 0) {
-  renderSlide(initialHeroIndex, { recordHistory: false, preserveInitialImage: true });
-  refillHeroShuffleQueue(initialHeroIndex);
-  heroShuffleQueue = heroShuffleQueue.filter((idx) => idx !== initialHeroIndex);
-} else {
-  refillHeroShuffleQueue(-1);
-  renderSlide(pullNextRandomSlideIndex(), { recordHistory: false });
+function displayHeroDeck(index = 0) {
+  heroSlides = showingFeatures ? featureSlides : newsSlides;
+  heroDots.forEach((dot,i) => {
+    if (!heroSlides[i]) { dot.remove(); return; }
+    dot.setAttribute('aria-label','Show story '+(i+1)+': '+heroSlides[i].title);
+    if (!dot.isConnected) heroDotGroup?.append(dot);
+  });
+  for (const button of heroCard?.querySelectorAll('.hero-nav-btn') || []) {
+    button.disabled = heroSlides.length < 2;
+  }
+  renderSlide(index);
+  startHeroAuto();
 }
-startHeroAuto();
+
+function heroReport(item) {
+  const category = newsCaption(item);
+  return {
+    href:item.link, title:item.title, priority:item.priority, pubDate:item.pubDate, img:item.img, alt:item.title,
+    imgPosition:'center top', label:item.sourceName, category, desc:item.description,
+    cta:'Read report', ariaLabel:'Read report: '+item.title,
+    readerArticle:{
+      reportUrl:item.reportUrl || item.link, dot:item.priority==='critical'?'CR':'ZA',
+      category, title:item.title, img:item.img, alt:item.title,
+      paragraphs:[item.description || item.title], source:'Source: '+item.sourceName+' · ',
+      externalUrl:item.link, externalLabel:'Read source on '+item.sourceName+' ↗'
+    }
+  };
+}
+
+// Only advance the lead for a new story. A repeated poll must not restart a
+// reader's slide or replace the target under a pointer or a focused control.
+let latestReports = [];
+function applyNewsDeck() {
+  if (!pendingNews) return;
+  if (!showingFeatures && newsSlides.length && (heroCard?.contains(document.activeElement) ||
+      (matchMedia('(hover: hover)').matches && heroCard?.matches(':hover')) || !document.getElementById('articleReaderModal')?.hidden)) return;
+  const previous = newsSlides[currentSlide];
+  const keepPosition = newsSlides[0]?.href === pendingNews[0].href;
+  newsSlides = pendingNews;
+  pendingNews = null;
+  if (!showingFeatures) {
+    const index = keepPosition ? newsSlides.findIndex(item=>item.href===previous?.href) : 0;
+    displayHeroDeck(Math.max(0,index));
+  }
+}
+function refreshLead(reports) {
+  const first = latestReports[0];
+  if (reports.length && (!first || Date.parse(reports[0].pubDate) >= Date.parse(first.pubDate))) {
+    latestReports = reports;
+  }
+  const next = rankNewsSlides(latestReports).map(heroReport);
+  if (!next.length || JSON.stringify(next) === JSON.stringify(pendingNews || newsSlides)) return;
+  pendingNews = next;
+  applyNewsDeck();
+}
+heroCard?.addEventListener('mouseleave',applyNewsDeck);
+heroCard?.addEventListener('focusout',()=>queueMicrotask(applyNewsDeck));
+heroMode?.addEventListener('click',()=>{
+  showingFeatures = !showingFeatures;
+  heroMode.textContent = showingFeatures ? 'News' : 'Features';
+  heroHistory.length = 0;
+  if (showingFeatures) {
+    refillHeroShuffleQueue(0);
+    heroShuffleQueue = heroShuffleQueue.filter(i=>i!==0);
+    applyNewsDeck();
+  }
+  displayHeroDeck();
+});
+if (heroLink?.dataset.publishedAt) {
+  refreshLead([{
+    title:heroTitle.textContent, description:heroDesc.textContent, img:heroImg.getAttribute('src'),
+    pubDate:heroLink.dataset.publishedAt, link:heroLink.href, sourceName:heroLink.dataset.publisher,
+    priority:heroLink.dataset.priority, reportUrl:heroLink.dataset.reportUrl
+  }]);
+}
 
 // MSN-style Top Search Filtering across cards & pillars
 const searchForm = document.getElementById('portalSearchForm');
@@ -1501,6 +1577,7 @@ function openArticleReader(articleOrId, triggerEl, options = {}) {
 function closeArticleReader(options = {}) {
   if (!articleReaderModal || articleReaderModal.hidden) return;
   articleReaderModal.hidden = true;
+  queueMicrotask(applyNewsDeck);
   document.body.style.overflow = '';
   if (activeEditorialSlug) {
     activeEditorialSlug = null;
@@ -4414,7 +4491,7 @@ document.addEventListener('keydown', (event) => {
       }
       if (countEl) countEl.textContent = `${activeIdx + 1} / ${saSlides.length}`;
       if (dotEl) dotEl.textContent = slide.dot || 'ZA';
-      if (catEl) catEl.textContent = slide.category || 'SOUTH AFRICA LIVE | NEWS';
+      if (catEl) catEl.textContent = slide.pubDate ? newsCaption(slide) : slide.category;
       if (titleEl) titleEl.textContent = slide.title;
       if (descEl) descEl.textContent = slide.description;
       if (timeEl) timeEl.textContent = (slide.category?.includes('SAVED NEWS') ? 'Saved · ' : '') + formatSlideTime(slide.pubDate);
@@ -4434,8 +4511,9 @@ document.addEventListener('keydown', (event) => {
       if (!slide || typeof openArticleReader !== 'function') return;
       openArticleReader(
         {
+          reportUrl: slide.reportUrl,
           dot: slide.dot || 'ZA',
-          category: slide.category || 'SOUTH AFRICA LIVE | NEWS',
+          category: slide.pubDate ? newsCaption(slide) : slide.category,
           title: slide.title,
           img: slide.img || FALLBACK_IMG,
           alt: slide.title,
@@ -4515,7 +4593,7 @@ document.addEventListener('keydown', (event) => {
               sourceName: 'The Citizen SA',
               dot: 'CT',
               category: 'SOUTH AFRICA | THE CITIZEN',
-              pubDate: item.pubDate || '',
+              pubDate: item.pubDate?.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})$/, '$1T$2Z') || '',
               link: item.link || '',
             }))
           : [];
@@ -4536,75 +4614,41 @@ document.addEventListener('keydown', (event) => {
             }))
           : [];
 
-      // Interleave both SA newsrooms so slides offer rich South African variety
-      const combined = [];
-      const maxLen = Math.max(citizenItems.length, btItems.length);
-      for (let i = 0; i < maxLen; i += 1) {
-        if (citizenItems[i]) combined.push(citizenItems[i]);
-        if (btItems[i]) combined.push(btItems[i]);
-      }
-
-      const uniqueItems =
-        typeof deduplicateLiveNewsItems === 'function'
-          ? deduplicateLiveNewsItems(combined, (item) => ({
-              title: item.title,
-              body: item.description,
-              url: item.link,
-            }))
-          : combined;
-
-      const validItems = uniqueItems.filter(item => item.title && httpsUrl(item.link));
-      const withImages = validItems.filter(item => httpsUrl(item.img));
-      const selected = (withImages.length >= 3 ? withImages : validItems).slice(0, 6);
-
-      if (!selected.length && saSlides.length) return;
-      saSlides = selected.length > 0 ? selected : SA_FALLBACK_SLIDES;
-      buildDots();
-      renderSlide(0);
-      restartTimer();
-
-      if (typeof window.nefAddDynamicHeroSlides === 'function' && selected.length > 0) {
-        const liveSaHeroPicks = selected
-          .filter((item) => item.title && item.img)
-          .map((item) => ({
-            href: '#latest-news',
-            img: item.img,
-            imgPosition: 'center top',
-            alt: item.title,
-            label: 'LIVE SA NEWS',
-            category: item.category || 'SOUTH AFRICA LIVE',
-            title: item.title,
-            desc: item.description,
-            cta: 'Read Full Story',
-            ariaLabel: `Read live South Africa news: ${item.title}`,
-            readerArticle: {
-              dot: item.dot || 'ZA',
-              category: item.category || 'SOUTH AFRICA LIVE | NEWS',
-              title: item.title,
-              img: item.img,
-              alt: item.title,
-              paragraphs: [
-                item.description,
-                `Published by ${item.sourceName}. Click the source link below to read the full report directly from the publisher.`,
-              ],
-              source: `Source: ${item.sourceName} · South Africa Live News · `,
-              externalUrl: item.link && /^https:\/\//i.test(item.link) ? item.link : undefined,
-              externalLabel: `Read full report on ${item.sourceName} ↗`,
-            },
-          }));
-        window.nefAddDynamicHeroSlides(liveSaHeroPicks);
-      }
+      updateNationalSlides([...citizenItems,...btItems]);
     }
 
-    // Hydrate from the published wire first, without waiting for third-party CORS.
-    (async () => {
-      try {
-        const wire = await getFeedJson('/data/live-trending-wire.json', { timeout: 4000, cache: 'no-cache' });
-        const saved = selectSaWireSlides(wire);
-        if (saved.length) { saSlides = saved; buildDots(); renderSlide(0); restartTimer(); }
-      } catch { /* Keep the pre-rendered headline while the live sources are checked. */ }
-      await loadSouthAfricaNewsSlides();
-    })();
+    let nationalReports = [];
+    function applyNationalSlides() {
+      if (saSlides.length && (saCard.contains(document.activeElement) || (matchMedia('(hover: hover)').matches && saCard.matches(':hover')))) return;
+      const selected = nationalReports.length ? nationalReports : SA_FALLBACK_SLIDES;
+      if (JSON.stringify(selected) === JSON.stringify(saSlides)) {
+        const current = saSlides[activeIdx];
+        if (current?.pubDate && catEl) catEl.textContent = newsCaption(current);
+        return;
+      }
+      const keepPosition = selected[0].link === saSlides[0]?.link;
+      const index = keepPosition ? selected.findIndex(s=>s.link===saSlides[activeIdx]?.link) : 0;
+      saSlides = selected;
+      activeIdx = Math.max(0,index);
+      buildDots();
+      renderSlide(activeIdx);
+      restartTimer();
+    }
+    updateNationalSlides = incoming => {
+      nationalReports = rankNewsSlides([...incoming,...nationalReports]);
+      applyNationalSlides();
+    };
+    saCard.addEventListener('mouseleave', applyNationalSlides);
+    saCard.addEventListener('focusout', ()=>queueMicrotask(applyNationalSlides));
+    if (mediaBtn?.dataset.publishedAt) {
+      updateNationalSlides([{
+        title:titleEl.textContent, description:descEl.textContent, img:imgEl.getAttribute('src'),
+        sourceName:mediaBtn.dataset.publisher, pubDate:mediaBtn.dataset.publishedAt,
+        link:mediaBtn.dataset.sourceUrl, priority:mediaBtn.dataset.priority, dot:'ZA',
+        category:'SOUTH AFRICA | SAVED NEWS'
+      }]);
+    }
+    loadSouthAfricaNewsSlides().catch(()=>{ /* Keep the published wire edition. */ });
   }
 
   // 2. Advertising Slide Board Controller
@@ -5533,6 +5577,11 @@ document.addEventListener('keydown', (event) => {
           Object.values(articleCatalog).some(entry => entry.slug === item.slug))
     );
     const hasPublishedWire = publishedItems.some(item => item.desk === BREAKING_WIRE);
+    // Both lead cards receive an accepted edition before any grid interaction
+    // guard. Each card separately defers replacement while being read.
+    const edition = hasPublishedWire && snapshotTime >= lastSnapshotTime ? snapshot : null;
+    refreshLead(selectNewsSlides(edition));
+    updateNationalSlides?.(selectSaWireSlides(edition));
     // The HTML edition is already readable before the first successful request.
     // Preserve it on an outage instead of falling back to unrelated archive cards.
     if ((hasRenderedWire || gridEl.querySelector('[data-live-trending-card="true"]')) &&
@@ -5638,42 +5687,6 @@ document.addEventListener('keydown', (event) => {
     if (!changed) return;
     renderNewsCardsGrid();
 
-    // Enrich dynamic hero carousel with Critical/High Breaking News Wire photo items
-    if (typeof window.nefAddDynamicHeroSlides === 'function') {
-      const wireHeroPicks = allItems
-        .filter((i) => i.desk === BREAKING_WIRE && isVerifiedWirePhoto(i.imageUrl))
-        .slice(0, 3)
-        .map((item) => ({
-          href: '#latest-news',
-          img: item.imageUrl,
-          imgPosition: 'center top',
-          alt: item.title,
-          label: `${item.priority.toUpperCase()} WIRE`,
-          category: `${item.desk.toUpperCase()} | ${item.priority.toUpperCase()}`,
-          title: item.title,
-          desc: item.summary,
-          cta: 'Read Dispatch',
-          ariaLabel: `Read ${item.priority} wire report: ${item.title}`,
-          readerArticle: {
-            reportUrl: item.url,
-            dot: item.priority === 'critical' ? 'CR' : 'HI',
-            category: `${item.priority.toUpperCase()} · ${item.desk.toUpperCase()}`,
-            title: item.title,
-            img: item.imageUrl,
-            alt: item.title,
-            paragraphs: [
-              item.summary,
-              `Source: ${item.publisherName || item.desk}. Selected by NEF123123 daily Critical & High wire curation.`,
-            ],
-            source: `Desk: ${item.desk} · `,
-            externalUrl: item.externalUrl || item.url,
-            externalLabel: `Read source on ${item.publisherName || BREAKING_WIRE} ↗`,
-          },
-        }));
-      if (wireHeroPicks.length > 0) {
-        window.nefAddDynamicHeroSlides(wireHeroPicks);
-      }
-    }
   }
 
   const pollMs = 60000;

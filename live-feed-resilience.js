@@ -109,21 +109,62 @@ export function propertySnapshotStatus(raw,now=Date.now()){
 export function choosePropertySnapshot(snapshots,now=Date.now()){
   return snapshots.map(x=>normalizePropertySnapshot(x,now)).filter(Boolean).sort((a,b)=>Date.parse(b.retrievedAt)-Date.parse(a.retrievedAt))[0]||null;
 }
-export function selectSaWireSlides(raw,now=Date.now()){
-  if(!Array.isArray(raw?.items))return [];
-  const seen=new Set(),out=[];
-  for(const item of raw.items){
-    if(item?.desk!=='Breaking News Wire'||!/(south africa|national)/i.test(item?.category||''))continue;
-    const title=cleanFeedText(item.title,180),link=httpsUrl(item.externalUrl||item.url,NEWS_HOSTS),pubDate=validDate(item.publishedAt);
-    const img=httpsUrl(item.imageUrl);
-    if(!title||!link||!pubDate||Date.parse(pubDate)>now+300000||!img||seen.has(link))continue;
-    seen.add(link);
-    out.push({title,description:cleanFeedText(item.summary,200),img,sourceName:cleanFeedText(item.publisherName||'NEF123123 News Desk',80),dot:'ZA',category:'SOUTH AFRICA | SAVED NEWS',pubDate,link});
-    if(out.length===6)break;
+// Use the publisher's timestamp, never the time a snapshot happened to be rebuilt.
+const NEWS_WINDOW_MS = 24 * 60 * 60 * 1000;
+export function rankNewsSlides(slides, now = Date.now()) {
+  const candidates = [];
+  for (const item of slides) {
+    const pubDate = validDate(item?.pubDate);
+    const link = httpsUrl(item?.link, NEWS_HOSTS);
+    const img = httpsUrl(item?.img);
+    const title = cleanFeedText(item?.title, 240);
+    if (!pubDate || Date.parse(pubDate) > now || !link || !title || !img ||
+        /\/(?:favicon[^/]*|da-emails-shadrack-sibiya\.jpg)$/i.test(new URL(img).pathname)) continue;
+    candidates.push({...item, pubDate, link, img, title});
   }
-  return out;
+  candidates.sort((a,b) => Date.parse(b.pubDate) - Date.parse(a.pubDate) ||
+    Number(b.priority === 'critical') - Number(a.priority === 'critical') ||
+    (Number(b.trendingScore) || 0) - (Number(a.trendingScore) || 0));
+  const seenLinks = new Set(), seenTitles = new Set(), selected = [];
+  for (const slide of candidates) {
+    // During an outage keep the most recent dated report, never a loop of old ones.
+    if (selected.length && now - Date.parse(slide.pubDate) >= NEWS_WINDOW_MS) break;
+    const key = slide.title.toLowerCase();
+    if (seenLinks.has(slide.link) || seenTitles.has(key)) continue;
+    seenLinks.add(slide.link);
+    seenTitles.add(key);
+    selected.push(slide);
+    if (selected.length === 6) break;
+  }
+  return selected;
 }
 
+export function selectNewsSlides(raw, now = Date.now(), nationalOnly = false) {
+  if (!Array.isArray(raw?.items)) return [];
+  return rankNewsSlides(raw.items.filter(item =>
+    item?.desk === 'Breaking News Wire' &&
+    (nationalOnly ? /(south africa|national)/i.test(item.category || '') :
+      ['critical','high'].includes(item.priority))
+  ).map(item => ({
+    title:item.title, description:cleanFeedText(item.summary, 220), img:item.imageUrl,
+    sourceName:cleanFeedText(item.publisherName || 'NEF123123 News Desk', 80),
+    dot:'ZA', category:'SOUTH AFRICA | SAVED NEWS', pubDate:item.publishedAt,
+    link:item.externalUrl || item.url, priority:item.priority, trendingScore:item.trendingScore,
+    reportUrl:httpsUrl(item.url, NEWS_HOSTS)
+  })), now);
+}
+export function selectSaWireSlides(raw, now = Date.now()) {
+  return selectNewsSlides(raw, now, true);
+}
+
+export function newsCaption(slide, now = Date.now()) {
+  const date = new Date(slide.pubDate);
+  const stamp = date.toLocaleString('en-ZA', {timeZone:'Africa/Johannesburg',
+    day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const label = now - date.getTime() >= NEWS_WINDOW_MS ? 'SAVED REPORT' :
+    slide.priority === 'critical' && now - date.getTime() < 6*60*60*1000 ? 'BREAKING' : 'LATEST NEWS';
+  return label + ' · ' + stamp + ' SAST';
+}
 
 // Share simultaneous GETs for the same URL and request options. Keep no long-lived
 // cache here: separate refresh cycles are still allowed to see fresh publisher data.

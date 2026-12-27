@@ -1,9 +1,10 @@
+import { renderNewsLeads } from './homepage-news-slides.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {
   PROPERTY_FEEDS, fetchWithTimeout, propertyFromWp, propertyFromRss,
-  normalizePropertyItems, normalizePropertySnapshot, choosePropertySnapshot, selectSaWireSlides
+  normalizePropertyItems, normalizePropertySnapshot, choosePropertySnapshot
 } from '../live-feed-resilience.js';
 const rootDir=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const snapshotPaths=['data/live-real-estate.json','public/data/live-real-estate.json'];
@@ -40,16 +41,7 @@ export function prehydrateHomepage(html,snapshot,wire,now=Date.now()){
   const a=next.indexOf(begin),b=next.indexOf(end);
   if(a<0||b<a)throw new Error('Real estate fallback markers missing');
   next=next.slice(0,a+begin.length)+'\n            '+renderPropertyFallback(safe,now)+'\n            '+next.slice(b);
-  const slide=selectSaWireSlides(wire,now)[0];
-  if(slide){
-    next=replaceElementText(next,'saNewsSlideTitle',slide.title);
-    next=replaceElementText(next,'saNewsSlideDesc',slide.description||'Read the source report.');
-    next=replaceElementText(next,'saNewsSlideCat','SOUTH AFRICA | '+slide.sourceName.toUpperCase());
-    next=replaceElementText(next,'saNewsSlideTime','Saved · '+dateLabel(slide.pubDate));
-    next=replaceElementText(next,'saNewsSlideCount','1 / '+selectSaWireSlides(wire,now).length);
-    next=next.replace(/<img\b[^>]*\bid="saNewsSlideImg"[^>]*>/,tag=>tag.replace(/\bsrc="[^"]*"/,'src="'+escapeHtml(slide.img)+'"').replace(/\balt="[^"]*"/,'alt="'+escapeHtml(slide.title)+'"'));
-  }
-  return next;
+  return renderNewsLeads(next,wire,now);
 }
 export function syncPropertySnapshotAndHomepage({root=rootDir,now=Date.now()}={}){
   const paths=snapshotPaths.map(p=>path.join(root,p));
