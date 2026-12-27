@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-27",
-  "updatedAt": "2026-12-27T01:45:33.228Z",
+  "updatedAt": "2026-12-27T07:52:23.848Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -41,28 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 889
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "slug": null,
-      "title": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
-      "summary": "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression.",
-      "paragraphs": [
-        "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T05:30:00.000Z",
-      "updatedAt": "2026-12-26T05:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/3AMJxHWjG12dExFNldoTUlbDfJs=/800x0/smart/filters:strip_exif()/file/attachments/3002/ElizabethHolmesinYouCanSeeEverything_A24_389498.jpg",
-      "imageAlt": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1360
+      "trendingScore": 880
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -83,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 872
+      "trendingScore": 863
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
@@ -104,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 858
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -125,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 857
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
@@ -146,91 +125,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 856
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
       "slug": null,
-      "title": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
-      "summary": "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party",
+      "title": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
+      "summary": "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression.",
       "paragraphs": [
-        "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party"
+        "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-26T07:01:00.000Z",
-      "updatedAt": "2026-12-26T07:01:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Zuma-1200x800-1.jpg",
-      "imageAlt": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 862
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
-      "slug": null,
-      "title": "Taxpayers in South Africa could be slapped with a R13 billion bill, and a diesel ban is coming",
-      "summary": "Here are five important things happening in and affecting South Africa on Saturday, 26 December 2026.",
-      "paragraphs": [
-        "Here are five important things happening in and affecting South Africa on Saturday, 26 December 2026."
-      ],
-      "url": "https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
-      "externalUrl": "https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T06:09:45.000Z",
-      "updatedAt": "2026-12-26T06:09:45.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2023/11/Godongwana-money-e1798264830863.jpg",
-      "imageAlt": "Taxpayers in South Africa could be slapped with a R13 billion bill, and a diesel ban is coming",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 861
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
-      "slug": null,
-      "title": "THE CONVERSATION: Three new laws put SA’s public service to the accountability test",
-      "summary": "President Cyril Ramaphosa’s signing of the Public Service Commission Act completes a trio of laws aimed at professionalising South Africa’s public service. By shifting administrative powers away from ministers and exten…",
-      "paragraphs": [
-        "President Cyril Ramaphosa’s signing of the Public Service Commission Act completes a trio of laws aimed at professionalising South Africa’s public service. By shifting administrative powers away from ministers and exten…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T06:00:00.000Z",
-      "updatedAt": "2026-12-26T06:00:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/UfMYKwZQn8gMVxTNLTd_oTij62g=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/04/MC-Pensioners-Estelle_4.jpg",
-      "imageAlt": "THE CONVERSATION: Three new laws put SA’s public service to the accountability test",
+      "publishedAt": "2026-12-26T05:30:00.000Z",
+      "updatedAt": "2026-12-26T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/3AMJxHWjG12dExFNldoTUlbDfJs=/800x0/smart/filters:strip_exif()/file/attachments/3002/ElizabethHolmesinYouCanSeeEverything_A24_389498.jpg",
+      "imageAlt": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 860
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
-      "slug": null,
-      "title": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
-      "summary": "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town.",
-      "paragraphs": [
-        "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T03:44:33.000Z",
-      "updatedAt": "2026-12-26T03:44:33.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Rassie-Erasmus-1.jpg",
-      "imageAlt": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 857
+      "priority": "critical",
+      "trendingScore": 1350
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -251,7 +167,91 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1302
+      "trendingScore": 1293
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "slug": null,
+      "title": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "summary": "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party",
+      "paragraphs": [
+        "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T07:01:00.000Z",
+      "updatedAt": "2026-12-26T07:01:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Zuma-1200x800-1.jpg",
+      "imageAlt": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 853
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
+      "slug": null,
+      "title": "Taxpayers in South Africa could be slapped with a R13 billion bill, and a diesel ban is coming",
+      "summary": "Here are five important things happening in and affecting South Africa on Saturday, 26 December 2026.",
+      "paragraphs": [
+        "Here are five important things happening in and affecting South Africa on Saturday, 26 December 2026."
+      ],
+      "url": "https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
+      "externalUrl": "https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T06:09:45.000Z",
+      "updatedAt": "2026-12-26T06:09:45.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2023/11/Godongwana-money-e1798264830863.jpg",
+      "imageAlt": "Taxpayers in South Africa could be slapped with a R13 billion bill, and a diesel ban is coming",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 851
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+      "slug": null,
+      "title": "THE CONVERSATION: Three new laws put SA’s public service to the accountability test",
+      "summary": "President Cyril Ramaphosa’s signing of the Public Service Commission Act completes a trio of laws aimed at professionalising South Africa’s public service. By shifting administrative powers away from ministers and exten…",
+      "paragraphs": [
+        "President Cyril Ramaphosa’s signing of the Public Service Commission Act completes a trio of laws aimed at professionalising South Africa’s public service. By shifting administrative powers away from ministers and exten…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T06:00:00.000Z",
+      "updatedAt": "2026-12-26T06:00:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/UfMYKwZQn8gMVxTNLTd_oTij62g=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/2023/04/MC-Pensioners-Estelle_4.jpg",
+      "imageAlt": "THE CONVERSATION: Three new laws put SA’s public service to the accountability test",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 851
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "slug": null,
+      "title": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "summary": "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town.",
+      "paragraphs": [
+        "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T03:44:33.000Z",
+      "updatedAt": "2026-12-26T03:44:33.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Rassie-Erasmus-1.jpg",
+      "imageAlt": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 848
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 838
+      "trendingScore": 829
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 834
+      "trendingScore": 825
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 821
+      "trendingScore": 812
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-27T01:45:33.228Z",
+  "lastAttemptedAt": "2026-12-27T07:52:23.848Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,

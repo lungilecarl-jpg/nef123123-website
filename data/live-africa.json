@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-27",
-  "updatedAt": "2026-12-27T01:45:33.228Z",
+  "updatedAt": "2026-12-27T07:52:23.848Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -40,7 +40,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Sebastien Kitsa Musayi, AP",
       "priority": "critical",
-      "trendingScore": 1367
+      "trendingScore": 1358
     },
     {
       "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
@@ -61,7 +61,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 877
+      "trendingScore": 868
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
@@ -82,7 +82,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 865
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
@@ -103,7 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Joris Bolomey, AFP",
       "priority": "high",
-      "trendingScore": 862
+      "trendingScore": 853
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
@@ -124,7 +124,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 845
+      "trendingScore": 835
     },
     {
       "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
@@ -145,7 +145,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 836
+      "trendingScore": 827
     },
     {
       "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
@@ -166,7 +166,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 833
+      "trendingScore": 824
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
@@ -187,7 +187,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Arsene Mpiana, Reuters",
       "priority": "high",
-      "trendingScore": 831
+      "trendingScore": 822
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
@@ -208,7 +208,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 814
+      "trendingScore": 805
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -229,7 +229,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 798
+      "trendingScore": 789
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
@@ -250,7 +250,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Monicah Mwangi, Reuters",
       "priority": "critical",
-      "trendingScore": 1264
+      "trendingScore": 1255
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -271,7 +271,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Andrew Caballero-Reynolds, AFP",
       "priority": "high",
-      "trendingScore": 746
+      "trendingScore": 737
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -292,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1219
+      "trendingScore": 1210
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -313,7 +313,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Daniel Beloumou Olomo, AFP",
       "priority": "high",
-      "trendingScore": 713
+      "trendingScore": 704
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -334,7 +334,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 703
+      "trendingScore": 694
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -355,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 657
+      "trendingScore": 648
     },
     {
       "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
@@ -376,7 +376,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1131
+      "trendingScore": 1122
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
@@ -397,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 564
+      "trendingScore": 555
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
@@ -418,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 559
+      "trendingScore": 550
     },
     {
       "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
@@ -526,7 +526,7 @@
       "trendingScore": 530
     }
   ],
-  "lastAttemptedAt": "2026-12-27T01:45:33.228Z",
+  "lastAttemptedAt": "2026-12-27T07:52:23.848Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": false,
@@ -543,20 +543,24 @@
     }
   ],
   "focus": {
-    "slot": 62442,
+    "slot": 62443,
     "ids": [
-      "bbc-africa:https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
-      "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
-      "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
-      "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage"
+      "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
+      "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
+      "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
+      "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss"
     ],
     "images": [
+      "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/833b/live/77b25790-fd7a-11f1-bba7-8df62552dfa9.jpg",
+      "https://s.france24.com/media/display/6de90b70-fd82-11f1-8fca-216aed18483f/w:1024/p:16x9/DL00006193-VOD-00023653-01.jpg",
+      "https://s.france24.com/media/display/50e6d25a-fdb9-11f1-bf5c-dda51d11c6f2/w:1024/p:16x9/e4c2c5d86fa3a7b113df7b995de7a24e5143b3a8.jpg",
+      "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/5c3b/live/142cade0-fc7d-11f1-a601-dfcf3c550564.jpg"
+    ],
+    "previous": [
       "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/ca2c/live/a98329b0-0091-11f2-ab96-45b32b02d0a2.jpg",
       "https://s.france24.com/media/display/4b518d56-f578-11f1-ae8c-efe0e62d6892/w:1024/p:16x9/Screenshot-2026-12-10-at-16-41-02.png",
       "https://s.france24.com/media/display/92e6f880-fed4-11f1-8583-c96e65c7c051/w:1024/p:16x9/2026-12-23T091417Z-253141562-RC2JDPAL3BDT-RTRMADP-3-HEALTH-EBOLA-KENYA.jpg",
-      "https://s.france24.com/media/display/28697022-fb2e-11f1-bff2-c96e65c7c051/w:1024/p:16x9/DL00006196-VOD-00023691-01.jpg"
-    ],
-    "previous": [
+      "https://s.france24.com/media/display/28697022-fb2e-11f1-bff2-c96e65c7c051/w:1024/p:16x9/DL00006196-VOD-00023691-01.jpg",
       "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/84de/live/9291de50-ff91-11f1-857b-116d6e26972c.png",
       "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
       "https://s.france24.com/media/display/8a2c52d4-fe4e-11f1-afdf-c96e65c7c051/w:1024/p:16x9/1869f64c43500a73a3b402c2784a3557b4c0c2e6.jpg",
