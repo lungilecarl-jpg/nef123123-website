@@ -75,3 +75,24 @@ test('Branch-root alert links stay readable during a Pages deployment',()=>{
     assert.equal(page===bundled.replace(/\/assets\/styles-[\w-]+\.css/,'/styles.css'),true,path);
   }
 });
+
+test('An approved cross-post has one alert, one report and both original videos',()=>{
+  const videos=JSON.parse(fs.readFileSync('data/approved-social.json','utf8'));
+  for(const prefix of ['.','dist']){
+    const alerts=JSON.parse(fs.readFileSync(prefix+'/data/news-alerts.json','utf8'));
+    const home=fs.readFileSync(prefix+'/index.html','utf8');
+    for(const video of videos){
+      const matches=alerts.filter((row:any)=>row.title===video.title && row.publishedAt===video.publishedAt);
+      assert.equal(matches.length,1);
+      const page=fs.readFileSync(prefix+matches[0].path+'index.html','utf8');
+      assert.ok(page.includes('href="'+video.facebook+'"'));
+      assert.ok(page.includes('href="'+video.instagram+'"'));
+      assert.ok(page.includes('src="'+video.image+'"'));
+      assert.ok(fs.existsSync(prefix+video.image));
+      if (video===videos[0]) {
+        const feature=home.slice(home.indexOf('id="latest-news"'),home.indexOf('id="latestNewsMsnGrid"'));
+        assert.ok(feature.includes('href="'+matches[0].path+'"'));
+      }
+    }
+  }
+});
