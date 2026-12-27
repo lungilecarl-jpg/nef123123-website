@@ -151,15 +151,17 @@ function run() {
     JSON.parse(fs.readFileSync(path.join(root,'data',file+'.json'),'utf8')).items
   ]);
   const {links,current} = collectReports(previous,editions);
-  if (process.argv.includes('--remember')) {
+  // Both branch-root publishing and the packaged Pages workflow can be live.
+  // Generate the alert feed and the exact same landing pages in either mode.
+  const remember = process.argv.includes('--remember');
+  if (remember) {
     // One short record per report, no article text, images or visitor data.
     const records = [...links.values()].map(({id,url,title,publishedAt,region,revision,changedAt}) =>
       JSON.stringify({id,url,title,publishedAt,region,revision,changedAt}));
     fs.writeFileSync(archive,'[\n'+records.join(',\n')+'\n]\n');
-    return;
   }
-  const dist = path.join(root,'dist');
-  const css = fs.readFileSync(path.join(dist,'news/index.html'),'utf8')
+  const dist = remember ? root : path.join(root,'dist');
+  const css = remember ? '/styles.css' : fs.readFileSync(path.join(dist,'news/index.html'),'utf8')
     .match(/href="(\/assets\/styles-[\w-]+\.css)"/)?.[1];
   if (!css) throw Error('Article stylesheet is missing');
   const active = new Set(Object.values(current));
@@ -168,9 +170,9 @@ function run() {
   for (const record of links.values()) {
     const dir = path.join(dist,'brief',record.id);
     fs.mkdirSync(dir,{recursive:true});
-    fs.writeFileSync(path.join(dir,'index.html'),reportPage(record,css,active.has(record.id)));
+    fs.writeFileSync(path.join(dir,'index.html'),reportPage(record,css,active.has(record.id)).replace(/[ \t]+$/gm,''));
   }
-  fs.writeFileSync(path.join(dist,'data/report-links.json'),JSON.stringify(current));
+  if (!remember) fs.writeFileSync(path.join(dist,'data/report-links.json'),JSON.stringify(current));
   console.log('Published '+active.size+' current report links and '+(links.size-active.size)+' archived links.');
 }
 

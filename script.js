@@ -1479,7 +1479,8 @@ async function addPublishedReportLink(article, version) {
   try {
     const links = await getFeedJson('/data/report-links.json', { cache:'no-cache' });
     if (version !== readerVersion || articleReaderModal.hidden) return;
-    const html = reportShareHtml(links?.[article.reportUrl], article.title);
+    const id = Array.isArray(links) ? links.find(row=>row.url===article.reportUrl)?.id : links?.[article.reportUrl];
+    const html = reportShareHtml(id, article.title);
     if (!html) return;
     articleReaderTitle.insertAdjacentHTML('afterend', html);
     enableSharing(articleReaderModal.querySelector('.story-share'), article.title);

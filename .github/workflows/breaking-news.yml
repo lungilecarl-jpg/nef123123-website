@@ -34,7 +34,7 @@ jobs:
       - id: save
         run: |
           node scripts/report-links.mjs --remember
-          git add -- index.html data/report-links.json data/live-{trending-wire,africa}.json public/data/live-{trending-wire,africa}.json
+          git add -- index.html data/report-links.json data/news-alerts.json brief/ data/live-{trending-wire,africa}.json public/data/live-{trending-wire,africa}.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
