@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-27",
-  "updatedAt": "2026-12-27T07:52:23.848Z",
+  "updatedAt": "2026-12-27T10:51:43.300Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -14,14 +14,77 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 4,
-    "high": 20,
+    "critical": 6,
+    "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 66,
+    "excludedNonPriority": 64,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "slug": null,
+      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
+      "paragraphs": [
+        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T10:48:24.000Z",
+      "updatedAt": "2026-12-27T10:48:24.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
+      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1390
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "slug": null,
+      "title": "Three killed in mass shooting in Nyanga, Western Cape",
+      "summary": "The circumstances surrounding the mass shooting are being investigated",
+      "paragraphs": [
+        "The circumstances surrounding the mass shooting are being investigated"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T09:28:41.000Z",
+      "updatedAt": "2026-12-27T09:28:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
+      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1388
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
+      "slug": null,
+      "title": "Mandela’s name will not be enough to save the ANC in 2027 and beyond",
+      "summary": "The ANC was brought down to 40% of the electoral vote in 2024.",
+      "paragraphs": [
+        "The ANC was brought down to 40% of the electoral vote in 2024."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T10:00:00.000Z",
+      "updatedAt": "2026-12-27T10:00:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ANC-MADIBA.jpg",
+      "imageAlt": "Mandela’s name will not be enough to save the ANC in 2027 and beyond",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
       "slug": null,
@@ -41,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 876
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -62,70 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 863
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "slug": null,
-      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
-      "paragraphs": [
-        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T10:25:03.000Z",
-      "updatedAt": "2026-12-26T10:25:03.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
-      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 858
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "slug": null,
-      "title": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
-      "summary": "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people.",
-      "paragraphs": [
-        "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T09:54:01.000Z",
-      "updatedAt": "2026-12-26T09:54:01.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/DRC-Floods.jpg",
-      "imageAlt": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 857
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "slug": null,
-      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
-      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
-      "paragraphs": [
-        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T09:28:34.000Z",
-      "updatedAt": "2026-12-26T09:28:34.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
-      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 859
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
@@ -146,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1350
+      "trendingScore": 1346
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-24-us-china-agree-to-extend-trade-truce-for-6-months-despite-chip-tensions/",
@@ -167,7 +167,70 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1293
+      "trendingScore": 1289
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "slug": null,
+      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
+      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
+      "paragraphs": [
+        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:25:03.000Z",
+      "updatedAt": "2026-12-26T10:25:03.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
+      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 853
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "slug": null,
+      "title": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
+      "summary": "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people.",
+      "paragraphs": [
+        "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:54:01.000Z",
+      "updatedAt": "2026-12-26T09:54:01.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/DRC-Floods.jpg",
+      "imageAlt": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 853
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "slug": null,
+      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
+      "paragraphs": [
+        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:28:34.000Z",
+      "updatedAt": "2026-12-26T09:28:34.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
+      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 852
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
@@ -188,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 853
+      "trendingScore": 848
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/5-things/889392/taxpayers-in-south-africa-could-be-slapped-with-a-r13-billion-bill-and-a-diesel-ban-is-coming/",
@@ -209,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 847
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
@@ -230,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 847
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
@@ -251,70 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 848
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
-      "slug": null,
-      "title": "The small suburb in South Africa that was once richer than Monaco",
-      "summary": "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world.",
-      "paragraphs": [
-        "The small suburb northwest of the Johannesburg CBD was once the richest suburb in the world."
-      ],
-      "url": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
-      "externalUrl": "https://businesstech.co.za/news/property/884722/the-small-suburb-in-south-africa-that-was-once-richer-than-monaco/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T15:00:00.000Z",
-      "updatedAt": "2026-12-25T15:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/11/IMG_3486.jpg",
-      "imageAlt": "The small suburb in South Africa that was once richer than Monaco",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 829
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
-      "slug": null,
-      "title": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
-      "summary": "The court ruled that the department would be liable for any damages eventually proved.",
-      "paragraphs": [
-        "The court ruled that the department would be liable for any damages eventually proved."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T12:27:14.000Z",
-      "updatedAt": "2026-12-25T12:27:14.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Western-Cape-High-Court-negligence-abalone-poacher.jpg",
-      "imageAlt": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 825
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "slug": null,
-      "title": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
-      "summary": "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini.",
-      "paragraphs": [
-        "Preliminary investigations indicate that the dagga consignment is allegedly sourced from Eswatini."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-police-hunt-eswatini-linked-drug-supplier-dagga-bust/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-25T03:58:02.000Z",
-      "updatedAt": "2026-12-25T03:58:02.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Limpopo-Dagga.jpg",
-      "imageAlt": "Limpopo police hunt Eswatini-linked dagga supplier after R40k dagga bust",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 812
+      "trendingScore": 843
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-27T07:52:23.848Z",
+  "lastAttemptedAt": "2026-12-27T10:51:43.300Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -561,7 +561,7 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 33
+      "eligible": 35
     },
     {
       "id": "dailymaverick-sa",
