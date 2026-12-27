@@ -1,7 +1,5 @@
-// NEF123123 Service Worker Shell (Safe Phase 1)
-// Note: Does NOT auto-subscribe any visitor while LIVE_SUBSCRIBER_SYSTEM_ENABLED is false.
-// Ready to handle breaking-news Web Push notifications once durable subscriber storage is verified.
-
+// Receives encrypted news alerts only after the reader opts in.
+const ALERT_SERVICE = 'https://nef123123-news-alerts.docilebasin512.chatgpt.site';
 const OFFICIAL_ORIGIN = 'https://www.nef123123.co.za';
 
 self.addEventListener('install', () => {
@@ -57,16 +55,21 @@ self.addEventListener('push', (event) => {
       ? payload.tag.trim()
       : 'nef123123-breaking-news';
 
-  event.waitUntil(
-    self.registration.showNotification(title, {
+  event.waitUntil((async () => {
+    await self.registration.showNotification(title, {
       body,
       icon: '/favicon.png',
       badge: '/favicon-96x96.png',
       tag,
       renotify: false,
       data: { url: targetUrl },
-    })
-  );
+    });
+    // Confirm only after the browser has displayed the encrypted test.
+    if (/^[a-f0-9-]{36}$/.test(payload.challenge)) {
+      await fetch(ALERT_SERVICE+'/confirm',{method:'POST',credentials:'omit',redirect:'error',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify({challenge:payload.challenge})});
+    }
+  })());
 });
 
 self.addEventListener('notificationclick', (event) => {

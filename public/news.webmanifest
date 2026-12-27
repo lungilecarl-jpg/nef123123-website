@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "NEF123123 News",
+  "short_name": "NEF123123",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a294b",
+  "icons": [
+    {"src": "/favicon.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "/assets/nef123123-logo.svg", "type": "image/svg+xml", "sizes": "any"}
+  ]
+}
