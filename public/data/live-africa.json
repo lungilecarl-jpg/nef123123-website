@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-27",
-  "updatedAt": "2026-12-26T22:21:33.070Z",
+  "updatedAt": "2026-12-27T01:45:33.228Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -17,31 +17,10 @@
     "high": 19,
     "intelligenceDesk": 0,
     "breakingWire": 24,
-    "excludedNonPriority": 35,
+    "excludedNonPriority": 36,
     "duplicatesBlocked": 0
   },
   "items": [
-    {
-      "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "slug": null,
-      "title": "Boko Haram attacks kill 56 in Chad",
-      "summary": "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…",
-      "paragraphs": [
-        "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…"
-      ],
-      "url": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "externalUrl": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T16:56:53.000Z",
-      "updatedAt": "2026-12-26T16:56:53.000Z",
-      "imageUrl": "https://s.france24.com/media/display/a0432aa2-014b-11f2-b1b2-dda51d11c6f2/w:1024/p:16x9/EN-20261226-160139-160337-CS.jpg",
-      "imageAlt": "Boko Haram attacks kill 56 in Chad",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "high",
-      "trendingScore": 882
-    },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
       "slug": null,
@@ -61,7 +40,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Sebastien Kitsa Musayi, AP",
       "priority": "critical",
-      "trendingScore": 1372
+      "trendingScore": 1367
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "slug": null,
+      "title": "Boko Haram attacks kill 56 in Chad",
+      "summary": "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…",
+      "paragraphs": [
+        "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…"
+      ],
+      "url": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "externalUrl": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T16:56:53.000Z",
+      "updatedAt": "2026-12-26T16:56:53.000Z",
+      "imageUrl": "https://s.france24.com/media/display/a0432aa2-014b-11f2-b1b2-dda51d11c6f2/w:1024/p:16x9/EN-20261226-160139-160337-CS.jpg",
+      "imageAlt": "Boko Haram attacks kill 56 in Chad",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 877
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
@@ -82,7 +82,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 874
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
@@ -103,7 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Joris Bolomey, AFP",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 862
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
@@ -124,7 +124,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 850
+      "trendingScore": 845
     },
     {
       "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
@@ -145,7 +145,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 841
+      "trendingScore": 836
     },
     {
       "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
@@ -166,7 +166,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 838
+      "trendingScore": 833
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
@@ -187,7 +187,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Arsene Mpiana, Reuters",
       "priority": "high",
-      "trendingScore": 836
+      "trendingScore": 831
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
@@ -208,7 +208,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 819
+      "trendingScore": 814
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -229,7 +229,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 803
+      "trendingScore": 798
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
@@ -250,7 +250,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Monicah Mwangi, Reuters",
       "priority": "critical",
-      "trendingScore": 1269
+      "trendingScore": 1264
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -271,7 +271,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Andrew Caballero-Reynolds, AFP",
       "priority": "high",
-      "trendingScore": 751
+      "trendingScore": 746
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -292,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1224
+      "trendingScore": 1219
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -313,7 +313,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "© Daniel Beloumou Olomo, AFP",
       "priority": "high",
-      "trendingScore": 718
+      "trendingScore": 713
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -334,7 +334,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 708
+      "trendingScore": 703
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -355,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 663
+      "trendingScore": 657
     },
     {
       "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
@@ -376,7 +376,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1136
+      "trendingScore": 1131
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
@@ -397,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 569
+      "trendingScore": 564
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tunisians-mark-uprising-s-anniversary-with-protests-over-deteriorating-conditions",
@@ -418,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 565
+      "trendingScore": 559
     },
     {
       "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
@@ -484,27 +484,6 @@
       "trendingScore": 530
     },
     {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crz9dln5z720o?at_medium=RSS&at_campaign=rss",
-      "slug": null,
-      "title": "Once a democratic darling, has Zambia under new president become a 'ruthless state'?",
-      "summary": "Opposition arrests and tensions with the Catholic Church fuel fears for Zambia's democratic future.",
-      "paragraphs": [
-        "Opposition arrests and tensions with the Catholic Church fuel fears for Zambia's democratic future."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/crz9dln5z720o?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/crz9dln5z720o?at_medium=RSS&at_campaign=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-14T17:53:53.000Z",
-      "updatedAt": "2026-12-14T17:53:53.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/a884/live/ecb310f0-f679-11f1-8195-9b194497d3ab.png",
-      "imageAlt": "Once a democratic darling, has Zambia under new president become a 'ruthless state'?",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "BBC News Africa",
-      "priority": "high",
-      "trendingScore": 530
-    },
-    {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261211-hrw-urges-probe-into-alleged-war-crimes-in-tigray",
       "slug": null,
       "title": "HRW urges probe into alleged war crimes in Ethiopia's Tigray",
@@ -524,9 +503,30 @@
       "publisherName": "France 24 Africa",
       "priority": "high",
       "trendingScore": 530
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
+      "slug": null,
+      "title": "South Africa: Fate of refugees hangs in balance",
+      "summary": "A group of undocumented migrants in South Africa's Lindela Repatriation Centre await a key judgement from the Johannesburg High Court. Their hopes of being liberated from the centre rest on one claim - they are seeking…",
+      "paragraphs": [
+        "A group of undocumented migrants in South Africa's Lindela Repatriation Centre await a key judgement from the Johannesburg High Court. Their hopes of being liberated from the centre rest on one claim - they are seeking…"
+      ],
+      "url": "https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
+      "externalUrl": "https://www.france24.com/en/video/20261211-south-africa-fate-of-refugees-hangs-in-balance",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-11T17:11:08.000Z",
+      "updatedAt": "2026-12-11T17:11:08.000Z",
+      "imageUrl": "https://s.france24.com/media/display/47375654-f584-11f1-8d6a-f11af202405b/w:1024/p:16x9/Montage-916-Anglo-00-00-24-03-Still001-jpg.jpeg",
+      "imageAlt": "South Africa: Fate of refugees hangs in balance",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 530
     }
   ],
-  "lastAttemptedAt": "2026-12-26T22:21:33.070Z",
+  "lastAttemptedAt": "2026-12-27T01:45:33.228Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": false,
@@ -534,7 +534,7 @@
     {
       "id": "bbc-africa",
       "status": "available",
-      "eligible": 9
+      "eligible": 8
     },
     {
       "id": "france24-africa",
