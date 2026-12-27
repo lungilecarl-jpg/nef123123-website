@@ -81,17 +81,50 @@ export function collectReports(previous, editions, now = Date.now()) {
   return {links, current};
 }
 
+// Only owner-approved videos belong here. Keep them separate from the rotating wire.
+function addApprovedVideos(links, active) {
+  const approved = JSON.parse(fs.readFileSync(path.join(root,'data/approved-social.json'),'utf8'));
+  for (const post of approved) {
+    if (!/^https:\/\/www\.facebook\.com\/reel\/\d+\/$/.test(post.facebook) ||
+        !/^https:\/\/www\.instagram\.com\/nef123123\/reel\/[\w-]+\/$/.test(post.instagram) ||
+        !/^\/assets\/news\/[a-z0-9-]+\.jpg$/.test(post.image) ||
+        !Number.isFinite(Date.parse(post.publishedAt)) || !post.title || !post.summary)
+      throw Error('Invalid approved video');
+    const id = createHash('sha256').update(post.facebook).digest('hex').slice(0,20);
+    if (links.has(id)) throw Error('Duplicate approved video');
+    links.set(id, {...post, id, video:true, publisher:'NEF123123', priority:'high',
+      revision:contentId(id,post.title,post.summary), image:origin + post.image});
+    active.add(id);
+  }
+}
+
+function videoBody(record,date) {
+  return `<div class="video-report">
+        <a class="video-cover" href="${escape(record.facebook)}" target="_blank" rel="noopener noreferrer" aria-label="Watch this video on Facebook">
+          <img src="${escape(new URL(record.image).pathname)}" width="540" height="960" alt="">
+        </a>
+        <div>
+          <div class="brief-info">NEF123123 · Video</div>
+          <h1>${escape(record.title)}</h1>
+          <p>Published <time datetime="${escape(record.publishedAt)}">${date}</time></p>
+          <p class="brief-summary">${escape(record.summary)}</p>
+          <a class="brief-original" href="${escape(record.facebook)}" target="_blank" rel="noopener noreferrer">Watch on Facebook ↗</a>
+          <a class="brief-original" href="${escape(record.instagram)}" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>
+        </div>
+      </div>`;
+}
+
 export function reportPage(record, css, current) {
   const {id, url, title, publisher, publishedAt, region, image} = record;
   const canonical = origin + '/brief/' + id + '/';
   const date = format.format(new Date(publishedAt)) + ' SAST';
-  const description = publisher + ' · ' + date + '. Open the original report and explore more headlines on NEF123123.';
+  const description = record.video ? record.summary : publisher + ' · ' + date + '. Open the original report and explore more headlines on NEF123123.';
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,follow">
+  <meta name="robots" content="${record.video ? 'index' : 'noindex'},follow">
   <title>${escape(title)} | NEF123123</title>
   <link rel="canonical" href="${canonical}">
   <meta property="og:url" content="${canonical}">
@@ -109,14 +142,14 @@ export function reportPage(record, css, current) {
   <main>
     <a class="brand" href="/" aria-label="NEF123123 home"><span class="brand-mark"><span class="mark-nef">NEF</span><span class="mark-num">123123</span></span></a>
     <article>
-      <div class="brief-info">${current ? 'Publisher report' : 'From the archive'} · ${region==='africa'?'Africa':'News'}</div>
+      ${record.video ? videoBody(record,date) : `<div class="brief-info">${current ? 'Publisher report' : 'From the archive'} · ${region==='africa'?'Africa':'News'}</div>
       <h1>${escape(title)}</h1>
       <p><strong>${escape(publisher)}</strong> · <time datetime="${publishedAt}">${date}</time></p>
       ${image ? `<img src="${escape(image)}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">` : ''}
       ${record.changedAt ? `<p>Updated <time datetime="${escape(record.changedAt)}">${format.format(new Date(record.changedAt))} SAST</time></p>` : ''}
       ${record.summary && record.summary!==title ? `<p class="brief-summary">${escape(record.summary)}</p>` : ''}
       <a href="${escape(url)}" class="brief-original" rel="external noopener noreferrer">Read the report at ${escape(publisher)} ↗</a>
-      <p class="brief-note">This headline comes from ${escape(publisher)}. The full report opens on the publisher’s website.</p>
+      <p class="brief-note">This headline comes from ${escape(publisher)}. The full report opens on the publisher’s website.</p>`}
     </article>
     <nav aria-label="Explore NEF123123">
       <a href="/#newsAlerts">News alerts</a>
@@ -165,6 +198,7 @@ function run() {
     .match(/href="(\/assets\/styles-[\w-]+\.css)"/)?.[1];
   if (!css) throw Error('Article stylesheet is missing');
   const active = new Set(Object.values(current));
+  addApprovedVideos(links,active);
   const catalog = JSON.parse(fs.readFileSync(path.join(root,'data/articles-catalog.json'),'utf8'));
   fs.writeFileSync(path.join(dist,'data/news-alerts.json'),JSON.stringify(newsAlerts(links,active,catalog)));
   for (const record of links.values()) {
