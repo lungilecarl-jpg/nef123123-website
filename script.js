@@ -132,11 +132,16 @@ function setNavigationOpen(open, restoreFocus = false) {
   if (restoreFocus && mobileNavQuery.matches) toggle.focus();
 }
 toggle?.addEventListener('click', () => setNavigationOpen(!nav?.classList.contains('open')));
+const topNewsLink = nav?.querySelector('a[href="#top-stories"]');
+function markNavigation(link) {
+  nav.querySelectorAll('a').forEach(item => item.classList.toggle('active', item === link));
+}
+if (topNewsLink && location.hash === topNewsLink.hash) markNavigation(topNewsLink);
 nav?.querySelectorAll('a').forEach((link) =>
-  link.addEventListener('click', () => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     setNavigationOpen(false);
-    nav.querySelectorAll('a').forEach((item) => item.classList.remove('active'));
-    link.classList.add('active');
+    markNavigation(link);
   })
 );
 document.addEventListener('keydown', (event) => {
@@ -680,9 +685,9 @@ function refreshLead(reports) {
 }
 heroCard?.addEventListener('mouseleave',applyNewsDeck);
 heroCard?.addEventListener('focusout',()=>queueMicrotask(applyNewsDeck));
-heroMode?.addEventListener('click',()=>{
-  showingFeatures = !showingFeatures;
-  heroMode.textContent = showingFeatures ? 'News' : 'Features';
+function selectHeroMode(features) {
+  showingFeatures = features;
+  if (heroMode) heroMode.textContent = showingFeatures ? 'News' : 'Features';
   heroHistory.length = 0;
   if (showingFeatures) {
     refillHeroShuffleQueue(0);
@@ -690,7 +695,8 @@ heroMode?.addEventListener('click',()=>{
     applyNewsDeck();
   }
   displayHeroDeck();
-});
+}
+heroMode?.addEventListener('click', () => selectHeroMode(!showingFeatures));
 if (heroLink?.dataset.publishedAt) {
   refreshLead([{
     title:heroTitle.textContent, description:heroDesc.textContent, img:heroImg.getAttribute('src'),
@@ -5490,6 +5496,20 @@ document.addEventListener('keydown', (event) => {
   }
   document.getElementById('wirePrev')?.addEventListener('click', () => turnPage(-1));
   document.getElementById('wireNext')?.addEventListener('click', () => turnPage(1));
+
+  // Return to the opening cards even when News is tapped again at the same hash.
+  // The native link handles scrolling after the mobile menu has closed.
+  topNewsLink?.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const restoreFirstPage = currentPage !== 0 && !searching;
+    currentPage = 0;
+    if (searchInput) {
+      searchInput.value = '';
+      applyPortalSearch(false);
+    }
+    if (restoreFirstPage && hasRenderedWire) renderNewsCardsGrid();
+    selectHeroMode(false);
+  });
 
   // Search all loaded headlines. Clearing the search restores the reader's page.
   setWireSearchMode = active => {
