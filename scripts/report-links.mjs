@@ -70,6 +70,7 @@ export function collectReports(previous, editions, now = Date.now()) {
       const prior = links.get(record.id);
       record.revision = contentId(record.id,record.title,item.summary);
       record.priority = item.priority;
+      record.summary = typeof item.summary==='string' ? item.summary.trim().slice(0,280) : '';
       const changed = prior && (prior.revision ? prior.revision !== record.revision : prior.title !== record.title);
       if (changed) record.changedAt = new Date(now).toISOString();
       else if (prior?.changedAt) record.changedAt = prior.changedAt;
@@ -112,10 +113,13 @@ export function reportPage(record, css, current) {
       <h1>${escape(title)}</h1>
       <p><strong>${escape(publisher)}</strong> · <time datetime="${publishedAt}">${date}</time></p>
       ${image ? `<img src="${escape(image)}" alt="" referrerpolicy="no-referrer" onerror="this.hidden=true">` : ''}
+      ${record.changedAt ? `<p>Updated <time datetime="${escape(record.changedAt)}">${format.format(new Date(record.changedAt))} SAST</time></p>` : ''}
+      ${record.summary && record.summary!==title ? `<p class="brief-summary">${escape(record.summary)}</p>` : ''}
       <a href="${escape(url)}" class="brief-original" rel="external noopener noreferrer">Read the report at ${escape(publisher)} ↗</a>
       <p class="brief-note">This headline comes from ${escape(publisher)}. The full report opens on the publisher’s website.</p>
     </article>
     <nav aria-label="Explore NEF123123">
+      <a href="/#newsAlerts">News alerts</a>
       <a href="/#latest-news">Latest news →</a><a href="/#africa">Africa →</a><a href="/news/">NEF123123 stories →</a>
     </nav>
     <button type="button" id="openConsentSettingsBtn" data-consent-open="true">Privacy &amp; cookie settings</button>

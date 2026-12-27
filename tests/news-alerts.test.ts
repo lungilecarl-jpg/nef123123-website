@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {collectReports,newsAlerts} from '../scripts/report-links.mjs';
+import {collectReports,newsAlerts,reportPage} from '../scripts/report-links.mjs';
 
 test('Only new editorial content creates a new alert with the same permanent news link',()=>{
   const report = {title:'A new story',summary:'First report',desk:'Breaking News Wire',
@@ -17,6 +17,10 @@ test('Only new editorial content creates a new alert with the same permanent new
   const same=edition({...report,imageUrl:'https://media.citizen.co.za/new.jpg',trendingScore:123},first.saved);
   assert.deepEqual(first.alert,same.alert);
   const revised=edition({...report,summary:'New facts'},same.saved);
+  const html = reportPage(revised.saved[0],'/test.css',true);
+  assert.ok(html.includes('New facts</p>'));
+  assert.ok(html.includes('Updated <time'));
+  assert.ok(html.includes('href="/#newsAlerts"'));
   assert.equal(revised.alert.updated,true);
   assert.notEqual(revised.alert.id,first.alert.id);
   assert.equal(revised.alert.path,first.alert.path);

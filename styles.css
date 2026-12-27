@@ -8265,3 +8265,4 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .news-alert-button { min-height:44px; padding-inline:10px; }
   .news-alert-panel { padding:14px; }
 }
+.brief-page .brief-summary { font-size:1.095rem; line-height:1.56; color:var(--ink); margin:16px 0 0; overflow-wrap:anywhere; }

@@ -1326,7 +1326,7 @@ try {
     try{
       const page=await context.newPage(),errors=[];
       page.on('pageerror',error=>errors.push(error.message));
-      const rawFiles=new Set(['/index.html','/script.js','/saved-stories.js','/story-sharing.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
+      const rawFiles=new Set(['/index.html','/script.js','/news-alerts.js','/saved-stories.js','/story-sharing.js','/live-feed-resilience.js','/portal-motion.js','/styles.css',
         '/src/assets/images/regenerated_image_1794523988514.jpg',
         '/src/assets/images/fao-schwarz-store-b0d0vnini.jpg',
         '/src/assets/images/malema-bombshell-names.jpg',
