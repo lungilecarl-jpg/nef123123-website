@@ -1,3 +1,4 @@
+import { renderNewsLeads } from './homepage-news-slides.mjs';
 import crypto from 'node:crypto';
 import { linkedPosts, refreshPostPreviews } from './malema-posts.mjs';
 import fs from 'node:fs';
@@ -703,6 +704,7 @@ export function syncIndexHtmlLiveTrendingCards(snapshot, indexPath = rootIndexPa
     '\n        ' +
     html.slice(endIdx);
 
+  nextHtml = renderNewsLeads(nextHtml, snapshot);
   const badgeText = `Updated ${snapshot.dayKey} · ${snapshot.counts.critical} Critical · ${snapshot.counts.high} High`;
   nextHtml = nextHtml.replace(
     /(<span class="live-wire-updated" id="liveWireUpdatedBadge">)[^<]*(<\/span>)/,

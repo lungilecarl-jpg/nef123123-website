@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { preview } from 'vite';
-import { affiliateEdition } from '../live-feed-resilience.js';
+import { affiliateEdition, selectNewsSlides } from '../live-feed-resilience.js';
 
 const modulePath = process.env.NEF_PLAYWRIGHT_MODULE;
 if (!modulePath) throw new Error('NEF_PLAYWRIGHT_MODULE must point to the isolated Playwright install');
@@ -78,6 +78,9 @@ try {
       const response=await page.goto(origin+'/',{waitUntil:'load'});
       assert.equal(response.status(),200);
       await page.waitForFunction(()=>typeof window.nefAddDynamicHeroSlides==='function');
+      const [expectedLead]=selectNewsSlides(await (await page.request.get(origin+'/data/live-trending-wire.json')).json());
+      assert.equal(await page.locator('#heroSlideTitle').textContent(),expectedLead.title);
+      assert.equal(await page.locator('#heroSlideLink').getAttribute('href'),expectedLead.link);
       // The client refreshes JSON-LD on startup. Keep the domain out of display names.
       const siteNames=await page.locator('#structuredData').evaluate(el=>
         JSON.parse(el.textContent)['@graph'].filter(node=>node['@type']==='WebSite')
@@ -533,6 +536,10 @@ try {
       assert.equal(await page.locator('html').getAttribute('data-portal-motion'),'paused');
       assert.equal(await page.locator('#portalMotionToggle').isDisabled(),true);
 
+      await page.locator('#heroSlideLink').click();
+      assert.equal(await page.locator('#articleReaderTitle').textContent(),expectedLead.title);
+      await page.keyboard.press('Escape');
+      await page.locator('#heroMode').click();
       // Shortcuts are deterministic, accessible and open the actual article reader.
       const dot0=page.locator('.hero-dot[data-slide="0"]'), dot1=page.locator('.hero-dot[data-slide="1"]');
       await dot0.click();
@@ -552,6 +559,10 @@ try {
             ['saNewsSlideMediaBtn','saNewsSlideCount'],
             ['adSlideMediaLink','adSlideCount'],
           ]) {
+            if (indicator==='saNewsSlideCount' && await page.locator('#saNewsSlideDots button').count()===1) {
+              assert.equal(await page.locator('#saNewsSlideCount').innerText(),'1 / 1');
+              continue;
+            }
             const target=page.locator('#'+surface);
             await target.scrollIntoViewIfNeeded();
             const box=await target.boundingBox();
@@ -593,6 +604,8 @@ try {
       await page.keyboard.press('Escape');
       await page.locator('#articleReaderModal').waitFor({state:'hidden'});
       assert.equal(await page.evaluate(()=>document.activeElement.id),'heroSlideLink');
+      await page.locator('#heroMode').click();
+      assert.equal(await page.locator('#heroSlideTitle').textContent(),expectedLead.title);
 
       // A story wrapper must not hide its nested links or buttons from assistive technology.
       const nestedStoryControls=await page.locator('.story-body-clickable').evaluateAll(bodies=>bodies.filter(body=>
@@ -604,6 +617,10 @@ try {
         for(const [container,indicator] of [['#saNewsSlideDots','#saNewsSlideCount'],['#adSlideDots','#adSlideCount']]){
           const group=page.locator(container);
           const buttons=group.locator('button');
+          if (container==='#saNewsSlideDots' && await buttons.count()===1) {
+            assert.equal(await page.locator(indicator).innerText(),'1 / 1');
+            continue;
+          }
           assert.ok(await buttons.count()>=2);
           const before=await page.locator(indicator).innerText();
           const inactiveIndex=await buttons.evaluateAll(nodes=>nodes.findIndex(node=>node.getAttribute('aria-pressed')==='false'));
@@ -681,7 +698,7 @@ try {
         const changed=update.items.find(item=>item.desk==='Breaking News Wire'&&visibleIds.includes(String(item.id)));
         assert.ok(changed,'Visible wire item for test fixture');
         changed.title+=' [QA refreshed]';
-        update.updatedAt=new Date(Date.parse(snapshot.updatedAt)+60000).toISOString();
+        update.updatedAt=new Date(Date.parse(snapshot.updatedAt)+1).toISOString();
         let requests=0;
         await page.route('**/data/live-trending-wire.json',async route=>{
           requests++;
@@ -722,15 +739,24 @@ try {
         const notice = page.locator('#wireNotice');
         assert.equal(await notice.isVisible(),false,'Old editions and headline edits do not trigger news notices');
         const freshTitle='Test report about local schools and community libraries';
-        update.items.unshift({...changed,id:'qa-schools',slug:null,title:freshTitle,summary:'School library fixture',
-          paragraphs:['School library fixture'],priority:'critical',url:'https://example.com/qa-schools',
-          externalUrl:'https://example.com/qa-schools',publishedAt:new Date(Date.parse(update.updatedAt)+1000).toISOString()});
+        const freshPhoto='https://media.citizen.co.za/qa-schools.jpg';
+        await page.route(freshPhoto,route=>route.fulfill({path:'public/assets/nef123123-logo.svg',contentType:'image/svg+xml'}));
+        update.items.unshift({...changed,imageUrl:freshPhoto,id:'qa-schools',slug:null,title:freshTitle,summary:'School library fixture',
+          paragraphs:['School library fixture'],priority:'critical',category:'SOUTH AFRICA',url:'https://www.citizen.co.za/news/qa-schools/',
+          externalUrl:'https://www.citizen.co.za/news/qa-schools/',publishedAt:new Date(Date.now()-1000).toISOString()});
         update.liveFetched=true;
         update.staleFallback=false;
-        update.updatedAt=new Date(Date.parse(update.updatedAt)+60000).toISOString();
+        update.updatedAt=new Date().toISOString();
         await refresh.click();
         await notice.waitFor({state:'visible',timeout:5000});
         assert.equal(await notice.locator('.notice-story').innerText(),freshTitle);
+        assert.equal(await page.locator('#heroSlideTitle').textContent(),freshTitle);
+        assert.equal(await page.locator('#heroSlideLink').getAttribute('href'),update.items[0].externalUrl);
+        assert.equal(await page.locator('#saNewsSlideTitle').textContent(),freshTitle);
+        for (const id of ['heroSlideImg','saNewsSlideImg']) {
+          await page.locator('#'+id).evaluate(img=>img.decode());
+          assert.equal(await page.locator('#'+id).getAttribute('src'),freshPhoto);
+        }
         await notice.locator('.notice-story').click();
         await page.locator('#articleReaderModal').waitFor({state:'visible'});
         assert.equal(await page.locator('#articleReaderTitle').innerText(),freshTitle);
