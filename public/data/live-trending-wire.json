@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-28",
-  "updatedAt": "2026-12-28T20:50:25.293Z",
+  "updatedAt": "2026-12-28T21:32:49.312Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -14,14 +14,35 @@
   ],
   "counts": {
     "total": 24,
-    "critical": 5,
-    "high": 19,
+    "critical": 6,
+    "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 56,
+    "excludedNonPriority": 59,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
+      "paragraphs": [
+        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T21:24:24.000Z",
+      "updatedAt": "2026-12-28T21:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1390
+    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
       "slug": null,
@@ -41,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1383
+      "trendingScore": 1382
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
@@ -62,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1383
+      "trendingScore": 1381
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -83,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 888
+      "trendingScore": 887
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
@@ -104,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 884
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
@@ -125,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 883
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
@@ -146,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 883
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
@@ -167,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 882
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
@@ -188,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 882
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -209,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1377
+      "trendingScore": 1376
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
@@ -230,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 876
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
@@ -251,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 876
+      "trendingScore": 874
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
@@ -272,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 875
+      "trendingScore": 874
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
@@ -293,28 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 874
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR: Artist of the Year: James Delaney",
-      "summary": "Through oversized neon sculptures and hands-on restoration, James Delaney shows how art can reshape Johannesburg’s neglected landscapes and turn a once-abandoned park into a community landmark.",
-      "paragraphs": [
-        "Through oversized neon sculptures and hands-on restoration, James Delaney shows how art can reshape Johannesburg’s neglected landscapes and turn a once-abandoned park into a community landmark."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T10:13:50.000Z",
-      "updatedAt": "2026-12-28T10:13:50.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/7hsjenvLTwYxn2FE9ZKLOSc8njU=/800x0/smart/filters:strip_exif()/file/attachments/orphans/JamesDelaneyMain_787621.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR: Artist of the Year: James Delaney",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 873
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-28T20:50:25.293Z",
+  "lastAttemptedAt": "2026-12-28T21:32:49.312Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -566,7 +566,7 @@
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 17
+      "eligible": 18
     },
     {
       "id": "businesstech-sa",
