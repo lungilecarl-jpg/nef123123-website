@@ -2286,6 +2286,28 @@ document.addEventListener('keydown', (event) => {
   const getSportFeedJson = url=>isScoreFeed(url)?getFeedJson(url):headlineFeeds.get(url);
   const getSportFeedResponse = url=>isScoreFeed(url)?getFeedResponse(url):headlineFeeds.response(url);
   let leagueState = {scores:null,articles:null,spotlight:null,scoreSignature:null,newsSignature:null};
+  let refreshDistinctSportGrid = () => {};
+  const sportStoryInfo = item => ({
+    title: item?.headline || item?.title || '',
+    body: item?.description || item?.summary || '',
+    url: item?.link || item?.links?.web?.href || '',
+  });
+  function distinctSportStories(items, excluded = []) {
+    const seenTitles = new Set(excluded.map(item => normalizeLiveFeedText(sportStoryInfo(item).title)).filter(Boolean));
+    const candidates = items.filter(item => {
+      const title = normalizeLiveFeedText(sportStoryInfo(item).title);
+      if (!title || seenTitles.has(title)) return false;
+      seenTitles.add(title);
+      return true;
+    });
+    const blocked = new Set(excluded);
+    return deduplicateLiveNewsItems([...excluded, ...candidates], sportStoryInfo)
+      .filter(item => !blocked.has(item));
+  }
+  function visibleLeagueHeadlines() {
+    const spotlight = activeLeagueKey === 'trending' && leagueState.spotlight ? [leagueState.spotlight] : [];
+    return distinctSportStories(leagueState.articles || [], spotlight).slice(0, 6);
+  }
   function markSavedScores() {
     matchesListEl.querySelectorAll('.sport-match-status.is-live').forEach(el=>{
       el.classList.remove('is-live');
@@ -2311,6 +2333,7 @@ document.addEventListener('keydown', (event) => {
       renderSportNews(leagueState.articles||[],label,leagueState.articles!==null?undefined:'Headlines unavailable. Please retry.');
       leagueState.newsSignature=newsSignature;
     }
+    if (hasNews) refreshDistinctSportGrid();
     const status = hasScores&&hasNews ? 'FEEDS CHECKED' : savedScores||savedNews ?
       (hasScores||hasNews?'PARTIAL FEED · SOME SAVED':'REFRESH FAILED · LAST DISPLAYED DATA') :
       hasScores||hasNews?'PARTIAL FEED':'FEEDS UNAVAILABLE';
@@ -2473,11 +2496,8 @@ document.addEventListener('keydown', (event) => {
       return;
     }
 
-    const uniqueArticles = deduplicateLiveNewsItems(articles, (item) => ({
-      title: item?.headline || '',
-      body: item?.description || '',
-      url: item?.links?.web?.href || '',
-    }));
+    const uniqueArticles = distinctSportStories(articles,
+      activeLeagueKey === 'trending' && leagueState.spotlight ? [leagueState.spotlight] : []);
 
     uniqueArticles.slice(0, 6).forEach((item) => {
       const btn = document.createElement('button');
@@ -2925,7 +2945,7 @@ document.addEventListener('keydown', (event) => {
 
     if (!options.isCurrent()) return;
     const spotlightStory = saSpotlightPool.find(item=>item.img) || uniqueTrending.find(item=>item.img) || uniqueTrending[0] || null;
-    const remainingNews = uniqueTrending.filter(item=>item!==spotlightStory);
+    const remainingNews = distinctSportStories(uniqueTrending, spotlightStory ? [spotlightStory] : []);
     applyLeagueEdition({scores:scoresAvailable?scoreEvents:null,articles:uniqueTrending.length?remainingNews:null,spotlight:spotlightStory,label:'TRENDING',trending:true});
   }
 
@@ -3093,18 +3113,15 @@ document.addEventListener('keydown', (event) => {
       items = saOtherSportBuckets[activeSaSportFilter] || [];
     }
 
-    const uniqueItems = deduplicateLiveNewsItems(items, (entry) => ({
-      title: entry.title || '',
-      body: entry.summary || '',
-      url: entry.link || '',
-    }));
+    const excluded = [...(activeLeagueKey === 'trending' && leagueState.spotlight ? [leagueState.spotlight] : []), ...visibleLeagueHeadlines()];
+    const uniqueItems = distinctSportStories(items, excluded);
 
     if (uniqueItems.length === 0) {
       const box = document.createElement('div');
       box.className = 'sport-state-box';
       const msg = document.createElement('div');
       msg.className = 'sport-loading';
-      msg.textContent = 'Unable to reach live sports news feeds right now.';
+      msg.textContent = items.length ? 'No additional distinct stories in this category right now.' : 'Unable to reach live sports news feeds right now.';
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.className = 'weather-ctrl-btn sport-retry-btn';
@@ -3548,6 +3565,7 @@ document.addEventListener('keydown', (event) => {
     });
   });
 
+  refreshDistinctSportGrid = renderSaOtherSports;
   const refreshScores=createRefreshGate(()=>loadLeague(activeLeagueKey,{silent:true}),{intervalMs:60000});
   const refreshHeadlines=createRefreshGate(()=>loadSaOtherSports({silent:true}));
   refreshBtn?.addEventListener('click',()=>{
