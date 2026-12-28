@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-28",
-  "updatedAt": "2026-12-28T11:11:23.509Z",
+  "updatedAt": "2026-12-28T12:42:23.602Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,30 +18,51 @@
     "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 57,
+    "excludedNonPriority": 58,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
       "slug": null,
-      "title": "FROM THE ARCHIVE : In pictures: Johannesburg’s Golden City Rollers empower women through sport",
-      "summary": "Women are challenging stereotypes and breaking barriers through roller skating as Johannesburg’s Golden City Rollers create a space for empowerment, confidence and community. Through sport, the group encourages women to…",
+      "title": "Watch – After years of load shedding, Eskom has spare power for data centres",
+      "summary": "Live dispatch from Daily Maverick Wire.",
       "paragraphs": [
-        "Women are challenging stereotypes and breaking barriers through roller skating as Johannesburg’s Golden City Rollers create a space for empowerment, confidence and community. Through sport, the group encourages women to…"
+        "Live dispatch from Daily Maverick Wire."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
+      "url": "https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
+      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T05:30:00.000Z",
-      "updatedAt": "2026-12-28T05:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/uVkSGvhsQdNd80CruTpFuoYohrE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-Cityrollers19_782514.jpg",
-      "imageAlt": "FROM THE ARCHIVE : In pictures: Johannesburg’s Golden City Rollers empower women through sport",
+      "publishedAt": "2026-12-28T12:12:35.000Z",
+      "updatedAt": "2026-12-28T12:12:35.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/zRblITkTSA4q1cx3gmqw_ToQmHA=/800x0/smart/filters:strip_exif()/file/attachments/3002/Thumbnaildata1_658225.png",
+      "imageAlt": "Watch – After years of load shedding, Eskom has spare power for data centres",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1381
+      "trendingScore": 1389
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
+      "slug": null,
+      "title": "STATE OF OUR BEACHES: Eastern Cape beaches — Blue Flag status offers hope amid pollution concerns",
+      "summary": "Amid the summer holiday season, an investigation into Eastern Cape coastal waters reveals a stark contrast: while municipalities like Ndlambe and Kouga maintain pristine Blue Flag standards, Nelson Mandela Bay and Buffa…",
+      "paragraphs": [
+        "Amid the summer holiday season, an investigation into Eastern Cape coastal waters reveals a stark contrast: while municipalities like Ndlambe and Kouga maintain pristine Blue Flag standards, Nelson Mandela Bay and Buffa…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T12:31:25.000Z",
+      "updatedAt": "2026-12-28T12:31:25.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/yttun0kr4NH5pqervY61MKGnYAo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Kyran-Beaches1_417346.jpg",
+      "imageAlt": "STATE OF OUR BEACHES: Eastern Cape beaches — Blue Flag status offers hope amid pollution concerns",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 890
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
@@ -62,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 890
+      "trendingScore": 888
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
@@ -83,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 890
+      "trendingScore": 888
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
@@ -104,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 886
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
@@ -125,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 886
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -146,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 887
+      "trendingScore": 885
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -167,28 +188,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 886
+      "trendingScore": 883
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
       "slug": null,
-      "title": "Your face is your password: Sars rolls out biometric checks",
-      "summary": "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts",
+      "title": "FROM THE ARCHIVE : In pictures: Johannesburg’s Golden City Rollers empower women through sport",
+      "summary": "Women are challenging stereotypes and breaking barriers through roller skating as Johannesburg’s Golden City Rollers create a space for empowerment, confidence and community. Through sport, the group encourages women to…",
       "paragraphs": [
-        "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts"
+        "Women are challenging stereotypes and breaking barriers through roller skating as Johannesburg’s Golden City Rollers create a space for empowerment, confidence and community. Through sport, the group encourages women to…"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T06:10:08.000Z",
-      "updatedAt": "2026-12-28T06:10:08.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/face-biometric.jpg",
-      "imageAlt": "Your face is your password: Sars rolls out biometric checks",
+      "publishedAt": "2026-12-28T05:30:00.000Z",
+      "updatedAt": "2026-12-28T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/uVkSGvhsQdNd80CruTpFuoYohrE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-Cityrollers19_782514.jpg",
+      "imageAlt": "FROM THE ARCHIVE : In pictures: Johannesburg’s Golden City Rollers empower women through sport",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 882
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1379
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -209,7 +230,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1360
+      "trendingScore": 1357
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "slug": null,
+      "title": "Your face is your password: Sars rolls out biometric checks",
+      "summary": "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts",
+      "paragraphs": [
+        "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T06:10:08.000Z",
+      "updatedAt": "2026-12-28T06:10:08.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/face-biometric.jpg",
+      "imageAlt": "Your face is your password: Sars rolls out biometric checks",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 880
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
@@ -230,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 865
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
@@ -251,28 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 866
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
-      "slug": null,
-      "title": "Ex-teacher bags court win over classroom hole fall that left her with serious arm injury",
-      "summary": "KZN's education MEC was found to be negligent and held liable for the damages.",
-      "paragraphs": [
-        "KZN's education MEC was found to be negligent and held liable for the damages."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T12:41:10.000Z",
-      "updatedAt": "2026-12-27T12:41:10.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-Education-MEC-negligence-school-teacher-damages.jpg",
-      "imageAlt": "Ex-teacher bags court win over classroom hole fall that left her with serious arm injury",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 864
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -289,27 +310,6 @@
       "updatedAt": "2026-12-27T10:48:24.000Z",
       "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
       "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1353
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "slug": null,
-      "title": "Three killed in mass shooting in Nyanga, Western Cape",
-      "summary": "The circumstances surrounding the mass shooting are being investigated",
-      "paragraphs": [
-        "The circumstances surrounding the mass shooting are being investigated"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T09:28:41.000Z",
-      "updatedAt": "2026-12-27T09:28:41.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
-      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-28T11:11:23.509Z",
+  "lastAttemptedAt": "2026-12-28T12:42:23.602Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -566,7 +566,7 @@
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 16
+      "eligible": 18
     },
     {
       "id": "businesstech-sa",
