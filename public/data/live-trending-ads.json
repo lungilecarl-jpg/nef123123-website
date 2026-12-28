@@ -1,8 +1,8 @@
 {
   "sourceUrl": "https://link.amazon/B0fHX002w",
-  "resolvedUrl": "https://www.amazon.com/events/wintersale?linkCode=sl2&ascsubtag=srctok-3733d2d6a0a29732&btn_type=ss&linkId=5fa95de19b839541cb797853478037d4&ref_=as_li_ss_tl&language=en_US&tag=nef123123-20&btn_ref=srctok-3733d2d6a0a29732",
+  "resolvedUrl": "https://www.amazon.com/events/wintersale?linkCode=sl2&ascsubtag=srctok-7344ddd9d2d01ce1&btn_type=ss&linkId=5fa95de19b839541cb797853478037d4&ref_=as_li_ss_tl&language=en_US&tag=nef123123-20&btn_ref=srctok-7344ddd9d2d01ce1",
   "affiliateTag": "nef123123-20",
-  "updatedAt": "2026-12-27T16:58:24.323Z",
+  "updatedAt": "2026-12-28T02:08:47.499Z",
   "hasLatestProducts": true,
   "liveFetched": true,
   "staleFallback": false,
@@ -69,21 +69,6 @@
       "rank": 4
     },
     {
-      "asin": "B0G4SKRJG7",
-      "title": "Sony LinkBuds Clip Open-Ear Truly Wireless Earbuds Clip-On Design…",
-      "fullTitle": "Sony LinkBuds Clip Open-Ear Truly Wireless Earbuds Clip-On Design, Black | Comfortable & Secure Fit, Lightweight, Touch Controls, Ambient Sound Awareness, IPX4 Water Resistant, Up to 37 Hrs of Battery",
-      "description": "Comfortable & Secure Fit, Lightweight, Touch Controls, Ambient Sound Awareness, IPX4 Water Resistant, Up to 37 Hrs of Battery",
-      "url": "https://www.amazon.com/dp/B0G4SKRJG7?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61S8DIDzSzL._AC_SR480,440_.jpg",
-      "imageAlt": "Sony LinkBuds Clip Open-Ear Truly Wireless Earbuds Clip-On Design…",
-      "badgeLabel": "36% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 36% OFF",
-      "priceLabel": "36% off · Ends in",
-      "ctaLabel": "View on Amazon",
-      "rank": 5
-    },
-    {
       "asin": "B09YLFHFDW",
       "title": "Sony WI-C100 Wireless in-Ear Bluetooth Headphones with Built-in…",
       "fullTitle": "Sony WI-C100 Wireless in-Ear Bluetooth Headphones with Built-in Mic, Black | Up to 25 Hrs of Battery, Clear Hands-Free Calling, Easy Button Operation, Flexible Neckband, IPX4 Water Resistant",
@@ -96,7 +81,7 @@
       "brandBadge": "AMAZON · 42% OFF",
       "priceLabel": "42% off · Ends in",
       "ctaLabel": "View on Amazon",
-      "rank": 6
+      "rank": 5
     },
     {
       "asin": "B0FMLMGPN9",
@@ -110,6 +95,21 @@
       "badgeMessage": "Ends in",
       "brandBadge": "AMAZON · 57% OFF",
       "priceLabel": "57% off · Ends in",
+      "ctaLabel": "View on Amazon",
+      "rank": 6
+    },
+    {
+      "asin": "B0G4SKRJG7",
+      "title": "Sony LinkBuds Clip Open-Ear Truly Wireless Earbuds Clip-On Design…",
+      "fullTitle": "Sony LinkBuds Clip Open-Ear Truly Wireless Earbuds Clip-On Design, Black | Comfortable & Secure Fit, Lightweight, Touch Controls, Ambient Sound Awareness, IPX4 Water Resistant, Up to 37 Hrs of Battery",
+      "description": "Comfortable & Secure Fit, Lightweight, Touch Controls, Ambient Sound Awareness, IPX4 Water Resistant, Up to 37 Hrs of Battery",
+      "url": "https://www.amazon.com/dp/B0G4SKRJG7?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61S8DIDzSzL._AC_SR480,440_.jpg",
+      "imageAlt": "Sony LinkBuds Clip Open-Ear Truly Wireless Earbuds Clip-On Design…",
+      "badgeLabel": "36% off",
+      "badgeMessage": "Ends in",
+      "brandBadge": "AMAZON · 36% OFF",
+      "priceLabel": "36% off · Ends in",
       "ctaLabel": "View on Amazon",
       "rank": 7
     },
@@ -129,6 +129,21 @@
       "rank": 8
     },
     {
+      "asin": "B0FJ2WLQFK",
+      "title": "Sony INZONE E9 Wired in-Ear Monitor for Gaming, Sound Isolation…",
+      "fullTitle": "Sony INZONE E9 Wired in-Ear Monitor for Gaming, Sound Isolation, White | No Built-In Microphone, Tuned for FPS Games, Comfortable In-Ear Fit, Low Profile Design, 360 Spatial Sound, Carry Case",
+      "description": "No Built-In Microphone, Tuned for FPS Games, Comfortable In-Ear Fit, Low Profile Design, 360 Spatial Sound, Carry Case",
+      "url": "https://www.amazon.com/dp/B0FJ2WLQFK?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61RtxYTDneL._AC_SR480,440_.jpg",
+      "imageAlt": "Sony INZONE E9 Wired in-Ear Monitor for Gaming, Sound Isolation…",
+      "badgeLabel": "28% off",
+      "badgeMessage": "Ends in",
+      "brandBadge": "AMAZON · 28% OFF",
+      "priceLabel": "28% off · Ends in",
+      "ctaLabel": "View on Amazon",
+      "rank": 9
+    },
+    {
       "asin": "B0D9R45FMH",
       "title": "Sony WF-C510 Truly Wireless Bluetooth Earbud Headphones, White",
       "fullTitle": "Sony WF-C510 Truly Wireless Bluetooth Earbud Headphones, White | Comfortable & Compact Fit, Up to 22 Hours of Battery, Multipoint Connection, Ambient Sound Mode. IPX4 Water Resistant",
@@ -140,21 +155,6 @@
       "badgeMessage": "Ends in",
       "brandBadge": "AMAZON · 31% OFF",
       "priceLabel": "31% off · Ends in",
-      "ctaLabel": "View on Amazon",
-      "rank": 9
-    },
-    {
-      "asin": "B0FJ2WXDRY",
-      "title": "Sony INZONE H9 II Wireless Noise Cancelling Gaming Headset, Black",
-      "fullTitle": "Sony INZONE H9 II Wireless Noise Cancelling Gaming Headset, Black | Lightweight, WH-1000XM6 Drivers, Detachable Cardioid Mic, 2.4GHz/BT/3.5mm, Soft Case, PC/PS5/Switch/Mobile, 30 Hr Battery",
-      "description": "Lightweight, WH-1000XM6 Drivers, Detachable Cardioid Mic, 2.4GHz/BT/3.5mm, Soft Case, PC/PS5/Switch/Mobile, 30 Hr Battery",
-      "url": "https://www.amazon.com/dp/B0FJ2WXDRY?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61NLdd9h1KL._AC_SR480,440_.jpg",
-      "imageAlt": "Sony INZONE H9 II Wireless Noise Cancelling Gaming Headset, Black",
-      "badgeLabel": "32% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 32% OFF",
-      "priceLabel": "32% off · Ends in",
       "ctaLabel": "View on Amazon",
       "rank": 10
     },
@@ -174,21 +174,6 @@
       "rank": 11
     },
     {
-      "asin": "B0FJ2WLQFK",
-      "title": "Sony INZONE E9 Wired in-Ear Monitor for Gaming, Sound Isolation…",
-      "fullTitle": "Sony INZONE E9 Wired in-Ear Monitor for Gaming, Sound Isolation, White | No Built-In Microphone, Tuned for FPS Games, Comfortable In-Ear Fit, Low Profile Design, 360 Spatial Sound, Carry Case",
-      "description": "No Built-In Microphone, Tuned for FPS Games, Comfortable In-Ear Fit, Low Profile Design, 360 Spatial Sound, Carry Case",
-      "url": "https://www.amazon.com/dp/B0FJ2WLQFK?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61RtxYTDneL._AC_SR480,440_.jpg",
-      "imageAlt": "Sony INZONE E9 Wired in-Ear Monitor for Gaming, Sound Isolation…",
-      "badgeLabel": "28% off",
-      "badgeMessage": "Ends in",
-      "brandBadge": "AMAZON · 28% OFF",
-      "priceLabel": "28% off · Ends in",
-      "ctaLabel": "View on Amazon",
-      "rank": 12
-    },
-    {
       "asin": "B0GW9MBZJ9",
       "title": "Sony 1000X THE COLLEXION Wireless Noise Cancelling Headphones, Black",
       "fullTitle": "Sony 1000X THE COLLEXION Wireless Noise Cancelling Headphones, Black | Luxury Comfort with Curated Materials, HD NC Processor QN3, 12 Microphones, Mastered by Engineers, Up to 24 Hrs of Battery",
@@ -201,7 +186,7 @@
       "brandBadge": "AMAZON · 23% OFF",
       "priceLabel": "23% off · Ends in",
       "ctaLabel": "View on Amazon",
-      "rank": 13
+      "rank": 12
     },
     {
       "asin": "B0DYB1BFRB",
@@ -215,6 +200,21 @@
       "badgeMessage": "Ends in",
       "brandBadge": "AMAZON · 22% OFF",
       "priceLabel": "22% off · Ends in",
+      "ctaLabel": "View on Amazon",
+      "rank": 13
+    },
+    {
+      "asin": "B0FJ2WXDRY",
+      "title": "Sony INZONE H9 II Wireless Noise Cancelling Gaming Headset, Black",
+      "fullTitle": "Sony INZONE H9 II Wireless Noise Cancelling Gaming Headset, Black | Lightweight, WH-1000XM6 Drivers, Detachable Cardioid Mic, 2.4GHz/BT/3.5mm, Soft Case, PC/PS5/Switch/Mobile, 30 Hr Battery",
+      "description": "Lightweight, WH-1000XM6 Drivers, Detachable Cardioid Mic, 2.4GHz/BT/3.5mm, Soft Case, PC/PS5/Switch/Mobile, 30 Hr Battery",
+      "url": "https://www.amazon.com/dp/B0FJ2WXDRY?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61NLdd9h1KL._AC_SR480,440_.jpg",
+      "imageAlt": "Sony INZONE H9 II Wireless Noise Cancelling Gaming Headset, Black",
+      "badgeLabel": "32% off",
+      "badgeMessage": "Ends in",
+      "brandBadge": "AMAZON · 32% OFF",
+      "priceLabel": "32% off · Ends in",
       "ctaLabel": "View on Amazon",
       "rank": 14
     },
@@ -249,6 +249,36 @@
       "rank": 16
     },
     {
+      "asin": "B082HX98QP",
+      "title": "Cicy Bell Womens Casual Blazers Long Sleeve Work Office Suit…",
+      "fullTitle": "Cicy Bell Womens Casual Blazers Long Sleeve Work Office Suit Jackets Blazer | Business Casual Outfits,Open Front,Notch Lapel Pockets,Fall Winter Outerwear,Capsule Wardrobe for Women 2026",
+      "description": "Business Casual Outfits,Open Front,Notch Lapel Pockets,Fall Winter Outerwear,Capsule Wardrobe for Women 2026",
+      "url": "https://www.amazon.com/dp/B082HX98QP?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61XBuSiLw0L._AC_SR480,440_.jpg",
+      "imageAlt": "Cicy Bell Womens Casual Blazers Long Sleeve Work Office Suit…",
+      "badgeLabel": "15% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 15% OFF",
+      "priceLabel": "15% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 17
+    },
+    {
+      "asin": "B0DC52FT2D",
+      "title": "TRAILBLITZ Mens Winter Snow Boots Water Resistant Non Slip Faux…",
+      "fullTitle": "TRAILBLITZ Mens Winter Snow Boots Water Resistant Non Slip Faux Fur Lined | 7.1‑Inch Height Insulated Warm Mid‑Top Lace Up Outdoor Lightweight Comfortable Hiking Walking Shoes",
+      "description": "7.1‑Inch Height Insulated Warm Mid‑Top Lace Up Outdoor Lightweight Comfortable Hiking Walking Shoes",
+      "url": "https://www.amazon.com/dp/B0DC52FT2D?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/71UE3CxPSzL._AC_SR480,440_.jpg",
+      "imageAlt": "TRAILBLITZ Mens Winter Snow Boots Water Resistant Non Slip Faux…",
+      "badgeLabel": "50% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 50% OFF",
+      "priceLabel": "50% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 18
+    },
+    {
       "asin": "B0CDBPHQFJ",
       "title": "MOERDENG Women's Warm Winter Puffer Coat Long Down Jacket",
       "fullTitle": "MOERDENG Women's Warm Winter Puffer Coat Long Down Jacket | Thicken Fleece Lined Outerwear Faux Fur Detachable Hooded Parka",
@@ -261,7 +291,7 @@
       "brandBadge": "AMAZON · 15% OFF",
       "priceLabel": "15% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 17
+      "rank": 19
     },
     {
       "asin": "B0BB7RY58Z",
@@ -276,7 +306,7 @@
       "brandBadge": "AMAZON · 20% OFF",
       "priceLabel": "20% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 18
+      "rank": 20
     },
     {
       "asin": "B0CLVXN38D",
@@ -291,67 +321,22 @@
       "brandBadge": "AMAZON · 25% OFF",
       "priceLabel": "25% off · Limited time deal",
       "ctaLabel": "View on Amazon",
-      "rank": 19
-    },
-    {
-      "asin": "B082HX98QP",
-      "title": "Cicy Bell Womens Casual Blazers Long Sleeve Work Office Suit…",
-      "fullTitle": "Cicy Bell Womens Casual Blazers Long Sleeve Work Office Suit Jackets Blazer | Business Casual Outfits,Open Front,Notch Lapel Pockets,Fall Winter Outerwear,Capsule Wardrobe for Women 2026",
-      "description": "Business Casual Outfits,Open Front,Notch Lapel Pockets,Fall Winter Outerwear,Capsule Wardrobe for Women 2026",
-      "url": "https://www.amazon.com/dp/B082HX98QP?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61XBuSiLw0L._AC_SR480,440_.jpg",
-      "imageAlt": "Cicy Bell Womens Casual Blazers Long Sleeve Work Office Suit…",
-      "badgeLabel": "15% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 15% OFF",
-      "priceLabel": "15% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
-      "rank": 20
-    },
-    {
-      "asin": "B0D2MSR78D",
-      "title": "imesrun Womens Turtleneck Oversized Sweater Batwing Chunky…",
-      "fullTitle": "imesrun Womens Turtleneck Oversized Sweater Batwing Chunky Pullover Sweater Casual Fall Loose Knit Jumper Top",
-      "description": "30% off · Limited time deal — imesrun Womens Turtleneck Oversized Sweater Batwing Chunky Pullover Sweater Casual Fall Loose Knit…",
-      "url": "https://www.amazon.com/dp/B0D2MSR78D?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/61T1BUC5fRL._AC_SR480,440_.jpg",
-      "imageAlt": "imesrun Womens Turtleneck Oversized Sweater Batwing Chunky…",
-      "badgeLabel": "30% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 30% OFF",
-      "priceLabel": "30% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
       "rank": 21
     },
     {
-      "asin": "B01548G5O2",
-      "title": "WenVen Women's Winter Thickened Long Puffer Coat Warm Parka Jacket",
-      "fullTitle": "WenVen Women's Winter Thickened Long Puffer Coat Warm Parka Jacket | Removable Faux Fur Hood, Windproof Waterproof, Plus Size Available",
-      "description": "Removable Faux Fur Hood, Windproof Waterproof, Plus Size Available",
-      "url": "https://www.amazon.com/dp/B01548G5O2?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71Kmz8dXHLL._AC_SR480,440_.jpg",
-      "imageAlt": "WenVen Women's Winter Thickened Long Puffer Coat Warm Parka Jacket",
-      "badgeLabel": "29% off",
+      "asin": "B07TKRQB2N",
+      "title": "ALEADER Men's Winter Waterproof Insulated Shell Warm Inner…",
+      "fullTitle": "ALEADER Men's Winter Waterproof Insulated Shell Warm Inner Comfortable Outdoor Snow Boots",
+      "description": "44% off · Limited time deal — ALEADER Men's Winter Waterproof Insulated Shell Warm Inner Comfortable Outdoor Snow Boots",
+      "url": "https://www.amazon.com/dp/B07TKRQB2N?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/61AeOQjhmCL._AC_SR480,440_.jpg",
+      "imageAlt": "ALEADER Men's Winter Waterproof Insulated Shell Warm Inner…",
+      "badgeLabel": "44% off",
       "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 29% OFF",
-      "priceLabel": "29% off · Limited time deal",
+      "brandBadge": "AMAZON · 44% OFF",
+      "priceLabel": "44% off · Limited time deal",
       "ctaLabel": "View on Amazon",
       "rank": 22
-    },
-    {
-      "asin": "B07FTFXPR6",
-      "title": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
-      "fullTitle": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots | Insulated Construction Hunting Ski Work Boots TUNDRA",
-      "description": "Insulated Construction Hunting Ski Work Boots TUNDRA",
-      "url": "https://www.amazon.com/dp/B07FTFXPR6?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
-      "imageUrl": "https://m.media-amazon.com/images/I/71Fiexkj6UL._AC_SR480,440_.jpg",
-      "imageAlt": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
-      "badgeLabel": "24% off",
-      "badgeMessage": "Limited time deal",
-      "brandBadge": "AMAZON · 24% OFF",
-      "priceLabel": "24% off · Limited time deal",
-      "ctaLabel": "View on Amazon",
-      "rank": 23
     },
     {
       "asin": "B0DBPLVR2T",
@@ -365,6 +350,21 @@
       "badgeMessage": "Limited time deal",
       "brandBadge": "AMAZON · 20% OFF",
       "priceLabel": "20% off · Limited time deal",
+      "ctaLabel": "View on Amazon",
+      "rank": 23
+    },
+    {
+      "asin": "B07FTFXPR6",
+      "title": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
+      "fullTitle": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots | Insulated Construction Hunting Ski Work Boots TUNDRA",
+      "description": "Insulated Construction Hunting Ski Work Boots TUNDRA",
+      "url": "https://www.amazon.com/dp/B07FTFXPR6?tag=nef123123-20&linkCode=sl2&language=en_US&ref_=as_li_ss_tl",
+      "imageUrl": "https://m.media-amazon.com/images/I/71Fiexkj6UL._AC_SR480,440_.jpg",
+      "imageAlt": "NORTIV 8 Men's Waterproof Hiking Winter Snow Boots",
+      "badgeLabel": "24% off",
+      "badgeMessage": "Limited time deal",
+      "brandBadge": "AMAZON · 24% OFF",
+      "priceLabel": "24% off · Limited time deal",
       "ctaLabel": "View on Amazon",
       "rank": 24
     }

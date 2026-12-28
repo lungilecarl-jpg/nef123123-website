@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-28",
-  "updatedAt": "2026-12-27T23:17:21.537Z",
+  "updatedAt": "2026-12-28T02:08:47.499Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -23,48 +23,6 @@
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
-      "slug": null,
-      "title": "FOREIGN FRICTION: South Africa urges dialogue as US-Cuba tensions escalate",
-      "summary": "Pretoria has condemned threats of military action against Cuba, calling for diplomacy to prevent further risks to international peace and security.",
-      "paragraphs": [
-        "Pretoria has condemned threats of military action against Cuba, calling for diplomacy to prevent further risks to international peace and security."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T19:58:52.000Z",
-      "updatedAt": "2026-12-27T19:58:52.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/fYTOBEdxQnF4BDQk83RQQQGrUV8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Cuba-US3_180892.jpg",
-      "imageAlt": "FOREIGN FRICTION: South Africa urges dialogue as US-Cuba tensions escalate",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 885
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
-      "slug": null,
-      "title": "FINANCES IN SPOTLIGHT: Murdered Zim activist was involved in court battle over defending Zanu-PF",
-      "summary": "Rutendo Benson Matinyarare, shot dead in Tshwane on 20 December, was an outspoken opponent of Western sanctions against Zimbabwe, but became a critic of the government following an ongoing dispute over his organisation’…",
-      "paragraphs": [
-        "Rutendo Benson Matinyarare, shot dead in Tshwane on 20 December, was an outspoken opponent of Western sanctions against Zimbabwe, but became a critic of the government following an ongoing dispute over his organisation’…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T19:29:51.000Z",
-      "updatedAt": "2026-12-27T19:29:51.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/pCIniu3UcejEjsWpw1PJ6GoX9Nw=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-Rutendo-activist-killedMain_614271.jpg",
-      "imageAlt": "FINANCES IN SPOTLIGHT: Murdered Zim activist was involved in court battle over defending Zanu-PF",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 884
-    },
-    {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
       "slug": null,
       "title": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
@@ -83,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1377
+      "trendingScore": 1373
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -104,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1371
+      "trendingScore": 1367
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -125,7 +83,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1369
+      "trendingScore": 1365
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
+      "slug": null,
+      "title": "FOREIGN FRICTION: South Africa urges dialogue as US-Cuba tensions escalate",
+      "summary": "Pretoria has condemned threats of military action against Cuba, calling for diplomacy to prevent further risks to international peace and security.",
+      "paragraphs": [
+        "Pretoria has condemned threats of military action against Cuba, calling for diplomacy to prevent further risks to international peace and security."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T19:58:52.000Z",
+      "updatedAt": "2026-12-27T19:58:52.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/fYTOBEdxQnF4BDQk83RQQQGrUV8=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Cuba-US3_180892.jpg",
+      "imageAlt": "FOREIGN FRICTION: South Africa urges dialogue as US-Cuba tensions escalate",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 881
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
+      "slug": null,
+      "title": "FINANCES IN SPOTLIGHT: Murdered Zim activist was involved in court battle over defending Zanu-PF",
+      "summary": "Rutendo Benson Matinyarare, shot dead in Tshwane on 20 December, was an outspoken opponent of Western sanctions against Zimbabwe, but became a critic of the government following an ongoing dispute over his organisation’…",
+      "paragraphs": [
+        "Rutendo Benson Matinyarare, shot dead in Tshwane on 20 December, was an outspoken opponent of Western sanctions against Zimbabwe, but became a critic of the government following an ongoing dispute over his organisation’…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T19:29:51.000Z",
+      "updatedAt": "2026-12-27T19:29:51.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/pCIniu3UcejEjsWpw1PJ6GoX9Nw=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Vince-Rutendo-activist-killedMain_614271.jpg",
+      "imageAlt": "FINANCES IN SPOTLIGHT: Murdered Zim activist was involved in court battle over defending Zanu-PF",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 880
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -146,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 870
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -167,28 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 870
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
-      "slug": null,
-      "title": "Elderly Limpopo man arrested after allegedly stabbing girlfriend’s ex to death",
-      "summary": "The motive behind the incident is still under investigation.",
-      "paragraphs": [
-        "The motive behind the incident is still under investigation."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T01:23:45.000Z",
-      "updatedAt": "2026-12-27T01:23:45.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Arrest.jpg",
-      "imageAlt": "Elderly Limpopo man arrested after allegedly stabbing girlfriend’s ex to death",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 866
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
@@ -209,7 +188,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1327
+      "trendingScore": 1323
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
+      "slug": null,
+      "title": "Elderly Limpopo man arrested after allegedly stabbing girlfriend’s ex to death",
+      "summary": "The motive behind the incident is still under investigation.",
+      "paragraphs": [
+        "The motive behind the incident is still under investigation."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T01:23:45.000Z",
+      "updatedAt": "2026-12-27T01:23:45.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Arrest.jpg",
+      "imageAlt": "Elderly Limpopo man arrested after allegedly stabbing girlfriend’s ex to death",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 853
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -230,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 840
+      "trendingScore": 836
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 835
+      "trendingScore": 830
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 834
+      "trendingScore": 830
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 833
+      "trendingScore": 829
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 830
+      "trendingScore": 825
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-27T23:17:21.537Z",
+  "lastAttemptedAt": "2026-12-28T02:08:47.499Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
