@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-28",
-  "updatedAt": "2026-12-28T02:08:47.499Z",
+  "updatedAt": "2026-12-28T11:11:23.509Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,10 +18,178 @@
     "high": 18,
     "intelligenceDesk": 10,
     "breakingWire": 14,
-    "excludedNonPriority": 62,
+    "excludedNonPriority": 57,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
+      "slug": null,
+      "title": "FROM THE ARCHIVE : In pictures: Johannesburg’s Golden City Rollers empower women through sport",
+      "summary": "Women are challenging stereotypes and breaking barriers through roller skating as Johannesburg’s Golden City Rollers create a space for empowerment, confidence and community. Through sport, the group encourages women to…",
+      "paragraphs": [
+        "Women are challenging stereotypes and breaking barriers through roller skating as Johannesburg’s Golden City Rollers create a space for empowerment, confidence and community. Through sport, the group encourages women to…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-johannesburgs-golden-city-rollers-empower-women-through-sport/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T05:30:00.000Z",
+      "updatedAt": "2026-12-28T05:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/uVkSGvhsQdNd80CruTpFuoYohrE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/PhotoEssay-Cityrollers19_782514.jpg",
+      "imageAlt": "FROM THE ARCHIVE : In pictures: Johannesburg’s Golden City Rollers empower women through sport",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1381
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Champion of the Year winner: Desmond D’Sa",
+      "summary": "Remembered as a community builder, Desmond D’Sa fought pollution, crime and inequality while empowering South Durban residents to demand safer, healthier neighbourhoods.",
+      "paragraphs": [
+        "Remembered as a community builder, Desmond D’Sa fought pollution, crime and inequality while empowering South Durban residents to demand safer, healthier neighbourhoods."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T11:11:09.000Z",
+      "updatedAt": "2026-12-28T11:11:09.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/jdsnTZI7jhvlb7S8Yzw1MDqlr1E=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Desmond-Dsa_716879.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Champion of the Year winner: Desmond D’Sa",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 890
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year: Donald Trump",
+      "summary": "The US president rescinded protection laws and denied climate change, even while shoring up his golf course.",
+      "paragraphs": [
+        "The US president rescinded protection laws and denied climate change, even while shoring up his golf course."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T11:07:33.000Z",
+      "updatedAt": "2026-12-28T11:07:33.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/TD3VnRIEXCO--xp34IhXqyVc52k=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Donald-trump_589288.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year: Donald Trump",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 890
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
+      "slug": null,
+      "title": "REGIONAL TENSIONS: US hit military targets in Cuba, says Trump",
+      "summary": "US President Donald Trump claims American forces have destroyed military facilities and a naval shipyard in Havana, escalating tensions with Cuba and raising fears of a wider regional conflict.",
+      "paragraphs": [
+        "US President Donald Trump claims American forces have destroyed military facilities and a naval shipyard in Havana, escalating tensions with Cuba and raising fears of a wider regional conflict."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T10:21:49.000Z",
+      "updatedAt": "2026-12-28T10:21:49.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/iEoQDCPcVjJkox_RQimqUHSYUM0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/BM-Ed-AGOA-Metals5_165199.jpg",
+      "imageAlt": "REGIONAL TENSIONS: US hit military targets in Cuba, says Trump",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR: Artist of the Year: James Delaney",
+      "summary": "Through oversized neon sculptures and hands-on restoration, James Delaney shows how art can reshape Johannesburg’s neglected landscapes and turn a once-abandoned park into a community landmark.",
+      "paragraphs": [
+        "Through oversized neon sculptures and hands-on restoration, James Delaney shows how art can reshape Johannesburg’s neglected landscapes and turn a once-abandoned park into a community landmark."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-artist-of-the-year-james-delaney/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T10:13:50.000Z",
+      "updatedAt": "2026-12-28T10:13:50.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/qg3z16s_VhsOHNKDIHBtIrsYKos=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-James-Delaney_120688.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR: Artist of the Year: James Delaney",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "slug": null,
+      "title": "Planning a fireworks display? Tshwane says these rules apply",
+      "summary": "The city urged residents to celebrate responsibly and consider the safety of people, property and animals during the festive season.",
+      "paragraphs": [
+        "The city urged residents to celebrate responsibly and consider the safety of people, property and animals during the festive season."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T09:25:00.000Z",
+      "updatedAt": "2026-12-28T09:25:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks.jpg",
+      "imageAlt": "Planning a fireworks display? Tshwane says these rules apply",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 887
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
+      "slug": null,
+      "title": "‘World fails to confront’ Trump as US strikes Havana",
+      "summary": "The United States and its President Donald Trump have been accused of operating with impunity.",
+      "paragraphs": [
+        "The United States and its President Donald Trump have been accused of operating with impunity."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T08:17:27.000Z",
+      "updatedAt": "2026-12-28T08:17:27.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Donald-.jpg",
+      "imageAlt": "‘World fails to confront’ Trump as US strikes Havana",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 886
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "slug": null,
+      "title": "Your face is your password: Sars rolls out biometric checks",
+      "summary": "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts",
+      "paragraphs": [
+        "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T06:10:08.000Z",
+      "updatedAt": "2026-12-28T06:10:08.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/face-biometric.jpg",
+      "imageAlt": "Your face is your password: Sars rolls out biometric checks",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 882
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
       "slug": null,
@@ -41,49 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1373
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "slug": null,
-      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
-      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
-      "paragraphs": [
-        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T10:48:24.000Z",
-      "updatedAt": "2026-12-27T10:48:24.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
-      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1367
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "slug": null,
-      "title": "Three killed in mass shooting in Nyanga, Western Cape",
-      "summary": "The circumstances surrounding the mass shooting are being investigated",
-      "paragraphs": [
-        "The circumstances surrounding the mass shooting are being investigated"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T09:28:41.000Z",
-      "updatedAt": "2026-12-27T09:28:41.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
-      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1365
+      "trendingScore": 1360
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-south-africa-urges-dialogue-as-us-cuba-tensions-escalate/",
@@ -104,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-27-murdered-zim-activist-was-involved-in-court-battle-over-defending-zanu-pf/",
@@ -125,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 880
+      "trendingScore": 866
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -146,175 +272,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 856
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
       "slug": null,
-      "title": "Mandela’s name will not be enough to save the ANC in 2027 and beyond",
-      "summary": "The ANC was brought down to 40% of the electoral vote in 2024.",
+      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
       "paragraphs": [
-        "The ANC was brought down to 40% of the electoral vote in 2024."
+        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-27T10:00:00.000Z",
-      "updatedAt": "2026-12-27T10:00:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/ANC-MADIBA.jpg",
-      "imageAlt": "Mandela’s name will not be enough to save the ANC in 2027 and beyond",
+      "publishedAt": "2026-12-27T10:48:24.000Z",
+      "updatedAt": "2026-12-27T10:48:24.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
+      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 866
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "slug": null,
-      "title": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
-      "summary": "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression.",
-      "paragraphs": [
-        "Featuring films from South Africa and beyond, this selection highlights 2026’s most original cinema, where urgent stories meet deeply personal artistic expression."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-26-from-spielberg-to-south-african-gems-these-were-some-of-2026s-best-films/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T05:30:00.000Z",
-      "updatedAt": "2026-12-26T05:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/3AMJxHWjG12dExFNldoTUlbDfJs=/800x0/smart/filters:strip_exif()/file/attachments/3002/ElizabethHolmesinYouCanSeeEverything_A24_389498.jpg",
-      "imageAlt": "WHAT WE’RE WATCHING: From Spielberg to South African gems, these were some of 2026’s best films",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1323
+      "trendingScore": 1353
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
       "slug": null,
-      "title": "Elderly Limpopo man arrested after allegedly stabbing girlfriend’s ex to death",
-      "summary": "The motive behind the incident is still under investigation.",
+      "title": "Three killed in mass shooting in Nyanga, Western Cape",
+      "summary": "The circumstances surrounding the mass shooting are being investigated",
       "paragraphs": [
-        "The motive behind the incident is still under investigation."
+        "The circumstances surrounding the mass shooting are being investigated"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-27T01:23:45.000Z",
-      "updatedAt": "2026-12-27T01:23:45.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Arrest.jpg",
-      "imageAlt": "Elderly Limpopo man arrested after allegedly stabbing girlfriend’s ex to death",
+      "publishedAt": "2026-12-27T09:28:41.000Z",
+      "updatedAt": "2026-12-27T09:28:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
+      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 853
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "slug": null,
-      "title": "The South African who went to Harvard and runs the country’s finances",
-      "summary": "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances.",
-      "paragraphs": [
-        "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances."
-      ],
-      "url": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "externalUrl": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T14:00:00.000Z",
-      "updatedAt": "2026-12-26T14:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/Duncan-Pieterse.jpeg",
-      "imageAlt": "The South African who went to Harvard and runs the country’s finances",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 836
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "slug": null,
-      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
-      "paragraphs": [
-        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T10:25:03.000Z",
-      "updatedAt": "2026-12-26T10:25:03.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
-      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 830
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "slug": null,
-      "title": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
-      "summary": "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people.",
-      "paragraphs": [
-        "The downpours, which continued until Thursday, left widespread destruction across the sprawling city of 17 million people."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T09:54:01.000Z",
-      "updatedAt": "2026-12-26T09:54:01.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/DRC-Floods.jpg",
-      "imageAlt": "Ramaphosa mourns 115 killed as devastating floods wreak havoc in DRC",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 830
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "slug": null,
-      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
-      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
-      "paragraphs": [
-        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T09:28:34.000Z",
-      "updatedAt": "2026-12-26T09:28:34.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
-      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 829
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
-      "slug": null,
-      "title": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
-      "summary": "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party",
-      "paragraphs": [
-        "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T07:01:00.000Z",
-      "updatedAt": "2026-12-26T07:01:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Zuma-1200x800-1.jpg",
-      "imageAlt": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 825
+      "priority": "critical",
+      "trendingScore": 1351
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-28T02:08:47.499Z",
+  "lastAttemptedAt": "2026-12-28T11:11:23.509Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -561,12 +561,12 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 35
+      "eligible": 36
     },
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 15
+      "eligible": 16
     },
     {
       "id": "businesstech-sa",
