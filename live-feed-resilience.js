@@ -1,3 +1,4 @@
+import { newsPublishers, publisherKey } from './news-edition.js';
 // Shared feed resilience helpers. This module is usable in the browser and Node.
 export const PROPERTY_FEEDS = [
   { name: 'BusinessTech SA', format: 'wp', url: 'https://businesstech.co.za/news/wp-json/wp/v2/posts?categories=12755&per_page=15&_embed=1' },
@@ -11,7 +12,7 @@ const PROPERTY_HOSTS = new Map([
   ['citizen.co.za', 'The Citizen'], ['www.citizen.co.za', 'The Citizen'],
   ['dailymaverick.co.za', 'Daily Maverick'], ['www.dailymaverick.co.za', 'Daily Maverick'],
 ]);
-const NEWS_HOSTS = new Set([...PROPERTY_HOSTS.keys(), 'nef123123.co.za', 'www.nef123123.co.za', 'sabcnews.com', 'www.sabcnews.com']);
+const NEWS_HOSTS = new Set([...Object.keys(newsPublishers).flatMap(h=>[h,'www.'+h]), ...PROPERTY_HOSTS.keys(), 'nef123123.co.za', 'www.nef123123.co.za', 'sabcnews.com', 'www.sabcnews.com']);
 const PROPERTY_TERMS = /\b(real estate|property|properties|homeowners?|housing|mortgages?|home loans?|shopping (?:mall|centre|center)s?|residential|commercial premises|office space|rental (?:market|prices|property)|landlords?|sectional title|retail development)\b/i;
 const NAMED = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',hellip:'…'};
 export function cleanFeedText(raw, max = 200) {
@@ -134,9 +135,14 @@ export function rankNewsSlides(slides, now = Date.now()) {
     seenLinks.add(slide.link);
     seenTitles.add(key);
     selected.push(slide);
-    if (selected.length === 6) break;
+
   }
-  return selected;
+  const deck = new Set();
+  for (const cap of [1,2,3,4,5,6]) for(const slide of selected) {
+    if(deck.size===6) break;
+    if([...deck].filter(s=>publisherKey(s)===publisherKey(slide)).length<cap) deck.add(slide);
+  }
+  return [...deck];
 }
 
 export function selectNewsSlides(raw, now = Date.now(), nationalOnly = false) {
@@ -636,7 +642,7 @@ export function affiliateSnapshotLabel(snapshot, now=Date.now()){
   })+' SAST'+(snapshot.staleFallback?' · saved list':'');
 }
 
-export const LATEST_NEWS_PAGE_SIZE = 9;
+export const LATEST_NEWS_PAGE_SIZE = 16;
 
 // Keep older analysis searchable without letting it displace today's alerts.
 // Within a freshness window, surface Critical before High, then newest first.

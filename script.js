@@ -1,3 +1,4 @@
+import { orderEdition } from './news-edition.js';
 import './news-alerts.js';
 import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
@@ -5087,7 +5088,7 @@ document.addEventListener('keydown', (event) => {
 
   const INTELLIGENCE_DESK = 'NEF123123 Intelligence Desk';
   const BREAKING_WIRE = 'Breaking News Wire';
-  const FALLBACK_NEWS_IMAGE = '/assets/news/da-emails-shadrack-sibiya.jpg';
+  const FALLBACK_NEWS_IMAGE = '/nef123123-social-card.png';
 
   const CRITICAL_SIGNAL_RE =
     /\b(breaking|urgent|alert|critical|state of disaster|constitutional court|supreme court|impeachment|motion of no confidence|reserve bank|sarb|repo rate|sovereign debt|national grid|loadshedding|load shedding|blackout|water crisis|cholera|hospitalis|outbreak|emergency|presidential address|state security|espionage|spying|declassified|treason|bombshell|commission of inquiry|madlanga|matlanga|corruption|assassination)\b/i;
@@ -5136,7 +5137,7 @@ document.addEventListener('keydown', (event) => {
     const d = new Date(iso || '');
     if (Number.isNaN(d.getTime())) return 'Daily Wire';
     return d.toLocaleDateString('en-ZA', {
-      day: '2-digit',
+      timeZone:'Africa/Johannesburg', day: '2-digit',
       month: 'short',
       year: 'numeric',
     });
@@ -5688,10 +5689,11 @@ document.addEventListener('keydown', (event) => {
           }))
         : wireItemsRaw;
 
-    const mergedUnique = [...deskItems, ...wireItemsDeduped];
+    let mergedUnique = [...deskItems, ...wireItemsDeduped];
     const editionTime = snapshotTime || Date.now();
     mergedUnique.sort((a, b) => compareNewsReports(a, b, editionTime));
 
+    mergedUnique = orderEdition(mergedUnique, editionTime);
     const signature = JSON.stringify(mergedUnique);
     if (signature !== wireSignature) {
       // A refreshed grid must not remove the trigger that an open reader will

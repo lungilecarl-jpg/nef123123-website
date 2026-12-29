@@ -1,3 +1,4 @@
+import {newsPublishers} from '../news-edition.js';
 // Preserve the minimum needed to resolve a shared URL after the wire rotates.
 // This index is a build input. Browsers only download a lookup for the current edition.
 import {createHash} from 'node:crypto';
@@ -7,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 
 const origin = 'https://www.nef123123.co.za';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const publishers = new Map([
+const publishers = new Map([...Object.entries(newsPublishers),
   ['bbc.co.uk', 'BBC News'], ['bbc.com', 'BBC News'], ['france24.com', 'France 24'],
   ['dailymaverick.co.za', 'Daily Maverick'], ['citizen.co.za', 'The Citizen'],
   ['businesstech.co.za', 'BusinessTech'], ['sabcnews.com', 'SABC News']

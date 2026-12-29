@@ -1,3 +1,4 @@
+import { orderEdition, newsPublishers, saFocus, beat } from '../news-edition.js';
 import { renderNewsLeads } from './homepage-news-slides.mjs';
 import crypto from 'node:crypto';
 import { linkedPosts, refreshPostPreviews } from './malema-posts.mjs';
@@ -20,7 +21,22 @@ export const DEFAULT_FALLBACK_WIRE_IMAGE = `${OFFICIAL_ORIGIN}/assets/news/da-em
 export const INTELLIGENCE_DESK_SOURCE = 'NEF123123 Intelligence Desk';
 export const BREAKING_NEWS_WIRE_SOURCE = 'Breaking News Wire';
 
+const brandImage = OFFICIAL_ORIGIN + '/nef123123-social-card.png';
 export const DEFAULT_BREAKING_WIRE_FEEDS = [
+  ...[
+    ['eff-site','https://effonline.org/feed/','effonline.org','SOUTH AFRICA'],
+    ['groundup','https://groundup.org.za/rss/','groundup.org.za','SOUTH AFRICA'],
+    ['mg','https://mg.co.za/feed/','mg.co.za','SOUTH AFRICA'],
+    ['timeslive','https://www.timeslive.co.za/rss/?publishtarget=times-live&service=politics','timeslive.co.za','NATIONAL'],
+    ['sabc-politics','https://www.sabcnews.com/sabcnews/category/politics/feed/','sabcnews.com','NATIONAL'],
+    ['bbc-africa','https://feeds.bbci.co.uk/news/world/africa/rss.xml','bbc.co.uk','AFRICA'],
+    ['france24-africa','https://www.france24.com/en/africa/rss','france24.com','AFRICA'],
+    ['bbc-world','https://feeds.bbci.co.uk/news/world/rss.xml','bbc.co.uk','WORLD'],
+    ['aj-world','https://www.aljazeera.com/xml/rss/all.xml','aljazeera.com','WORLD'],
+    ['france24-world','https://www.france24.com/en/rss','france24.com','WORLD'],
+  ].map(([id,url,host,section])=>({id,url,host,section,format:'rss',
+    publisherName:newsPublishers[host],category:'BREAKING NEWS WIRE | '+section,
+    requireImage:false,defaultImageUrl:brandImage})),
   {
     id: 'citizen-south-africa',
     url: 'https://www.citizen.co.za/news/south-africa/feed/',
@@ -122,6 +138,7 @@ export function classifyWirePriority(input = {}) {
   const combined = `${safeCategory} ${input.title || ''} ${input.summary || ''}`;
   if (NON_PRIORITY_DEMOTE_REGEX.test(combined)) return 'low';
   if (CRITICAL_SIGNAL_REGEX.test(combined)) return 'critical';
+  if (['parliament','community'].includes(beat(input))) return 'high';
   if (HIGH_SIGNAL_REGEX.test(combined)) return 'high';
   return 'medium';
 }
@@ -494,8 +511,14 @@ export function selectCriticalHighLiveTrendingStatic(candidates, options = {}) {
     deduplicated.push(entry.item);
   }
 
+  if(options.balance) {
+    const ordered=orderEdition(deduplicated,nowMs);
+    duplicatesBlocked+=deduplicated.length-ordered.length;
+    deduplicated.splice(0,deduplicated.length,...ordered);
+  }
   let finalItems = deduplicated;
-  if (deduplicated.length > limit) {
+  if (options.balance) finalItems=deduplicated.slice(0,limit);
+  else if (deduplicated.length > limit) {
     const intelItems = deduplicated.filter((i) => i.desk === INTELLIGENCE_DESK_SOURCE);
     const wireItems = deduplicated.filter((i) => i.desk === BREAKING_NEWS_WIRE_SOURCE);
     const targetPerDesk = Math.ceil(limit / 2);
@@ -510,7 +533,7 @@ export function selectCriticalHighLiveTrendingStatic(candidates, options = {}) {
   }
   return {
     title: 'NEF123123 Live & Trending News',
-    updateCadence: '10 minutes',
+    updateCadence: '5 minutes',
     timezone: 'Africa/Johannesburg',
     dayKey: formatSouthAfricaDayKey(nowMs),
     updatedAt: new Date(nowMs).toISOString(),
@@ -547,9 +570,33 @@ export async function fetchWireFeeds(feeds = DEFAULT_BREAKING_WIRE_FEEDS, {
           'User-Agent': 'NEF123123-DailyWireSync/1.0 (+https://www.nef123123.co.za)',
         },
       });
-      const items = feed.format === 'wp-json'
+      const parsed = feed.format === 'wp-json'
         ? parseWpJsonPostsToWireCandidates(raw, feed)
         : parseRssItemsToWireCandidates(raw, feed);
+      const items = parsed.filter(item=>{
+        const url=new URL(item.url);
+        const host=url.hostname.replace(/^www\./,'');
+        if(!DEFAULT_BREAKING_WIRE_FEEDS.some(source=>source.id===feed.id && source.url===feed.url))return true;
+        const expected=feed.host||new URL(feed.url).hostname.replace(/^www\./,'');
+        if(url.username||url.password||url.port||url.pathname==='/'||
+           (host!==expected && !(expected==='bbc.co.uk'&&host==='bbc.com')) ||
+           Date.parse(item.publishedAt)>nowMs) return false;
+        const text=item.title+' '+item.summary;
+        if(feed.section==='WORLD'&&!saFocus.test(text))return false;
+        if(feed.section==='AFRICA'&&!/\b(south africa|sadc|african union|trade|debt|economy|elections?|land reform|poverty|jobs|conflict|war|peace|outbreak|disaster|floods?|sanctions|rights|mining|energy|sovereignty)\b/i.test(text))return false;
+        if(feed.id==='eff-site'){
+          if(!/\b(statement|condemns|welcomes|calls on|demands|rejects|urges|supports|commends|congratulates)\b/i.test(item.title))return false;
+          item.priority='high';
+          item.summary='EFF statement · '+item.summary;
+          item.paragraphs=[item.summary];
+        } else if(feed.section==='WORLD'&&item.priority==='medium') item.priority='high';
+        item.publisherName=feed.publisherName;
+        if(item.imageUrl===brandImage||/\.(mp4|mp3|webm|pdf)(\?|$)/i.test(item.imageUrl)){
+          item.imageUrl=brandImage;
+          item.imageAlt='NEF123123 news';
+        }
+        return true;
+      });
       const eligible = selectCriticalHighLiveTrendingStatic(items, { nowMs, limit: 40 }).items.length;
       const linkedPostIds=linkedPosts(typeof raw==='string' ? raw : JSON.stringify(raw));
       return { id: feed.id, status: eligible ? 'available' : 'no-eligible-reports', eligible, items, linkedPostIds };
@@ -584,7 +631,8 @@ function loadPreviousSnapshot() {
 // Keep the last verified reports for any provider that fails or has no qualifying
 // stories. A successful provider can replace its own saved results, but not those
 // of the other sources. An outage never changes the last-success timestamp.
-export function buildResilientWireSnapshot(intelligenceCandidates, sourceResults, previous, nowMs = Date.now()) {
+export function buildResilientWireSnapshot(intelligenceCandidates, sourceResults, previous, nowMs = Date.now(), regional = false) {
+
   const available = sourceResults.filter(result => result.status === 'available');
   const fresh = sourceResults.flatMap(result => result.items || []);
   const saved = previousWireItems(previous).filter(item =>
@@ -592,7 +640,7 @@ export function buildResilientWireSnapshot(intelligenceCandidates, sourceResults
   );
   const snapshot = selectCriticalHighLiveTrendingStatic(
     [...intelligenceCandidates, ...fresh, ...saved],
-    { nowMs, limit: 24 }
+    { nowMs, limit: regional?24:40, balance:!regional }
   );
   const previousDate = parseValidDate(previous?.updatedAt);
   const lastSuccess = available.length ? new Date(nowMs)
@@ -631,7 +679,7 @@ function formatCardDate(iso) {
   const d = new Date(iso || '');
   if (Number.isNaN(d.getTime())) return 'Daily Wire';
   return d.toLocaleDateString('en-ZA', {
-    day: '2-digit',
+    timeZone:'Africa/Johannesburg', day: '2-digit',
     month: 'short',
     year: 'numeric',
   });

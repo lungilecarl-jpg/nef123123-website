@@ -52,7 +52,7 @@ export async function refreshBreakingNews({dir = root, nowMs = Date.now(), fetch
     const previous = fs.existsSync(path.join(dir, file))
       ? JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) : null;
     const snapshot = buildResilientWireSnapshot(
-      regional ? [] : canonicalCatalogToDeskCandidates(catalog), results, previous, nowMs
+      regional ? [] : canonicalCatalogToDeskCandidates(catalog), results, previous, nowMs, regional
     );
     if (regional && snapshot.items.length) {
       // If a publisher returns a truncated feed, keep recent published stories

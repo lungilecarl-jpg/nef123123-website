@@ -142,7 +142,7 @@ try {
       if(width===320){
         await page.waitForFunction(()=>document.getElementById('liveWireUpdatedBadge').textContent.includes('Refresh unavailable'));
         const saved=page.locator('#latestNewsMsnGrid [data-live-trending-card="true"]');
-        assert.equal(await saved.count(),9);
+        assert.equal(await saved.count(),16);
         assert.ok(await saved.locator('a.story-article-link[href^="https://"]').count()>0);
         assert.equal(await page.locator('#wirePages').isVisible(),false);
         await page.unroute('**/data/live-trending-wire.json',unavailable);
@@ -386,22 +386,22 @@ try {
         const ids=()=>cards.evaluateAll(els=>els.map(el=>el.dataset.wireId));
         const front=await ids();
         const total=Number((await page.locator('#wireRange').textContent()).split(' of ')[1]);
-        assert.ok(total>9);
+        assert.ok(total>16);
         const seen=[];
         const requests=()=>feedRequests.filter(url=>url.endsWith('/live-trending-wire.json')).length;
         const initialRequests=requests();
         let offPageTitle;
-        for(let start=0;start<total;start+=9){
+        for(let start=0;start<total;start+=16){
           const visible=await ids();
-          assert.equal(visible.length,Math.min(total-start,9));
+          assert.equal(visible.length,Math.min(total-start,16));
           seen.push(...visible);
-          if(start===9)offPageTitle=await cards.first().locator('h3').textContent();
+          if(start===16)offPageTitle=await cards.first().locator('h3').textContent();
           await page.locator('#wireNext').click();
         }
         assert.equal(new Set(seen).size,total);
         assert.deepEqual(await ids(),front);
         await page.locator('#wirePrev').click();
-        assert.deepEqual(await ids(),seen.slice(Math.floor((total-1)/9)*9));
+        assert.deepEqual(await ids(),seen.slice(Math.floor((total-1)/16)*16));
         await page.locator('#wireNext').click();
         assert.equal(requests(),initialRequests);
         await page.locator('#portalSearchInput').fill(offPageTitle);
@@ -409,14 +409,14 @@ try {
         assert.ok(await cards.filter({hasText:offPageTitle}).first().isVisible());
         await page.locator('#portalSearchClear').click();
         assert.deepEqual(await ids(),front);
-        // News opens the existing 16 cards before Africa, including the lead and resources.
+        // News opens the 16 headlines and seven other cards before Africa, including the lead and resources.
         const newsLink=page.locator('#mainNav').getByRole('link',{name:'News',exact:true});
         const openingCards=page.locator('#top-stories [data-searchable]:visible, #latest-news [data-searchable]:visible');
         const openNews=async()=>{
           if (mobile) await page.locator('#menuToggle').click();
           await newsLink.click();
           await page.waitForURL('**/#top-stories');
-          assert.equal(await openingCards.count(),16);
+          assert.equal(await openingCards.count(),23);
           assert.deepEqual(await ids(),front);
           assert.equal(await page.locator('#portalSearchInput').inputValue(),'');
           assert.equal(await page.locator('#heroMode').textContent(),'Features');
@@ -438,7 +438,7 @@ try {
       const assistance=page.locator('#top-stories .msn-bento-hero > #effAssistanceCard');
       assert.equal(await assistance.count(),1);
       assert.equal(await assistance.locator('a[href="https://effonline.org/"] img').count(),1);
-      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),9);
+      assert.equal(await page.locator('#latestNewsMsnGrid > [data-live-trending-card="true"]').count(),16);
       assert.equal(await assistance.getAttribute('data-live-trending-card'),null);
       assert.equal(await assistance.locator('a[href="https://effonline.org/labour-desk/"]').count(),1);
       assert.equal(await assistance.locator('a[href="https://effonline.org/eff-membership/"]').count(),1);
