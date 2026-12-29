@@ -2,8 +2,8 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-28",
-  "updatedAt": "2026-12-28T21:32:49.312Z",
+  "dayKey": "2026-12-29",
+  "updatedAt": "2026-12-29T03:58:36.408Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -23,6 +23,27 @@
   },
   "items": [
     {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+      "slug": null,
+      "title": "US AT WAR: SA demands UN action as Cuban President says US wants to ‘exterminate’ his country",
+      "summary": "Cuba has firmly denied US claims that it has offensive weapons, condemning recent American strikes as unjustified and warning that any aggression will be met with decisive self-defence.",
+      "paragraphs": [
+        "Cuba has firmly denied US claims that it has offensive weapons, condemning recent American strikes as unjustified and warning that any aggression will be met with decisive self-defence."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T22:08:31.000Z",
+      "updatedAt": "2026-12-28T22:08:31.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Rb-iOn_FCKTY_hcuOpSU9mLfr8U=/800x0/smart/filters:strip_exif()/file/attachments/orphans/US_Cuba-strike13_876130.jpg",
+      "imageAlt": "US AT WAR: SA demands UN action as Cuban President says US wants to ‘exterminate’ his country",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 881
+    },
+    {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
       "slug": null,
       "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
@@ -41,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1390
+      "trendingScore": 1380
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
@@ -62,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1382
+      "trendingScore": 1373
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
@@ -83,133 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1381
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
-      "slug": null,
-      "title": "War on waste: Goodbye microbeads — unpacking the latest push to cut down on plastic",
-      "summary": "They might be small, but their environmental impact can be outsized – hence the government’s fresh proposals to clamp down on plastic microbeads. Dive deeper into the rationale behind the rules and what they could mean…",
-      "paragraphs": [
-        "They might be small, but their environmental impact can be outsized – hence the government’s fresh proposals to clamp down on plastic microbeads. Dive deeper into the rationale behind the rules and what they could mean…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T19:38:22.000Z",
-      "updatedAt": "2026-12-28T19:38:22.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/jr56KbIjdoe4SKNiuszdzwPJS_4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-microbeads2_418759.jpg",
-      "imageAlt": "War on waste: Goodbye microbeads — unpacking the latest push to cut down on plastic",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 887
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "slug": null,
-      "title": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
-      "summary": "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…",
-      "paragraphs": [
-        "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T17:48:23.000Z",
-      "updatedAt": "2026-12-28T17:48:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/W1o3eodcK9fbQYZCssuayeWD-NE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-IMC-Ekurhuleni01_902368.jpg",
-      "imageAlt": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 884
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
-      "summary": "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride.",
-      "paragraphs": [
-        "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:44:23.000Z",
-      "updatedAt": "2026-12-28T16:44:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/P1-2oERTp7fNjxzb3Usmegr4QzU=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Tidy-Towns_665745.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 883
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
-      "summary": "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining.",
-      "paragraphs": [
-        "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:41:50.000Z",
-      "updatedAt": "2026-12-28T16:41:50.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/AWepJjvM1V0PzqVRWT5-ns-k-ys=/800x0/smart/filters:strip_exif()/file/attachments/3001/makhado_971323.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 883
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
-      "summary": "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets.",
-      "paragraphs": [
-        "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:14:09.000Z",
-      "updatedAt": "2026-12-28T16:14:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yw1bUB7XhVVwWs6R74slq3S0meE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-robbie-Brozin_590539.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 882
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
-      "summary": "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure.",
-      "paragraphs": [
-        "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:10:09.000Z",
-      "updatedAt": "2026-12-28T16:10:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/hTrBM5Go3qTEAWtlaT9-pTKlv-4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-adrian-gore_809456.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 882
+      "trendingScore": 1372
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -230,7 +125,133 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1376
+      "trendingScore": 1366
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
+      "slug": null,
+      "title": "War on waste: Goodbye microbeads — unpacking the latest push to cut down on plastic",
+      "summary": "They might be small, but their environmental impact can be outsized – hence the government’s fresh proposals to clamp down on plastic microbeads. Dive deeper into the rationale behind the rules and what they could mean…",
+      "paragraphs": [
+        "They might be small, but their environmental impact can be outsized – hence the government’s fresh proposals to clamp down on plastic microbeads. Dive deeper into the rationale behind the rules and what they could mean…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T19:38:22.000Z",
+      "updatedAt": "2026-12-28T19:38:22.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/jr56KbIjdoe4SKNiuszdzwPJS_4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-microbeads2_418759.jpg",
+      "imageAlt": "War on waste: Goodbye microbeads — unpacking the latest push to cut down on plastic",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 877
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
+      "slug": null,
+      "title": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
+      "summary": "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…",
+      "paragraphs": [
+        "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T17:48:23.000Z",
+      "updatedAt": "2026-12-28T17:48:23.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/W1o3eodcK9fbQYZCssuayeWD-NE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-IMC-Ekurhuleni01_902368.jpg",
+      "imageAlt": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 875
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
+      "summary": "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride.",
+      "paragraphs": [
+        "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:44:23.000Z",
+      "updatedAt": "2026-12-28T16:44:23.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/P1-2oERTp7fNjxzb3Usmegr4QzU=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Tidy-Towns_665745.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 873
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
+      "summary": "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining.",
+      "paragraphs": [
+        "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:41:50.000Z",
+      "updatedAt": "2026-12-28T16:41:50.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/AWepJjvM1V0PzqVRWT5-ns-k-ys=/800x0/smart/filters:strip_exif()/file/attachments/3001/makhado_971323.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 873
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
+      "summary": "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets.",
+      "paragraphs": [
+        "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:14:09.000Z",
+      "updatedAt": "2026-12-28T16:14:09.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/yw1bUB7XhVVwWs6R74slq3S0meE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-robbie-Brozin_590539.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 872
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
+      "summary": "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure.",
+      "paragraphs": [
+        "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:10:09.000Z",
+      "updatedAt": "2026-12-28T16:10:09.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/hTrBM5Go3qTEAWtlaT9-pTKlv-4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-adrian-gore_809456.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 872
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
@@ -251,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 876
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
@@ -272,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 865
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
@@ -293,28 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 874
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
-      "slug": null,
-      "title": "REGIONAL TENSIONS: US hit military targets in Cuba, says Trump",
-      "summary": "US President Donald Trump claims American forces have destroyed military facilities and a naval shipyard in Havana, escalating tensions with Cuba and raising fears of a wider regional conflict.",
-      "paragraphs": [
-        "US President Donald Trump claims American forces have destroyed military facilities and a naval shipyard in Havana, escalating tensions with Cuba and raising fears of a wider regional conflict."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-us-hit-military-targets-in-cuba-says-trump/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T10:21:49.000Z",
-      "updatedAt": "2026-12-28T10:21:49.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/iEoQDCPcVjJkox_RQimqUHSYUM0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/BM-Ed-AGOA-Metals5_165199.jpg",
-      "imageAlt": "REGIONAL TENSIONS: US hit military targets in Cuba, says Trump",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 873
+      "trendingScore": 865
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-28T21:32:49.312Z",
+  "lastAttemptedAt": "2026-12-29T03:58:36.408Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -566,7 +566,7 @@
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 18
+      "eligible": 19
     },
     {
       "id": "businesstech-sa",
