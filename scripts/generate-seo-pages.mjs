@@ -663,6 +663,7 @@ function buildArticleHtml(article) {
         <a class="active" href="/#top-stories">News</a>
         <a href="/#africa">Africa</a>
         <a href="/#markets">Markets</a>
+        <a href="/job-centre/">Job Centre</a>
         <a href="/#sport">Sport</a>
         <a href="/#weather">Weather</a>
         <a href="/#economy">Movement</a>
@@ -750,6 +751,7 @@ ${relatedHtml}
         <a href="/news/">News</a>
         <a href="/#africa">Africa in focus</a>
         <a href="/#markets">Markets &amp; real estate</a>
+        <a href="/job-centre/">Job Centre</a>
         <a href="/#sport">Sport</a>
         <a href="/#weather">Live weather</a>
         <a href="/#economy">Economic freedom</a>
@@ -938,6 +940,7 @@ function buildNewsArchiveHtml() {
         <a class="active" href="/#top-stories">News</a>
         <a href="/#africa">Africa</a>
         <a href="/#markets">Markets</a>
+        <a href="/job-centre/">Job Centre</a>
         <a href="/#sport">Sport</a>
         <a href="/#weather">Weather</a>
         <a href="/#economy">Movement</a>
@@ -1012,6 +1015,7 @@ ${cardsHtml}
         <a href="/news/">News</a>
         <a href="/#africa">Africa in focus</a>
         <a href="/#markets">Markets &amp; real estate</a>
+        <a href="/job-centre/">Job Centre</a>
         <a href="/#sport">Sport</a>
         <a href="/#weather">Live weather</a>
         <a href="/#economy">Economic freedom</a>
@@ -1056,6 +1060,7 @@ function buildSitemapXml() {
 
   const corePages = [
     { path: '/', file: 'index.html', changefreq: 'daily', priority: '1.0', includesArticles: true },
+    { path: '/job-centre/', file: 'public/job-centre/index.html', changefreq: 'daily', priority: '0.9' },
     { path: '/news/', file: 'news/index.html', changefreq: 'daily', priority: '0.9', includesArticles: true },
     { path: '/about', file: 'about.html', changefreq: 'monthly', priority: '0.7' },
     { path: '/contact', file: 'contact.html', changefreq: 'monthly', priority: '0.7' },
