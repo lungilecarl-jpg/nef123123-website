@@ -1,4 +1,4 @@
-import { orderEdition, newsPublishers, saFocus, beat } from '../news-edition.js';
+import { matchesNewsTopic, orderEdition, newsPublishers, saFocus, beat } from '../news-edition.js';
 import { renderNewsLeads } from './homepage-news-slides.mjs';
 import crypto from 'node:crypto';
 import { linkedPosts, refreshPostPreviews } from './malema-posts.mjs';
@@ -23,6 +23,9 @@ export const BREAKING_NEWS_WIRE_SOURCE = 'Breaking News Wire';
 
 const brandImage = OFFICIAL_ORIGIN + '/nef123123-social-card.png';
 export const DEFAULT_BREAKING_WIRE_FEEDS = [
+  {id:'eff-site:wp',url:'https://effonline.org/wp-json/wp/v2/posts?per_page=10&_embed=1',
+   host:'effonline.org',format:'wp-json',publisherName:newsPublishers['effonline.org'],
+   category:'BREAKING NEWS WIRE | SOUTH AFRICA',requireImage:false,defaultImageUrl:brandImage},
   ...[
     ['eff-site','https://effonline.org/feed/','effonline.org','SOUTH AFRICA'],
     ['groundup','https://groundup.org.za/rss/','groundup.org.za','SOUTH AFRICA'],
@@ -138,7 +141,7 @@ export function classifyWirePriority(input = {}) {
   const combined = `${safeCategory} ${input.title || ''} ${input.summary || ''}`;
   if (NON_PRIORITY_DEMOTE_REGEX.test(combined)) return 'low';
   if (CRITICAL_SIGNAL_REGEX.test(combined)) return 'critical';
-  if (['parliament','community'].includes(beat(input))) return 'high';
+  if (matchesNewsTopic(input,'justice') || ['parliament','community'].includes(beat(input))) return 'high';
   if (HIGH_SIGNAL_REGEX.test(combined)) return 'high';
   return 'medium';
 }
@@ -584,8 +587,13 @@ export async function fetchWireFeeds(feeds = DEFAULT_BREAKING_WIRE_FEEDS, {
         const text=item.title+' '+item.summary;
         if(feed.section==='WORLD'&&!saFocus.test(text))return false;
         if(feed.section==='AFRICA'&&!/\b(south africa|sadc|african union|trade|debt|economy|elections?|land reform|poverty|jobs|conflict|war|peace|outbreak|disaster|floods?|sanctions|rights|mining|energy|sovereignty)\b/i.test(text))return false;
-        if(feed.id==='eff-site'){
+        if(feed.id==='eff-site'||feed.id==='eff-site:wp'){
+          if(nowMs-Date.parse(item.publishedAt)>72*3600000)return false;
           if(!/\b(statement|condemns|welcomes|calls on|demands|rejects|urges|supports|commends|congratulates)\b/i.test(item.title))return false;
+          if(item.imageUrl===brandImage){
+            item.imageUrl=OFFICIAL_ORIGIN+'/assets/eff-assistance-logo.png';
+            item.imageAlt='Economic Freedom Fighters logo';
+          }
           item.priority='high';
           item.summary='EFF statement · '+item.summary;
           item.paragraphs=[item.summary];

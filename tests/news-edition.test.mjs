@@ -36,3 +36,19 @@ test('official statement is attributed, off-domain link and unrelated world stor
  assert.equal(rows.find(i=>i.id==='bbc-world').items.length,1);
  assert.equal(rows.find(i=>i.id==='mg').status,'unavailable');
 });
+
+import {matchesNewsTopic} from '../news-edition.js';
+test('topics can overlap, including a party proposal on land in Parliament',()=>{
+ const proposal={title:'EFF presents land reform plan in Parliament'};
+ for (const topic of ['all','eff','justice','parliament']) assert.ok(matchesNewsTopic(proposal,topic));
+ assert.equal(matchesNewsTopic({title:'Effective reforms'},'eff'),false);
+ assert.ok(matchesNewsTopic({title:'SA export tariffs'},'world'));
+ assert.ok(matchesNewsTopic({title:'SADC talks'},'africa'));
+});
+test('official WordPress alternative ignores stale announcements and uses a relevant thumbnail',async()=>{
+ const feed=feeds.find(f=>f.id==='eff-site:wp');
+ const posts=[28,14].map(day=>({title:{rendered:'EFF statement on housing'},link:'https://effonline.org/statement-'+day+'/',date_gmt:'2026-12-'+day+'T09:00:00',excerpt:{rendered:'The party proposes new housing.'}}));
+ const [response]=await fetchWireFeeds([feed],{nowMs:now,fetchImpl:async()=>Response.json(posts)});
+ assert.equal(response.items.length,1);
+ assert.match(response.items[0].imageUrl,/eff-assistance-logo/);
+});

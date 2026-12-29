@@ -1,4 +1,5 @@
-import { orderEdition } from './news-edition.js';
+import './news-topics.css';
+import { matchesNewsTopic, orderEdition } from './news-edition.js';
 import './news-alerts.js';
 import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
@@ -5336,7 +5337,31 @@ document.addEventListener('keydown', (event) => {
     }
   }
 
+  const topics = document.getElementById('newsTopics');
+  const topicCount = document.getElementById('newsTopicCount');
+  const effSource = document.getElementById('effSource');
+  const effArchive = document.getElementById('effArchive');
+  let topic = 'all';
+  function chooseTopic(value) {
+    topic = value;
+    currentPage = 0;
+    for (const btn of topics?.querySelectorAll('button') || []) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.topic === value));
+    }
+  }
+  topics?.addEventListener('click', event => {
+    const button = event.target.closest('button[data-topic]');
+    if (!button || !hasRenderedWire) return;
+    chooseTopic(button.dataset.topic);
+    renderNewsCardsGrid();
+  });
+
   function renderNewsCardsGrid() {
+    if (topics) topics.hidden = !hasRenderedWire || searching;
+    if (effSource) effSource.hidden = topic !== 'eff' || searching;
+    if (effArchive) effArchive.hidden = allItems.some(item =>
+      item.url?.includes('/eff-statement-congratulating-dr-lindiswa-pezisa-on-her-phd'));
+
     const pool = allItems
       .filter((item) => item.priority === 'critical' || item.priority === 'high')
       .filter((item) => {
@@ -5351,7 +5376,9 @@ document.addEventListener('keydown', (event) => {
       });
 
     const pageSize = LATEST_NEWS_PAGE_SIZE;
-    const ordered = pool;
+    const ordered = searching ? pool : pool.filter(item => matchesNewsTopic(item, topic));
+    if (topicCount) topicCount.textContent = topic === 'all' ? '' :
+      ordered.length + (ordered.length === 1 ? ' report' : ' reports') + ' in this edition';
     pageCount = Math.max(1, Math.ceil(ordered.length / pageSize));
     currentPage = Math.min(currentPage, pageCount - 1);
     const start = currentPage * pageSize;
@@ -5367,7 +5394,7 @@ document.addEventListener('keydown', (event) => {
       const emptyBox = document.createElement('div');
       emptyBox.className = 'live-wire-empty-card';
       emptyBox.textContent =
-        'No stories matched that filter today. Switch filters to view all Critical & High news.';
+        'No matching reports in this edition. Select All news to see other headlines.';
       insertCardBeforeSlides(emptyBox);
       return;
     }
@@ -5520,7 +5547,8 @@ document.addEventListener('keydown', (event) => {
   // The native link handles scrolling after the mobile menu has closed.
   topNewsLink?.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const restoreFirstPage = currentPage !== 0 && !searching;
+    const restoreFirstPage = (topic !== 'all' || currentPage !== 0) && !searching;
+    chooseTopic('all');
     currentPage = 0;
     if (searchInput) {
       searchInput.value = '';

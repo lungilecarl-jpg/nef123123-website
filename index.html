@@ -282,6 +282,26 @@
           </div>
         </a>
       </article>
+      <nav class="news-topics" id="newsTopics" aria-label="Filter headlines by topic" hidden>
+        <button type="button" data-topic="all" aria-pressed="true">All news</button>
+        <button type="button" data-topic="eff" aria-pressed="false">EFF</button>
+        <button type="button" data-topic="parliament" aria-pressed="false">Parliament</button>
+        <button type="button" data-topic="justice" aria-pressed="false">Economic justice</button>
+        <button type="button" data-topic="africa" aria-pressed="false">Africa</button>
+        <button type="button" data-topic="world" aria-pressed="false">World &amp; trade</button>
+        <span role="status" id="newsTopicCount"></span>
+      </nav>
+      <aside id="effSource" class="eff-source" aria-label="Official EFF statements" hidden>
+        <img src="/assets/eff-assistance-logo.png" width="76" height="76" alt="EFF" loading="lazy">
+        <div>
+          <a href="https://effonline.org/blog-posts/" target="_blank" rel="noopener noreferrer">Browse official EFF statements ↗</a>
+          <article id="effArchive">
+            <small>Party statement archive · <time datetime="2026-12-14">14 December 2026</time></small>
+            <h3><a href="https://effonline.org/eff-statement-congratulating-dr-lindiswa-pezisa-on-her-phd/" target="_blank" rel="noopener noreferrer">EFF honours parliamentary researcher for PhD on violence against women</a></h3>
+            <p>The EFF congratulated Dr Lindiswa Pezisa on earning a doctorate at Nelson Mandela University. According to the party, she studied how Black women experienced intimate partner violence during the COVID-19 pandemic, drawing on accounts from frontline workers.</p>
+          </article>
+        </div>
+      </aside>
       <div id="wireNotice" class="wire-notice" hidden>
         <span role="status" aria-live="polite"></span>
         <button type="button" class="notice-story"></button>

@@ -70,3 +70,15 @@ export function orderEdition(sorted, now) {
     if((counts.get(publisherKey(item))||0)<cap) add(item);
   return [...chosen,...pool.filter(item=>!chosen.has(item))];
 }
+
+export function matchesNewsTopic(item, topic) {
+  const text = item.title + ' ' + (item.summary || '');
+  switch (topic) {
+    case 'eff': return /^eff-site:/.test(item.id) || /\b(eff|economic freedom fighters|julius malema|sinawo thambo|marshall dlamini|godrich gardee)\b/i.test(text);
+    case 'parliament': return /\b(parliament(?:ary)?|national assembly|ncop|portfolio committee|national council of provinces)\b/i.test(text);
+    case 'justice': return community.test(text) || /\b(land rights|economic empowerment|economic transformation|social justice|public ownership|minimum wage|food security|redistribution|economic inclusion|land tenure|land claims?|worker rights|basic income|african unity)\b/i.test(text);
+    case 'africa': return /\| AFRICA$/i.test(item.category) || /\b(afcfta|african union|sadc|pan.african)\b/i.test(text);
+    case 'world': return /\| WORLD$/i.test(item.category) || /\b(brics|g20|united nations|international trade|foreign policy|exports?|tariffs?)\b/i.test(text);
+    default: return true;
+  }
+}
