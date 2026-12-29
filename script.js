@@ -5355,6 +5355,7 @@ document.addEventListener('keydown', (event) => {
     if (!button || !hasRenderedWire) return;
     chooseTopic(button.dataset.topic);
     renderNewsCardsGrid();
+    gridEl.scrollIntoView({block:'start'});
   });
 
   function renderNewsCardsGrid() {
@@ -5545,6 +5546,7 @@ document.addEventListener('keydown', (event) => {
   function turnPage(step) {
     currentPage = (currentPage + step + pageCount) % pageCount;
     renderNewsCardsGrid();
+    gridEl.scrollIntoView({block:'start'});
   }
   document.getElementById('wirePrev')?.addEventListener('click', () => turnPage(-1));
   document.getElementById('wireNext')?.addEventListener('click', () => turnPage(1));

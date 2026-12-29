@@ -8337,3 +8337,10 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #latest-news #weatherCompactTrigger .hero-side-copy { display:flex; flex-direction:column; justify-content:center; text-align:left; }
   #latest-news #weatherCompactTrigger .hero-weather-visual-top { height:auto; }
 }
+
+/* Continue the opening cards into the headline grid at the same row spacing. */
+#top-stories { margin-bottom:12px; }
+#latest-news > .wire-refresh-row { margin-top:16px; }
+@media (min-width:1081px) {
+  #top-stories .msn-bento-hero > .msn-hero-card { height:auto; min-height:359px; align-self:stretch; }
+}
