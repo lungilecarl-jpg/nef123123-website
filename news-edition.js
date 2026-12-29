@@ -82,3 +82,31 @@ export function matchesNewsTopic(item, topic) {
     default: return true;
   }
 }
+
+const recallBrief = {
+  id: 'desk:eff-arya-enalapril-recall',
+  title: 'EFF calls for free replacement medicine after Arya Enalapril recall',
+  summary: 'The EFF wants affected patients to receive free medical assessments and safe replacement medicine. It has also asked the Health Minister to explain how falsified tablets reached South Africans.',
+  publishedAt: '2026-12-29T09:31:53.000Z',
+  url: '/brief/eff-arya-enalapril-recall/',
+  imageUrl: '/assets/news/eff-arya-enalapril.jpg',
+  imageAlt: 'EFF call for free replacement medicine after the Arya Enalapril recall',
+  priority: 'high', desk: 'NEF123123 Intelligence Desk', publisherName: 'NEF123123 · Health',
+  category: 'SOUTH AFRICA | HEALTH', isInternalArticle: true, directBrief: true
+};
+
+// Replace one slot only while the brief is fresher than a first-page report.
+export function placeRecallBrief(items, pageSize) {
+  if (!items?.length || items.some(item => item.id === recallBrief.id)) return items || [];
+  const reports = items.filter(item => item.id !== recallBrief.id &&
+    !item.url?.includes(recallBrief.url) && !(/\bEFF\b/i.test(item.title) && /enalapril/i.test(item.title)));
+  const published = Date.parse(recallBrief.publishedAt);
+  const front = reports.slice(0, pageSize);
+  const oldest = front.reduce((idx, item, i) =>
+    Date.parse(item.publishedAt) < (idx < 0 ? published : Date.parse(front[idx].publishedAt)) ? i : idx, -1);
+  if (oldest < 0 && front.length === pageSize) return reports;
+  if (oldest >= 0 && reports.length === items.length) reports.splice(oldest, 1);
+  const pos = reports.findIndex(item => Date.parse(item.publishedAt) <= published);
+  reports.splice(pos < 0 ? reports.length : pos, 0, recallBrief);
+  return reports;
+}

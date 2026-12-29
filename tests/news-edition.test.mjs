@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {orderEdition, publisherKey,beat} from '../news-edition.js';
+import {placeRecallBrief,orderEdition, publisherKey,beat} from '../news-edition.js';
 import {selectNewsSlides} from '../live-feed-resilience.js';
 import {fetchWireFeeds,DEFAULT_BREAKING_WIRE_FEEDS as feeds,buildResilientWireSnapshot,renderLiveTrendingMsnCardsHtml} from '../scripts/update-daily-wire.mjs';
 const now=Date.parse('2026-12-29T08:00:00Z');
@@ -51,4 +51,19 @@ test('official WordPress alternative ignores stale announcements and uses a rele
  const [response]=await fetchWireFeeds([feed],{nowMs:now,fetchImpl:async()=>Response.json(posts)});
  assert.equal(response.items.length,1);
  assert.match(response.items[0].imageUrl,/eff-assistance-logo/);
+});
+
+test('recall brief replaces the oldest visible slot once and ages out', () => {
+  const pool = Array.from({length:32}, (_,i) => report('example.org',i));
+  const edition = placeRecallBrief(pool,16);
+  assert.equal(edition.length, pool.length);
+  assert.equal(edition[0].url, '/brief/eff-arya-enalapril-recall/');
+  assert.ok(!edition.includes(pool[15]));
+  assert.deepEqual(edition.slice(16),pool.slice(16));
+  assert.deepEqual(placeRecallBrief(edition,16),edition);
+  const html = renderLiveTrendingMsnCardsHtml({items:edition});
+  assert.equal(html.match(/data-live-trending-card=/g).length,16);
+  assert.equal(html.match(/data-wire-id="desk:eff-arya-enalapril-recall"/g).length,1);
+  const newer = pool.map(item => ({...item,publishedAt:'2026-12-30T11:00:00Z'}));
+  assert.deepEqual(placeRecallBrief(newer,16),newer);
 });

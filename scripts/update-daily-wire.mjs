@@ -1,4 +1,4 @@
-import { matchesNewsTopic, orderEdition, newsPublishers, saFocus, beat } from '../news-edition.js';
+import { placeRecallBrief, matchesNewsTopic, orderEdition, newsPublishers, saFocus, beat } from '../news-edition.js';
 import { renderNewsLeads } from './homepage-news-slides.mjs';
 import crypto from 'node:crypto';
 import { linkedPosts, refreshPostPreviews } from './malema-posts.mjs';
@@ -707,7 +707,7 @@ export function renderLiveTrendingMsnCardsHtml(snapshot, maxCards = LATEST_NEWS_
       const deskLabel = item.desk || INTELLIGENCE_DESK_SOURCE;
       const isInternal = Boolean(item.isInternalArticle && item.slug);
       const href = isInternal ? `/news/${item.slug}` : item.url;
-      const targetAttrs = isInternal ? '' : ' target="_blank" rel="noopener noreferrer"';
+      const targetAttrs = isInternal || item.directBrief ? '' : ' target="_blank" rel="noopener noreferrer"';
       const imgSrc = toBrowserImageSrc(item.imageUrl);
       const imgAlt = item.imageAlt || item.title;
       const dot = deskLabel === BREAKING_NEWS_WIRE_SOURCE ? 'BW' : 'N';
@@ -752,7 +752,7 @@ export function syncIndexHtmlLiveTrendingCards(snapshot, indexPath = rootIndexPa
   }
 
   // Reserve the EFF assistance and Julius Malema X resource tiles outside these markers.
-  const cardsHtml = renderLiveTrendingMsnCardsHtml(snapshot);
+  const cardsHtml = renderLiveTrendingMsnCardsHtml({ ...snapshot, items: placeRecallBrief(snapshot.items, LATEST_NEWS_PAGE_SIZE) });
   let nextHtml =
     html.slice(0, startIdx + startMarker.length) +
     '\n' +

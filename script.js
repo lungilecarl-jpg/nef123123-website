@@ -1,5 +1,5 @@
 import './news-topics.css';
-import { matchesNewsTopic, orderEdition } from './news-edition.js';
+import { placeRecallBrief, matchesNewsTopic, orderEdition } from './news-edition.js';
 import './news-alerts.js';
 import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
@@ -5425,11 +5425,11 @@ document.addEventListener('keydown', (event) => {
       mediaLink.className = 'msn-card-media-link';
       mediaLink.href = href;
       mediaLink.setAttribute('aria-label', item.title);
-      if (!isInternal) {
+      if (!isInternal && !item.directBrief) {
         mediaLink.target = '_blank';
         mediaLink.rel = 'noopener noreferrer';
       }
-      mediaLink.addEventListener('click', (e) => {
+      if (!item.directBrief) mediaLink.addEventListener('click', (e) => {
         e.preventDefault();
         openWireItem(item, mediaLink);
       });
@@ -5479,15 +5479,15 @@ document.addEventListener('keydown', (event) => {
       titleLink.className = 'story-article-link';
       titleLink.href = href;
       titleLink.textContent = item.title;
-      titleLink.setAttribute('aria-haspopup', 'dialog');
-      titleLink.setAttribute('aria-controls', 'articleReaderModal');
-      mediaLink.setAttribute('aria-haspopup', 'dialog');
-      mediaLink.setAttribute('aria-controls', 'articleReaderModal');
-      if (!isInternal) {
+      if (!item.directBrief) titleLink.setAttribute('aria-haspopup', 'dialog');
+      if (!item.directBrief) titleLink.setAttribute('aria-controls', 'articleReaderModal');
+      if (!item.directBrief) mediaLink.setAttribute('aria-haspopup', 'dialog');
+      if (!item.directBrief) mediaLink.setAttribute('aria-controls', 'articleReaderModal');
+      if (!isInternal && !item.directBrief) {
         titleLink.target = '_blank';
         titleLink.rel = 'noopener noreferrer';
       }
-      titleLink.addEventListener('click', (e) => {
+      if (!item.directBrief) titleLink.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         openWireItem(item, titleLink);
@@ -5504,16 +5504,16 @@ document.addEventListener('keydown', (event) => {
       readLink.className = 'story-read-btn';
       readLink.href = href;
       readLink.setAttribute('aria-label', `${isInternal ? 'Read Full Story' : 'Read Story'}: ${item.title}`);
-      readLink.setAttribute('aria-haspopup', 'dialog');
-      readLink.setAttribute('aria-controls', 'articleReaderModal');
-      if (!isInternal) {
+      if (!item.directBrief) readLink.setAttribute('aria-haspopup', 'dialog');
+      if (!item.directBrief) readLink.setAttribute('aria-controls', 'articleReaderModal');
+      if (!isInternal && !item.directBrief) {
         readLink.target = '_blank';
         readLink.rel = 'noopener noreferrer';
       }
       readLink.innerHTML = isInternal
         ? 'Read Full Story <span>→</span>'
         : 'Read Story <span>→</span>';
-      readLink.addEventListener('click', (e) => {
+      if (!item.directBrief) readLink.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
         openWireItem(item, readLink);
@@ -5528,6 +5528,7 @@ document.addEventListener('keydown', (event) => {
 
       body.addEventListener('click', (event) => {
         if (event.target.closest('a, button')) return;
+        if (item.directBrief) return readLink.click();
         openWireItem(item, readLink);
       });
 
@@ -5721,7 +5722,7 @@ document.addEventListener('keydown', (event) => {
     const editionTime = snapshotTime || Date.now();
     mergedUnique.sort((a, b) => compareNewsReports(a, b, editionTime));
 
-    mergedUnique = orderEdition(mergedUnique, editionTime);
+    mergedUnique = placeRecallBrief(orderEdition(mergedUnique, editionTime), LATEST_NEWS_PAGE_SIZE);
     const signature = JSON.stringify(mergedUnique);
     if (signature !== wireSignature) {
       // A refreshed grid must not remove the trigger that an open reader will
