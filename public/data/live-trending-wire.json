@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-29",
-  "updatedAt": "2026-12-29T04:13:27.987Z",
+  "updatedAt": "2026-12-29T11:52:41.664Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -13,35 +13,56 @@
     "Breaking News Wire"
   ],
   "counts": {
-    "total": 39,
-    "critical": 8,
+    "total": 40,
+    "critical": 9,
     "high": 31,
-    "intelligenceDesk": 10,
-    "breakingWire": 29,
-    "excludedNonPriority": 0,
-    "duplicatesBlocked": 15
+    "intelligenceDesk": 0,
+    "breakingWire": 40,
+    "excludedNonPriority": 58,
+    "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
       "slug": null,
-      "title": "Sudan clashes with Ethiopia over RSF cross border attacks",
-      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighboring Ethiopia to launch attacks. Khartoum declares Addis Ababa an aggressor state and recal…",
+      "title": "Raining into 2027? What weather to expect on New Year’s Eve",
+      "summary": "Saws has urged residents to remain alert to changing weather conditions during the festive season.",
       "paragraphs": [
-        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighboring Ethiopia to launch attacks. Khartoum declares Addis Ababa an aggressor state and recal…"
+        "Saws has urged residents to remain alert to changing weather conditions during the festive season."
       ],
-      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T00:38:49.000Z",
-      "updatedAt": "2026-12-29T00:38:49.000Z",
-      "imageUrl": "https://s.france24.com/media/display/ffa70548-0305-11f2-8eea-b345180e84f4/w:1024/p:16x9/DN00001707-VOD-00013531.jpg",
-      "imageAlt": "Sudan clashes with Ethiopia over RSF cross border attacks",
+      "publishedAt": "2026-12-29T11:33:18.000Z",
+      "updatedAt": "2026-12-29T11:33:18.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks-1.jpg",
+      "imageAlt": "Raining into 2027? What weather to expect on New Year’s Eve",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1390
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+      "summary": "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border.",
+      "paragraphs": [
+        "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T11:22:35.000Z",
+      "updatedAt": "2026-12-29T11:22:35.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/57cc/live/e36e0c40-036f-11f2-b462-6bbda1ac84cb.png",
+      "imageAlt": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "France 24",
+      "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 889
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -62,28 +83,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1366
+      "trendingScore": 1354
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
       "slug": null,
-      "title": "Planning a fireworks display? Tshwane says these rules apply",
-      "summary": "The city urged residents to celebrate responsibly and consider the safety of people, property and animals during the festive season.",
+      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…",
       "paragraphs": [
-        "The city urged residents to celebrate responsibly and consider the safety of people, property and animals during the festive season."
+        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…"
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T09:25:00.000Z",
-      "updatedAt": "2026-12-28T09:25:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks.jpg",
-      "imageAlt": "Planning a fireworks display? Tshwane says these rules apply",
+      "publishedAt": "2026-12-29T00:38:49.000Z",
+      "updatedAt": "2026-12-29T00:38:49.000Z",
+      "imageUrl": "https://s.france24.com/media/display/a57c9710-0367-11f2-80b0-dda51d11c6f2/w:1024/p:16x9/capture-8ab09c48.jpg",
+      "imageAlt": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "high",
+      "trendingScore": 873
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "slug": null,
+      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
+      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
+      "paragraphs": [
+        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T11:17:31.000Z",
+      "updatedAt": "2026-12-29T11:17:31.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
+      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 862
+      "trendingScore": 889
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -104,23 +146,23 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 869
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
       "slug": null,
-      "title": "Your face is your password: Sars rolls out biometric checks",
-      "summary": "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts",
+      "title": "Education’s unfinished business: What South African schools still need to fix in 2027",
+      "summary": "The experts raised concerns about students progressing through school without mastering essential reading, writing and mathematics skills.",
       "paragraphs": [
-        "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts"
+        "The experts raised concerns about students progressing through school without mastering essential reading, writing and mathematics skills."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "url": "https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T06:10:08.000Z",
-      "updatedAt": "2026-12-28T06:10:08.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/face-biometric.jpg",
-      "imageAlt": "Your face is your password: Sars rolls out biometric checks",
+      "publishedAt": "2026-12-28T14:00:00.000Z",
+      "updatedAt": "2026-12-28T14:00:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/black-students.jpg",
+      "imageAlt": "Education’s unfinished business: What South African schools still need to fix in 2027",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
@@ -128,172 +170,46 @@
       "trendingScore": 857
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
       "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
-      "summary": "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride.",
+      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Gerard Bester",
+      "summary": "As head of Windybrow Arts Centre, Gerard Bester creates opportunities for young people through arts education, literacy support and youth theatre.",
       "paragraphs": [
-        "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride."
+        "As head of Windybrow Arts Centre, Gerard Bester creates opportunities for young people through arts education, literacy support and youth theatre."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:44:23.000Z",
-      "updatedAt": "2026-12-28T16:44:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/P1-2oERTp7fNjxzb3Usmegr4QzU=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Tidy-Towns_665745.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
+      "publishedAt": "2026-12-29T09:28:57.000Z",
+      "updatedAt": "2026-12-29T09:28:57.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/OLRGQDIAcRv9w58QloM2BDXzpbY=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-gerard-Bester_849025.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Gerard Bester",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 873
+      "trendingScore": 886
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
       "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Earth Champion of the Year winner: Desmond D’Sa",
-      "summary": "Remembered as a community builder, Desmond D’Sa fought pollution, crime and inequality while empowering South Durban residents to demand safer, healthier neighbourhoods.",
+      "title": "Billions spent, murders unsolved: ‘We’re not winning war on crime, and 2027 must be year of action’",
+      "summary": "While Saps struggles to solve murders, violent crime continues to devastate communities across the country.",
       "paragraphs": [
-        "Remembered as a community builder, Desmond D’Sa fought pollution, crime and inequality while empowering South Durban residents to demand safer, healthier neighbourhoods."
+        "While Saps struggles to solve murders, violent crime continues to devastate communities across the country."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T11:11:09.000Z",
-      "updatedAt": "2026-12-28T11:11:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/jdsnTZI7jhvlb7S8Yzw1MDqlr1E=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Desmond-Dsa_716879.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Champion of the Year winner: Desmond D’Sa",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 864
-    },
-    {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-      "slug": null,
-      "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-      "summary": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
-      "paragraphs": [
-        "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T01:13:42.000Z",
-      "updatedAt": "2026-12-28T01:13:42.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/98f8/live/600bcfa0-0251-11f2-857b-116d6e26972c.jpg",
-      "imageAlt": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "BBC News",
-      "priority": "high",
-      "trendingScore": 850
-    },
-    {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
-      "slug": null,
-      "title": "Trump says he plans to ban US cash transfers to Somalia",
-      "summary": "The US president said he will sign an executive order to ban US remittances to Somalia, which receives an estimated $2bn a year in overseas funds from its diaspora.",
-      "paragraphs": [
-        "The US president said he will sign an executive order to ban US remittances to Somalia, which receives an estimated $2bn a year in overseas funds from its diaspora."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T21:44:15.000Z",
-      "updatedAt": "2026-12-27T21:44:15.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/b120/live/497e2630-0250-11f2-b462-6bbda1ac84cb.jpg",
-      "imageAlt": "Trump says he plans to ban US cash transfers to Somalia",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "BBC News",
-      "priority": "high",
-      "trendingScore": 844
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "slug": null,
-      "title": "The South African who went to Harvard and runs the country’s finances",
-      "summary": "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances.",
-      "paragraphs": [
-        "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances."
-      ],
-      "url": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "externalUrl": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T14:00:00.000Z",
-      "updatedAt": "2026-12-26T14:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/Duncan-Pieterse.jpeg",
-      "imageAlt": "The South African who went to Harvard and runs the country’s finances",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 797
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "slug": null,
-      "title": "Boko Haram attacks kill 56 in Chad",
-      "summary": "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…",
-      "paragraphs": [
-        "Chad says 56 of its soldiers have been killed and another 145 wounded in an assault blamed on Boko Haram. Hundreds of attackers were also reportedly killed. The latest violence underscores the continued threat posed by…"
-      ],
-      "url": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "externalUrl": "https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T16:56:53.000Z",
-      "updatedAt": "2026-12-26T16:56:53.000Z",
-      "imageUrl": "https://s.france24.com/media/display/a0432aa2-014b-11f2-b1b2-dda51d11c6f2/w:1024/p:16x9/EN-20261226-160139-160337-CS.jpg",
-      "imageAlt": "Boko Haram attacks kill 56 in Chad",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24",
-      "priority": "high",
-      "trendingScore": 801
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "slug": null,
-      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
-      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
-      "paragraphs": [
-        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T10:48:24.000Z",
-      "updatedAt": "2026-12-27T10:48:24.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
-      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "publishedAt": "2026-12-29T09:59:00.000Z",
+      "updatedAt": "2026-12-29T09:59:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Gun-violence-2-2.jpg",
+      "imageAlt": "Billions spent, murders unsolved: ‘We’re not winning war on crime, and 2027 must be year of action’",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1328
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "slug": null,
-      "title": "Three killed in mass shooting in Nyanga, Western Cape",
-      "summary": "The circumstances surrounding the mass shooting are being investigated",
-      "paragraphs": [
-        "The circumstances surrounding the mass shooting are being investigated"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T09:28:41.000Z",
-      "updatedAt": "2026-12-27T09:28:41.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
-      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1326
+      "priority": "high",
+      "trendingScore": 887
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -314,28 +230,70 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 877
+      "trendingScore": 866
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
       "slug": null,
-      "title": "Ex-teacher bags court win over classroom hole fall that left her with serious arm injury",
-      "summary": "KZN's education MEC was found to be negligent and held liable for the damages.",
+      "title": "Sudan accuses Ethiopia of backing paramilitary RSF fighters in civil war",
+      "summary": "The diplomatic row comes amid escalating fighting along the border between the two countries.",
       "paragraphs": [
-        "KZN's education MEC was found to be negligent and held liable for the damages."
+        "The diplomatic row comes amid escalating fighting along the border between the two countries."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
+      "url": "https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-27T12:41:10.000Z",
-      "updatedAt": "2026-12-27T12:41:10.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-Education-MEC-negligence-school-teacher-damages.jpg",
-      "imageAlt": "Ex-teacher bags court win over classroom hole fall that left her with serious arm injury",
+      "publishedAt": "2026-12-28T06:34:34.000Z",
+      "updatedAt": "2026-12-28T06:34:34.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/aa19/live/af0e7130-0282-11f2-8dd8-dfa8a1db2bdb.jpg",
+      "imageAlt": "Sudan accuses Ethiopia of backing paramilitary RSF fighters in civil war",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News",
+      "priority": "high",
+      "trendingScore": 846
+    },
+    {
+      "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
+      "slug": null,
+      "title": "The South African who went to Harvard and runs the country’s finances",
+      "summary": "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances.",
+      "paragraphs": [
+        "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances."
+      ],
+      "url": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
+      "externalUrl": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T14:00:00.000Z",
+      "updatedAt": "2026-12-26T14:00:00.000Z",
+      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/Duncan-Pieterse.jpeg",
+      "imageAlt": "The South African who went to Harvard and runs the country’s finances",
+      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
+      "desk": "Breaking News Wire",
+      "publisherName": "BusinessTech Wire",
+      "priority": "high",
+      "trendingScore": 785
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "slug": null,
+      "title": "How SA political parties reacted to US strike on Cuba",
+      "summary": "According to the US, Cuba's military capacity is becoming a threat to surrounding nations.",
+      "paragraphs": [
+        "According to the US, Cuba's military capacity is becoming a threat to surrounding nations."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T09:41:54.000Z",
+      "updatedAt": "2026-12-29T09:41:54.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/CUBA-1.webp",
+      "imageAlt": "How SA political parties reacted to US strike on Cuba",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 831
+      "trendingScore": 887
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
@@ -356,133 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 874
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
-      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
-      "paragraphs": [
-        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T21:24:24.000Z",
-      "updatedAt": "2026-12-28T21:24:24.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1380
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
-      "summary": "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub.",
-      "paragraphs": [
-        "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:28:03.000Z",
-      "updatedAt": "2026-12-28T16:28:03.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/45wsEhO1PcnXCkYPkdLkbC3sNjE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-data-centre_465678.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1372
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Person of the Year runner-up: Justice Mbuyiseli Madlanga",
-      "summary": "He has dealt with some of South Africa’s most controversial and notorious figures dominating the law enforcement infiltration scandal. And he’s done so with respect, wit and loads of patience.",
-      "paragraphs": [
-        "He has dealt with some of South Africa’s most controversial and notorious figures dominating the law enforcement infiltration scandal. And he’s done so with respect, wit and loads of patience."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T15:52:11.000Z",
-      "updatedAt": "2026-12-28T15:52:11.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/L_NvMfuzNJIF2gT3KqY6xLzHXQ0=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Justice-MbuyiseliMadlanga_618294.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Person of the Year runner-up: Justice Mbuyiseli Madlanga",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1371
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
-      "summary": "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining.",
-      "paragraphs": [
-        "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:41:50.000Z",
-      "updatedAt": "2026-12-28T16:41:50.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/AWepJjvM1V0PzqVRWT5-ns-k-ys=/800x0/smart/filters:strip_exif()/file/attachments/3001/makhado_971323.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 873
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
-      "summary": "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets.",
-      "paragraphs": [
-        "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:14:09.000Z",
-      "updatedAt": "2026-12-28T16:14:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yw1bUB7XhVVwWs6R74slq3S0meE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-robbie-Brozin_590539.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 872
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
-      "summary": "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure.",
-      "paragraphs": [
-        "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:10:09.000Z",
-      "updatedAt": "2026-12-28T16:10:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/hTrBM5Go3qTEAWtlaT9-pTKlv-4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-adrian-gore_809456.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 872
+      "trendingScore": 863
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
@@ -503,28 +335,343 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 855
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
       "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year: Donald Trump",
-      "summary": "The US president rescinded protection laws and denied climate change, even while shoring up his golf course.",
+      "title": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026.",
       "paragraphs": [
-        "The US president rescinded protection laws and denied climate change, even while shoring up his golf course."
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T11:07:33.000Z",
-      "updatedAt": "2026-12-28T11:07:33.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/TD3VnRIEXCO--xp34IhXqyVc52k=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Donald-trump_589288.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year: Donald Trump",
+      "publishedAt": "2026-12-27T14:53:41.000Z",
+      "updatedAt": "2026-12-27T14:53:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-28-December-2026.jpg",
+      "imageAlt": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1323
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
+      "summary": "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia.",
+      "paragraphs": [
+        "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T09:39:05.000Z",
+      "updatedAt": "2026-12-29T09:39:05.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/KyvvaQhSgYFo6jcpaTkkjaBPF3Y=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Youth-Movements-2_122374.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 864
+      "trendingScore": 887
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
+      "paragraphs": [
+        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T21:24:24.000Z",
+      "updatedAt": "2026-12-28T21:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1368
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
+      "summary": "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub.",
+      "paragraphs": [
+        "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:28:03.000Z",
+      "updatedAt": "2026-12-28T16:28:03.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/45wsEhO1PcnXCkYPkdLkbC3sNjE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-data-centre_465678.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1361
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Person of the Year runner-up: Justice Mbuyiseli Madlanga",
+      "summary": "He has dealt with some of South Africa’s most controversial and notorious figures dominating the law enforcement infiltration scandal. And he’s done so with respect, wit and loads of patience.",
+      "paragraphs": [
+        "He has dealt with some of South Africa’s most controversial and notorious figures dominating the law enforcement infiltration scandal. And he’s done so with respect, wit and loads of patience."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T15:52:11.000Z",
+      "updatedAt": "2026-12-28T15:52:11.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/L_NvMfuzNJIF2gT3KqY6xLzHXQ0=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Justice-MbuyiseliMadlanga_618294.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Person of the Year runner-up: Justice Mbuyiseli Madlanga",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1360
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
+      "summary": "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride.",
+      "paragraphs": [
+        "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:44:23.000Z",
+      "updatedAt": "2026-12-28T16:44:23.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/P1-2oERTp7fNjxzb3Usmegr4QzU=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Tidy-Towns_665745.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 861
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
+      "summary": "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining.",
+      "paragraphs": [
+        "After years of criticism, Makhado Colliery has stopped digging in Limpopo’s Vhembe Biosphere Reserve, while residents face the lasting costs of coal mining."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:41:50.000Z",
+      "updatedAt": "2026-12-28T16:41:50.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/AWepJjvM1V0PzqVRWT5-ns-k-ys=/800x0/smart/filters:strip_exif()/file/attachments/3001/makhado_971323.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 861
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
+      "summary": "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets.",
+      "paragraphs": [
+        "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:14:09.000Z",
+      "updatedAt": "2026-12-28T16:14:09.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/yw1bUB7XhVVwWs6R74slq3S0meE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-robbie-Brozin_590539.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 861
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
+      "summary": "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure.",
+      "paragraphs": [
+        "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:10:09.000Z",
+      "updatedAt": "2026-12-28T16:10:09.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/hTrBM5Go3qTEAWtlaT9-pTKlv-4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-adrian-gore_809456.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 860
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "slug": null,
+      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
+      "paragraphs": [
+        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T10:48:24.000Z",
+      "updatedAt": "2026-12-27T10:48:24.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
+      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1316
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "slug": null,
+      "title": "Three killed in mass shooting in Nyanga, Western Cape",
+      "summary": "The circumstances surrounding the mass shooting are being investigated",
+      "paragraphs": [
+        "The circumstances surrounding the mass shooting are being investigated"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T09:28:41.000Z",
+      "updatedAt": "2026-12-27T09:28:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
+      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1314
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Champion of the Year winner: Desmond D’Sa",
+      "summary": "Remembered as a community builder, Desmond D’Sa fought pollution, crime and inequality while empowering South Durban residents to demand safer, healthier neighbourhoods.",
+      "paragraphs": [
+        "Remembered as a community builder, Desmond D’Sa fought pollution, crime and inequality while empowering South Durban residents to demand safer, healthier neighbourhoods."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T11:11:09.000Z",
+      "updatedAt": "2026-12-28T11:11:09.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/jdsnTZI7jhvlb7S8Yzw1MDqlr1E=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Desmond-Dsa_716879.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Champion of the Year winner: Desmond D’Sa",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 853
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "slug": null,
+      "title": "Planning a fireworks display? Tshwane says these rules apply",
+      "summary": "The city urged residents to celebrate responsibly and consider the safety of people, property and animals during the festive season.",
+      "paragraphs": [
+        "The city urged residents to celebrate responsibly and consider the safety of people, property and animals during the festive season."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T09:25:00.000Z",
+      "updatedAt": "2026-12-28T09:25:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks.jpg",
+      "imageAlt": "Planning a fireworks display? Tshwane says these rules apply",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 850
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
+      "slug": null,
+      "title": "‘World fails to confront’ Trump as US strikes Havana",
+      "summary": "The United States and its President Donald Trump have been accused of operating with impunity.",
+      "paragraphs": [
+        "The United States and its President Donald Trump have been accused of operating with impunity."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T08:17:27.000Z",
+      "updatedAt": "2026-12-28T08:17:27.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Donald-.jpg",
+      "imageAlt": "‘World fails to confront’ Trump as US strikes Havana",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 849
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "slug": null,
+      "title": "Your face is your password: Sars rolls out biometric checks",
+      "summary": "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts",
+      "paragraphs": [
+        "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T06:10:08.000Z",
+      "updatedAt": "2026-12-28T06:10:08.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/face-biometric.jpg",
+      "imageAlt": "Your face is your password: Sars rolls out biometric checks",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 845
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
+      "slug": null,
+      "title": "Ex-teacher bags court win over classroom hole fall that left her with serious arm injury",
+      "summary": "KZN's education MEC was found to be negligent and held liable for the damages.",
+      "paragraphs": [
+        "KZN's education MEC was found to be negligent and held liable for the damages."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T12:41:10.000Z",
+      "updatedAt": "2026-12-27T12:41:10.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/KZN-Education-MEC-negligence-school-teacher-damages.jpg",
+      "imageAlt": "Ex-teacher bags court win over classroom hole fall that left her with serious arm injury",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 819
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -545,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 827
+      "trendingScore": 815
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -566,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 814
+      "trendingScore": 802
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
@@ -587,7 +734,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 791
+      "trendingScore": 780
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "slug": null,
+      "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+      "summary": "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…",
+      "paragraphs": [
+        "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "externalUrl": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:12:49.000Z",
+      "updatedAt": "2026-12-26T10:12:49.000Z",
+      "imageUrl": "https://s.france24.com/media/display/c8138f82-010e-11f2-8275-dda51d11c6f2/w:1024/p:16x9/AP26329472702714.jpg",
+      "imageAlt": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "critical",
+      "trendingScore": 1280
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/from-ai-to-online-learning-techs-impact-on-sas-education-in-2027/",
+      "slug": null,
+      "title": "From AI to online learning: tech’s impact on SA’s education in 2027",
+      "summary": "The shift towards online and distance learning is another development expected to influence higher education.",
+      "paragraphs": [
+        "The shift towards online and distance learning is another development expected to influence higher education."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/education/from-ai-to-online-learning-techs-impact-on-sas-education-in-2027/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/from-ai-to-online-learning-techs-impact-on-sas-education-in-2027/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:00:00.000Z",
+      "updatedAt": "2026-12-26T10:00:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/ai.jpg",
+      "imageAlt": "From AI to online learning: tech’s impact on SA’s education in 2027",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 779
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -608,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 791
+      "trendingScore": 779
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
@@ -629,259 +818,120 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 790
+      "trendingScore": 778
     },
     {
-      "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
-      "slug": "malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
-      "title": "Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba",
-      "summary": "Emails between Glynnis Breytenbach and Herman Mashaba rebut Helen Zille, proving the DA—not Julius Malema or the EFF—recommended Shadrack Sibiya.",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "slug": null,
+      "title": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "summary": "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party",
       "paragraphs": [
-        "Following a statement from EFF President Julius Malema objecting to lies told about him, the NEF123123 report addresses claims made by Helen Zille alleging that Malema and the EFF influenced Herman Mashaba’s Johannesburg government between 2016 and 2019, specifically regarding the appointment of Shadrack Sibiya.",
-        "According to the report, emails exchanged between senior Democratic Alliance figure Glynnis Breytenbach and former Johannesburg Mayor Herman Mashaba prove that it was actually the DA that advised Sibiya’s appointment as a fit and proper candidate.",
-        "Those emails were handed over to the EFF’s legal team, now form part of the official court record, and have been submitted as evidence to the Matlanga Commission investigating the processes surrounding Shadrack Sibiya’s appointment.",
-        "The disclosures directly challenge public narratives attempting to blame Julius Malema and the Economic Freedom Fighters for staffing decisions taken inside the 2016–2019 Johannesburg coalition administration."
+        "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party"
       ],
-      "url": "https://www.nef123123.co.za/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
-      "externalUrl": "https://www.facebook.com/share/v/18wMnUjfC7/",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T09:00:00.000Z",
-      "updatedAt": "2026-11-26T15:15:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/news/da-emails-shadrack-sibiya.jpg",
-      "imageAlt": "Split-screen showing Glynnis Breytenbach, Helen Zille, and EFF President Julius Malema speaking into a studio microphone in his red EFF beret",
-      "category": "NEF123123 NEWS | SOUTH AFRICA",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 · Facebook Video",
+      "url": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T07:01:00.000Z",
+      "updatedAt": "2026-12-26T07:01:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Zuma-1200x800-1.jpg",
+      "imageAlt": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 545
+      "trendingScore": 775
     },
     {
-      "id": "desk:malema-challenges-helen-zille-court-venue",
-      "slug": "malema-challenges-helen-zille-court-venue",
-      "title": "Malema Challenges Helen Zille Over Court Venue as Legal Battle Intensifies",
-      "summary": "EFF leader Julius Malema challenges Helen Zille over her push to move their High Court legal dispute from Johannesburg to Cape Town.",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "slug": null,
+      "title": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "summary": "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town.",
       "paragraphs": [
-        "Julius Malema questions Helen Zille's decision to oppose proceedings in the Western Cape High Court, insisting that the legal dispute should be heard in Johannesburg, where the alleged conduct took place.",
-        "Economic Freedom Fighters (EFF) leader Julius Sello Malema has publicly questioned Helen Zille's decision to oppose a legal application brought against her in the Western Cape Division of the High Court in Cape Town.",
-        "In a statement published on his official X account, Malema indicated that he and the EFF intend to pursue the matter in Johannesburg, arguing that the alleged conduct at the centre of the dispute took place there.",
-        "Malema questioned why Zille appears determined to have the proceedings heard in Cape Town rather than Johannesburg.",
-        "\"We are suing her in Johannesburg, but she insists that the case be heard in Cape Town. What does she know about that court that gives her such confidence?\" Malema stated.",
-        "He further argued that Zille made the remarks in Johannesburg and is also a mayoral candidate in the city, questioning why she would prefer the matter to be heard outside Johannesburg.",
-        "Malema maintained that the applicants would fight to have the case heard where the alleged conduct took place."
+        "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town."
       ],
-      "url": "https://www.nef123123.co.za/news/malema-challenges-helen-zille-court-venue",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:30:00.000Z",
-      "updatedAt": "2026-04-15T08:30:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/news/malema-court-venue.jpg",
-      "imageAlt": "EFF leader Julius Malema smiling in a red beret while speaking with journalists",
-      "category": "NEF123123 NEWS | SOUTH AFRICA",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 News | South Africa",
+      "url": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T03:44:33.000Z",
+      "updatedAt": "2026-12-26T03:44:33.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Rassie-Erasmus-1.jpg",
+      "imageAlt": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 545
-    },
-    {
-      "id": "desk:african-owned-supply-chains",
-      "slug": "african-owned-supply-chains",
-      "title": "African-Owned Supply Chains: Building Continental Value & Sovereign Trade",
-      "summary": "How African-owned supply chains, local beneficiation, and intra-continental logistics build sovereign wealth and economic freedom across Africa.",
-      "paragraphs": [
-        "Across Africa, true economic freedom depends on more than extracting raw materials—it requires African ownership and control over the entire supply chain, from local sourcing and industrial processing to freight logistics, cold-chain storage, and cross-border wholesale distribution.",
-        "For decades, colonial-era trade corridors were designed to move unprocessed minerals, timber, and agricultural harvests directly to ports for export, leaving African producers locked out of packaging, refining, shipping, and retail margins.",
-        "Building African-owned supply chains under the African Continental Free Trade Area (AfCFTA) framework means investing in regional rail networks, cooperative aggregation hubs, domestic agro-processing plants, and African-financed trade credit so smallholder farmers and local manufacturers can supply continental supermarkets and state procurement directly.",
-        "Within the Seven Pillars of Navigant Economic Freedom, strengthening African-owned supply chains retains capital inside local communities, reduces import vulnerability, creates skilled jobs across logistics and manufacturing, and anchors long-term continental wealth sovereignty."
-      ],
-      "url": "https://www.nef123123.co.za/news/african-owned-supply-chains",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=85",
-      "imageAlt": "Container logistics and freight corridors powering African-owned supply chains",
-      "category": "AFRICA · ECONOMIC FREEDOM",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 Editorial Desk · Economic Sovereignty",
-      "priority": "high",
-      "trendingScore": 545
-    },
-    {
-      "id": "desk:project-mayibuye-spy-operation",
-      "slug": "project-mayibuye-spy-operation",
-      "title": "Project Mayibuye Spy Operation: Declassified Records & Accountability",
-      "summary": "Inside the declassified State Security Agency Project Mayibuye operation, intelligence oversight concerns, and calls for democratic accountability.",
-      "paragraphs": [
-        "Public disclosures and testimony surrounding the State Security Agency’s (SSA) covert \"Project Mayibuye\" operation have renewed national scrutiny over how South Africa’s intelligence services operated, how secret funds were authorised, and whether covert programmes strayed beyond their constitutional mandate.",
-        "Records cited in parliamentary oversight and inquiry proceedings indicate that Project Mayibuye operated within the SSA’s Special Operations structures, raising urgent questions from civil society, opposition parties, and legal analysts about domestic surveillance, political interference, and weak oversight controls.",
-        "Constitutional law experts and accountability advocates emphasise that Section 199 of South Africa’s Constitution prohibits security services from furthering any partisan political interest or prejudicing legitimate political activity, making independent parliamentary review and declassification essential to public trust.",
-        "Calls continue for full transparency, strengthened powers for the Inspector-General of Intelligence, and clear legislative safeguards to ensure state intelligence institutions protect national sovereignty and citizens’ constitutional rights rather than factional agendas."
-      ],
-      "url": "https://www.nef123123.co.za/news/project-mayibuye-spy-operation",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85",
-      "imageAlt": "Parliamentary accountability and legal oversight gavel representing public scrutiny",
-      "category": "SOUTH AFRICA · INVESTIGATIONS",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 News Desk · South Africa Oversight",
-      "priority": "critical",
-      "trendingScore": 1045
-    },
-    {
-      "id": "desk:da-invites-eff-mk-party-municipal-coalition-talks",
-      "slug": "da-invites-eff-mk-party-municipal-coalition-talks",
-      "title": "DA Makes U-Turn, Invites EFF and MK Party to Municipal Coalition Talks",
-      "summary": "In a major political shift, the Democratic Alliance formally invites the EFF and MK Party to municipal coalition talks across South Africa.",
-      "paragraphs": [
-        "In a surprising political shift, the Democratic Alliance (DA) has formally initiated coalition discussions with both the Economic Freedom Fighters (EFF) and the uMkhonto weSizwe (MK) Party as political parties scramble to form municipal coalition governments.",
-        "According to confirmation from the EFF to TimesLIVE, the party received an official letter from the DA expressing interest in working together at the municipal level. EFF leadership has reportedly already held an initial meeting with the DA regarding the proposal, though the party stated it has not yet issued a formal response.",
-        "Simultaneously, the DA is preparing to sit down with the MK Party within the next 48 hours. Speaking to the SABC, the MK Party’s national negotiator, Advocate Dali Mpofu, confirmed that the party has officially accepted the DA's invitation to begin coalition talks.",
-        "The move has sparked wide debate across the political landscape, given the DA's long-standing public stance against partnering with either party. The DA previously entered the Government of National Unity (GNU) explicitly to keep the EFF and MK Party out of national governance, frequently warning voters against what it termed a \"doomsday coalition\" involving the ANC, EFF, and MK Party. With meetings now underway and scheduled, all eyes are on how these unexpected negotiations will reshape local governance."
-      ],
-      "url": "https://www.nef123123.co.za/news/da-invites-eff-mk-party-municipal-coalition-talks",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/news/da-eff-mk-coalition.png",
-      "imageAlt": "EFF leader Julius Malema waving in an EFF cap surrounded by supporters",
-      "category": "SOUTH AFRICA · POLITICS",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "Sources cited: TimesLIVE & SABC",
-      "priority": "high",
-      "trendingScore": 545
-    },
-    {
-      "id": "desk:eff-omphile-maotwe-insourcing-bill-parliament",
-      "slug": "eff-omphile-maotwe-insourcing-bill-parliament",
-      "title": "EFF’s Omphile Maotwe Urges Swift Progress on Insourcing Bill After Four Years",
-      "summary": "EFF Treasurer-General Hon. Omphile Maotwe urges Parliament to advance the Insourcing Bill to the desirability stage after four years.",
-      "paragraphs": [
-        "In a video address from Parliament, EFF Treasurer-General and Member of Parliament Hon. Omphile Maotwe reflects on the four-year legislative journey of the Economic Freedom Fighters’ Insourcing Bill, which was first tabled in Parliament on 18 November 2022.",
-        "Hon. Maotwe confirms that key state institutions—including National Treasury, the Presidency, and the Department of Public Service and Administration (DPSA)—have all expressed support for insourcing, noting that the remaining outstanding matters relate strictly to the technicalities of implementation.",
-        "Addressing workers and the broader public, she stresses that the Insourcing Bill must now advance to the desirability stage without any further delays.",
-        "She warns that workers and ordinary citizens cannot be expected to wait indefinitely for the legislation to be enacted into law, calling for decisive parliamentary momentum to end precarious outsourcing."
-      ],
-      "url": "https://www.nef123123.co.za/news/eff-omphile-maotwe-insourcing-bill-parliament",
-      "externalUrl": "https://www.facebook.com/share/v/1JN4arz1oe/",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/news/eff-insourcing-bill-maotwe.jpg",
-      "imageAlt": "EFF Treasurer-General and MP Hon. Omphile Maotwe speaking outside Parliament on the EFF Insourcing Bill",
-      "category": "NEF123123 NEWS | PARLIAMENT",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "Economic Freedom Fighters · Parliament Reel",
-      "priority": "high",
-      "trendingScore": 545
-    },
-    {
-      "id": "desk:eff-sihle-lonzi-weekly-parliament-youth-initiative",
-      "slug": "eff-sihle-lonzi-weekly-parliament-youth-initiative",
-      "title": "EFF MP Hon. Sihle Lonzi Invites Students & Young Professionals Into Parliament Weekly",
-      "summary": "EFF MP Hon. Sihle Lonzi launches a weekly initiative inviting South African students and young professionals to observe Parliamentary committees.",
-      "paragraphs": [
-        "Standing on the steps of Parliament, Economic Freedom Fighters (EFF) Member of Parliament Hon. Sihle Lonzi announced a weekly initiative welcoming students and young professionals from across South Africa to attend and observe Parliamentary Portfolio Committee proceedings.",
-        "Hon. Lonzi explained that the programme is designed to give young citizens firsthand exposure to how Parliament operates, how oversight of government departments takes place, and how legislation and public budgets are interrogated.",
-        "He emphasised that youth must be brought closer to Parliament and given meaningful opportunities to participate in decisions shaping their future, rather than having their future discussed behind closed doors without their involvement."
-      ],
-      "url": "https://www.nef123123.co.za/news/eff-sihle-lonzi-weekly-parliament-youth-initiative",
-      "externalUrl": "https://www.facebook.com/share/v/1KMb6CGar7/",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/aistudio/Screenshot_2026-11-19_093542_1cad536d.png",
-      "imageAlt": "EFF Member of Parliament Hon. Sihle Lonzi posing with students and young professionals in front of the Parliament of South Africa backdrop",
-      "category": "NEF123123 NEWS | PARLIAMENT",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "Economic Freedom Fighters · Parliament Video",
-      "priority": "high",
-      "trendingScore": 545
-    },
-    {
-      "id": "desk:malema-past-warning-south-africa-water-crisis",
-      "slug": "malema-past-warning-south-africa-water-crisis",
-      "title": "Julius Malema’s Past Warning Comes True as South Africa’s Water Crisis Escalates",
-      "summary": "Julius Malema’s past warning on water shortages resurfaces as Bronkhorstspruit, Tshwane, and Johannesburg face escalating water restrictions.",
-      "paragraphs": [
-        "Julius Malema previously told communities facing water shortages to demand help from the party they voted for. Now, as reported from the ground, the water crisis has become a serious concern for South Africans across multiple municipalities.",
-        "In Bronkhorstspruit, desperate residents are forced to fetch water from a local stream after a chlorine issue at the water treatment facility left over 500 people hospitalised with stomach cramps.",
-        "Since 20 October, the City of Tshwane has restricted residents in affected areas to using tap water only to flush toilets as municipal water supply and safety pressures mount.",
-        "Meanwhile, the City of Johannesburg is implementing Level 2 water restrictions starting on the 21st—banning the watering of gardens and hosing down of driveways to support strained reservoir levels while multiple areas remain without water."
-      ],
-      "url": "https://www.nef123123.co.za/news/malema-past-warning-south-africa-water-crisis",
-      "externalUrl": "https://www.facebook.com/share/v/1Drffe8xqh/",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://www.nef123123.co.za/assets/news/malema-water-crisis-warning.jpg",
-      "imageAlt": "NEF123123 video report featuring Julius Malema and Bronkhorstspruit residents facing a worsening water crisis",
-      "category": "NEF123123 NEWS | SOUTH AFRICA",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 · Facebook Video",
-      "priority": "critical",
-      "trendingScore": 1045
-    },
-    {
-      "id": "desk:land-resources-shared-prosperity",
-      "slug": "land-resources-shared-prosperity",
-      "title": "Land, resources and the promise of shared prosperity",
-      "summary": "How equitable land tenure, local mineral beneficiation, and stewardship turn Africa’s natural wealth into durable, shared prosperity.",
-      "paragraphs": [
-        "Land and natural resources form the foundation of Africa’s economic potential—spanning fertile arable soils, freshwater basins, critical transition minerals, and renewable energy corridors.",
-        "For decades, raw resource extraction without local beneficiation exported jobs and industrial margins abroad while leaving host communities vulnerable to ecological strain and volatile boom-and-bust cycles.",
-        "A stewardship-driven model places equitable land tenure, environmental restoration, and domestic mineral and agricultural processing at the centre of national development strategies.",
-        "By pairing fair ownership frameworks with accessible credit, extension services, and community equity stakes, Africa’s natural wealth can anchor broad-based opportunity and shared prosperity across both rural and urban communities."
-      ],
-      "url": "https://www.nef123123.co.za/news/land-resources-shared-prosperity",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=1200&q=85",
-      "imageAlt": "Hands holding soil and a seedling",
-      "category": "LAND & RESOURCES",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 Perspective · Land & Resources",
-      "priority": "high",
-      "trendingScore": 545
-    },
-    {
-      "id": "desk:continental-value-addition-local-manufacturing",
-      "slug": "continental-value-addition-local-manufacturing",
-      "title": "Continental Value Addition & Local Manufacturing",
-      "summary": "Why shifting from raw commodity exports to African beneficiation and local manufacturing strengthens jobs, currencies, and economic sovereignty.",
-      "paragraphs": [
-        "Across Africa’s industrial corridors, policy attention is increasingly shifting away from exporting raw commodities and toward domestic beneficiation, component assembly, and finished-goods manufacturing.",
-        "Economists note that exporting unprocessed minerals and agricultural crops transfers the highest-margin stages of production—and the skilled engineering, logistics, and fabrication jobs tied to them—to external markets.",
-        "Expanding special industrial zones powered by reliable electricity, regional rail links, and technical training colleges enables domestic enterprises to turn local raw materials into construction steel, processed foods, pharmaceuticals, and clean-energy hardware.",
-        "Retaining value addition on the continent strengthens currency stability, widens the tax base for public services, and creates durable pathways for youth employment and technological sovereignty."
-      ],
-      "url": "https://www.nef123123.co.za/news/continental-value-addition-local-manufacturing",
-      "isInternalArticle": true,
-      "publishedAt": "2026-04-15T08:00:00.000Z",
-      "updatedAt": "2026-04-15T08:00:00.000Z",
-      "imageUrl": "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=85",
-      "imageAlt": "Industrial production facility",
-      "category": "INDUSTRIALISATION",
-      "desk": "NEF123123 Intelligence Desk",
-      "publisherName": "NEF123123 Editorial Desk · Industrialisation",
-      "priority": "high",
-      "trendingScore": 545
+      "trendingScore": 770
     }
   ],
-  "lastAttemptedAt": "2026-12-29T04:13:27.987Z",
+  "lastAttemptedAt": "2026-12-29T11:52:41.664Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
   "sourceStatus": [
     {
+      "id": "eff-site:wp",
+      "status": "unavailable",
+      "eligible": 0
+    },
+    {
+      "id": "eff-site",
+      "status": "unavailable",
+      "eligible": 0
+    },
+    {
+      "id": "groundup",
+      "status": "no-eligible-reports",
+      "eligible": 0
+    },
+    {
+      "id": "mg",
+      "status": "unavailable",
+      "eligible": 0
+    },
+    {
+      "id": "timeslive",
+      "status": "unavailable",
+      "eligible": 0
+    },
+    {
+      "id": "sabc-politics",
+      "status": "unavailable",
+      "eligible": 0
+    },
+    {
+      "id": "bbc-africa",
+      "status": "available",
+      "eligible": 5
+    },
+    {
+      "id": "france24-africa",
+      "status": "available",
+      "eligible": 13
+    },
+    {
+      "id": "bbc-world",
+      "status": "no-eligible-reports",
+      "eligible": 0
+    },
+    {
+      "id": "aj-world",
+      "status": "no-eligible-reports",
+      "eligible": 0
+    },
+    {
+      "id": "france24-world",
+      "status": "no-eligible-reports",
+      "eligible": 0
+    },
+    {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 35
+      "eligible": 39
     },
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 19
+      "eligible": 18
     },
     {
       "id": "businesstech-sa",
