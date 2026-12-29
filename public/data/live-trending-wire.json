@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-29",
-  "updatedAt": "2026-12-29T17:10:24.899Z",
+  "updatedAt": "2026-12-29T17:59:18.547Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -14,11 +14,11 @@
   ],
   "counts": {
     "total": 40,
-    "critical": 10,
-    "high": 30,
+    "critical": 9,
+    "high": 31,
     "intelligenceDesk": 0,
     "breakingWire": 40,
-    "excludedNonPriority": 57,
+    "excludedNonPriority": 55,
     "duplicatesBlocked": 0
   },
   "items": [
@@ -41,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1389
+      "trendingScore": 1388
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -62,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 888
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -83,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 886
+      "trendingScore": 885
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
@@ -104,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 880
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -125,28 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 865
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
-      "slug": null,
-      "title": "Raining into 2027? What weather to expect on New Year’s Eve",
-      "summary": "Saws has urged residents to remain alert to changing weather conditions during the festive season.",
-      "paragraphs": [
-        "Saws has urged residents to remain alert to changing weather conditions during the festive season."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T11:33:18.000Z",
-      "updatedAt": "2026-12-29T11:33:18.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks-1.jpg",
-      "imageAlt": "Raining into 2027? What weather to expect on New Year’s Eve",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1382
+      "trendingScore": 864
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -167,7 +146,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 882
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
+      "slug": null,
+      "title": "Raining into 2027? What weather to expect on New Year’s Eve",
+      "summary": "Saws has urged residents to remain alert to changing weather conditions during the festive season.",
+      "paragraphs": [
+        "Saws has urged residents to remain alert to changing weather conditions during the festive season."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T11:33:18.000Z",
+      "updatedAt": "2026-12-29T11:33:18.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks-1.jpg",
+      "imageAlt": "Raining into 2027? What weather to expect on New Year’s Eve",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1380
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -188,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 877
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -209,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 880
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -230,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 878
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 861
+      "trendingScore": 860
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 838
+      "trendingScore": 837
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 878
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -314,133 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 858
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "slug": null,
-      "title": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
-      "summary": "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…",
-      "paragraphs": [
-        "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T17:48:23.000Z",
-      "updatedAt": "2026-12-28T17:48:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/W1o3eodcK9fbQYZCssuayeWD-NE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-IMC-Ekurhuleni01_902368.jpg",
-      "imageAlt": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 855
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T14:53:41.000Z",
-      "updatedAt": "2026-12-27T14:53:41.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-28-December-2026.jpg",
-      "imageAlt": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1315
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
-      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
-      "paragraphs": [
-        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T21:24:24.000Z",
-      "updatedAt": "2026-12-28T21:24:24.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1360
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
-      "summary": "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia.",
-      "paragraphs": [
-        "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T09:39:05.000Z",
-      "updatedAt": "2026-12-29T09:39:05.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/KyvvaQhSgYFo6jcpaTkkjaBPF3Y=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Youth-Movements-2_122374.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 879
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
-      "summary": "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub.",
-      "paragraphs": [
-        "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:28:03.000Z",
-      "updatedAt": "2026-12-28T16:28:03.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/45wsEhO1PcnXCkYPkdLkbC3sNjE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-data-centre_465678.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1353
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Person of the Year runner-up: Justice Mbuyiseli Madlanga",
-      "summary": "He has dealt with some of South Africa’s most controversial and notorious figures dominating the law enforcement infiltration scandal. And he’s done so with respect, wit and loads of patience.",
-      "paragraphs": [
-        "He has dealt with some of South Africa’s most controversial and notorious figures dominating the law enforcement infiltration scandal. And he’s done so with respect, wit and loads of patience."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T15:52:11.000Z",
-      "updatedAt": "2026-12-28T15:52:11.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/L_NvMfuzNJIF2gT3KqY6xLzHXQ0=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Justice-MbuyiseliMadlanga_618294.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Person of the Year runner-up: Justice Mbuyiseli Madlanga",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1352
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -461,7 +335,91 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1347
+      "trendingScore": 1345
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T14:53:41.000Z",
+      "updatedAt": "2026-12-27T14:53:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-28-December-2026.jpg",
+      "imageAlt": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1313
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
+      "paragraphs": [
+        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T21:24:24.000Z",
+      "updatedAt": "2026-12-28T21:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1359
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
+      "summary": "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia.",
+      "paragraphs": [
+        "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T09:39:05.000Z",
+      "updatedAt": "2026-12-29T09:39:05.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/KyvvaQhSgYFo6jcpaTkkjaBPF3Y=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Youth-Movements-2_122374.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 877
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
+      "summary": "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub.",
+      "paragraphs": [
+        "The global data centre boom is intensifying pressure on scarce electricity and water, raising urgent questions about South Africa’s plans to become an AI hub."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-data-centres/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T16:28:03.000Z",
+      "updatedAt": "2026-12-28T16:28:03.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/45wsEhO1PcnXCkYPkdLkbC3sNjE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-data-centre_465678.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Data Centres",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1352
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -482,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1308
+      "trendingScore": 1307
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -503,7 +461,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1306
+      "trendingScore": 1305
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
+      "slug": null,
+      "title": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
+      "summary": "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…",
+      "paragraphs": [
+        "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T17:48:23.000Z",
+      "updatedAt": "2026-12-28T17:48:23.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/W1o3eodcK9fbQYZCssuayeWD-NE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-IMC-Ekurhuleni01_902368.jpg",
+      "imageAlt": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 854
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
@@ -524,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 853
+      "trendingScore": 852
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-runner-up-makhado-colliery/",
@@ -541,48 +520,6 @@
       "updatedAt": "2026-12-28T16:41:50.000Z",
       "imageUrl": "https://cdn.dailymaverick.co.za/i/AWepJjvM1V0PzqVRWT5-ns-k-ys=/800x0/smart/filters:strip_exif()/file/attachments/3001/makhado_971323.jpg",
       "imageAlt": "PEOPLE OF THE YEAR 2026: Earth Dirtbag of the Year runner-up: Makhado Colliery",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 853
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
-      "summary": "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets.",
-      "paragraphs": [
-        "Through Jozi My Jozi, Nando’s co-founder Robbie Brozin is turning brand-building power towards Johannesburg’s renewal, supporting entrepreneurs, creatives and safer, more vibrant streets."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-robbie-brozin/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:14:09.000Z",
-      "updatedAt": "2026-12-28T16:14:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yw1bUB7XhVVwWs6R74slq3S0meE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-robbie-Brozin_590539.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Robbie Brozin",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 853
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
-      "summary": "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure.",
-      "paragraphs": [
-        "Adrian Gore’s Discovery delivered record results in 2026, while Vitality scaled globally and his public-private partnership push targeted Johannesburg’s failing infrastructure."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-business-person-of-the-year-runner-up-adrian-gore/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:10:09.000Z",
-      "updatedAt": "2026-12-28T16:10:09.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/hTrBM5Go3qTEAWtlaT9-pTKlv-4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-adrian-gore_809456.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Business Person of the Year runner-up: Adrian Gore",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
@@ -608,28 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 849
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
-      "slug": null,
-      "title": "STATE OF OUR BEACHES: Eastern Cape beaches — Blue Flag status offers hope amid pollution concerns",
-      "summary": "Amid the summer holiday season, an investigation into Eastern Cape coastal waters reveals a stark contrast: while municipalities like Ndlambe and Kouga maintain pristine Blue Flag standards, Nelson Mandela Bay and Buffa…",
-      "paragraphs": [
-        "Amid the summer holiday season, an investigation into Eastern Cape coastal waters reveals a stark contrast: while municipalities like Ndlambe and Kouga maintain pristine Blue Flag standards, Nelson Mandela Bay and Buffa…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-eastern-cape-beaches-blue-flag-status-offers-hope-amid-pollution-concerns/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T12:31:25.000Z",
-      "updatedAt": "2026-12-28T12:31:25.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yttun0kr4NH5pqervY61MKGnYAo=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Kyran-Beaches1_417346.jpg",
-      "imageAlt": "STATE OF OUR BEACHES: Eastern Cape beaches — Blue Flag status offers hope amid pollution concerns",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 848
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -650,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 841
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -671,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 841
+      "trendingScore": 839
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -692,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 837
+      "trendingScore": 836
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -713,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 811
+      "trendingScore": 810
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -734,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 807
+      "trendingScore": 806
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -755,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 794
+      "trendingScore": 793
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -776,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 777
+      "trendingScore": 776
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
@@ -797,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 772
+      "trendingScore": 771
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
@@ -818,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "critical",
-      "trendingScore": 1272
+      "trendingScore": 1270
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/from-ai-to-online-learning-techs-impact-on-sas-education-in-2027/",
@@ -839,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 771
+      "trendingScore": 770
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/ramaphosa-mourns-killed-devastating-floods-wreak-havoc-drc/",
@@ -860,10 +776,94 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 771
+      "trendingScore": 770
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "slug": null,
+      "title": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "summary": "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century.",
+      "paragraphs": [
+        "The event celebrates Cape Town's rich cultural heritage, rooted in the 19th century."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/kaapse-klopse-2027-tweede-nuwe-jaar-parade-route-dates-revealed/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T09:28:34.000Z",
+      "updatedAt": "2026-12-26T09:28:34.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/happy-moments-3.jpg",
+      "imageAlt": "Kaapse Klopse 2027: Tweede Nuwe Jaar parade route and dates revealed",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 769
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "slug": null,
+      "title": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "summary": "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party",
+      "paragraphs": [
+        "From chief whips to deputy leaders, several prominent figures have lost their positions in the MK party"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/jacob-zumas-mk-party-reshuffles-suspensions-and-exits/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T07:01:00.000Z",
+      "updatedAt": "2026-12-26T07:01:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Zuma-1200x800-1.jpg",
+      "imageAlt": "Jacob Zuma’s MK party reshuffles: A year of suspensions and exits",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 766
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "slug": null,
+      "title": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "summary": "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town.",
+      "paragraphs": [
+        "Fans responded to a call by Springbok coach Rassie Erasmus to pull through for a 5km walk at the Blouberg Beach in Cape Town."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/rassie-erasmus-rallies-thousands-powerful-message/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T03:44:33.000Z",
+      "updatedAt": "2026-12-26T03:44:33.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Rassie-Erasmus-1.jpg",
+      "imageAlt": "WATCH: ‘Let’s mind each other’: Rassie Erasmus rallies thousands with message of unity",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 761
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "slug": null,
+      "title": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
+      "summary": "The court ruled that the department would be liable for any damages eventually proved.",
+      "paragraphs": [
+        "The court ruled that the department would be liable for any damages eventually proved."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/courts/department-negligence-abalone-poacher-robben-island/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-25T12:27:14.000Z",
+      "updatedAt": "2026-12-25T12:27:14.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Western-Cape-High-Court-negligence-abalone-poacher.jpg",
+      "imageAlt": "State held liable after patrol boat kills abalone poacher and injures another near Robben Island",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 738
     }
   ],
-  "lastAttemptedAt": "2026-12-29T17:10:24.899Z",
+  "lastAttemptedAt": "2026-12-29T17:59:18.547Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -905,8 +905,8 @@
     },
     {
       "id": "france24-africa",
-      "status": "available",
-      "eligible": 13
+      "status": "unavailable",
+      "eligible": 0
     },
     {
       "id": "bbc-world",
@@ -931,7 +931,7 @@
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 19
+      "eligible": 15
     },
     {
       "id": "businesstech-sa",
