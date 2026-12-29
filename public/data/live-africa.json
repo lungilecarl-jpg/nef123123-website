@@ -1,6 +1,6 @@
 {
   "title": "NEF123123 Africa",
-  "updateCadence": "10 minutes",
+  "updateCadence": "6-hour editions with incoming breaking news",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-29",
   "updatedAt": "2026-12-29T03:58:36.408Z",
@@ -543,28 +543,24 @@
     }
   ],
   "focus": {
-    "slot": 62448,
+    "slot": 83267,
+    "leads": [
+      "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "bbc-africa:https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+      "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
+      "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss"
+    ],
     "ids": [
+      "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc"
+    ],
+    "previous": [
       "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
       "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
       "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
       "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms"
-    ],
-    "images": [
-      "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/b120/live/497e2630-0250-11f2-b462-6bbda1ac84cb.jpg",
-      "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/833b/live/77b25790-fd7a-11f1-bba7-8df62552dfa9.jpg",
-      "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
-      "https://s.france24.com/media/display/8a2c52d4-fe4e-11f1-afdf-c96e65c7c051/w:1024/p:16x9/1869f64c43500a73a3b402c2784a3557b4c0c2e6.jpg"
-    ],
-    "previous": [
-      "https://s.france24.com/media/display/796f2aa2-0056-11f2-bad0-b345180e84f4/w:1024/p:16x9/EN-20261225-121029-121159-CS.jpg",
-      "https://s.france24.com/media/display/a0432aa2-014b-11f2-b1b2-dda51d11c6f2/w:1024/p:16x9/EN-20261226-160139-160337-CS.jpg",
-      "https://s.france24.com/media/display/4b518d56-f578-11f1-ae8c-efe0e62d6892/w:1024/p:16x9/Screenshot-2026-12-10-at-16-41-02.png",
-      "https://s.france24.com/media/display/92e6f880-fed4-11f1-8583-c96e65c7c051/w:1024/p:16x9/2026-12-23T091417Z-253141562-RC2JDPAL3BDT-RTRMADP-3-HEALTH-EBOLA-KENYA.jpg",
-      "https://s.france24.com/media/display/6de90b70-fd82-11f1-8fca-216aed18483f/w:1024/p:16x9/DL00006193-VOD-00023653-01.jpg",
-      "https://s.france24.com/media/display/50e6d25a-fdb9-11f1-bf5c-dda51d11c6f2/w:1024/p:16x9/e4c2c5d86fa3a7b113df7b995de7a24e5143b3a8.jpg",
-      "https://s.france24.com/media/display/ca8a872e-0065-11f2-a903-216aed18483f/w:1024/p:16x9/EN-20261225-140905-141022-CS.jpg",
-      "https://s.france24.com/media/display/8a2c52d4-fe4e-11f1-afdf-c96e65c7c051/w:1024/p:16x9/1869f64c43500a73a3b402c2784a3557b4c0c2e6.jpg"
     ]
   }
 }

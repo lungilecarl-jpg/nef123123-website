@@ -521,27 +521,43 @@ const SAST_OFFSET_MS=2*60*60*1000;
 
 // Africa in Focus shares the live regional feed. Keep each publisher's photo,
 // title and destination together, both in the published HTML and on open tabs.
-const FOCUS_PERIOD = 8 * 60 * 60 * 1000;
+const FOCUS_PERIOD = 6 * 60 * 60 * 1000;
 const FOCUS_TOPICS = /\b(development|infrastructure|electricity|energy|land|agriculture|farmers?|resources?|minerals?|mining|oil|gas|trade|econom(?:y|ic)|debt|banking|central banks?|investment|finance|loan|funding|IMF|jobs?|poverty|rights|sovereignty|democracy|elections?|sanctions|African Union|AfCFTA)\b/i;
 
 export function africaEdition(items, now, history = null) {
   const slot = Math.floor((now + SAST_OFFSET_MS) / FOCUS_PERIOD);
   const nextChange = (slot + 1) * FOCUS_PERIOD - SAST_OFFSET_MS;
-  const lead = items.slice(0, 4);
+  const same = history?.slot === slot;
+  const last = [...(history?.leads || []), ...(history?.ids || [])];
+  const recent = same ? history.previous || [] : last;
+  const start = nextChange - FOCUS_PERIOD;
+  const newest = Math.max(...items.map(item => Date.parse(item.publishedAt)));
+  const score = item => Date.parse(item.publishedAt) / 3600000 +
+    (item.priority === 'critical' ? 10 : 0) + (FOCUS_TOPICS.test(item.title) ? 3 : 0) +
+    Math.min(4, Math.max(0, Number(item.trendingScore) || 0) / 400);
+  // Fresh incoming news wins. Rotate within age bands to avoid promoting
+  // week-old reports above current reporting just because they are unseen.
+  function rank(item) {
+    const published = Date.parse(item.publishedAt);
+    if (published >= start) return 0;
+    const age = newest - published;
+    const band = age <= 48*3600000 ? 1 : age <= 96*3600000 ? 3 : 5;
+    return band + Number(recent.includes(item.id));
+  }
+  const ordered = [...items].sort((a,b) => rank(a)-rank(b) || score(b)-score(a));
   const key = url => url.split(/[?#]/)[0].replace(/\/$/, '');
   const title = item => item.title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  const photos = new Set(lead.map(item => key(item.imageUrl)));
-  const links = new Set(lead.map(item => key(item.url)));
-  const headlines = new Set(lead.map(title));
+  const photos = new Set();
+  const links = new Set();
+  const headlines = new Set();
   // Different publishers often cover the same event with different wording.
   // Match a common count plus at least two distinctive terms, not a country alone.
   const terms = item => new Set((item.title + ' ' + (item.summary || '')).toLowerCase()
     .match(/\b(?:[a-z]{5,}|[0-9]{2,})\b/g)?.filter(word =>
       !/^(?:killed|people|least|after|their|about|which|would|other|there|since|region|country|according|during|president|africa|south|20\d\d)$/.test(word))
     .map(word => word.replace(/(ing|s)$/, '')));
-  const covered = lead.map(terms);
-  const newest = Math.max(...items.map(item => Date.parse(item.publishedAt)));
-  const candidates = items.slice(4).filter(item => {
+  const covered = [];
+  const candidates = ordered.filter(item => {
     if (newest - Date.parse(item.publishedAt) > 7 * 86400000) return false;
     const photo = key(item.imageUrl), link = key(item.url), headline = title(item);
     if (photos.has(photo) || links.has(link) || headlines.has(headline)) return false;
@@ -557,32 +573,25 @@ export function africaEdition(items, now, history = null) {
     return true;
   });
 
-  // Fill gaps as leads change. At the next SAST boundary use unseen reports
-  // first, then older selections only if the publishers supplied too few.
-  const ids = Array.isArray(history?.ids) ? history.ids : [];
-  const same = history?.slot === slot;
-  const previous = Array.isArray(history?.previous) ? history.previous : [];
-  const images = Array.isArray(history?.images) ? history.images : [];
-  const recent = same ? previous : [...images, ...previous.slice(0, 4)];
-  const score = item => Date.parse(item.publishedAt) / 3600000 +
-    (FOCUS_TOPICS.test(item.title) ? 60 : FOCUS_TOPICS.test(item.summary) ? 12 : 0) +
-    (item.priority === 'critical' ? 12 : 0);
-  const rank = item => {
-    const index = same ? ids.indexOf(item.id) : -1;
-    if (index >= 0) return index;
-    const prior = recent.indexOf(key(item.imageUrl));
-    return prior < 0 ? 5 : prior < 4 ? 7 : 6;
-  };
-  const focus = candidates.sort((a,b) => rank(a) - rank(b) || score(b) - score(a)).slice(0,4);
-  // Even a small edition can move a returning report away from its last position.
-  if (!same && focus.length > 1) {
-    for (let i = 0; i < focus.length && focus.some((item,j) => item.id === ids[j]); i++) {
-      focus.push(focus.shift());
+  // Keep the freshest lead visible. With a small pool, vary the rest
+  // within the same age band without changing stories during a slot.
+  if (candidates.length > 4 && candidates.length < 16) {
+    for (let first = 1; first < candidates.length;) {
+      let end = first+1;
+      while (end < candidates.length && rank(candidates[end]) === rank(candidates[first])) end++;
+      if (rank(candidates[first]) > 0) {
+        const group = candidates.slice(first,end);
+        const offset = slot % group.length;
+        candidates.splice(first,group.length,...group.slice(offset),...group.slice(0,offset));
+      }
+      first = end;
     }
   }
-  return { lead, focus, nextChange, history: {
-    slot, ids: focus.map(item => item.id), images: focus.map(item => key(item.imageUrl)), previous: recent,
-  } };
+  const lead = candidates.slice(0,4);
+  const focus = candidates.slice(4,8);
+  return {lead, focus, nextChange, history:{
+    slot, leads:lead.map(item=>item.id), ids:focus.map(item=>item.id), previous:recent
+  }};
 }
 
 export function affiliateSlot(now=Date.now()){

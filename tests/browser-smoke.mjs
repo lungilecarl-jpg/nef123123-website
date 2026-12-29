@@ -1138,7 +1138,7 @@ try {
       // Keep the rollover test independent of how many stories the publishers have today.
       const regional=await (await page.request.get(origin+'/data/live-africa.json')).json();
       regional.items=Array.from({length:16},(_,i)=>({
-        ...regional.items[0], id:'qa-focus-'+i, title:'Regional update '+i, summary:'Report',
+        ...regional.items[0], publishedAt:'2026-12-25T20:00:00Z', id:'qa-focus-'+i, title:'Regional update '+i, summary:'Report',
         url:'https://example.com/africa/'+i, imageUrl:'https://example.com/'+i+'.jpg',
       }));
       delete regional.focus;
@@ -1170,13 +1170,14 @@ try {
       };
       const posts=await card.locator('.malema-post').allTextContents();
       await expectPicture(0);
-      await page.waitForFunction(()=>document.querySelector('#africaFocusStatus')?.textContent.includes('08:00'));
+      await page.clock.fastForward(60000);
+      await expectPicture(1);
+      await page.waitForFunction(()=>document.querySelector('#africaFocusStatus')?.textContent.includes('12:00'));
       const photos=()=>page.locator('#africaFocusGrid img').evaluateAll(nodes=>nodes.map(el=>el.getAttribute('src')));
       const before=await photos();
       assert.equal(before.length,4);
-      await page.clock.fastForward(60000);
-      await expectPicture(1);
-      await page.waitForFunction(()=>document.querySelector('#africaFocusStatus')?.textContent.includes('16:00'));
+      await page.clock.fastForward(period/2);
+      await page.waitForFunction(()=>document.querySelector('#africaFocusStatus')?.textContent.includes('18:00'));
       const after=await photos();
       assert.equal(after.length,4);
       assert.ok(after.every(src=>!before.includes(src)), 'Focus photos must change at the SAST boundary');
@@ -1185,8 +1186,8 @@ try {
         card.querySelector('.msn-card-media-link').href
       ]));
       assert.ok(rows.every(([title,img,href])=>regional.items.some(item=>item.title===title&&item.imageUrl===img&&item.url===href)));
-      console.log('BROWSER_AFRICA_FOCUS four matched photos, links and headlines rotated at 08:00 SAST');
-      await page.clock.fastForward(period);
+      console.log('BROWSER_AFRICA_FOCUS four matched photos, links and headlines rotated at 12:00 SAST');
+      await page.clock.fastForward(period/2);
       await expectPicture(2);
       await page.clock.fastForward(period);
       await expectPicture(3);

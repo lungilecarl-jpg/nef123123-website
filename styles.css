@@ -8312,3 +8312,28 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #malemaXCard { position:relative; }
 #latest-news #latestNewsMsnGrid > #effChristmasCard .story-body h3 a { -webkit-line-clamp:unset; }
 #effChristmasCard .christmas-play { position:absolute; top:12px; left:12px; z-index:1; padding:7px 11px; border-radius:7px; color:white; background:#101b24e6; font:700 13px/1.4 system-ui,sans-serif; }
+
+/* Keep the jobs link stretched across the tile, with a separate funding target. */
+#jobCentreCard { position:relative; isolation:isolate; }
+#jobCentreCard .job-links a:first-child { position:static; }
+#jobCentreCard .job-links a:first-child::after { content:""; position:absolute; inset:0; z-index:1; cursor:pointer; }
+#jobCentreCard .job-links a + a { position:relative; z-index:2; }
+#jobCentreCard:focus-within { outline:3px solid #1684c5; outline-offset:2px; }
+
+/* One shared grid for news, videos and slide cards. */
+#latest-news #latestNewsMsnGrid { gap:12px; grid-auto-flow:row; }
+#latest-news #latestNewsMsnGrid > .hero-side-stack { display:contents; }
+#latest-news #latestNewsMsnGrid > article.msn-card,
+#latest-news #latestNewsMsnGrid > .hero-side-stack > article.msn-mini-slider-card {
+  grid-column:auto; grid-row:auto; min-width:0; height:355px; min-height:355px;
+  border-radius:10px; margin:0; box-sizing:border-box;
+}
+#latest-news #latestNewsMsnGrid > .live-wire-empty-card { grid-column:1/-1; }
+#latest-news #weather { margin-top:12px; min-height:0; height:auto; border-radius:10px; overflow:hidden; }
+#latest-news #weatherCompactTrigger { height:auto; min-height:0; width:100%; }
+@media(min-width:800px) {
+  #latest-news #weatherCompactTrigger { display:grid; grid-template-columns:2fr 1fr; align-items:stretch; }
+  #latest-news #weatherCompactTrigger .hero-side-weather-thumb { min-height:0; height:auto; display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:16px; }
+  #latest-news #weatherCompactTrigger .hero-side-copy { display:flex; flex-direction:column; justify-content:center; text-align:left; }
+  #latest-news #weatherCompactTrigger .hero-weather-visual-top { height:auto; }
+}

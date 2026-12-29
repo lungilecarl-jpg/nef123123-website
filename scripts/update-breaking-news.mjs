@@ -17,14 +17,16 @@ export const AFRICA_FEEDS = [
 // Skip deployments for clock changes, feed counts and decaying scores alone.
 export function editionKey(snapshot) {
   return JSON.stringify({
-    focus: snapshot.focus?.ids,
+    slot: snapshot.focus?.slot, leads: snapshot.focus?.leads, focus: snapshot.focus?.ids,
     status: snapshot.sourceStatus.map(s => [s.id, s.status]),
     items: snapshot.items.map(({trendingScore, ...report}) => report),
   });
 }
 
 export function syncAfrica(html, snapshot) {
-  const lead = snapshot.items.slice(0, 4);
+  const lead = snapshot.focus?.leads
+    ? snapshot.focus.leads.map(id => snapshot.items.find(item => item.id === id)).filter(Boolean)
+    : africaEdition(snapshot.items, Date.parse(snapshot.updatedAt)).lead;
   const focus = snapshot.focus
     ? snapshot.focus.ids.map(id => snapshot.items.find(item => item.id === id)).filter(Boolean)
     : africaEdition(snapshot.items, Date.parse(snapshot.updatedAt)).focus;
@@ -68,7 +70,8 @@ export async function refreshBreakingNews({dir = root, nowMs = Date.now(), fetch
           snapshot.counts[item.priority]++;
         }
       }
-      const selectionTime = snapshot.staleFallback ? Date.parse(snapshot.updatedAt) : nowMs;
+      const selectionTime = nowMs;
+      snapshot.updateCadence = '6-hour editions with incoming breaking news';
       snapshot.focus = africaEdition(snapshot.items, selectionTime, previous?.focus).history;
     }
     console.log(name, snapshot.sourceStatus);

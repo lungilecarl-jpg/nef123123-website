@@ -5084,7 +5084,7 @@ document.addEventListener('keydown', (event) => {
   let pageCount = 1;
   let searching = Boolean(searchInput?.value.trim());
   const newsFeatures = [...gridEl.querySelectorAll(':scope > .news-feature')];
-  const slidesAnchor = newsFeatures[0] || document.getElementById('weather') || gridEl.querySelector('.hero-side-stack');
+  const slidesAnchor = newsFeatures[0] || gridEl.querySelector('.hero-side-stack');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
   const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
 
@@ -5797,16 +5797,17 @@ document.addEventListener('keydown', (event) => {
         africaStatus.textContent = lastLabel + ' · Refresh when ready';
         return;
       }
-      if (leads !== leadKey) {
+      if (leads !== leadKey || time !== lastTime) {
         const previous = new Set([...africa.children].map(el => el.dataset.wireId));
         const fresh = lead.find(item => !previous.has(item.id) && Date.parse(item.publishedAt) > lastTime);
-        africa.replaceChildren(...lead.map(item => createWireCard(item, 'africaLive')));
+        if (leads !== leadKey) africa.replaceChildren(...lead.map(item => createWireCard(item, 'africaLive')));
         const alert = lastTime && fresh ? (fresh.priority === 'critical' ? 'Breaking' : 'New report') + ' · ' : '';
-        lastLabel = alert + 'Updated ' + new Date(time).toLocaleString('en-ZA', {
+        lastLabel = alert + 'Source update ' + new Date(time).toLocaleString('en-ZA', {
           timeZone:'Africa/Johannesburg', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'
         }) + ' SAST';
       }
-      if (features !== focusKey && focus.length) {
+      if (features !== focusKey) {
+        focusGrid.hidden = !focus.length;
         focusGrid.replaceChildren(...focus.map(item => createWireCard(item, 'africaFocus')));
       }
       if (searching && (leads !== leadKey || features !== focusKey)) applyPortalSearch(false);
@@ -5814,11 +5815,11 @@ document.addEventListener('keydown', (event) => {
       focusKey = features;
       lastTime = time;
       saved = {...snapshot, focus:history, nextChange};
-      const label = lastLabel + (snapshot.staleFallback ? ' · Saved reports' :
+      const label = lastLabel + (snapshot.staleFallback || now - time > 21600000 ? ' · Saved reports' :
         snapshot.partialRefresh ? ' · Partial source refresh' : '');
       if (africaStatus.textContent !== label) africaStatus.textContent = label;
       if (focusStatus) {
-        const stale = !focus.length || snapshot.staleFallback || now - time > 86400000;
+        const stale = !focus.length || snapshot.staleFallback || now - time > 21600000;
         focusStatus.textContent = (stale ? 'Saved reports · ' : '') +
           'Next edition ' + schedule.format(nextChange) + ' SAST';
       }
@@ -5831,7 +5832,8 @@ document.addEventListener('keydown', (event) => {
       try {
         const snapshot = await getFeedJson('/data/live-africa.json', {cache:'no-cache'});
         // Keep a local rollover stable while the scheduled publisher catches up.
-        if (saved && snapshot.updatedAt === saved.updatedAt) snapshot.focus = saved.focus;
+        if (saved && snapshot.updatedAt === saved.updatedAt &&
+            (!snapshot.focus || snapshot.focus.slot < saved.focus.slot)) snapshot.focus = saved.focus;
         showAfrica(snapshot);
       } catch {
         africaStatus.textContent = lastLabel + ' · Refresh unavailable';
