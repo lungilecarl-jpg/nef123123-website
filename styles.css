@@ -7978,8 +7978,8 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 
 
-/* Permanent clickable X portrait, adjacent to EFF contact services. */
-#top-stories .malema-x-card {
+/* X portrait and posts above the footer. */
+#malema-updates .malema-x-card {
   height:auto; min-height:355px; padding:0;
   display:flex; flex-direction:column; gap:0;
 }
@@ -8292,3 +8292,40 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .video-report { display:flex; flex-direction:column-reverse; gap:8px; }
   .video-cover { width:min(100%,300px); }
 }
+
+/* Job Centre and the NEF123123 emblem */
+#jobCentreCard {
+  min-height:359px; padding:16px clamp(12px,1.2vw,20px) 13px; gap:9px;
+  align-items:center; justify-content:center; text-align:center;
+  background:radial-gradient(ellipse 78% 36% at 50% 21%,#fff9,transparent),
+    linear-gradient(180deg,#289ad8,#caedff 31%,#fff 57%);
+  color:#061422; border:1px solid #8bbdd8;
+}
+#jobCentreCard img {
+  width:90px; height:90px; border-radius:50%; object-fit:contain;
+  box-shadow:0 3px 10px #062f5238;
+}
+#jobCentreTitle { margin:0; color:#07111c; font:900 clamp(28px,2.25vw,36px)/1.07 system-ui,sans-serif; letter-spacing:-1.1px; }
+#jobCentreTitle::after { content:""; display:block; width:46px; height:4px; background:#ed242a; border-radius:4px; margin:7px auto 0; }
+#jobCentreCard p { margin:0; max-width:34ch; color:#19354a; font:500 14px/1.35 system-ui,sans-serif; }
+#jobCentreCard .job-links { width:100%; max-width:370px; display:grid; gap:6px; }
+#jobCentreCard a {
+  display:flex; align-items:center; justify-content:space-between; gap:4px; text-align:left;
+  min-height:44px; padding:7px 13px; border-radius:7px; font:750 14px/1.2 system-ui,sans-serif;
+  text-decoration:none; color:#fff; background:#c21522;
+}
+#jobCentreCard a + a { background:#07588e; }
+#jobCentreCard a span { font-size:20px; }
+#jobCentreCard a:hover { background:#071c2c; }
+#jobCentreCard a:focus-visible { outline:3px solid #071c2c; outline-offset:2px; }
+#jobCentreCard small { color:#394e61; font:600 12px/1.25 system-ui,sans-serif; }
+#malema-updates { margin-block:18px; }
+#malema-updates .malema-x-card { max-width:640px; margin-inline:auto; }
+@media (min-width:760px) {
+  #malema-updates .malema-x-card { display:grid; grid-template-columns:36% minmax(0,1fr); min-height:210px; max-width:none; background:var(--preview-navy); }
+  #malema-updates .malema-x-portrait { min-height:210px; }
+  #malema-updates .malema-x-content { grid-column:1/-1; }
+  #malema-updates .malema-post { padding:14px 20px; font-size:16px; grid-template-columns:88px minmax(0,1fr) 16px; }
+  #malema-updates .malema-post span { white-space:normal; }
+}
+#malema-updates [hidden], #jobCentreCard[hidden] { display:none!important; }
