@@ -33,20 +33,20 @@
   .news-topics button { padding:.45rem .75rem; }
 }
 
-/* Keep the entire illustrated headline visible above the article link. */
-#latest-news #latestNewsMsnGrid > .live-trending-msn-card[data-wire-id="desk:eff-arya-enalapril-recall"] {
-  & .msn-card-media {
-    position: relative;
-    flex: 1 0 auto;
-    height: auto;
-    aspect-ratio: 1672 / 941;
-    background: linear-gradient(#0b1e37, #122b48 75%, var(--preview-navy));
-  }
-  & .msn-card-media img.msn-card-photo-top {
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    transform: none;
-  }
-  & .story-body h3 a.story-article-link { -webkit-line-clamp: unset; }
+/* Keep the full illustrated headline above the article link. */
+#latest-news #latestNewsMsnGrid > article.live-trending-msn-card[data-wire-id="desk:eff-arya-enalapril-recall"] .msn-card-media {
+  position: relative !important;
+  flex: 1 0 auto;
+  height: auto !important;
+  aspect-ratio: 1672 / 941;
+  background: linear-gradient(#0b1e37, #122b48 75%, var(--preview-navy)) !important;
+}
+#latest-news #latestNewsMsnGrid > article.live-trending-msn-card[data-wire-id="desk:eff-arya-enalapril-recall"] .msn-card-media img.msn-card-photo-top {
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}
+#latest-news #latestNewsMsnGrid > article.live-trending-msn-card[data-wire-id="desk:eff-arya-enalapril-recall"] .story-body h3 a.story-article-link {
+  -webkit-line-clamp: unset !important;
 }
