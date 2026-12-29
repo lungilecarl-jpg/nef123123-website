@@ -32,3 +32,14 @@
   .eff-source img { width:42px; height:42px; }
   .news-topics button { padding:.45rem .75rem; }
 }
+
+.health-feature { margin:1rem 0; }
+.health-feature > a { display:grid; grid-template-columns:minmax(260px,38%) 1fr; align-items:center; background:#fff; color:#102640; border:1px solid #cbd5e1; border-radius:14px; overflow:hidden; text-decoration:none; }
+.health-feature img { width:100%; height:auto; display:block; }
+.health-feature div { padding:clamp(16px,2vw,28px); }
+.health-feature span { font-size:.8rem; color:#9c1926; font-weight:750; }
+.health-feature h3 { font-size:clamp(1.25rem,2vw,1.7rem); line-height:1.15; margin:.5em 0; }
+.health-feature p { line-height:1.5; margin:0 0 .75rem; }
+.health-feature strong { color:#075b91; }
+.health-feature a:is(:hover,:focus-visible) h3 { text-decoration:underline; }
+@media(max-width:760px) { .health-feature > a { grid-template-columns:1fr; } }
