@@ -5083,7 +5083,8 @@ document.addEventListener('keydown', (event) => {
   let currentPage = 0;
   let pageCount = 1;
   let searching = Boolean(searchInput?.value.trim());
-  const slidesAnchor = document.getElementById('weather') || gridEl.querySelector('.hero-side-stack');
+  const newsFeatures = [...gridEl.querySelectorAll(':scope > .news-feature')];
+  const slidesAnchor = newsFeatures[0] || document.getElementById('weather') || gridEl.querySelector('.hero-side-stack');
   const deskButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-desk]')) : [];
   const priorityButtons = panel ? Array.from(panel.querySelectorAll('[data-wire-priority]')) : [];
 
@@ -5388,9 +5389,13 @@ document.addEventListener('keydown', (event) => {
       if (!pages.hidden) range.textContent = `${start + 1}–${start + filtered.length} of ${ordered.length}`;
     }
 
+    const showFeatures = searching || (currentPage === 0 && (topic === 'all' || topic === 'eff') &&
+      activeDesk === 'all' && activePriority === 'all');
+    for (const feature of newsFeatures) feature.hidden = !showFeatures;
     clearRenderedWireCards();
 
     if (filtered.length === 0) {
+      if (showFeatures && newsFeatures.length) return;
       const emptyBox = document.createElement('div');
       emptyBox.className = 'live-wire-empty-card';
       emptyBox.textContent =

@@ -250,16 +250,6 @@
           <button class="wire-refresh-btn" id="alertDisable" type="button" hidden>Turn off alerts</button>
         </div>
       </section>
-      <article class="social-spotlight" data-searchable>
-        <a href="/brief/49080bc1cc93b6c2b29e/">
-          <img src="/assets/news/pitsedisulejang-christmas.jpg" width="540" height="960" alt="" loading="lazy" decoding="async">
-          <div>
-            <span><b aria-hidden="true">▶</b> NEF123123 video · 1:06</span>
-            <h3>EFF Celebrates Christmas Day with Elders in the North West</h3>
-            <time datetime="2026-12-27">27 December 2026</time>
-          </div>
-        </a>
-      </article>
       <nav class="news-topics" id="newsTopics" aria-label="Filter headlines by topic" hidden>
         <button type="button" data-topic="all" aria-pressed="true">All news</button>
         <button type="button" data-topic="eff" aria-pressed="false">EFF</button>
@@ -592,6 +582,51 @@
           </div>
         </article>
         <!-- LIVE_TRENDING_NEWS_END -->
+        <article class="msn-card malema-x-card news-feature" id="malemaXCard" data-searchable aria-labelledby="malemaXTitle">
+          <div class="malema-x-portrait">
+            <!-- Photograph shared on X by Unisa Black Forum: https://x.com/unisablackforum ; https://pbs.twimg.com/media/HF7HuKDW0AAnrL9.jpg -->
+            <a class="malema-x-profile" id="malemaXProfileLink" href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer" aria-label="Open Julius Sello Malema's official X profile (opens in a new tab)">
+              <img class="malema-x-photo" src="/assets/malema-x-portrait.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+              <div class="malema-x-caption">
+                <h3 id="malemaXTitle">Julius Sello Malema</h3>
+                <span class="malema-x-kicker">Posts on X</span>
+                <span class="malema-x-handle">@Julius_S_Malema</span>
+                <span class="malema-x-open-icon" aria-hidden="true">↗</span>
+              </div>
+            </a>
+            <div class="malema-x-intro" id="malemaXIntro">
+              <button type="button" class="malema-x-load" id="malemaXLoad" aria-controls="malemaXTimeline" aria-expanded="false" aria-describedby="malemaXPrivacy" title="Connect to X to load the live feed">Load live feed</button>
+              <span id="malemaXPrivacy" class="malema-x-sr-only">Loading the feed connects to X, which may receive device and browsing information.</span>
+            </div>
+          </div>
+          <div class="malema-posts" role="group" aria-label="Selected posts by Julius Sello Malema on X">
+            <!-- MALEMA_POSTS_START -->
+            <a class="malema-post" href="https://x.com/Julius_S_Malema/status/2132437799106179292" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-14">14 Dec 2026</time><span>“Malebo re leboga taba tše di botse.❤️”</span><b aria-hidden="true">↗</b></a>
+            <a class="malema-post" href="https://x.com/Julius_S_Malema/status/2127803898433789966" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-01">1 Dec 2026</time><span>“Why should a coalition be the first option instead of a reelection, giving residents a second chance to reconsider their vote?”</span><b aria-hidden="true">↗</b></a>
+            <!-- MALEMA_POSTS_END -->
+          </div>
+          <div class="malema-x-content" id="malemaXTimeline" hidden>
+            <div class="malema-x-frame-host" id="malemaXFrameHost" hidden></div>
+            <div class="malema-x-status" id="malemaXStatus" role="status" aria-live="polite">X content loads only when requested.</div>
+            <footer class="malema-x-actions">
+              <a href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer">Open profile ↗</a>
+              <button type="button" id="malemaXRefresh" hidden aria-label="Refresh Julius Malema X updates">Refresh</button>
+              <button type="button" id="malemaXStop" hidden aria-label="Stop loading X content">Hide feed</button>
+            </footer>
+          </div>
+        </article>
+        <article class="msn-card news-feature" id="effChristmasCard" data-searchable aria-labelledby="effChristmasTitle">
+          <div class="msn-card-media">
+            <a class="msn-card-media-link" href="/brief/49080bc1cc93b6c2b29e/" aria-label="Watch EFF Celebrates Christmas Day with Elders in the North West">
+              <img class="msn-card-photo-top" src="/assets/news/pitsedisulejang-christmas.jpg" width="540" height="960" alt="" loading="lazy" decoding="async">
+              <span class="christmas-play" aria-hidden="true">▶ 1:06</span>
+            </a>
+          </div>
+          <div class="story-body">
+            <div class="msn-meta">NEF123123 video · <time datetime="2026-12-27">27 Dec 2026</time></div>
+            <h3 id="effChristmasTitle"><a class="story-article-link" href="/brief/49080bc1cc93b6c2b29e/">EFF Celebrates Christmas Day with Elders in the North West</a></h3>
+          </div>
+        </article>
         <div class="msn-card hero-side-weather-slot" id="weather" data-searchable>
           <button type="button" class="hero-side-card hero-side-weather-card" id="weatherCompactTrigger" aria-haspopup="dialog" aria-controls="weatherDetailModal" aria-expanded="false" aria-label="Open full live weather, 5-day forecast, and South African cities snapshot">
             <span class="hero-side-thumb hero-side-weather-thumb">
@@ -1223,41 +1258,6 @@
           </div>
         </div>
       </div>
-    </section>
-    <section class="wrap portal-section" id="malema-updates" aria-labelledby="malemaXTitle">
-        <article class="msn-card malema-x-card" id="malemaXCard" data-searchable aria-labelledby="malemaXTitle">
-          <div class="malema-x-portrait">
-            <!-- Photograph shared on X by Unisa Black Forum: https://x.com/unisablackforum ; https://pbs.twimg.com/media/HF7HuKDW0AAnrL9.jpg -->
-            <a class="malema-x-profile" id="malemaXProfileLink" href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer" aria-label="Open Julius Sello Malema's official X profile (opens in a new tab)">
-              <img class="malema-x-photo" src="/assets/malema-x-portrait.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
-              <div class="malema-x-caption">
-                <h3 id="malemaXTitle">Julius Sello Malema</h3>
-                <span class="malema-x-kicker">Posts on X</span>
-                <span class="malema-x-handle">@Julius_S_Malema</span>
-                <span class="malema-x-open-icon" aria-hidden="true">↗</span>
-              </div>
-            </a>
-            <div class="malema-x-intro" id="malemaXIntro">
-              <button type="button" class="malema-x-load" id="malemaXLoad" aria-controls="malemaXTimeline" aria-expanded="false" aria-describedby="malemaXPrivacy" title="Connect to X to load the live feed">Load live feed</button>
-              <span id="malemaXPrivacy" class="malema-x-sr-only">Loading the feed connects to X, which may receive device and browsing information.</span>
-            </div>
-          </div>
-          <div class="malema-posts" role="group" aria-label="Selected posts by Julius Sello Malema on X">
-            <!-- MALEMA_POSTS_START -->
-            <a class="malema-post" href="https://x.com/Julius_S_Malema/status/2132437799106179292" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-14">14 Dec 2026</time><span>“Malebo re leboga taba tše di botse.❤️”</span><b aria-hidden="true">↗</b></a>
-            <a class="malema-post" href="https://x.com/Julius_S_Malema/status/2127803898433789966" target="_blank" rel="noopener noreferrer"><time datetime="2026-12-01">1 Dec 2026</time><span>“Why should a coalition be the first option instead of a reelection, giving residents a second chance to reconsider their vote?”</span><b aria-hidden="true">↗</b></a>
-            <!-- MALEMA_POSTS_END -->
-          </div>
-          <div class="malema-x-content" id="malemaXTimeline" hidden>
-            <div class="malema-x-frame-host" id="malemaXFrameHost" hidden></div>
-            <div class="malema-x-status" id="malemaXStatus" role="status" aria-live="polite">X content loads only when requested.</div>
-            <footer class="malema-x-actions">
-              <a href="https://x.com/Julius_S_Malema" target="_blank" rel="noopener noreferrer">Open profile ↗</a>
-              <button type="button" id="malemaXRefresh" hidden aria-label="Refresh Julius Malema X updates">Refresh</button>
-              <button type="button" id="malemaXStop" hidden aria-label="Stop loading X content">Hide feed</button>
-            </footer>
-          </div>
-        </article>
     </section>
   </main>
 
