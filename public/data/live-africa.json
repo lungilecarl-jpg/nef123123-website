@@ -3,7 +3,7 @@
   "updateCadence": "6-hour editions with incoming breaking news",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-29",
-  "updatedAt": "2026-12-29T03:58:36.408Z",
+  "updatedAt": "2026-12-29T17:10:24.899Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -17,30 +17,30 @@
     "high": 19,
     "intelligenceDesk": 0,
     "breakingWire": 24,
-    "excludedNonPriority": 31,
+    "excludedNonPriority": 8,
     "duplicatesBlocked": 0
   },
   "items": [
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
       "slug": null,
-      "title": "Sudan clashes with Ethiopia over RSF cross border attacks",
-      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighboring Ethiopia to launch attacks. Khartoum declares Addis Ababa an aggressor state and recal…",
+      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…",
       "paragraphs": [
-        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighboring Ethiopia to launch attacks. Khartoum declares Addis Ababa an aggressor state and recal…"
+        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…"
       ],
       "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
       "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
       "isInternalArticle": false,
       "publishedAt": "2026-12-29T00:38:49.000Z",
       "updatedAt": "2026-12-29T00:38:49.000Z",
-      "imageUrl": "https://s.france24.com/media/display/ffa70548-0305-11f2-8eea-b345180e84f4/w:1024/p:16x9/DN00001707-VOD-00013531.jpg",
-      "imageAlt": "Sudan clashes with Ethiopia over RSF cross border attacks",
+      "imageUrl": "https://s.france24.com/media/display/a57c9710-0367-11f2-80b0-dda51d11c6f2/w:1024/p:16x9/capture-8ab09c48.jpg",
+      "imageAlt": "Sudan hits out at Ethiopia over RSF cross-border attacks",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 865
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
@@ -61,28 +61,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 858
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
-      "slug": null,
-      "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
-      "summary": "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…",
-      "paragraphs": [
-        "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…"
-      ],
-      "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
-      "externalUrl": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T10:12:49.000Z",
-      "updatedAt": "2026-12-26T10:12:49.000Z",
-      "imageUrl": "https://s.france24.com/media/display/c8138f82-010e-11f2-8275-dda51d11c6f2/w:1024/p:16x9/AP26329472702714.jpg",
-      "imageAlt": "Ebola death toll tops 7,000 in record outbreak, government data shows",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "© Sebastien Kitsa Musayi, AP",
-      "priority": "critical",
-      "trendingScore": 1291
+      "trendingScore": 838
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
@@ -103,7 +82,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 850
+      "trendingScore": 830
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
@@ -124,7 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 845
+      "trendingScore": 825
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert",
@@ -143,9 +122,9 @@
       "imageAlt": "At least 21 killed in stadium crush before French rapper's Cameroon concert",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Noumbissi Moyo Kevin Audran, AFP",
+      "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 827
+      "trendingScore": 807
     },
     {
       "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
@@ -166,7 +145,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 801
+      "trendingScore": 782
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
@@ -187,7 +166,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 799
+      "trendingScore": 779
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "slug": null,
+      "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+      "summary": "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…",
+      "paragraphs": [
+        "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts. Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a spec…"
+      ],
+      "url": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "externalUrl": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-26T10:12:49.000Z",
+      "updatedAt": "2026-12-26T10:12:49.000Z",
+      "imageUrl": "https://s.france24.com/media/display/c8138f82-010e-11f2-8275-dda51d11c6f2/w:1024/p:16x9/AP26329472702714.jpg",
+      "imageAlt": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "critical",
+      "trendingScore": 1272
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
@@ -206,9 +206,9 @@
       "imageAlt": "Boko Haram attack kills more than 50 Chadian soldiers",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Joris Bolomey, AFP",
+      "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 787
+      "trendingScore": 767
     },
     {
       "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
@@ -229,7 +229,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 761
+      "trendingScore": 741
     },
     {
       "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
@@ -250,7 +250,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 757
+      "trendingScore": 738
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
@@ -269,9 +269,9 @@
       "imageAlt": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Arsene Mpiana, Reuters",
+      "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 756
+      "trendingScore": 736
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -292,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 723
+      "trendingScore": 703
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
@@ -311,9 +311,9 @@
       "imageAlt": "Kenya declares end of Ebola outbreak after 42 days without new case",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Monicah Mwangi, Reuters",
+      "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1189
+      "trendingScore": 1169
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -332,9 +332,9 @@
       "imageAlt": "Senegal secures $2 billion IMF loan as debt restructuring looms",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Andrew Caballero-Reynolds, AFP",
+      "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 671
+      "trendingScore": 651
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -355,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1143
+      "trendingScore": 1124
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -374,9 +374,9 @@
       "imageAlt": "'Like a bad film': Latin Americans deported by Trump to the CAR rage at plight",
       "category": "BREAKING NEWS WIRE | AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "© Daniel Beloumou Olomo, AFP",
+      "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 638
+      "trendingScore": 618
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -397,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 628
+      "trendingScore": 608
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -418,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 582
+      "trendingScore": 562
     },
     {
       "id": "france24-africa:https://www.france24.com/en/nigeria-faces-widespread-electricity-outage",
@@ -439,7 +439,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1056
+      "trendingScore": 1036
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c65y1nn50jdgo?at_medium=RSS&at_campaign=rss",
@@ -526,15 +526,15 @@
       "trendingScore": 1030
     }
   ],
-  "lastAttemptedAt": "2026-12-29T03:58:36.408Z",
+  "lastAttemptedAt": "2026-12-29T17:10:24.899Z",
   "liveFetched": true,
   "staleFallback": false,
-  "partialRefresh": false,
+  "partialRefresh": true,
   "sourceStatus": [
     {
       "id": "bbc-africa",
-      "status": "available",
-      "eligible": 9
+      "status": "no-eligible-reports",
+      "eligible": 0
     },
     {
       "id": "france24-africa",
