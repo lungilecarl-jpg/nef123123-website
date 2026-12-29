@@ -85,12 +85,12 @@ export function matchesNewsTopic(item, topic) {
 
 const recallBrief = {
   id: 'desk:eff-arya-enalapril-recall',
-  title: 'EFF calls for free replacement medicine after Arya Enalapril recall',
-  summary: 'The EFF wants affected patients to receive free medical assessments and safe replacement medicine. It has also asked the Health Minister to explain how falsified tablets reached South Africans.',
+  title: 'EFF STATEMENT ON THE RECALL OF FALSIFIED BLOOD PRESSURE MEDICINES',
+  summary: '“The poor have once again been placed in a position where even the medicine meant to keep them alive cannot be taken for granted.”',
   publishedAt: '2026-12-29T09:31:53.000Z',
   url: '/brief/eff-arya-enalapril-recall/',
   imageUrl: '/assets/news/eff-arya-enalapril.jpg',
-  imageAlt: 'EFF call for free replacement medicine after the Arya Enalapril recall',
+  imageAlt: 'Illustration of a blood pressure cuff and unbranded tablets',
   priority: 'high', desk: 'NEF123123 Intelligence Desk', publisherName: 'NEF123123 · Health',
   category: 'SOUTH AFRICA | HEALTH', isInternalArticle: true, directBrief: true
 };
