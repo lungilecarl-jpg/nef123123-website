@@ -3,7 +3,7 @@
   "updateCadence": "10 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-29",
-  "updatedAt": "2026-12-29T03:58:36.408Z",
+  "updatedAt": "2026-12-29T04:13:27.987Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -22,27 +22,6 @@
     "duplicatesBlocked": 0
   },
   "items": [
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
-      "slug": null,
-      "title": "US AT WAR: SA demands UN action as Cuban President says US wants to ‘exterminate’ his country",
-      "summary": "Cuba has firmly denied US claims that it has offensive weapons, condemning recent American strikes as unjustified and warning that any aggression will be met with decisive self-defence.",
-      "paragraphs": [
-        "Cuba has firmly denied US claims that it has offensive weapons, condemning recent American strikes as unjustified and warning that any aggression will be met with decisive self-defence."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T22:08:31.000Z",
-      "updatedAt": "2026-12-28T22:08:31.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Rb-iOn_FCKTY_hcuOpSU9mLfr8U=/800x0/smart/filters:strip_exif()/file/attachments/orphans/US_Cuba-strike13_876130.jpg",
-      "imageAlt": "US AT WAR: SA demands UN action as Cuban President says US wants to ‘exterminate’ his country",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 881
-    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
       "slug": null,
@@ -83,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1373
+      "trendingScore": 1372
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-person-of-the-year-runner-up-justice-mbuyiseli-madlanga/",
@@ -104,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1372
+      "trendingScore": 1371
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -126,6 +105,27 @@
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
       "trendingScore": 1366
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+      "slug": null,
+      "title": "US AT WAR: SA demands UN action as Cuban President says US wants to ‘exterminate’ his country",
+      "summary": "Cuba has firmly denied US claims that it has offensive weapons, condemning recent American strikes as unjustified and warning that any aggression will be met with decisive self-defence.",
+      "paragraphs": [
+        "Cuba has firmly denied US claims that it has offensive weapons, condemning recent American strikes as unjustified and warning that any aggression will be met with decisive self-defence."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T22:08:31.000Z",
+      "updatedAt": "2026-12-28T22:08:31.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Rb-iOn_FCKTY_hcuOpSU9mLfr8U=/800x0/smart/filters:strip_exif()/file/attachments/orphans/US_Cuba-strike13_876130.jpg",
+      "imageAlt": "US AT WAR: SA demands UN action as Cuban President says US wants to ‘exterminate’ his country",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 881
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -167,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 875
+      "trendingScore": 874
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 866
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-champion-of-the-year-winner-desmond-dsa/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 865
+      "trendingScore": 864
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-earth-dirtbag-of-the-year-donald-trump/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 865
+      "trendingScore": 864
     },
     {
       "id": "desk:malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails",
@@ -553,7 +553,7 @@
       "trendingScore": 545
     }
   ],
-  "lastAttemptedAt": "2026-12-29T03:58:36.408Z",
+  "lastAttemptedAt": "2026-12-29T04:13:27.987Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
