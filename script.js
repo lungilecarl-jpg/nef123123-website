@@ -65,10 +65,10 @@ function paintOfferView(view){
   view.checked.hidden=!display.checked;
   if(display.checked){
     view.price.title=offerDisclaimer;
-    view.price.setAttribute('aria-describedby','adPriceTerms');
+    view.price.setAttribute('aria-description',offerDisclaimer);
   }else{
     view.price.removeAttribute('title');
-    view.price.removeAttribute('aria-describedby');
+    view.price.removeAttribute('aria-description');
   }
 }
 function refreshOfferViews(){
