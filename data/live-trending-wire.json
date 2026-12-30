@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-30T11:27:44.961Z",
+  "updatedAt": "2026-12-30T17:40:56.379Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,10 +18,31 @@
     "high": 30,
     "intelligenceDesk": 0,
     "breakingWire": 40,
-    "excludedNonPriority": 57,
+    "excludedNonPriority": 60,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
+      "slug": null,
+      "title": "Why Sassa now pays out fewer child grants",
+      "summary": "Treasury identified declining fertility rates and stricter beneficiary verification as the two main reasons for the reduction",
+      "paragraphs": [
+        "Treasury identified declining fertility rates and stricter beneficiary verification as the two main reasons for the reduction"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T11:48:20.000Z",
+      "updatedAt": "2026-12-30T11:48:20.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/sassa-grants.jpg",
+      "imageAlt": "Why Sassa now pays out fewer child grants",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 881
+    },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
       "slug": null,
@@ -41,70 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1388
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
-      "slug": null,
-      "title": "US strike on Havana: Will Africa unite behind Cuba?",
-      "summary": "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'.",
-      "paragraphs": [
-        "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T09:35:12.000Z",
-      "updatedAt": "2026-12-30T09:35:12.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-1.jpg",
-      "imageAlt": "US strike on Havana: Will Africa unite behind Cuba?",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 887
-    },
-    {
-      "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
-      "slug": null,
-      "title": "South Africa beat England by 191 runs in second Test to level the series",
-      "summary": "South Africa's fast-bowling duo of Anrich Nortje and Kagiso Rabada led South Africa to victory in Centurion.",
-      "paragraphs": [
-        "South Africa's fast-bowling duo of Anrich Nortje and Kagiso Rabada led South Africa to victory in Centurion."
-      ],
-      "url": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
-      "externalUrl": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T14:39:27.000Z",
-      "updatedAt": "2026-12-29T14:39:27.000Z",
-      "imageUrl": "https://www.nef123123.co.za/nef123123-social-card.png",
-      "imageAlt": "NEF123123 news",
-      "category": "BREAKING NEWS WIRE | WORLD",
-      "desk": "Breaking News Wire",
-      "publisherName": "Al Jazeera",
-      "priority": "high",
-      "trendingScore": 859
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
-      "slug": null,
-      "title": "R12.8bn funding scramble: Manamela promises Nsfas money for 2027",
-      "summary": "The minister assured continuing students that government's priority was to prevent interruptions to their studies.",
-      "paragraphs": [
-        "The minister assured continuing students that government's priority was to prevent interruptions to their studies."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T06:36:27.000Z",
-      "updatedAt": "2026-12-30T06:36:27.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/manamela-1200x801-2.jpg",
-      "imageAlt": "R12.8bn funding scramble: Manamela promises Nsfas money for 2027",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 1379
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
@@ -125,28 +83,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1369
+      "trendingScore": 1360
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
       "slug": null,
-      "title": "Weather alert: Heatwave in EC and thundershowers in most provinces",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026.",
+      "title": "US strike on Havana: Will Africa unite behind Cuba?",
+      "summary": "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'.",
       "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026."
+        "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "url": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T16:20:25.000Z",
-      "updatedAt": "2026-12-29T16:20:25.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-4.png",
-      "imageAlt": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "publishedAt": "2026-12-30T09:35:12.000Z",
+      "updatedAt": "2026-12-30T09:35:12.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-1.jpg",
+      "imageAlt": "US strike on Havana: Will Africa unite behind Cuba?",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1361
+      "priority": "high",
+      "trendingScore": 878
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
+      "slug": null,
+      "title": "R12.8bn funding scramble: Manamela promises Nsfas money for 2027",
+      "summary": "The minister assured continuing students that government's priority was to prevent interruptions to their studies.",
+      "paragraphs": [
+        "The minister assured continuing students that government's priority was to prevent interruptions to their studies."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T06:36:27.000Z",
+      "updatedAt": "2026-12-30T06:36:27.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/manamela-1200x801-2.jpg",
+      "imageAlt": "R12.8bn funding scramble: Manamela promises Nsfas money for 2027",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 873
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -167,28 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 870
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
-      "slug": null,
-      "title": "Raining into 2027? What weather to expect on New Year’s Eve",
-      "summary": "Saws has urged residents to remain alert to changing weather conditions during the festive season.",
-      "paragraphs": [
-        "Saws has urged residents to remain alert to changing weather conditions during the festive season."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T11:33:18.000Z",
-      "updatedAt": "2026-12-29T11:33:18.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks-1.jpg",
-      "imageAlt": "Raining into 2027? What weather to expect on New Year’s Eve",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1354
+      "trendingScore": 861
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -209,7 +167,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 860
+    },
+    {
+      "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
+      "slug": null,
+      "title": "South Africa beat England by 191 runs in second Test to level the series",
+      "summary": "South Africa's fast-bowling duo of Anrich Nortje and Kagiso Rabada led South Africa to victory in Centurion.",
+      "paragraphs": [
+        "South Africa's fast-bowling duo of Anrich Nortje and Kagiso Rabada led South Africa to victory in Centurion."
+      ],
+      "url": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
+      "externalUrl": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T14:39:27.000Z",
+      "updatedAt": "2026-12-29T14:39:27.000Z",
+      "imageUrl": "https://www.nef123123.co.za/nef123123-social-card.png",
+      "imageAlt": "NEF123123 news",
+      "category": "BREAKING NEWS WIRE | WORLD",
+      "desk": "Breaking News Wire",
+      "publisherName": "Al Jazeera",
+      "priority": "high",
+      "trendingScore": 849
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
@@ -230,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 854
+      "trendingScore": 845
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -251,28 +230,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 838
+      "trendingScore": 828
     },
     {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
       "slug": null,
-      "title": "Sudan accuses Ethiopia of backing paramilitary RSF fighters in civil war",
-      "summary": "The diplomatic row comes amid escalating fighting along the border between the two countries.",
+      "title": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026.",
       "paragraphs": [
-        "The diplomatic row comes amid escalating fighting along the border between the two countries."
+        "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-28T06:34:34.000Z",
-      "updatedAt": "2026-12-28T06:34:34.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/aa19/live/af0e7130-0282-11f2-8dd8-dfa8a1db2bdb.jpg",
-      "imageAlt": "Sudan accuses Ethiopia of backing paramilitary RSF fighters in civil war",
-      "category": "BREAKING NEWS WIRE | AFRICA",
+      "publishedAt": "2026-12-29T16:20:25.000Z",
+      "updatedAt": "2026-12-29T16:20:25.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-4.png",
+      "imageAlt": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "BBC News",
-      "priority": "high",
-      "trendingScore": 811
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1352
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -293,28 +272,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 860
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
       "slug": null,
-      "title": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026.",
+      "title": "Raining into 2027? What weather to expect on New Year’s Eve",
+      "summary": "Saws has urged residents to remain alert to changing weather conditions during the festive season.",
       "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026."
+        "Saws has urged residents to remain alert to changing weather conditions during the festive season."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "url": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-27T14:53:41.000Z",
-      "updatedAt": "2026-12-27T14:53:41.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-28-December-2026.jpg",
-      "imageAlt": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "publishedAt": "2026-12-29T11:33:18.000Z",
+      "updatedAt": "2026-12-29T11:33:18.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/fireworks-1.jpg",
+      "imageAlt": "Raining into 2027? What weather to expect on New Year’s Eve",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1287
+      "trendingScore": 1345
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -335,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 857
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -356,49 +335,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 854
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
-      "paragraphs": [
-        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:26:47.000Z",
-      "updatedAt": "2026-12-29T19:26:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1366
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
-      "summary": "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy.",
-      "paragraphs": [
-        "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:32:01.000Z",
-      "updatedAt": "2026-12-29T19:32:01.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/p8C8tieBrbLDKLhBXTLz9YuPa7Q=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Pete-hegseth_886659.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 844
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -419,7 +356,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 857
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
+      "paragraphs": [
+        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:26:47.000Z",
+      "updatedAt": "2026-12-29T19:26:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1357
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
+      "summary": "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy.",
+      "paragraphs": [
+        "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:32:01.000Z",
+      "updatedAt": "2026-12-29T19:32:01.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/p8C8tieBrbLDKLhBXTLz9YuPa7Q=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Pete-hegseth_886659.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 857
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -440,49 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 866
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
-      "slug": null,
-      "title": "UP IN THE AIR: Durban’s fight for flights — the campaign to make King Shaka more international",
-      "summary": "What do concerts and international flights have in common? Both tend to skip Durban in favour of our friends in Cape Town and Joburg. For several years, though, a committee has been trying to do something about the flig…",
-      "paragraphs": [
-        "What do concerts and international flights have in common? Both tend to skip Durban in favour of our friends in Cape Town and Joburg. For several years, though, a committee has been trying to do something about the flig…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T16:34:12.000Z",
-      "updatedAt": "2026-12-29T16:34:12.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/NiiwKp9krzAbGEquY3wKuK17CyM=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-Durban-flights2_392346.jpg",
-      "imageAlt": "UP IN THE AIR: Durban’s fight for flights — the campaign to make King Shaka more international",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 862
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
-      "slug": null,
-      "title": "SKILLS GAP: Few new officials for Gauteng’s metros have portfolio-relevant qualifications",
-      "summary": "A Daily Maverick investigation reveals that few MMCs across Johannesburg, Tshwane and Ekurhuleni hold verified qualifications matching their departments. With academic records unavailable for more than half of the appoi…",
-      "paragraphs": [
-        "A Daily Maverick investigation reveals that few MMCs across Johannesburg, Tshwane and Ekurhuleni hold verified qualifications matching their departments. With academic records unavailable for more than half of the appoi…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T12:45:57.000Z",
-      "updatedAt": "2026-12-29T12:45:57.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/tDZCiMFDyMVZ2Zvcc9-TVqlQd2k=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NalediM-MMCs_293623.jpg",
-      "imageAlt": "SKILLS GAP: Few new officials for Gauteng’s metros have portfolio-relevant qualifications",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 856
+      "trendingScore": 857
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
@@ -503,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1333
+      "trendingScore": 1324
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -524,7 +461,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1319
+      "trendingScore": 1310
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
+      "slug": null,
+      "title": "UP IN THE AIR: Durban’s fight for flights — the campaign to make King Shaka more international",
+      "summary": "What do concerts and international flights have in common? Both tend to skip Durban in favour of our friends in Cape Town and Joburg. For several years, though, a committee has been trying to do something about the flig…",
+      "paragraphs": [
+        "What do concerts and international flights have in common? Both tend to skip Durban in favour of our friends in Cape Town and Joburg. For several years, though, a committee has been trying to do something about the flig…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T16:34:12.000Z",
+      "updatedAt": "2026-12-29T16:34:12.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/NiiwKp9krzAbGEquY3wKuK17CyM=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-Durban-flights2_392346.jpg",
+      "imageAlt": "UP IN THE AIR: Durban’s fight for flights — the campaign to make King Shaka more international",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 852
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
+      "slug": null,
+      "title": "SKILLS GAP: Few new officials for Gauteng’s metros have portfolio-relevant qualifications",
+      "summary": "A Daily Maverick investigation reveals that few MMCs across Johannesburg, Tshwane and Ekurhuleni hold verified qualifications matching their departments. With academic records unavailable for more than half of the appoi…",
+      "paragraphs": [
+        "A Daily Maverick investigation reveals that few MMCs across Johannesburg, Tshwane and Ekurhuleni hold verified qualifications matching their departments. With academic records unavailable for more than half of the appoi…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T12:45:57.000Z",
+      "updatedAt": "2026-12-29T12:45:57.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/tDZCiMFDyMVZ2Zvcc9-TVqlQd2k=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NalediM-MMCs_293623.jpg",
+      "imageAlt": "SKILLS GAP: Few new officials for Gauteng’s metros have portfolio-relevant qualifications",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 847
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -545,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 842
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -566,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 842
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
@@ -587,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 842
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -608,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 842
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -629,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 834
+      "trendingScore": 825
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -650,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 830
+      "trendingScore": 821
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -671,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 822
+      "trendingScore": 812
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -692,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 815
+      "trendingScore": 806
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -713,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 813
+      "trendingScore": 804
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -734,7 +713,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 810
+      "trendingScore": 801
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region for Monday, 28 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T14:53:41.000Z",
+      "updatedAt": "2026-12-27T14:53:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-forecast-28-December-2026.jpg",
+      "imageAlt": "Weather alert: Severe thunderstorms across SA, fire danger and heatwave persists in Karoo",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1278
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -755,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 784
+      "trendingScore": 775
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -776,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1281
+      "trendingScore": 1272
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -797,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 780
+      "trendingScore": 770
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -818,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1279
+      "trendingScore": 1270
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -839,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 767
+      "trendingScore": 758
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -860,10 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 750
+      "trendingScore": 740
     }
   ],
-  "lastAttemptedAt": "2026-12-30T11:27:44.961Z",
+  "lastAttemptedAt": "2026-12-30T17:40:56.379Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -901,7 +901,7 @@
     {
       "id": "bbc-africa",
       "status": "available",
-      "eligible": 5
+      "eligible": 4
     },
     {
       "id": "france24-africa",
@@ -926,7 +926,7 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 37
+      "eligible": 35
     },
     {
       "id": "dailymaverick-sa",
