@@ -2,8 +2,8 @@
   "title": "NEF123123 Africa",
   "updateCadence": "6-hour editions with incoming breaking news",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-30T18:06:24.312Z",
+  "dayKey": "2026-12-31",
+  "updatedAt": "2026-12-30T23:37:32.059Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -21,6 +21,27 @@
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "slug": null,
+      "title": "South Africans voice solidarity after US strikes on Cuba",
+      "summary": "First, South Africans have turned out again in support of Cuba to voice their anger over the Trump administration's airstrikes on the Caribbean country. A top figure from the ANC says that speaking up may further strain…",
+      "paragraphs": [
+        "First, South Africans have turned out again in support of Cuba to voice their anger over the Trump administration's airstrikes on the Caribbean country. A top figure from the ANC says that speaking up may further strain…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T21:57:56.000Z",
+      "updatedAt": "2026-12-30T21:57:56.000Z",
+      "imageUrl": "https://s.france24.com/media/display/7e0b0648-0494-11f2-9d7c-b345180e84f4/w:1024/p:16x9/DL00006243-VOD-00023728-01.jpg",
+      "imageAlt": "South Africans voice solidarity after US strikes on Cuba",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24 Africa",
+      "priority": "high",
+      "trendingScore": 888
+    },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261230-opponents-of-congo-president-released-from-20-year-prison-sentence",
       "slug": null,
@@ -40,7 +61,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 858
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -61,7 +82,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 828
+      "trendingScore": 820
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
@@ -82,7 +103,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 801
+      "trendingScore": 792
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
@@ -103,7 +124,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 793
+      "trendingScore": 784
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
@@ -124,7 +145,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 787
+      "trendingScore": 779
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert",
@@ -145,7 +166,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 770
+      "trendingScore": 762
     },
     {
       "id": "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
@@ -166,7 +187,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 744
+      "trendingScore": 736
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
@@ -187,7 +208,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "high",
-      "trendingScore": 742
+      "trendingScore": 734
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
@@ -208,7 +229,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1234
+      "trendingScore": 1226
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
@@ -229,7 +250,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 730
+      "trendingScore": 721
     },
     {
       "id": "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
@@ -250,7 +271,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 704
+      "trendingScore": 695
     },
     {
       "id": "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc",
@@ -271,7 +292,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 700
+      "trendingScore": 692
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
@@ -292,7 +313,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 699
+      "trendingScore": 691
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised",
@@ -313,7 +334,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 665
+      "trendingScore": 657
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
@@ -334,7 +355,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "critical",
-      "trendingScore": 1131
+      "trendingScore": 1123
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
@@ -355,7 +376,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 614
+      "trendingScore": 605
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/videos/cqm22nj0zl2no?at_medium=RSS&at_campaign=rss",
@@ -376,7 +397,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News Africa",
       "priority": "critical",
-      "trendingScore": 1086
+      "trendingScore": 1078
     },
     {
       "id": "france24-africa:https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
@@ -397,7 +418,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 580
+      "trendingScore": 572
     },
     {
       "id": "france24-africa:https://www.france24.com/en/south-africa-border-plans-take-shape",
@@ -418,7 +439,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24 Africa",
       "priority": "high",
-      "trendingScore": 571
+      "trendingScore": 563
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/sport/cricket/articles/cw055jgm3dn2o?at_medium=RSS&at_campaign=rss",
@@ -503,30 +524,9 @@
       "publisherName": "France 24 Africa",
       "priority": "high",
       "trendingScore": 530
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
-      "slug": null,
-      "title": "Uganda arrests former army chief on subversion charges",
-      "summary": "In tonight's edition: Uganda arrests a former army chief-turned-opposition figure on subversion charges. Also, in DR Congo, rebels from the FRN group, formerly known as the M23, have advanced to within a few kilometres…",
-      "paragraphs": [
-        "In tonight's edition: Uganda arrests a former army chief-turned-opposition figure on subversion charges. Also, in DR Congo, rebels from the FRN group, formerly known as the M23, have advanced to within a few kilometres…"
-      ],
-      "url": "https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
-      "externalUrl": "https://www.france24.com/en/uganda-arrests-former-army-chief-on-subversion-charges",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-16T21:33:18.000Z",
-      "updatedAt": "2026-12-16T21:33:18.000Z",
-      "imageUrl": "https://s.france24.com/media/display/cb691c9c-fa01-11f1-84bc-c96e65c7c051/w:1024/p:16x9/capture-d69e6264.jpg",
-      "imageAlt": "Uganda arrests former army chief on subversion charges",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24 Africa",
-      "priority": "high",
-      "trendingScore": 530
     }
   ],
-  "lastAttemptedAt": "2026-12-30T18:06:24.312Z",
+  "lastAttemptedAt": "2026-12-30T23:37:32.059Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -543,28 +543,28 @@
     }
   ],
   "focus": {
-    "slot": 83271,
+    "slot": 83272,
     "leads": [
+      "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "france24-africa:https://www.france24.com/en/africa/20261230-opponents-of-congo-president-released-from-20-year-prison-sentence",
+      "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "bbc-africa:https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss"
+    ],
+    "ids": [
+      "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
+      "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
+      "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
+      "france24-africa:https://www.france24.com/en/santa-visits-war-torn-goma-drc"
+    ],
+    "previous": [
       "france24-africa:https://www.france24.com/en/africa/20261230-opponents-of-congo-president-released-from-20-year-prison-sentence",
       "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
       "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss"
-    ],
-    "ids": [
+      "bbc-africa:https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
       "france24-africa:https://www.france24.com/en/africa/20261227-at-least-nine-people-killed-in-stadium-crush-before-french-rapper-s-cameroon-concert",
       "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
       "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
       "france24-africa:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides"
-    ],
-    "previous": [
-      "france24-africa:https://www.france24.com/en/africa/20261230-opponents-of-congo-president-released-from-20-year-prison-sentence",
-      "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
-      "bbc-africa:https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-      "france24-africa:https://www.france24.com/en/boko-haram-attacks-kill-56-in-chad",
-      "bbc-africa:https://www.bbc.co.uk/news/articles/cqm223kp3py8o?at_medium=RSS&at_campaign=rss",
-      "france24-africa:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
-      "france24-africa:https://www.france24.com/en/tv-shows/the-observers/20261224-violence-nigeria-plateau-state-refugees-traumatised"
     ]
   }
 }

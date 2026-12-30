@@ -2,8 +2,8 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-30T18:06:24.312Z",
+  "dayKey": "2026-12-31",
+  "updatedAt": "2026-12-30T23:37:32.059Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,30 +18,30 @@
     "high": 30,
     "intelligenceDesk": 0,
     "breakingWire": 40,
-    "excludedNonPriority": 20,
+    "excludedNonPriority": 59,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
       "slug": null,
-      "title": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
-      "summary": "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…",
+      "title": "FUTURE HISTORY: From water crises to AI threats: 10 forces recasting South Africa’s future",
+      "summary": "Looking back at a year marked by crisis and threat, 10 experts unpack the defining events of 2026 whose true consequences may only be felt in 10 years.",
       "paragraphs": [
-        "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…"
+        "Looking back at a year marked by crisis and threat, 10 experts unpack the defining events of 2026 whose true consequences may only be felt in 10 years."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-30T10:24:24.000Z",
-      "updatedAt": "2026-12-30T10:24:24.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ro_muoLL9gexMW4WVhrbV4MA43Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NersaEskomKoenaMashale2_981338.jpg",
-      "imageAlt": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
+      "publishedAt": "2026-12-30T21:56:47.000Z",
+      "updatedAt": "2026-12-30T21:56:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/vXhr_fBnCe1mTxqHbMhWIJfLOJY=/800x0/smart/filters:strip_exif()/file/attachments/3001/Lerato-Iman-10Experts_240129.jpg",
+      "imageAlt": "FUTURE HISTORY: From water crises to AI threats: 10 forces recasting South Africa’s future",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1378
+      "priority": "high",
+      "trendingScore": 887
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
@@ -62,28 +62,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 872
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
       "slug": null,
-      "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
-      "summary": "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…",
+      "title": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
+      "summary": "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people.",
       "paragraphs": [
-        "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…"
+        "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T21:22:32.000Z",
-      "updatedAt": "2026-12-29T21:22:32.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yC9-uD1kQAF2XvDSXJxC9QM8FjY=/800x0/smart/filters:strip_exif()/file/attachments/orphans/eldos-ambos-gangviolencecopy_824461.jpg",
-      "imageAlt": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "publishedAt": "2026-12-30T21:42:41.000Z",
+      "updatedAt": "2026-12-30T21:42:41.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/kan4OHN9CK_C-qvCkWDnXOhcbIc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Sechaba-Cubaprotest1_673086.jpeg",
+      "imageAlt": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1359
+      "priority": "high",
+      "trendingScore": 887
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
@@ -104,7 +104,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 877
+      "trendingScore": 869
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "slug": null,
+      "title": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
+      "summary": "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…",
+      "paragraphs": [
+        "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T10:24:24.000Z",
+      "updatedAt": "2026-12-30T10:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ro_muoLL9gexMW4WVhrbV4MA43Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NersaEskomKoenaMashale2_981338.jpg",
+      "imageAlt": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1370
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -125,49 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 873
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
-      "slug": null,
-      "title": "FOLLOW THE MONEY: Clutching at cobalt – Economic undercurrents of Trump’s attack on Cuba",
-      "summary": "US President Donald Trump’s year-end gift to the world is – surprise – more bombs. But what natural resources and financial forces could be driving the latest US attack on Cuba?&nbsp;",
-      "paragraphs": [
-        "US President Donald Trump’s year-end gift to the world is – surprise – more bombs. But what natural resources and financial forces could be driving the latest US attack on Cuba?&nbsp;"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T22:04:15.000Z",
-      "updatedAt": "2026-12-29T22:04:15.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/678kALYxtglzZXOius8B123ucL4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-Cuba-economicsMain2_501119.jpg",
-      "imageAlt": "FOLLOW THE MONEY: Clutching at cobalt – Economic undercurrents of Trump’s attack on Cuba",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 860
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
-      "slug": null,
-      "title": "Sweet surrender: The rise, fall and resurrection of the frozen yoghurt franchise",
-      "summary": "In the wake of Wakaberry’s demise, new players have emerged and refreshed the frozen yoghurt experience for a new generation. But will Durban’s latest culinary craze lead to long-term success?&nbsp;",
-      "paragraphs": [
-        "In the wake of Wakaberry’s demise, new players have emerged and refreshed the frozen yoghurt experience for a new generation. But will Durban’s latest culinary craze lead to long-term success?&nbsp;"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T21:51:06.000Z",
-      "updatedAt": "2026-12-29T21:51:06.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/loV1qtUHUvveeTUbBdHA38vVBdI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-frozen-yoghurtMain_946680.jpg",
-      "imageAlt": "Sweet surrender: The rise, fall and resurrection of the frozen yoghurt franchise",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 860
+      "trendingScore": 864
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -188,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 849
+      "trendingScore": 841
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
@@ -209,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 844
+      "trendingScore": 836
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -230,7 +209,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 828
+      "trendingScore": 820
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "slug": null,
+      "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "summary": "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…",
+      "paragraphs": [
+        "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T21:22:32.000Z",
+      "updatedAt": "2026-12-29T21:22:32.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/yC9-uD1kQAF2XvDSXJxC9QM8FjY=/800x0/smart/filters:strip_exif()/file/attachments/orphans/eldos-ambos-gangviolencecopy_824461.jpg",
+      "imageAlt": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1351
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
@@ -251,28 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1351
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
-      "slug": null,
-      "title": "HOMEWARD BOUND: Eastern Cape’s Christmas miracle — how SAPS hero saves lost toddler",
-      "summary": "When a three-year-old girl went missing in a remote part of the Eastern Cape for two days, it became a personal mission for an Mthatha Search and Rescue member and his trusted K9 companion.",
-      "paragraphs": [
-        "When a three-year-old girl went missing in a remote part of the Eastern Cape for two days, it became a personal mission for an Mthatha Search and Rescue member and his trusted K9 companion."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T21:49:50.000Z",
-      "updatedAt": "2026-12-29T21:49:50.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/KhDw-SLSieCsXfEFCKLy4R2zPsw=/800x0/smart/filters:strip_exif()/file/attachments/3002/Riaan-K9RescueMain_447949.jpg",
-      "imageAlt": "HOMEWARD BOUND: Eastern Cape’s Christmas miracle — how SAPS hero saves lost toddler",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 860
+      "trendingScore": 1343
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -293,154 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1344
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
-      "slug": null,
-      "title": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
-      "summary": "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action.",
-      "paragraphs": [
-        "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:30:00.000Z",
-      "updatedAt": "2026-12-29T19:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/lICRbvnK7KpXQPebbv7bnS5lDIQ=/800x0/smart/filters:strip_exif()/file/attachments/3001/Cyril-Satire_949531.jpg",
-      "imageAlt": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 856
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "slug": null,
-      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
-      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
-      "paragraphs": [
-        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T11:17:31.000Z",
-      "updatedAt": "2026-12-29T11:17:31.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
-      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 844
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
-      "slug": null,
-      "title": "SWALLOW SEASON IN CAPE TOWN: A little summer advice for our visiting British friends",
-      "summary": "Cape Town’s summer ‘swallows’ have landed – along with flight stories, restaurant critiques, and colonial nostalgia. Time for a sharp, affectionate reality check for British visitors.&nbsp;",
-      "paragraphs": [
-        "Cape Town’s summer ‘swallows’ have landed – along with flight stories, restaurant critiques, and colonial nostalgia. Time for a sharp, affectionate reality check for British visitors.&nbsp;"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:30:00.000Z",
-      "updatedAt": "2026-12-29T19:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/QBRfs5DPmw9xGCehWKTjYjhq3vk=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lategan-summer-Brits_566925.jpeg",
-      "imageAlt": "SWALLOW SEASON IN CAPE TOWN: A little summer advice for our visiting British friends",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 856
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
-      "paragraphs": [
-        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:26:47.000Z",
-      "updatedAt": "2026-12-29T19:26:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1356
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
-      "summary": "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy.",
-      "paragraphs": [
-        "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:32:01.000Z",
-      "updatedAt": "2026-12-29T19:32:01.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/p8C8tieBrbLDKLhBXTLz9YuPa7Q=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Pete-hegseth_886659.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 856
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year winner: Fikile Mbalula",
-      "summary": "There is much blame to go around, but the current electoral malaise in which the ANC finds itself is on him.",
-      "paragraphs": [
-        "There is much blame to go around, but the current electoral malaise in which the ANC finds itself is on him."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:23:29.000Z",
-      "updatedAt": "2026-12-29T19:23:29.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/bSB4kWAiQFWr2-E857sGri4MqXE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-fikile-mbalula_558454.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year winner: Fikile Mbalula",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 856
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
-      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
-      "paragraphs": [
-        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T21:24:24.000Z",
-      "updatedAt": "2026-12-28T21:24:24.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1323
+      "trendingScore": 1336
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -461,7 +293,217 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1309
+      "trendingScore": 1301
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
+      "slug": null,
+      "title": "FOLLOW THE MONEY: Clutching at cobalt – Economic undercurrents of Trump’s attack on Cuba",
+      "summary": "US President Donald Trump’s year-end gift to the world is – surprise – more bombs. But what natural resources and financial forces could be driving the latest US attack on Cuba?&nbsp;",
+      "paragraphs": [
+        "US President Donald Trump’s year-end gift to the world is – surprise – more bombs. But what natural resources and financial forces could be driving the latest US attack on Cuba?&nbsp;"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T22:04:15.000Z",
+      "updatedAt": "2026-12-29T22:04:15.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/678kALYxtglzZXOius8B123ucL4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-Cuba-economicsMain2_501119.jpg",
+      "imageAlt": "FOLLOW THE MONEY: Clutching at cobalt – Economic undercurrents of Trump’s attack on Cuba",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 852
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "slug": null,
+      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
+      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
+      "paragraphs": [
+        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T11:17:31.000Z",
+      "updatedAt": "2026-12-29T11:17:31.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
+      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 835
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
+      "slug": null,
+      "title": "Sweet surrender: The rise, fall and resurrection of the frozen yoghurt franchise",
+      "summary": "In the wake of Wakaberry’s demise, new players have emerged and refreshed the frozen yoghurt experience for a new generation. But will Durban’s latest culinary craze lead to long-term success?&nbsp;",
+      "paragraphs": [
+        "In the wake of Wakaberry’s demise, new players have emerged and refreshed the frozen yoghurt experience for a new generation. But will Durban’s latest culinary craze lead to long-term success?&nbsp;"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T21:51:06.000Z",
+      "updatedAt": "2026-12-29T21:51:06.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/loV1qtUHUvveeTUbBdHA38vVBdI=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-frozen-yoghurtMain_946680.jpg",
+      "imageAlt": "Sweet surrender: The rise, fall and resurrection of the frozen yoghurt franchise",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 851
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
+      "paragraphs": [
+        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:26:47.000Z",
+      "updatedAt": "2026-12-29T19:26:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1348
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "summary": "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system.",
+      "paragraphs": [
+        "Vusimuzi ‘Cat’ Matlala’s alleged influence over police contracts and officials exposes how organised crime and corruption have hollowed out South Africa’s policing system."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T21:24:24.000Z",
+      "updatedAt": "2026-12-28T21:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/xDeiqEdldBAd_axXamR4twkSg94=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-cat-Matlala_541640.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Villain of the Year runner-up: Vusimuzi ‘Cat’ Matlala",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1315
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
+      "slug": null,
+      "title": "HOMEWARD BOUND: Eastern Cape’s Christmas miracle — how SAPS hero saves lost toddler",
+      "summary": "When a three-year-old girl went missing in a remote part of the Eastern Cape for two days, it became a personal mission for an Mthatha Search and Rescue member and his trusted K9 companion.",
+      "paragraphs": [
+        "When a three-year-old girl went missing in a remote part of the Eastern Cape for two days, it became a personal mission for an Mthatha Search and Rescue member and his trusted K9 companion."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T21:49:50.000Z",
+      "updatedAt": "2026-12-29T21:49:50.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/KhDw-SLSieCsXfEFCKLy4R2zPsw=/800x0/smart/filters:strip_exif()/file/attachments/3002/Riaan-K9RescueMain_447949.jpg",
+      "imageAlt": "HOMEWARD BOUND: Eastern Cape’s Christmas miracle — how SAPS hero saves lost toddler",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 851
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
+      "summary": "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy.",
+      "paragraphs": [
+        "Pete Hegseth emerges as the Trump regime’s cartoon villain: a culture-war warrior whose battlefield failures and lack of strategy make him the ultimate fall guy."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:32:01.000Z",
+      "updatedAt": "2026-12-29T19:32:01.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/p8C8tieBrbLDKLhBXTLz9YuPa7Q=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Pete-hegseth_886659.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Pete Hegseth",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 848
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
+      "slug": null,
+      "title": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
+      "summary": "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action.",
+      "paragraphs": [
+        "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:30:00.000Z",
+      "updatedAt": "2026-12-29T19:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/lICRbvnK7KpXQPebbv7bnS5lDIQ=/800x0/smart/filters:strip_exif()/file/attachments/3001/Cyril-Satire_949531.jpg",
+      "imageAlt": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 848
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
+      "slug": null,
+      "title": "SWALLOW SEASON IN CAPE TOWN: A little summer advice for our visiting British friends",
+      "summary": "Cape Town’s summer ‘swallows’ have landed – along with flight stories, restaurant critiques, and colonial nostalgia. Time for a sharp, affectionate reality check for British visitors.&nbsp;",
+      "paragraphs": [
+        "Cape Town’s summer ‘swallows’ have landed – along with flight stories, restaurant critiques, and colonial nostalgia. Time for a sharp, affectionate reality check for British visitors.&nbsp;"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:30:00.000Z",
+      "updatedAt": "2026-12-29T19:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/QBRfs5DPmw9xGCehWKTjYjhq3vk=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lategan-summer-Brits_566925.jpeg",
+      "imageAlt": "SWALLOW SEASON IN CAPE TOWN: A little summer advice for our visiting British friends",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 848
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year winner: Fikile Mbalula",
+      "summary": "There is much blame to go around, but the current electoral malaise in which the ANC finds itself is on him.",
+      "paragraphs": [
+        "There is much blame to go around, but the current electoral malaise in which the ANC finds itself is on him."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:23:29.000Z",
+      "updatedAt": "2026-12-29T19:23:29.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/bSB4kWAiQFWr2-E857sGri4MqXE=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-fikile-mbalula_558454.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year winner: Fikile Mbalula",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 848
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -482,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 843
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -503,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 838
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -524,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 834
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -545,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 841
+      "trendingScore": 833
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
@@ -566,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 841
+      "trendingScore": 833
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -587,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 841
+      "trendingScore": 833
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -608,28 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 824
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
-      "slug": null,
-      "title": "War on waste: Goodbye microbeads — unpacking the latest push to cut down on plastic",
-      "summary": "They might be small, but their environmental impact can be outsized – hence the government’s fresh proposals to clamp down on plastic microbeads. Dive deeper into the rationale behind the rules and what they could mean…",
-      "paragraphs": [
-        "They might be small, but their environmental impact can be outsized – hence the government’s fresh proposals to clamp down on plastic microbeads. Dive deeper into the rationale behind the rules and what they could mean…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T19:38:22.000Z",
-      "updatedAt": "2026-12-28T19:38:22.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/jr56KbIjdoe4SKNiuszdzwPJS_4=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Holly-microbeads2_418759.jpg",
-      "imageAlt": "War on waste: Goodbye microbeads — unpacking the latest push to cut down on plastic",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 820
+      "trendingScore": 816
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -650,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 812
+      "trendingScore": 804
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -671,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 805
+      "trendingScore": 797
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -692,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 803
+      "trendingScore": 795
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -713,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 800
+      "trendingScore": 792
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -734,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1277
+      "trendingScore": 1269
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -755,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 774
+      "trendingScore": 766
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -776,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1271
+      "trendingScore": 1263
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -797,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 770
+      "trendingScore": 762
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -818,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1269
+      "trendingScore": 1261
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -839,31 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 757
-    },
-    {
-      "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "slug": null,
-      "title": "The South African who went to Harvard and runs the country’s finances",
-      "summary": "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances.",
-      "paragraphs": [
-        "Dr Duncan Pieterse is the Director-General of the National Treasury and oversees the day-to-day management of the nation’s finances."
-      ],
-      "url": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "externalUrl": "https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T14:00:00.000Z",
-      "updatedAt": "2026-12-26T14:00:00.000Z",
-      "imageUrl": "https://businesstech.co.za/news/wp-content/uploads/2026/07/Duncan-Pieterse.jpeg",
-      "imageAlt": "The South African who went to Harvard and runs the country’s finances",
-      "category": "BREAKING NEWS WIRE | ECONOMY & POLICY",
-      "desk": "Breaking News Wire",
-      "publisherName": "BusinessTech Wire",
-      "priority": "high",
-      "trendingScore": 740
+      "trendingScore": 749
     }
   ],
-  "lastAttemptedAt": "2026-12-30T18:06:24.312Z",
+  "lastAttemptedAt": "2026-12-30T23:37:32.059Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -906,7 +906,7 @@
     {
       "id": "france24-africa",
       "status": "available",
-      "eligible": 12
+      "eligible": 11
     },
     {
       "id": "bbc-world",
@@ -925,13 +925,13 @@
     },
     {
       "id": "citizen-south-africa",
-      "status": "unavailable",
-      "eligible": 0
+      "status": "available",
+      "eligible": 35
     },
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 21
+      "eligible": 22
     },
     {
       "id": "businesstech-sa",
