@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-ZA"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-d51qq5d5O5/DyoqWJixnm26+CLFRxksv+DuQ1ZyEXVg='; style-src 'sha256-xNNXSx3lpSRC0IMAviAWc791x7bhEwXRugHheZxKheo='; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#07588e"><link rel="canonical" href="https://www.nef123123.co.za/job-centre/">
+<!doctype html><html lang="en-ZA"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-ISp3LeLIo+QjjAkr2mqHFVEMBg6I2ibknDLTSo7uw50='; style-src 'sha256-lrenK4kOyy8RYIvlzuyi24Khzija0fDti32PPL9LwRk='; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#07588e"><link rel="canonical" href="https://www.nef123123.co.za/job-centre/">
 <meta name="description" content="Search jobs in South Africa, remote work, bursaries and student funding. Check deadlines and go directly to the listed organisation.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.nef123123.co.za/job-centre/">
 <meta property="og:title" content="NEF123123 Job Centre | Jobs, bursaries and student funding">
@@ -64,13 +64,59 @@ article{cursor:pointer}
 article:hover,article:focus-within{border-color:#07588e}
 article summary:focus-visible{outline:3px solid #07588e;outline-offset:3px}
 article details[open]>*:not(summary,button){cursor:text}
+
+/* A single search line with optional filters */
+#jobSearch{display:block}
+#stats{margin:0 0 8px}
+.searchRow,.searchBox{display:flex;align-items:stretch;min-width:0}
+.searchRow{gap:10px}
+.searchBox{position:relative;flex:1;background:white;border-radius:28px;box-shadow:0 2px 9px #12487519,0 0 0 1px #679fc3}
+.searchBox:focus-within{box-shadow:0 0 0 3px #07588e}
+#query{background:transparent;border:none;outline:none;border-radius:28px;min-height:54px;flex:1;font-size:17px;padding:10px 6px 10px 21px}
+#query::-webkit-search-cancel-button{display:none}
+#clearQuery{border:0;width:42px;padding:0;background:transparent;font-size:24px;color:#49667a}
+#searchJobs{border-radius:0 28px 28px 0;padding:0 24px}
+#filtersToggle{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:26px;border-color:#679fc3;padding:0 19px}
+#filtersToggle[aria-expanded=true],#filtersToggle.active{background:#07588e;color:white}
+#options{display:flex;gap:8px;margin-top:12px}
+#options select{flex:1}
+#suggestions{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:8;background:white;color:#10283b;box-shadow:0 10px 24px #07354f30;border:1px solid #a8c8dd;border-radius:16px;padding:6px;max-height:min(380px,48dvh);overflow:auto;overscroll-behavior:contain}
+#suggestions [role=option]{cursor:pointer;display:flex;align-items:center;gap:12px;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+#suggestions [role=option]::before{content:"↗";color:#07588e;font-size:19px}
+#suggestions [role=option]:hover,#suggestions [aria-selected=true]{background:#e3f3ff}
+#suggestions small{display:block;font-size:13px;font-weight:450;letter-spacing:0;color:#385569;margin-top:2px}
+#suggestions .group{color:#07588e}
+#suggestions .group::before{content:"→"}
+#suggestions .hint{padding:12px;color:#385569;font-size:14px}
+#filterNote{margin:10px 0 0;font-size:14px}
+#filterNote button{margin-left:6px;padding:4px 12px}
+#grid article:target,#grid article:focus{outline:3px solid #07588e;outline-offset:3px}
+@media(max-width:650px){
+#options{flex-direction:column}
+#options select{flex:auto}
+#query{font-size:16px;min-height:49px;padding-left:14px}
+#searchJobs{padding:0;width:48px}
+#filtersToggle{width:46px;padding:0}
+.searchRow{gap:7px}
+.searchRow button span{display:none}
+#suggestions{right:-53px}
+#clearQuery{width:34px}
+#suggestions [role=option]{padding:9px 8px;gap:8px}
+}
 </style>
 <div class="mast"><nav aria-label="NEF123123"><a class="identity" href="/" aria-label="NEF123123 homepage"><img src="/favicon.png" alt="" width="70" height="70" fetchpriority="high"><span class="wordmark"><strong>NEF<span>123123</span></strong><small>Navigant Economic Freedom</small></span></a><a class="home" href="/">← Home</a></nav></div>
 <header><div>
 <div class="edition"><strong>Job Centre</strong><small>Updated 30 Dec 2026</small></div>
 <h1>Jobs &amp; student funding</h1><p>Find work in South Africa, explore remote careers or get help paying for your studies.</p>
 <div class="views" role="group" aria-label="Choose a section"><button id="jobsView" aria-pressed="true">Jobs<small id="jobTotal"></small></button><button id="fundView" aria-pressed="false">Bursaries &amp; funding<small id="fundTotal"></small></button></div>
-<div class="stats" id="stats" aria-live="polite"></div><form id="jobSearch" role="search" class="filters"><input type="search" id="query" aria-label="Search opportunities" placeholder="Try cleaner, matric or remote"><select id="province" aria-label="All locations"><option value="">All locations</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>International</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>National</option><option>North West</option><option>Northern Cape</option><option>Remote</option><option>Western Cape</option></select><select id="field" aria-label="All sectors"><option value="">All sectors</option><option>Administration</option><option>Cleaning</option><option>Customer support</option><option>Editorial</option><option>Education</option><option>Engineering</option><option>Finance</option><option>HR &amp; training</option><option>Health &amp; social care</option><option>Hospitality</option><option>Legal &amp; risk</option><option>Logistics</option><option>Maintenance</option><option>Management &amp; operations</option><option>Manufacturing</option><option>Retail</option><option>Sales</option><option>Sales &amp; marketing</option><option>Science &amp; agriculture</option><option>Technology</option><option>Transport</option></select><select id="level" aria-label="All levels"><option value="">All levels</option><option>Entry level</option><option>Training</option><option>Experienced</option><option>Management</option><option>Executive</option></select><button id="searchJobs" type="submit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>Search</button></form></div></header><main><aside><b id="warning">Never pay for a job.</b> Never share passwords, PINs or one-time codes. This centre collects no CVs, IDs or banking details.
+<div class="stats" id="stats" aria-live="polite"></div><form id="jobSearch" role="search" class="filters" autocomplete="off">
+<div class="searchRow"><div class="searchBox">
+<input type="search" id="query" role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list" aria-label="Search opportunities" enterkeyhint="search" maxlength="120" spellcheck="false" placeholder="Job, company or town">
+<button type="button" id="clearQuery" aria-label="Clear search" hidden>×</button><button id="searchJobs" type="submit" aria-label="Search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>Search</span></button>
+<div id="suggestions" role="listbox" aria-label="Search suggestions" hidden></div></div>
+<button type="button" id="filtersToggle" aria-label="Filters" aria-expanded="false" aria-controls="options"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg><span>Filters</span></button></div>
+<div id="options" hidden><select id="province" aria-label="All locations"><option value="">All locations</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>International</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>National</option><option>North West</option><option>Northern Cape</option><option>Remote</option><option>Western Cape</option></select><select id="field" aria-label="All sectors"><option value="">All sectors</option><option>Administration</option><option>Cleaning</option><option>Customer support</option><option>Editorial</option><option>Education</option><option>Engineering</option><option>Finance</option><option>HR &amp; training</option><option>Health &amp; social care</option><option>Hospitality</option><option>Legal &amp; risk</option><option>Logistics</option><option>Maintenance</option><option>Management &amp; operations</option><option>Manufacturing</option><option>Retail</option><option>Sales</option><option>Sales &amp; marketing</option><option>Science &amp; agriculture</option><option>Technology</option><option>Transport</option></select><select id="level" aria-label="All levels"><option value="">All levels</option><option>Entry level</option><option>Training</option><option>Experienced</option><option>Management</option><option>Executive</option></select></div>
+<div id="filterNote" hidden><span></span><button type="button" id="removeFilters">Clear filters</button></div></form></div></header><main><aside><b id="warning">Never pay for a job.</b> Never share passwords, PINs or one-time codes. This centre collects no CVs, IDs or banking details.
 <details><summary>How to check an offer and report fraud</summary>
 <p>Look up the organisation independently. Call its published switchboard and confirm the reference, recruiter and application address. A copied logo or a real advert in a message proves nothing.</p>
 <p>Stop if someone pressures you to pay, moves the application to private chat or requests identity documents or bank details by message. If you shared banking information, contact your bank immediately using its official number.</p>
@@ -78,7 +124,7 @@ article details[open]>*:not(summary,button){cursor:text}
 <p id="fundReport" hidden>Report suspicious requests to the institution’s financial aid office. For NSFAS, type www.nsfas.org.za yourself and choose Contact for the Ethics &amp; Fraud hotline.</p></details></aside>
 <div class="tabs"><button data-filter="all">All jobs</button><button data-filter="soon">Closing in 7 days</button><button data-filter="entry">Entry level</button><button data-filter="remote">Work from home</button><button data-filter="training">Training</button><button data-filter="exec">Executive</button><button data-filter="saved">Saved</button><button id="reset">Reset</button></div>
 <div class="notice" id="support" hidden><b>NSFAS</b> · The main 2027 application round closed on 31 October 2026. Type www.nsfas.org.za directly to check your status. Funding notices include future opening dates.</div>
-<div class="info"><b id="count" tabindex="-1" aria-live="polite"></b><select class="sort" id="order" aria-label="Sort"><option value="">Featured first</option><option value="date">Closing soonest</option><option value="company">Organisation A–Z</option></select></div>
+<div class="info"><b id="count" tabindex="-1" aria-live="polite"></b><button id="otherSection" hidden></button><select class="sort" id="order" aria-label="Sort"><option value="">Featured first</option><option value="date">Closing soonest</option><option value="company">Organisation A–Z</option></select></div>
 <p class="help">Listings checked in batches through 30 December 2026. Closing times are South African. When no time is listed, confirm it with the provider. Requirements are highlights. Check the original deadline and local time before applying. <span id="undated">Undated jobs disappear after seven days without another check.</span></p>
 <noscript>Enable JavaScript to check deadlines and display opportunities.</noscript><div id="grid"><article hidden id="job-mmh261210-4" data-mode="local" data-region="Eastern Cape" data-sector="Customer support" data-level="Experienced" data-company="Momentum Health" data-end="2027-01-10T00:00:00+02:00" data-day="2027-01-09" class="local">
 <div class="line"><span class="tag local">EASTERN CAPE</span><button class="save" aria-label="Save GEMS Walk-In Consultant · Talent pool" aria-pressed="false">☆ Save</button></div>
@@ -1735,16 +1781,16 @@ cards.push(...additional);
 const closingSoon=d=>d.day!=='0'&&Date.parse(d.end)>Date.now()&&Date.parse(d.end)<=Date.now()+7*86400000;
 
 let limit=18, matches=[];
-const grid=id('grid'),inputs=['query','province','field','level','order'];
+const grid=id('grid');
 
-let timer,soonCount=0;
+let timer,soonCount=0,nextExpiry=0;
 function updateDates(){
  const now=Date.now();let next=Infinity,work=0,aid=0,remote=0,removed=false;
  for(const c of cards){
   if(c.dataset.expired)continue;
   let end=Date.parse(c.dataset.end);
   if(!(now<end)){
-    c.dataset.expired='yes';c.hidden=true;removed=true;
+    index.get(c).expired=true;c.dataset.expired='yes';c.hidden=true;removed=true;
     c.querySelectorAll('a').forEach(a=>a.remove());c.remove();
     try{localStorage.removeItem('nef-job-'+c.id)}catch{}
     continue;
@@ -1756,7 +1802,7 @@ function updateDates(){
  id('jobTotal').textContent=work+' adverts · '+remote+' remote';
  id('fundTotal').textContent=aid+' notices';
  if(pending?.card.dataset.expired)closeDialog();
- clearTimeout(timer);
+ nextExpiry=next;clearTimeout(timer);
  if(next<Infinity)timer=setTimeout(refresh,Math.max(20,Math.min(60000,next-now+5)));
  return removed;
 }
@@ -1767,7 +1813,153 @@ function refresh(){
 function eligible(d,c){
  if((d.mode==="funding")!==fund)return false;return mode==='all'||(mode==='soon'&&closingSoon(d))||mode===d.mode||mode==='localjobs'&&d.mode!=='funding'||mode==='entry'&&d.level==='Entry level'||mode==='exec'&&d.level==='Executive'||mode==='saved'&&c.querySelector('button').getAttribute('aria-pressed')==='true'
 }
-const words=s=>s.toLowerCase().replace(/work[ -]+from[ -]+home|online jobs?|online/g,'remote').replace(/grade *12|matric/g,'matric').replace(/\b(cleaning|cleaner|cleaners|housekeeping|dishwasher)\b/g,'clean').replace(/bursar(y|ies)|scholarships?|student funding/g,'funding').replace(/centre/g,'center').replace(/[^a-z0-9]+/g,' ').trim();
+
+const query=id('query'),popup=id('suggestions'),index=new Map();
+const aliases={jhb:'johannesburg',joburg:'johannesburg',jozi:'johannesburg',pta:'pretoria',dbn:'durban',cpt:'cape town',kzn:'kwazulu natal',gp:'gauteng',wc:'western cape',ec:'eastern cape',wfh:'remote',pe:'gqeberha',drivers:'driver',cashiers:'cashier',interns:'intern',internships:'intern',internship:'intern',learnerships:'learnership',nurses:'nurse',funds:'funding',vacancies:'jobs',vacancy:'job',grants:'grant',driving:'driver',admins:'admin',warehouses:'warehouse',scholarships:'funding'};
+function words(s){
+ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ .replace(/\b(work(ing)?[ -]+from[ -]+home|online jobs?|online|remote work)\b/g,'remote')
+ .replace(/\b(grade|gr)[ -]*12\b/g,'matric').replace(/\bcode[ -]*(\d+)/g,'code $1')
+ .replace(/\bport elizabeth\b/g,'gqeberha').replace(/\bkwazulu[- ]?natal\b/g,'kwazulu natal')
+ .replace(/\b(cleaning|cleaner|cleaners|housekeeping)\b/g,'clean')
+ .replace(/\b(bursar(y|ies)|scholarships?|student funding|financial aid)\b/g,'funding')
+ .replace(/\bcentres?\b/g,'center').replace(/[^a-z0-9]+/g,' ').trim()
+ .split(' ').map(w=>Object.hasOwn(aliases,w)?aliases[w]:w).join(' ');
+}
+const pieces=s=>words(s).split(' ').map(w=>/^(burs|bursa|bursar|bursari|bursarie|scholar|scholars|scholarsh|scholarshi)$/.test(w)?'funding':w).filter(w=>w&&!['job','jobs','in','near','the','for','at','a','and'].includes(w));
+const filterKeys=['province','field','level'];
+let visible=[],choices=[],active=-1,other=[],frame=0;
+function buildIndex(c){
+ const d=c.dataset,read=s=>c.querySelector(s).textContent;
+ const title=read('h2'),place=read('.place');
+ const key=s=>' '+words(s);
+ for(const w of words(title+' '+d.company+' '+d.region+' '+place).split(' '))if(/^[a-z]{4,20}$/.test(w))lexicon.add(w);
+ index.set(c,{title,place,student:d.mode==='funding',kind:d.mode,level:d.level,
+ region:d.region,regions:(d.otherRegions||'').split('|'),sector:d.sector,
+ name:key(title),org:key(d.company),where:key([place,d.region,d.otherRegions].join(' ')),
+ tags:key([d.sector,d.level,d.mode,d.mode==='funding'?'student':'',read('small')].join(' ')),
+ body:key(read('.place + p')+' '+read('details p'))});
+}
+function rank(x,tokens,phrase){
+ let score=0;
+ for(const w of tokens){
+  if(w==='funding'&&!x.student)return -1;
+  if(w==='remote'&&x.kind!=='remote')return -1;
+  if(['dri','driv','drive','driver'].includes(w)&&!x.name.includes(' '+w)&&!x.name.includes(' chauffeur'))return -1;
+  const k=' '+w;
+  const hit=s=>/^(?:\d+|it|hr)$/.test(w)?(s+' ').includes(k+' '):s.includes(k);
+  if(hit(x.name))score+=x.name.startsWith(k)?90:70;
+  else if(hit(x.org))score+=55;
+  else if(hit(x.where))score+=42;
+  else if(hit(x.tags))score+=34;
+  else if(w.length>=3&&hit(x.body))score+=5;
+  else return -1;
+ }
+ if(phrase&&x.name===' '+phrase)score+=500;
+ else if(phrase&&x.name.includes(' '+phrase))score+=140;
+ return score;
+}
+function closeList(){
+ active=-1;choices=[];popup.hidden=true;
+ query.setAttribute('aria-expanded','false');query.removeAttribute('aria-activedescendant');
+}
+function choose(n){
+ const fn=choices[n];if(!fn)return;
+ closeList();fn();
+}
+function option(label,sub,fn,group=false){
+ const n=choices.push(fn)-1,row=document.createElement('div'),copy=document.createElement('span');
+ row.id='pick-'+n;row.setAttribute('role','option');row.setAttribute('aria-selected','false');
+ if(group)row.className='group';
+ copy.textContent=label;
+ if(sub){const detail=document.createElement('small');detail.textContent=sub;copy.append(detail)}
+ row.append(copy);row.onmousedown=e=>e.preventDefault();row.onclick=()=>choose(n);popup.append(row);
+}
+function reveal(){
+ closeList();query.blur();
+ id('count').focus({preventScroll:true});
+ id('count').scrollIntoView({block:'start'});
+}
+function changeSection(){
+ const term=query.value;
+ switchView(!fund);query.value=term;draw();
+ history.replaceState(null,'',fund?'#funding':'#jobs');
+ reveal();
+}
+function openResult(c){
+ if(Date.now()>=nextExpiry)refresh();if(c.dataset.expired||!matches.includes(c))return;
+ if(c.hidden){limit=matches.indexOf(c)+1;draw(false)}
+ const el=c.querySelector('details');el.open=true;
+ query.blur();c.tabIndex=-1;c.focus({preventScroll:true});c.scrollIntoView({block:'start'});
+}
+function suggestions(){
+ closeList();if(document.activeElement!==query)return;
+ popup.replaceChildren();
+ const raw=query.value.trim();
+ if(!raw){
+  const examples=fund?['Honours','Engineering','Teaching','Master’s']:['Driver','Cashier','Cleaner','Work from home','Matric'];
+  for(const term of examples){
+   const tokens=pieces(term);
+   if(matches.some(c=>rank(index.get(c),tokens,tokens.join(' '))>=0))
+    option(term,'',()=>{query.value=term;draw();reveal()},true);
+  }
+ }else{
+  const showOther=()=>option((fund?'Search jobs':'Search bursaries & funding')+' ('+other.length+')','',changeSection,true);
+  if(other.length&&!matches.length){
+   showOther();
+   for(const c of other.slice(0,3)){
+    const x=index.get(c);
+    option(x.title,(x.student?'Funding':'Job')+' · '+c.dataset.company+' · '+x.place,()=>{changeSection();openResult(c)});
+   }
+  }
+  for(const c of matches.slice(0,4)){
+   const x=index.get(c);
+   option(x.title,c.dataset.company+' · '+x.place,()=>openResult(c));
+  }
+  if(matches.length)option('Show all '+matches.length+(matches.length===1?' result':' results'),'',reveal,true);
+  if(other.length&&matches.length)showOther();
+  else if(!matches.length&&!other.length){
+   const corrected=correction(raw);
+   if(corrected)option('Search for “'+corrected+'”','Spelling suggestion',()=>{query.value=corrected;draw();reveal()},true);
+   else if(/forklift|reach truck/i.test(raw)&&canFind('Logistics'))option('Try logistics','No exact match for this equipment',()=>{query.value='Logistics';draw();reveal()},true);
+   else {
+   const msg=document.createElement('div');msg.className='hint';msg.setAttribute('role','option');msg.setAttribute('aria-disabled','true');
+   msg.textContent='No matches. Try a shorter title or a different town.';popup.append(msg);
+   }
+  }
+ }
+ if(popup.childElementCount){popup.hidden=false;popup.scrollTop=0;query.setAttribute('aria-expanded','true')}
+}
+
+function canFind(term){
+ const tokens=pieces(term);
+ return tokens.length&&cards.some(c=>{
+  const x=index.get(c);
+  return !x.expired&&x.student===fund&&rank(x,tokens,tokens.join(' '))>=0;
+ });
+}
+function nearWord(a,b){
+ if(Math.abs(a.length-b.length)>1)return false;
+ if(a.length>b.length)return nearWord(b,a);
+ let i=0;while(i<a.length&&a[i]===b[i])i++;
+ if(a.length!==b.length)return a.slice(i)===b.slice(i+1);
+ return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
+}
+const lexicon=new Set('driver drivers cashier cleaner warehouse assistant security manager teacher matric internship receptionist learnership logistics accounting bursary funding scholarship retail'.split(' '));
+function correction(raw){
+ if(mode!=='all'||filterKeys.some(k=>id(k).value)||raw.length>55)return '';
+ const parts=raw.toLowerCase().trim().split(/\s+/);
+ for(let i=0;i<parts.length;i++){
+  if(!/^[a-z]{4,20}$/.test(parts[i]))continue;
+  for(const word of lexicon){
+   if(word===parts[i]||!nearWord(parts[i],word))continue;
+   const copy=parts.slice();copy[i]=word;
+   if(canFind(copy.join(' ')))return copy.join(' ');
+  }
+ }
+ return '';
+}
+
 for(const c of cards){
  const details=c.querySelector('details'),summary=details.querySelector('summary');
  summary.setAttribute('aria-label',summary.textContent+' — '+c.querySelector('h2').textContent);
@@ -1776,18 +1968,51 @@ for(const c of cards){
   details.open=!details.open;
   if(details.open)details.scrollIntoView({block:'nearest'});
  });
- const d=c.dataset;d.terms=words([c.querySelector('details p').textContent,c.querySelector('h2').textContent,d.company,d.mode,d.region,d.otherRegions,d.sector,d.level,c.querySelector('.place').textContent,c.querySelector('.place + p').textContent,c.querySelector('small').textContent].join(' '));
+ buildIndex(c);
 }
+
 function draw(reset=true){
- updateDates();if(mode==='soon')soonCount=cards.filter(c=>!c.dataset.expired&&closingSoon(c.dataset)).length;if(reset===true)limit=18;
- const q=words(id('query').value).split(' ').filter(w=>!['job','jobs','in','near','the'].includes(w));
- matches=cards.filter(c=>{let d=c.dataset;return !d.expired&&(!q.includes('funding')||d.mode==='funding')&&eligible(d,c)&&(!id('province').value||id('province').value===d.region||d.otherRegions?.split('|').includes(id('province').value))&&(!id('field').value||id('field').value===d.sector)&&(!id('level').value||id('level').value===d.level)&&q.every(w=>d.terms.includes(w))});
+ if(frame){cancelAnimationFrame(frame);frame=0}
+ if(Date.now()>=nextExpiry)updateDates();
+ if(reset===true)limit=18;
+ const raw=query.value.trim(),tokens=pieces(raw),phrase=tokens.join(' '),scores=new Map();
+ const [region,sector,level]=filterKeys.map(k=>id(k).value);
+ const filters=[region,sector,level].filter(Boolean);
+ if(mode!=='all')filters.unshift(tabs.find(t=>t.dataset.filter===mode).textContent);
+ id('filterNote').hidden=!filters.length;
+ id('filterNote').querySelector('span').textContent=filters.join(' · ');
+ id('filtersToggle').classList.toggle('active',!!(region||sector||level));
+ id('clearQuery').hidden=!query.value;
+ matches=[];other=[];soonCount=0;
+ for(const c of cards){
+  const x=index.get(c);if(x.expired)continue;
+  if(mode==='soon'&&closingSoon(c.dataset))soonCount++;
+  if(x.student!==fund){
+   if(tokens.length){const s=rank(x,tokens,phrase);if(s>=0){scores.set(c,s);other.push(c)}}
+   continue;
+  }
+  if(region&&region!==x.region&&!x.regions.includes(region)||sector&&sector!==x.sector||level&&level!==x.level)continue;
+  if(mode!=='all'&&!eligible(c.dataset,c))continue;
+  const score=rank(x,tokens,phrase);
+  if(score>=0){matches.push(c);scores.set(c,score)}
+ }
+ id('order').options[0].textContent=raw?'Best match':'Featured first';
+ if(other.length)other.sort((a,b)=>scores.get(b)-scores.get(a));
+ if(tokens.length)matches.sort((a,b)=>scores.get(b)-scores.get(a));
+ id('otherSection').hidden=!other.length;
+ id('otherSection').textContent=(fund?'Search jobs':'Search bursaries & funding')+' ('+other.length+')';
+ id('empty').textContent=filters.length?'No matches with these filters. Clear filters or try a different search.':'No matches here. Try a shorter job title, subject or town.';
  let order=id('order').value;
  const dateKey=c=>c.dataset.day==='0'?'9999':c.dataset.day;
  if(order==='date'||(mode==='soon'&&!order))matches.sort((a,b)=>dateKey(a).localeCompare(dateKey(b))||Date.parse(a.dataset.end)-Date.parse(b.dataset.end));
  if(order==='company')matches.sort((a,b)=>a.dataset.company.localeCompare(b.dataset.company));
- cards.forEach(c=>c.hidden=true);
- for(const c of matches.slice(0,limit)){c.hidden=false;grid.appendChild(c)}
+ const showing=matches.slice(0,limit);
+ if(showing.length!==visible.length||showing.some((c,n)=>visible[n]!==c)){
+  for(const c of visible)c.hidden=true;
+  const batch=document.createDocumentFragment();
+  for(const c of showing){c.hidden=false;batch.append(c)}
+  grid.append(batch);visible=showing;
+ }
  const n=matches.length;
  id('count').textContent=(n>limit?'Showing '+limit+' of ':'')+n+(n===1?' result':' results');
  id('empty').hidden=n>0;id('more').hidden=n<=limit;
@@ -1822,16 +2047,69 @@ id('proceed').onclick=()=>{
  if(u&&u.href===p.href&&u.hostname===id('host').textContent)window.open(u.href,'_blank','noopener,noreferrer');
  refresh()
 };
-for(let t of tabs)t.onclick=()=>{mode=t.dataset.filter;for(let k of inputs)id(k).value='';draw()};
-for(let k of inputs)id(k).oninput=()=>{if(k==='level'&&['exec','entry','training'].includes(mode))mode='all';draw()};
-id('jobSearch').onsubmit=e=>{e.preventDefault();draw();id('count').focus({preventScroll:true});id('count').scrollIntoView({block:'nearest'})};
-id('reset').onclick=()=>{mode='all';for(let k of inputs)id(k).value='';draw()};
+
+function clearFilters(){
+ mode='all';for(const k of filterKeys)id(k).value='';
+}
+function toggleFilters(show){
+ id('options').hidden=!show;id('filtersToggle').setAttribute('aria-expanded',String(show));
+}
+id('filtersToggle').onclick=()=>{closeList();toggleFilters(id('options').hidden)};
+id('removeFilters').onclick=()=>{clearFilters();draw()};
+id('otherSection').onclick=changeSection;
+for(const t of tabs)t.onclick=()=>{
+ mode=t.dataset.filter;
+ if(mode==='all')clearFilters();
+ if(['entry','training','exec'].includes(mode))id('level').value='';
+ draw();
+};
+for(const k of [...filterKeys,'order'])id(k).onchange=()=>{
+ if(k==='level'&&['exec','entry','training'].includes(mode))mode='all';
+ draw();
+};
+query.onfocus=()=>{
+ if(Date.now()>=nextExpiry)refresh();
+ if(window.innerWidth<651)query.scrollIntoView({block:'start'});
+ suggestions();
+};
+query.onclick=()=>{if(popup.hidden)suggestions()};
+query.oninput=()=>{
+ if(frame)cancelAnimationFrame(frame);
+ frame=requestAnimationFrame(()=>{frame=0;draw();suggestions()});
+};
+query.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'&&!popup.hidden){e.preventDefault();closeList();return}
+ if(frame){draw();suggestions()}
+ if(e.key==='Enter'&&active>=0){e.preventDefault();choose(active);return}
+ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+ if(popup.hidden)suggestions();
+ if(!choices.length)return;
+ e.preventDefault();
+ active=active<0?(e.key==='ArrowDown'?0:choices.length-1):(active+(e.key==='ArrowDown'?1:-1)+choices.length)%choices.length;
+ [...popup.children].forEach((row,n)=>row.setAttribute('aria-selected',String(n===active)));
+ const row=popup.children[active];query.setAttribute('aria-activedescendant',row.id);row.scrollIntoView({block:'nearest'});
+};
+let picking=false;
+popup.addEventListener('pointerdown',()=>{picking=true});
+document.addEventListener('pointerup',()=>{picking=false});
+document.addEventListener('pointercancel',()=>{picking=false});
+query.onblur=()=>{if(!picking)closeList()};
+document.addEventListener('pointerdown',e=>{if(!popup.contains(e.target)&&e.target!==query)closeList()});
+query.addEventListener('keydown',e=>{if(e.key==='Tab')closeList()});
+id('clearQuery').onclick=()=>{query.value='';draw();query.focus();closeList()};
+id('jobSearch').onsubmit=e=>{
+ e.preventDefault();closeList();draw();
+ if(!matches.length&&other.length&&mode==='all'&&!filterKeys.some(k=>id(k).value))changeSection();
+ else reveal();
+};
+id('reset').onclick=()=>{closeList();clearFilters();query.value='';id('order').value='';toggleFilters(false);draw()};
 function switchView(student){
  closeDialog();fund=student;
  id('jobsView').setAttribute('aria-pressed',String(!fund));id('fundView').setAttribute('aria-pressed',String(fund));
  id('stats').textContent=fund?'Find support by subject, institution or location':'Find jobs by title, employer or location';
  id('warning').textContent=fund?'Never pay anyone to release funding.':'Never pay for a job.';
- id('query').placeholder=fund?'Try heritage, Oxford or honours':'Try cleaner, matric or work from home';
+ query.placeholder=fund?'Subject or university':'Job, company or town';
  id('query').setAttribute('aria-label',fund?'Search student funding':'Search jobs');
  id('jobSearch').className=fund?'filters student':'filters';
  for(let k of ['field','level','jobReport','undated'])id(k).hidden=fund;
@@ -1852,6 +2130,8 @@ function focusJob(){
 }
 function navigate(hash){if(location.hash===hash)focusJob();else location.hash=hash}
 id('jobsView').onclick=()=>navigate('#jobs');id('fundView').onclick=()=>navigate('#funding');
+const sectors=[...new Set([...index.values()].filter(x=>!x.student).map(x=>x.sector).filter(Boolean))].sort();
+id('field').replaceChildren(new Option('All sectors',''),...sectors.map(s=>new Option(s,s)));
 window.addEventListener('pageshow',refresh);
 window.addEventListener('focus',refresh);
 window.addEventListener('hashchange',focusJob);updateDates();focusJob();
