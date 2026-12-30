@@ -610,8 +610,7 @@ const affiliateMarkets=[
 
 // The source catalogue verifies US listings only. Search the local store by
 // model or product name instead of assuming an ASIN or price applies abroad.
-export function affiliateGrid(items,now=Date.now()){
-  const slot=affiliateSlot(now);
+export function affiliateGrid(items,now=Date.now(),slot=affiliateSlot(now)){
   return normalizeAffiliateProducts(items,AFFILIATE_CARD_LIMIT,now).map((item,index)=>{
     const store=affiliateMarkets[(slot+index)%affiliateMarkets.length];
     const market=store.market;
@@ -628,25 +627,98 @@ export function affiliateGrid(items,now=Date.now()){
   });
 }
 
-// Share one selection between static rendering, Amazon offers and the browser.
+// Product references from previous store editions. Never carry old offers forward.
+// Rotate within each family, so a single-category feed cannot fill the whole shelf.
+const pickFamilies = [
+  [
+    ["B0H9B4W7MW","Sony WH-1000XM6 headphones","https://m.media-amazon.com/images/I/61CXwMugbUL._AC_SR480,440_.jpg"],
+    ["B0C29CL98P","Sony SRS-XB100 speaker","https://m.media-amazon.com/images/I/716FMuWpp4L._AC_SR480,440_.jpg"],
+    ["B0D9R45FMH","Sony WF-C510 earbuds","https://m.media-amazon.com/images/I/51fmVuQ3CgL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B00005UP2K","KitchenAid Artisan mixer","https://m.media-amazon.com/images/I/71hNoU5FYuL._AC_SR480,440_.jpg"],
+    ["B0F5JFTR1Q","Ninja Luxe Café Pro espresso maker","https://m.media-amazon.com/images/I/71fx04bg6lL._AC_SR480,440_.jpg"],
+    ["B09ZBF3856","HexClad frying pan set","https://m.media-amazon.com/images/I/81C6ld1g0rL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B0DVQQGMCZ","Kindle Scribe 32 GB","https://m.media-amazon.com/images/I/71jmcZLd25L._AC_SR480,440_.jpg"],
+    ["B0GTVNKSHQ","HP Smart Tank 7603 printer","https://m.media-amazon.com/images/I/71+zT+73LuL._AC_SR480,440_.jpg"],
+    ["B0C5DPSW5Y","Echo Show 15","https://m.media-amazon.com/images/I/61xQl81iYQL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B0CLVXN38D","Columbia Newton Ridge Plus boots","https://m.media-amazon.com/images/I/71Zc57KxE1L._AC_SR480,440_.jpg"],
+    ["B08HHVFLCN","Beslip lined clogs","https://m.media-amazon.com/images/I/61Z0MH03uSL._AC_SR480,440_.jpg"],
+    ["B0DC52FT2D","Trailblitz snow boots","https://m.media-amazon.com/images/I/71UE3CxPSzL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B0CKYFSKNN","VIOFO A229 Pro dash cam","https://m.media-amazon.com/images/I/717rmTFtSNL._AC_SR480,440_.jpg"],
+    ["B0DJQ1X149","Fujifilm XF16-55mm lens","https://m.media-amazon.com/images/I/71R6up-iMBL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B09RTVN5GN","Energizer AAA batteries","https://m.media-amazon.com/images/I/81+I1M5LVqL._AC_SR480,440_.jpg"],
+    ["B09SYYRBVP","Kelamayi broom and dustpan","https://m.media-amazon.com/images/I/61bFNmIOWML._AC_SR480,440_.jpg"],
+    ["B093WMWKBP","Amazon Basics food storage bags","https://m.media-amazon.com/images/I/71NUqfVLu5L._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B08K2KC6KD","Graco Ready2Grow double stroller","https://m.media-amazon.com/images/I/81QyPCiA3QL._AC_SR480,440_.jpg"],
+    ["B0DB5K3JF4","Ford Bronco Raptor ride-on toy","https://m.media-amazon.com/images/I/71gDqdmUHmL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B07BLHC2G2","Coleman RoadTrip 225 grill","https://m.media-amazon.com/images/I/7186x-cSx6L._AC_SR480,440_.jpg"],
+    ["B07GLK1NC2","Traeger Pro 22 grill","https://m.media-amazon.com/images/I/71js9v7bqUL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B0C5X5D49C","Nike Kids fleece joggers","https://m.media-amazon.com/images/I/71R96IJHQ6L._AC_SR480,440_.jpg"],
+    ["B00HHOXQXU","Orolay down jacket","https://m.media-amazon.com/images/I/71dw8hrKYTL._AC_SR480,440_.jpg"],
+    ["B0BB7RY58Z","Sunzel flare leggings","https://m.media-amazon.com/images/I/61aUZQs50XL._AC_SR480,440_.jpg"]
+  ],
+  [
+    ["B019YL3G8I","14k gold hoop earrings","https://m.media-amazon.com/images/I/61PtiRmiddL._AC_SR480,440_.jpg"],
+    ["B0GWMM4RSY","VOLPAM electric scooter","https://m.media-amazon.com/images/I/61UCtp6M6uL._AC_SR480,440_.jpg"],
+    ["B0D4FB77HG","Meeting Owl 4+ conference camera","https://m.media-amazon.com/images/I/81hjZosYM2L._AC_SR480,440_.jpg"]
+  ]
+];
+function familyPicks(now){
+  const slot=affiliateSlot(now);
+  return pickFamilies.map(group=>{
+    const [asin,title,imageUrl]=group[slot%group.length];
+    return {asin,title,imageUrl,url:'https://www.amazon.com/dp/'+asin+'?tag='+affiliateTag};
+  });
+}
+
+// The three marketplace shortcuts always keep their own currency and tag.
+export function storePreviews(now=Date.now()){
+  const [us,uk,de]=affiliateGrid(familyPicks(now).slice(0,3),now,0);
+  return [uk,us,de];
+}
+
 export function affiliateEdition(items,now=Date.now()){
-  const pool=normalizeAffiliateProducts(items,24);
+  const pool=normalizeAffiliateProducts(items,24,now);
   if(pool.length<7)return [];
-  const styles=normalizeAffiliateProducts(affiliateStyleSlides.map(slide=>({
-    asin:new URL(slide.href).pathname.split('/').pop(),url:slide.href,
-    title:slide.title,description:slide.desc,imageUrl:slide.img,imageAlt:slide.alt
-  }))).filter(pick=>!pool.some(product=>product.asin===pick.asin));
-  const total=pool.length+styles.length;
-  styles.forEach((pick,i)=>pool.splice(Math.floor((i+.5)*total/styles.length),0,pick));
-  const size=Math.min(total,AFFILIATE_CARD_LIMIT);
-  const start=(affiliateSlot(now)*(total===size?1:size))%total;
-  return Array.from({length:size},(_,i)=>pool[(start+i)%total]);
+  const picks=familyPicks(now);
+  const used=new Set(picks.map(p=>p.asin));
+  const imageKey=p=>p.imageUrl.split('/').pop().split('.')[0];
+  const images=new Set(picks.map(imageKey));
+  const brand=p=>p.title.toLowerCase().split(/\s/)[0];
+  const brands=new Set(picks.map(brand));
+  const families=/\b(headphones?|earbuds?|speakers?|printers?|espresso|grill|boots?|joggers|jacket|stroller|batteries|dash cam|kindle|echo show|camera|mixer|leggings|clogs|scooter)\b/i;
+  const fresh=pool.filter(p=>!used.has(p.asin)&&!images.has(imageKey(p))&&!brands.has(brand(p))&&!families.test(p.title));
+  const slot=affiliateSlot(now);
+  const extra=fresh.length?fresh[slot%fresh.length]:{
+    asin:'B0D71BKD7Q',title:'Dyson Supersonic Nural hair dryer',
+    imageUrl:'https://m.media-amazon.com/images/I/61snKkns+JL._AC_SR480,440_.jpg',
+    url:'https://www.amazon.com/dp/B0D71BKD7Q?tag='+affiliateTag
+  };
+  const grid=picks.slice(3);
+  grid.push(extra);
+  const start=slot%grid.length;
+  return normalizeAffiliateProducts(grid.slice(start).concat(grid.slice(0,start)),AFFILIATE_CARD_LIMIT,now);
 }
 
 export function affiliateSnapshotLabel(snapshot, now=Date.now()){
   const stamp=Date.parse(snapshot?.updatedAt||'');
   if(!Number.isFinite(stamp)||stamp>now+300000)return 'Saved product picks · check retailer for current prices';
-  return 'Product list retrieved '+new Date(stamp).toLocaleString('en-ZA',{
+  return 'Amazon feed retrieved '+new Date(stamp).toLocaleString('en-ZA',{
     timeZone:'Africa/Johannesburg',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'
   })+' SAST'+(snapshot.staleFallback?' · saved list':'');
 }

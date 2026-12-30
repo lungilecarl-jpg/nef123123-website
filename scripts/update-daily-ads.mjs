@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AFFILIATE_CARD_LIMIT, affiliateGrid, affiliateEdition, normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
+import { storePreviews, AFFILIATE_CARD_LIMIT, affiliateGrid, affiliateEdition, normalizeAffiliateProducts, affiliateSnapshotLabel, validDate } from '../live-feed-resilience.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -260,6 +260,16 @@ export function syncIndexHtmlLiveTrendingAds(snapshot, indexPath = rootIndexPath
   let nextHtml = html.replace(/(<p id="adSnapshotMeta"[^>]*>)[^<]*(<\/p>)/,
     (_match,open,close)=>open.replace(/data-retrieved-at="[^"]*"/,'data-retrieved-at="'+escapeHtml(validDate(snapshot.updatedAt))+'"')+escapeHtml(affiliateSnapshotLabel(snapshot))+close);
 
+  storePreviews(nowMs).forEach((item,i)=>{
+    const marker=new RegExp('<!-- MARKET_'+i+'_START -->[\\s\\S]*?<!-- MARKET_'+i+'_END -->');
+    nextHtml=nextHtml.replace(marker,()=>`<!-- MARKET_${i}_START -->
+              <a class="market-product" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer sponsored" aria-label="${escapeHtml(item.label)}">
+                <span class="market-image"><img src="${escapeHtml(item.imageUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+                <strong>${escapeHtml(item.badge.split(' · ')[0])}</strong>
+                <span class="market-title">${escapeHtml(item.title)}</span>
+              </a>
+              <!-- MARKET_${i}_END -->`);
+  });
   const startMarker = '<!-- LIVE_TRENDING_ADS_START -->';
   const endMarker = '<!-- LIVE_TRENDING_ADS_END -->';
   const startIdx = nextHtml.indexOf(startMarker);

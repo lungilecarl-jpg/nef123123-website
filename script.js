@@ -1,7 +1,7 @@
 import './news-topics.css';
 import { placeRecallBrief, matchesNewsTopic, orderEdition } from './news-edition.js';
 import './news-alerts.js';
-import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
+import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, storePreviews, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
 import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
@@ -5002,6 +5002,7 @@ document.addEventListener('keydown', (event) => {
   }
 
   const adsStatus=document.getElementById('adSnapshotMeta');
+  const stores=document.querySelector("#advertise .amazon-stores");
   const adBoard=document.getElementById('adSlideBoardCard');
   let lastAdsLabel=adsStatus?.textContent||'Saved product picks';
   let adsSignature='';
@@ -5013,16 +5014,25 @@ document.addEventListener('keydown', (event) => {
     const now=Date.now();
     const items=mergeAffiliateOffers(affiliateEdition(savedAds.items,now),savedOffers,now);
     const gridItems=affiliateGrid(items,now);
-    const signature=JSON.stringify([items,gridItems]);
+    const previews=storePreviews(now);
+    const signature=JSON.stringify([items,gridItems,previews]);
     if(signature!==adsSignature){
       // Never replace a destination under a pointer or focused keyboard link.
       const focused=document.activeElement;
-      if(adsGrid?.contains(focused)||adBoard?.contains(focused)||
+      if(stores?.contains(focused)||stores?.matches(":hover")||adsGrid?.contains(focused)||adBoard?.contains(focused)||
         adsGrid?.querySelector('a.affiliate-ad-card:hover')||adBoard?.matches(':hover')){
         deferred=true;
         if(adsStatus)adsStatus.textContent=lastAdsLabel+' · product update deferred while browsing';
         return;
       }
+      stores?.querySelectorAll('.market-product').forEach((link,i)=>{
+        const item=previews[i];
+        if(!item)return;
+        link.href=item.url;
+        link.setAttribute('aria-label',item.label);
+        link.querySelector('.market-title').textContent=item.title;
+        setAdImage(link.querySelector('img'),item.imageUrl,'');
+      });
       applyLiveTrendingItemsToAdsGrid(gridItems);
       window.nefUpdateAdSlideBoard?.(items);
       adsSignature=signature;
@@ -5057,7 +5067,7 @@ document.addEventListener('keydown', (event) => {
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden&&(deferred||displayedSlot!==affiliateSlot()))showAdEdition();
   });
-  for(const region of [adsGrid,adBoard]){
+  for(const region of [adsGrid,adBoard,stores]){
     const retry=()=>{if(deferred)window.requestAnimationFrame(showAdEdition);};
     region?.addEventListener('focusout',retry);
     region?.addEventListener('pointerout',retry);

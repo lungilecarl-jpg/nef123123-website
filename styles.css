@@ -4905,74 +4905,8 @@ footer {
   padding: 0;
 }
 
-#news-ads .storefront-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-}
-.storefront-heading h3, .storefront-products {
-  margin: 0;
-  font-size: 18px;
-  color: var(--ink);
-}
-.storefront-heading span {
-  font-size: 11px;
-  letter-spacing: .05em;
-  font-weight: 800;
-  color: var(--blue-dark);
-}
-.storefront-disclosure {
-  margin: 4px 0 12px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.amazon-stores {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.amazon-stores a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 3px 8px;
-  padding: 16px 20px;
-  border-radius: 10px;
-  color: white;
-  background: linear-gradient(115deg, #0b3358, #0e5686);
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 20px;
-  line-height: 1.3;
-}
-.amazon-stores small {
-  grid-column: 1;
-  color: #ddecfa;
-  font-weight: 500;
-  font-size: 14px;
-}
-.amazon-stores [aria-hidden] {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  color: #ffcb68;
-  font-size: 24px;
-}
-.amazon-stores a:is(:hover, :focus-visible) span:first-child { text-decoration: underline; }
-.amazon-stores a:focus-visible { outline: 3px solid var(--blue-dark); outline-offset: 3px; }
-.storefront-products { margin-bottom: 4px; font-size: 16px; }
-#news-ads .ad-commercial-disclosure { margin: 12px 0 0; }
-@media (max-width: 900px) {
-  .amazon-stores { gap: 8px; }
-  .amazon-stores a { padding: 12px 14px; font-size: 16px; gap: 2px 6px; }
-  .amazon-stores [aria-hidden] { font-size: 20px; }
-  .amazon-stores small { font-size: 13px; }
-}
-@media (max-width: 680px) {
-  .amazon-stores { grid-template-columns: 1fr; }
-  .amazon-stores a { padding-block: 9px; }
-}
+.storefront-products { margin:0 0 4px; font-size:18px; color:var(--ink); }
+#news-ads .ad-commercial-disclosure { margin:12px 0 0; }
 
 #news-ads .affiliate-ad-grid {
   display: grid;
@@ -8110,15 +8044,39 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 .archive-grid .archive-card[hidden],.wire-notice[hidden] { display:none; }
 .archive-grid .archive-card { min-width:0; overflow-wrap:anywhere; }
 .sponsor-panel {
-  display:flex; align-items:center; justify-content:space-between; gap:22px;
-  padding:24px 28px; margin-bottom:14px; border-radius:12px; scroll-margin-top:150px;
-  background:linear-gradient(105deg,#081827,#123c60); color:white;
+  display:grid; grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+  margin-bottom:22px; border-radius:16px; scroll-margin-top:150px;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink);
+  box-shadow:0 6px 22px rgb(8 24 39 / 8%);
 }
+.partnership {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  padding:clamp(20px,2.4vw,34px); border-radius:15px 0 0 15px;
+  background:radial-gradient(ellipse at top right,#19547b,transparent 75%),#091d32;
+  color:white;
+}
+.storefront { padding:20px clamp(16px,2vw,28px) 16px; align-self:center; }
+.storefront-heading { display:flex; align-items:center; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; }
+.storefront-heading h3 { font:750 20px/1.25 system-ui,sans-serif; color:var(--ink); margin:0; }
+.storefront-heading span { color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.06em; }
+.amazon-stores { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:16px 0 10px; }
+.market-pick { display:flex; flex-direction:column; padding-inline:12px; text-align:center; }
+.market-pick + .market-pick { border-left:1px solid var(--line); }
+.market-product { display:grid; grid-template-rows:86px auto 1fr; gap:5px; flex:1; color:var(--ink); text-decoration:none; }
+.market-image { display:grid; place-items:center; background:white; border-radius:8px; overflow:hidden; }
+.market-image img { width:100%; height:86px; object-fit:contain; padding:3px; }
+.market-product strong { font:750 15px/1.25 system-ui,sans-serif; }
+.market-title { font-size:13px; line-height:1.3; overflow-wrap:anywhere; }
+.market-deals { display:flex; align-items:center; justify-content:center; gap:5px; min-height:44px; color:var(--blue-dark); text-decoration:none; font-weight:750; font-size:13px; }
+.market-deals span { color:currentColor; }
+.market-product:hover .market-title, .market-deals:hover { text-decoration:underline; }
+.amazon-stores a:focus-visible { outline:3px solid var(--blue-dark); outline-offset:2px; border-radius:5px; }
+.sponsor-panel .storefront-disclosure { font-size:12px; line-height:1.4; color:var(--muted); max-width:none; }
 .sponsor-panel h2 { font:750 clamp(22px,2.6vw,31px)/1.15 system-ui,sans-serif; margin:5px 0 10px; color:white; }
 .sponsor-panel p { font-size:15px; line-height:1.5; margin:0; max-width:68ch; color:#e0ecf6; }
 .sponsor-panel .sponsor-label { font-weight:800; font-size:11px; letter-spacing:.13em; color:#92d7ff; }
 .sponsor-panel .sponsor-disclosure { color:#c3d8ec; font-size:13px; margin-top:7px; }
-.sponsor-action { flex:none; display:grid; text-align:center; gap:9px; font-size:14px; }
+.sponsor-action { margin:16px 0 5px; display:flex; align-items:center; flex-wrap:wrap; text-align:center; gap:9px; font-size:14px; }
 .sponsor-action a { display:flex; gap:14px; justify-content:center; align-items:center; border-radius:9px;
   min-height:46px; text-decoration:none; background:white; color:#103a60; font-weight:800; padding:10px 20px; }
 .sponsor-action a:focus-visible { outline:3px solid #92d7ff; outline-offset:4px; }
@@ -8132,7 +8090,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 .notice-story:hover { text-decoration:underline; }
 .notice-dismiss { font-size:22px; min-width:44px; margin-left:auto; }
 @media(max-width:680px) {
-  .sponsor-panel { flex-direction:column; align-items:stretch; padding:18px; gap:15px; }
+
   .archive-shortcuts a, .archive-topics a { flex:1 0 40%; padding-inline:7px; }
   .archive-shortcuts a:first-child,.archive-topics a:first-child { flex-basis:100%; }
   .wire-notice { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:3px; }
@@ -8343,4 +8301,19 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #latest-news > .wire-refresh-row { margin-top:16px; }
 @media (min-width:1081px) {
   #top-stories .msn-bento-hero > .msn-hero-card { height:auto; min-height:359px; align-self:stretch; }
+}
+
+@media(max-width:920px){
+  .sponsor-panel { grid-template-columns:minmax(0,1fr); }
+  .partnership { border-radius:15px 15px 0 0; }
+}
+@media(max-width:560px){
+  .amazon-stores { grid-template-columns:1fr; margin:10px 0; }
+  .market-pick { flex-direction:row; align-items:center; gap:8px; text-align:left; padding:8px 0; }
+  .market-pick + .market-pick { border-left:0; border-top:1px solid var(--line); }
+  .market-product { grid-template-columns:58px 1fr; grid-template-rows:auto auto; align-items:center; gap:2px 10px; }
+  .market-image { grid-row:1/3; }
+  .market-image img { height:58px; }
+  .market-deals { display:block; width:68px; padding:6px 0; text-align:center; font-size:12px; line-height:1.5; }
+  .market-title {font-size:12px;}
 }
