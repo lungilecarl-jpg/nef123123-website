@@ -2,18 +2,24 @@ import { newsPublishers, publisherKey } from './news-edition.js';
 // Shared feed resilience helpers. This module is usable in the browser and Node.
 export const PROPERTY_FEEDS = [
   { name: 'BusinessTech SA', format: 'wp', url: 'https://businesstech.co.za/news/wp-json/wp/v2/posts?categories=12755&per_page=15&_embed=1' },
+  { name: 'Daily Investor', format: 'rss', url: 'https://dailyinvestor.com/property/feed/' },
+  { name: 'Daily Investor', format: 'rss', url: 'https://dailyinvestor.com/feed/' },
+  { name: 'Property Wheel', format: 'rss', url: 'https://propertywheel.co.za/feed/' },
+  { name: 'BusinessTech SA', format: 'rss', url: 'https://businesstech.co.za/news/property/feed/' },
   { name: 'The Citizen', format: 'rss', url: 'https://www.citizen.co.za/business/feed/' },
   { name: 'Daily Maverick', format: 'rss', url: 'https://www.dailymaverick.co.za/dmrss/' },
 ];
 export const PROPERTY_SNAPSHOT_PATH = '/data/live-real-estate.json';
 export const PROPERTY_CACHE_KEY = 'nef123123.property.snapshot.v1';
 const PROPERTY_HOSTS = new Map([
+  ['dailyinvestor.com', 'Daily Investor'], ['www.dailyinvestor.com', 'Daily Investor'],
+  ['propertywheel.co.za', 'Property Wheel'], ['www.propertywheel.co.za', 'Property Wheel'],
   ['businesstech.co.za', 'BusinessTech SA'], ['www.businesstech.co.za', 'BusinessTech SA'],
   ['citizen.co.za', 'The Citizen'], ['www.citizen.co.za', 'The Citizen'],
   ['dailymaverick.co.za', 'Daily Maverick'], ['www.dailymaverick.co.za', 'Daily Maverick'],
 ]);
 const NEWS_HOSTS = new Set([...Object.keys(newsPublishers).flatMap(h=>[h,'www.'+h]), ...PROPERTY_HOSTS.keys(), 'nef123123.co.za', 'www.nef123123.co.za', 'sabcnews.com', 'www.sabcnews.com']);
-const PROPERTY_TERMS = /\b(real estate|property|properties|homeowners?|housing|mortgages?|home loans?|shopping (?:mall|centre|center)s?|residential|commercial premises|office space|rental (?:market|prices|property)|landlords?|sectional title|retail development)\b/i;
+const PROPERTY_TERMS = /\b(real estate|property|properties|house prices|home buyers?|homebuyers?|house rentals?|rents?|housing developments?|title deeds?|office parks?|shopping malls?|homeowners?|housing|mortgages?|home loans?|shopping (?:mall|centre|center)s?|residential|commercial premises|office space|rental (?:market|prices|property)|landlords?|sectional title|retail development)\b/i;
 const NAMED = {amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',lsquo:'‘',rsquo:'’',ldquo:'“',rdquo:'”',hellip:'…'};
 export function cleanFeedText(raw, max = 200) {
   const text = String(raw ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
@@ -79,7 +85,9 @@ export function propertyFromRss(xml, now=Date.now()) {
   const records=[];
   for(const match of String(xml||'').matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)){
     const block=match[1],title=tag(block,'title'),excerpt=tag(block,'description');
-    if(!PROPERTY_TERMS.test(cleanFeedText(title+' '+excerpt,500)))continue;
+    const link=unbox(tag(block,'link'));
+    const dedicated=/^https:\/\/(?:www\.)?(?:dailyinvestor\.com\/property\/|propertywheel\.co\.za\/|businesstech\.co\.za\/news\/property\/)/i.test(link);
+    if(!dedicated&&!PROPERTY_TERMS.test(cleanFeedText(title+' '+excerpt,500)))continue;
     const thumbnailUrl=/<(?:media:content|media:thumbnail|enclosure)\b[^>]*\burl=["']([^"']+)["']/i.exec(block)?.[1]||/<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(block)?.[1]||'';
     records.push({title,excerpt,sourceUrl:unbox(tag(block,'link')),publishedDate:tag(block,'pubDate')||tag(block,'dc:date'),thumbnailUrl:unbox(thumbnailUrl)});
   }

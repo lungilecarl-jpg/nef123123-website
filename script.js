@@ -4306,8 +4306,9 @@ document.addEventListener('keydown', (event) => {
     renderSaPropertyNews();
     if (realEstateSnapshotMeta) {
       const stamp = new Date(safe.retrievedAt).toLocaleString('en-ZA', { timeZone: 'Africa/Johannesburg', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-      const state = live ? 'Updated from BusinessTech; other publishers may be saved' : propertySnapshotStatus(safe) === 'stale' ? 'Saved reports (older than 24 hours)' : 'Saved property reports';
-      realEstateSnapshotMeta.textContent = state + ' · retrieved ' + stamp + ' SAST';
+      const latest = new Date(safe.items[0].publishedDate).toLocaleDateString('en-ZA', {timeZone:'Africa/Johannesburg', day:'numeric', month:'short', year:'numeric'});
+      realEstateSnapshotMeta.textContent = 'Latest story: ' + latest + ' · Feed checked ' + stamp + ' SAST · Every 8 hours';
+
     }
   }
 
@@ -4336,13 +4337,18 @@ document.addEventListener('keydown', (event) => {
       const initial = choosePropertySnapshot([cached, propertySnapshot]);
       if (initial) applyPropertySnapshot(initial);
       const savedRequest = getFeedJson(PROPERTY_SNAPSHOT_PATH, { timeout: 4000, cache: 'no-cache' }).then(raw => {
-        const saved = choosePropertySnapshot([raw, propertySnapshot]);
+        const saved = normalizePropertySnapshot(raw);
+        if (saved) {
+          saved.items = normalizePropertyItems([...saved.items, ...(propertySnapshot?.items || [])]);
+          try { localStorage.setItem(PROPERTY_CACHE_KEY, JSON.stringify(saved)); } catch {}
+        }
         if (saved) applyPropertySnapshot(saved);
         return saved;
       });
       const liveRequest = getFeedJson(RSS_FEEDS.saRealEstate.url, { timeout: 6500, cache: 'no-cache' }).then(propertyFromWp);
       const [, live] = await Promise.allSettled([savedRequest, liveRequest]);
-      if (live.status === 'fulfilled' && live.value.length) {
+      if (live.status === 'fulfilled' && live.value.length &&
+          (!propertySnapshot || live.value[0].publishedDate > propertySnapshot.items[0].publishedDate)) {
         const merged = normalizePropertyItems([...live.value, ...(propertySnapshot?.items || [])]);
         const fresh = { retrievedAt: new Date().toISOString(), items: merged };
         applyPropertySnapshot(fresh, true);
@@ -4350,8 +4356,8 @@ document.addEventListener('keydown', (event) => {
       } else if (!propertySnapshot) {
         // Never erase build-time cards merely because a network request failed.
         if (realEstateSnapshotMeta) realEstateSnapshotMeta.textContent += ' · Live source unavailable.';
-      } else if (realEstateSnapshotMeta) {
-        realEstateSnapshotMeta.textContent += ' · Live source unavailable.';
+       } else if (realEstateSnapshotMeta && propertySnapshotStatus(propertySnapshot) === 'stale') {
+        realEstateSnapshotMeta.textContent += ' · Showing saved reports.';
       }
       addPropertyHeroPicks();
     })().finally(() => { propertyRefreshPromise = null; });

@@ -41,7 +41,7 @@ export function prehydrateHomepage(html,snapshot,wire,now=Date.now()){
   const a=next.indexOf(begin),b=next.indexOf(end);
   if(a<0||b<a)throw new Error('Real estate fallback markers missing');
   next=next.slice(0,a+begin.length)+'\n            '+renderPropertyFallback(safe,now)+'\n            '+next.slice(b);
-  return renderNewsLeads(next,wire,now);
+  return wire === undefined ? next : renderNewsLeads(next,wire,now);
 }
 export function syncPropertySnapshotAndHomepage({root=rootDir,now=Date.now()}={}){
   const paths=snapshotPaths.map(p=>path.join(root,p));
@@ -54,20 +54,25 @@ export function syncPropertySnapshotAndHomepage({root=rootDir,now=Date.now()}={}
   writeIfChanged(homepage,prehydrateHomepage(html,snapshot,wire,now));
   return snapshot;
 }
-export async function runDailyRealEstateUpdate({root=rootDir,now=Date.now(),fetchImpl=globalThis.fetch}={}){
+export async function runDailyRealEstateUpdate({root=rootDir,now=Date.now(),propertyOnly=false,fetchImpl=globalThis.fetch}={}){
   const paths=snapshotPaths.map(p=>path.join(root,p));
   const previous=choosePropertySnapshot(paths.map(readJson),now);
   const results=await Promise.allSettled(PROPERTY_FEEDS.map(async feed=>{
     const raw=await fetchWithTimeout(feed.url,{fetchImpl,timeout:8000,as:feed.format==='wp'?'json':'text',headers:{'User-Agent':'NEF123123-PropertyDesk/1.0 (+https://www.nef123123.co.za)'}});
     return feed.format==='wp'?propertyFromWp(raw,now):propertyFromRss(raw,now);
   }));
+  results.forEach((r,i)=>console.log(PROPERTY_FEEDS[i].url, r.status==='fulfilled'?r.value.length+' matches':r.reason.message));
   const fresh=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);
+  if(propertyOnly&&!normalizePropertyItems(fresh,now).length)throw Error('No valid property reports returned');
   const snapshot=makePropertySnapshot(fresh,previous,now);
   if(!fresh.length)console.warn('Property feeds unavailable; retaining last known snapshot without changing its timestamp.');
   const serialized=JSON.stringify(snapshot||{retrievedAt:null,items:[]},null,2)+'\n';
   for(const p of paths)writeIfChanged(p,serialized);
-  syncPropertySnapshotAndHomepage({root,now});
+  if(propertyOnly){
+    const file=path.join(root,'index.html');
+    writeIfChanged(file,prehydrateHomepage(fs.readFileSync(file,'utf8'),snapshot,undefined,now));
+  }else syncPropertySnapshotAndHomepage({root,now});
   console.log('Property snapshot: '+(snapshot?.items.length||0)+' reports; '+fresh.length+' newly fetched candidates.');
   return snapshot;
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await runDailyRealEstateUpdate();
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))await runDailyRealEstateUpdate({propertyOnly:process.argv.includes('--property-only')});
