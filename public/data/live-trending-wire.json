@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-30T10:39:08.905Z",
+  "updatedAt": "2026-12-30T11:27:44.961Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -41,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1390
+      "trendingScore": 1388
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
@@ -62,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 888
+      "trendingScore": 887
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -83,28 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 860
-    },
-    {
-      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-      "slug": null,
-      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
-      "summary": "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border.",
-      "paragraphs": [
-        "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-      "externalUrl": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T11:22:35.000Z",
-      "updatedAt": "2026-12-29T11:22:35.000Z",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/57cc/live/e36e0c40-036f-11f2-b462-6bbda1ac84cb.png",
-      "imageAlt": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "BBC News",
-      "priority": "high",
-      "trendingScore": 855
+      "trendingScore": 859
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -125,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 884
+      "trendingScore": 883
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
@@ -146,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1370
+      "trendingScore": 1369
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
@@ -167,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1363
+      "trendingScore": 1361
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -188,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 871
+      "trendingScore": 870
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -209,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1355
+      "trendingScore": 1354
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -230,7 +209,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 871
+      "trendingScore": 870
+    },
+    {
+      "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "slug": null,
+      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+      "summary": "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border.",
+      "paragraphs": [
+        "UN humanitarian chief raises alarm over casualties and thousands of people fleeing fighting near Ethiopia border."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "externalUrl": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T11:22:35.000Z",
+      "updatedAt": "2026-12-29T11:22:35.000Z",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/800/cpsprodpb/57cc/live/e36e0c40-036f-11f2-b462-6bbda1ac84cb.png",
+      "imageAlt": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "BBC News",
+      "priority": "high",
+      "trendingScore": 854
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 839
+      "trendingScore": 838
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 812
+      "trendingScore": 811
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -293,49 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 871
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "slug": null,
-      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
-      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
-      "paragraphs": [
-        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T11:17:31.000Z",
-      "updatedAt": "2026-12-29T11:17:31.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
-      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 855
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
-      "slug": null,
-      "title": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
-      "summary": "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action.",
-      "paragraphs": [
-        "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:30:00.000Z",
-      "updatedAt": "2026-12-29T19:30:00.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/lICRbvnK7KpXQPebbv7bnS5lDIQ=/800x0/smart/filters:strip_exif()/file/attachments/3001/Cyril-Satire_949531.jpg",
-      "imageAlt": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 870
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -356,7 +314,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1288
+      "trendingScore": 1287
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
+      "slug": null,
+      "title": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
+      "summary": "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action.",
+      "paragraphs": [
+        "Year after year the calendar marches on, yet our pockets remain empty. Spare us, Mr President, any year-end platitudes that are heavy on talk and light on action."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:30:00.000Z",
+      "updatedAt": "2026-12-29T19:30:00.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/lICRbvnK7KpXQPebbv7bnS5lDIQ=/800x0/smart/filters:strip_exif()/file/attachments/3001/Cyril-Satire_949531.jpg",
+      "imageAlt": "LETTER TO MAHLAMBA NDLOPFU: Hot air in the Republic of ‘We Will’",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 866
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "slug": null,
+      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
+      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
+      "paragraphs": [
+        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T11:17:31.000Z",
+      "updatedAt": "2026-12-29T11:17:31.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
+      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 854
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
@@ -377,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1367
+      "trendingScore": 1366
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -398,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 866
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -419,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 866
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -440,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 866
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -461,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 863
+      "trendingScore": 862
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -482,7 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
@@ -503,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1334
+      "trendingScore": 1333
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -524,28 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1320
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "slug": null,
-      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
-      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
-      "paragraphs": [
-        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-27T10:48:24.000Z",
-      "updatedAt": "2026-12-27T10:48:24.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
-      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1282
+      "trendingScore": 1319
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -566,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 853
+      "trendingScore": 852
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -587,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 853
+      "trendingScore": 851
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
@@ -608,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 851
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -629,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 852
+      "trendingScore": 851
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -650,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 835
+      "trendingScore": 834
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -671,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 831
+      "trendingScore": 830
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -692,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 823
+      "trendingScore": 822
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -713,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 816
+      "trendingScore": 815
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -734,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 814
+      "trendingScore": 813
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -755,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 811
+      "trendingScore": 810
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -776,7 +755,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 785
+      "trendingScore": 784
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "slug": null,
+      "title": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "summary": "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure.",
+      "paragraphs": [
+        "The brazen attack by 15 armed men caused extensive damage to critical electricity infrastructure."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T10:48:24.000Z",
+      "updatedAt": "2026-12-27T10:48:24.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/copper-cables-theft-1.jpg",
+      "imageAlt": "Armed gang storms Tshwane substation, plunges Laudium into darkness",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1281
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -797,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 781
+      "trendingScore": 780
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -818,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1280
+      "trendingScore": 1279
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -839,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 768
+      "trendingScore": 767
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -860,10 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 751
+      "trendingScore": 750
     }
   ],
-  "lastAttemptedAt": "2026-12-30T10:39:08.905Z",
+  "lastAttemptedAt": "2026-12-30T11:27:44.961Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
