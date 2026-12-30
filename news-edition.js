@@ -83,30 +83,10 @@ export function matchesNewsTopic(item, topic) {
   }
 }
 
-const recallBrief = {
-  id: 'desk:eff-arya-enalapril-recall',
-  title: 'EFF STATEMENT ON THE RECALL OF FALSIFIED BLOOD PRESSURE MEDICINES',
-  summary: '“The poor have once again been placed in a position where even the medicine meant to keep them alive cannot be taken for granted.”',
-  publishedAt: '2026-12-29T09:31:53.000Z',
-  url: '/brief/eff-arya-enalapril-recall/',
-  imageUrl: '/assets/news/eff-arya-enalapril.jpg',
-  imageAlt: 'Illustration of a blood pressure cuff and unbranded tablets',
-  priority: 'high', desk: 'NEF123123 Intelligence Desk', publisherName: 'NEF123123 · Health',
-  category: 'SOUTH AFRICA | HEALTH', isInternalArticle: true, directBrief: true
-};
-
-// Replace one slot only while the brief is fresher than a first-page report.
-export function placeRecallBrief(items, pageSize) {
-  if (!items?.length || items.some(item => item.id === recallBrief.id)) return items || [];
-  const reports = items.filter(item => item.id !== recallBrief.id &&
-    !item.url?.includes(recallBrief.url) && !(/\bEFF\b/i.test(item.title) && /enalapril/i.test(item.title)));
-  const published = Date.parse(recallBrief.publishedAt);
-  const front = reports.slice(0, pageSize);
-  const oldest = front.reduce((idx, item, i) =>
-    Date.parse(item.publishedAt) < (idx < 0 ? published : Date.parse(front[idx].publishedAt)) ? i : idx, -1);
-  if (oldest < 0 && front.length === pageSize) return reports;
-  if (oldest >= 0 && reports.length === items.length) reports.splice(oldest, 1);
-  const pos = reports.findIndex(item => Date.parse(item.publishedAt) <= published);
-  reports.splice(pos < 0 ? reports.length : pos, 0, recallBrief);
-  return reports;
+// The recall now occupies the fixed NEF123123 Facebook feature.
+// Avoid inserting a second copy when the live feed or static page refreshes.
+export function placeRecallBrief(items) {
+  return (items || []).filter(item => item.id !== 'desk:eff-arya-enalapril-recall' &&
+    !item.url?.includes('/brief/eff-arya-enalapril-recall/') &&
+    !(/\bEFF\b/i.test(item.title) && /enalapril/i.test(item.title)));
 }
