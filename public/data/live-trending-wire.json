@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-30T17:40:56.379Z",
+  "updatedAt": "2026-12-30T18:06:24.312Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -18,10 +18,31 @@
     "high": 30,
     "intelligenceDesk": 0,
     "breakingWire": 40,
-    "excludedNonPriority": 60,
+    "excludedNonPriority": 20,
     "duplicatesBlocked": 0
   },
   "items": [
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "slug": null,
+      "title": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
+      "summary": "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…",
+      "paragraphs": [
+        "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T10:24:24.000Z",
+      "updatedAt": "2026-12-30T10:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ro_muoLL9gexMW4WVhrbV4MA43Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NersaEskomKoenaMashale2_981338.jpg",
+      "imageAlt": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1378
+    },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
       "slug": null,
@@ -44,27 +65,6 @@
       "trendingScore": 881
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
-      "slug": null,
-      "title": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
-      "summary": "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…",
-      "paragraphs": [
-        "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T10:24:24.000Z",
-      "updatedAt": "2026-12-30T10:24:24.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ro_muoLL9gexMW4WVhrbV4MA43Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NersaEskomKoenaMashale2_981338.jpg",
-      "imageAlt": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1379
-    },
-    {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
       "slug": null,
       "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
@@ -83,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1360
+      "trendingScore": 1359
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
@@ -104,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 877
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -146,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 861
+      "trendingScore": 860
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -209,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 845
+      "trendingScore": 844
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1352
+      "trendingScore": 1351
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1345
+      "trendingScore": 1344
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 856
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -356,7 +356,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
@@ -377,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1357
+      "trendingScore": 1356
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -398,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -419,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 856
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
@@ -440,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1324
+      "trendingScore": 1323
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -461,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1310
+      "trendingScore": 1309
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -503,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 846
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -545,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
@@ -566,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -587,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -608,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 825
+      "trendingScore": 824
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -629,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 821
+      "trendingScore": 820
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -671,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 806
+      "trendingScore": 805
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -692,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 804
+      "trendingScore": 803
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -713,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 801
+      "trendingScore": 800
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -734,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1278
+      "trendingScore": 1277
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -755,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 775
+      "trendingScore": 774
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -776,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1272
+      "trendingScore": 1271
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -818,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1270
+      "trendingScore": 1269
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -839,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 758
+      "trendingScore": 757
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -863,7 +863,7 @@
       "trendingScore": 740
     }
   ],
-  "lastAttemptedAt": "2026-12-30T17:40:56.379Z",
+  "lastAttemptedAt": "2026-12-30T18:06:24.312Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -925,8 +925,8 @@
     },
     {
       "id": "citizen-south-africa",
-      "status": "available",
-      "eligible": 35
+      "status": "unavailable",
+      "eligible": 0
     },
     {
       "id": "dailymaverick-sa",
