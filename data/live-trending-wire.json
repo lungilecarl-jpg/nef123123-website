@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-29T22:43:57.092Z",
+  "updatedAt": "2026-12-30T02:41:31.319Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -41,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1388
+      "trendingScore": 1382
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
@@ -62,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1380
+      "trendingScore": 1374
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -83,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 872
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
@@ -104,28 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 873
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "slug": null,
-      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
-      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…",
-      "paragraphs": [
-        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…"
-      ],
-      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T00:38:49.000Z",
-      "updatedAt": "2026-12-29T00:38:49.000Z",
-      "imageUrl": "https://s.france24.com/media/display/a57c9710-0367-11f2-80b0-dda51d11c6f2/w:1024/p:16x9/capture-8ab09c48.jpg",
-      "imageAlt": "Sudan hits out at Ethiopia over RSF cross-border attacks",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24",
-      "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -146,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 883
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -167,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1373
+      "trendingScore": 1367
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -188,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 883
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -209,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 864
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -230,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 873
+      "trendingScore": 867
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -251,7 +230,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 871
+      "trendingScore": 865
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "slug": null,
+      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…",
+      "paragraphs": [
+        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T00:38:49.000Z",
+      "updatedAt": "2026-12-29T00:38:49.000Z",
+      "imageUrl": "https://s.france24.com/media/display/a57c9710-0367-11f2-80b0-dda51d11c6f2/w:1024/p:16x9/capture-8ab09c48.jpg",
+      "imageAlt": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "high",
+      "trendingScore": 851
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 830
+      "trendingScore": 824
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 883
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 865
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -335,7 +335,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 879
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -356,7 +356,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1306
+      "trendingScore": 1300
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
@@ -377,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1385
+      "trendingScore": 1379
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -398,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 879
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -419,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 879
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -440,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 885
+      "trendingScore": 879
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -461,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 881
+      "trendingScore": 875
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -482,7 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 875
+      "trendingScore": 869
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
@@ -503,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 870
+      "trendingScore": 864
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
@@ -524,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1352
+      "trendingScore": 1346
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -545,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1338
+      "trendingScore": 1332
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -566,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1300
+      "trendingScore": 1294
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -587,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1298
+      "trendingScore": 1292
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -608,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 853
+      "trendingScore": 847
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -629,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 849
+      "trendingScore": 843
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
@@ -650,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
@@ -671,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 845
+      "trendingScore": 839
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -692,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 841
+      "trendingScore": 835
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -713,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 834
+      "trendingScore": 828
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -734,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 832
+      "trendingScore": 826
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -755,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 823
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -776,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 803
+      "trendingScore": 797
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -797,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 799
+      "trendingScore": 793
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -818,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 786
+      "trendingScore": 780
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -839,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 769
+      "trendingScore": 763
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
@@ -860,10 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 764
+      "trendingScore": 758
     }
   ],
-  "lastAttemptedAt": "2026-12-29T22:43:57.092Z",
+  "lastAttemptedAt": "2026-12-30T02:41:31.319Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -906,7 +906,7 @@
     {
       "id": "france24-africa",
       "status": "available",
-      "eligible": 13
+      "eligible": 12
     },
     {
       "id": "bbc-world",
