@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-30",
-  "updatedAt": "2026-12-30T02:41:31.319Z",
+  "updatedAt": "2026-12-30T10:39:08.905Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -14,55 +14,55 @@
   ],
   "counts": {
     "total": 40,
-    "critical": 9,
-    "high": 31,
+    "critical": 10,
+    "high": 30,
     "intelligenceDesk": 0,
     "breakingWire": 40,
-    "excludedNonPriority": 53,
+    "excludedNonPriority": 57,
     "duplicatesBlocked": 0
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
       "slug": null,
-      "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
-      "summary": "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…",
+      "title": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
+      "summary": "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…",
       "paragraphs": [
-        "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…"
+        "Eskom wants urgent approval for confidential, cut-price electricity deals to keep ArcelorMittal’s Vanderbijlpark plant and Transalloys alive. Nersa’s consultation paper reveals why ordinary power users – and rival steel…"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T21:22:32.000Z",
-      "updatedAt": "2026-12-29T21:22:32.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yC9-uD1kQAF2XvDSXJxC9QM8FjY=/800x0/smart/filters:strip_exif()/file/attachments/orphans/eldos-ambos-gangviolencecopy_824461.jpg",
-      "imageAlt": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "publishedAt": "2026-12-30T10:24:24.000Z",
+      "updatedAt": "2026-12-30T10:24:24.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/Ro_muoLL9gexMW4WVhrbV4MA43Y=/800x0/smart/filters:strip_exif()/file/attachments/orphans/NersaEskomKoenaMashale2_981338.jpg",
+      "imageAlt": "POWER SUBSIDIES: Nersa weighs confidential Eskom deals as hundreds of jobs hang in balance",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1382
+      "trendingScore": 1390
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
       "slug": null,
-      "title": "Weather alert: Heatwave in EC and thundershowers in most provinces",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026.",
+      "title": "US strike on Havana: Will Africa unite behind Cuba?",
+      "summary": "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'.",
       "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026."
+        "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "url": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T16:20:25.000Z",
-      "updatedAt": "2026-12-29T16:20:25.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-4.png",
-      "imageAlt": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "publishedAt": "2026-12-30T09:35:12.000Z",
+      "updatedAt": "2026-12-30T09:35:12.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-1.jpg",
+      "imageAlt": "US strike on Havana: Will Africa unite behind Cuba?",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1374
+      "priority": "high",
+      "trendingScore": 888
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -83,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 872
+      "trendingScore": 860
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
@@ -104,7 +104,70 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 867
+      "trendingScore": 855
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
+      "slug": null,
+      "title": "R12.8bn funding scramble: Manamela promises Nsfas money for 2027",
+      "summary": "The minister assured continuing students that government's priority was to prevent interruptions to their studies.",
+      "paragraphs": [
+        "The minister assured continuing students that government's priority was to prevent interruptions to their studies."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T06:36:27.000Z",
+      "updatedAt": "2026-12-30T06:36:27.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/manamela-1200x801-2.jpg",
+      "imageAlt": "R12.8bn funding scramble: Manamela promises Nsfas money for 2027",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 884
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "slug": null,
+      "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "summary": "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…",
+      "paragraphs": [
+        "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T21:22:32.000Z",
+      "updatedAt": "2026-12-29T21:22:32.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/yC9-uD1kQAF2XvDSXJxC9QM8FjY=/800x0/smart/filters:strip_exif()/file/attachments/orphans/eldos-ambos-gangviolencecopy_824461.jpg",
+      "imageAlt": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1370
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T16:20:25.000Z",
+      "updatedAt": "2026-12-29T16:20:25.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-4.png",
+      "imageAlt": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1363
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -125,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 871
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -146,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1367
+      "trendingScore": 1355
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -167,70 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Gerard Bester",
-      "summary": "As head of Windybrow Arts Centre, Gerard Bester creates opportunities for young people through arts education, literacy support and youth theatre.",
-      "paragraphs": [
-        "As head of Windybrow Arts Centre, Gerard Bester creates opportunities for young people through arts education, literacy support and youth theatre."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T09:28:57.000Z",
-      "updatedAt": "2026-12-29T09:28:57.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/OLRGQDIAcRv9w58QloM2BDXzpbY=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-gerard-Bester_849025.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Gerard Bester",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 864
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "slug": null,
-      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
-      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
-      "paragraphs": [
-        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T11:17:31.000Z",
-      "updatedAt": "2026-12-29T11:17:31.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
-      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 867
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
-      "slug": null,
-      "title": "Billions spent, murders unsolved: ‘We’re not winning war on crime, and 2027 must be year of action’",
-      "summary": "While Saps struggles to solve murders, violent crime continues to devastate communities across the country.",
-      "paragraphs": [
-        "While Saps struggles to solve murders, violent crime continues to devastate communities across the country."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T09:59:00.000Z",
-      "updatedAt": "2026-12-29T09:59:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Gun-violence-2-2.jpg",
-      "imageAlt": "Billions spent, murders unsolved: ‘We’re not winning war on crime, and 2027 must be year of action’",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 865
+      "trendingScore": 871
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 851
+      "trendingScore": 839
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/crwyywj9gn5lo?at_medium=RSS&at_campaign=rss",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 824
+      "trendingScore": 812
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -293,28 +293,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 871
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
       "slug": null,
-      "title": "How SA political parties reacted to US strike on Cuba",
-      "summary": "According to the US, Cuba's military capacity is becoming a threat to surrounding nations.",
+      "title": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
+      "summary": "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December.",
       "paragraphs": [
-        "According to the US, Cuba's military capacity is becoming a threat to surrounding nations."
+        "Transport minister Barbara Creecy confirmed 970 people had died in 773 accidents since 1 December."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "url": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T09:41:54.000Z",
-      "updatedAt": "2026-12-29T09:41:54.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/CUBA-1.webp",
-      "imageAlt": "How SA political parties reacted to US strike on Cuba",
+      "publishedAt": "2026-12-29T11:17:31.000Z",
+      "updatedAt": "2026-12-29T11:17:31.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Road-deaths.jpg",
+      "imageAlt": "‘Change in driver attitude’ needed to address SA road carnage: Here’s the festive season death toll so far",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 865
+      "trendingScore": 855
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -335,7 +335,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 867
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -356,7 +356,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1300
+      "trendingScore": 1288
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
@@ -377,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1379
+      "trendingScore": 1367
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -398,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -419,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -440,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -461,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 875
+      "trendingScore": 863
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -482,28 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 869
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
-      "summary": "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia.",
-      "paragraphs": [
-        "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T09:39:05.000Z",
-      "updatedAt": "2026-12-29T09:39:05.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/KyvvaQhSgYFo6jcpaTkkjaBPF3Y=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Youth-Movements-2_122374.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 864
+      "trendingScore": 857
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
@@ -524,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1346
+      "trendingScore": 1334
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -545,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1332
+      "trendingScore": 1320
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -566,28 +545,91 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1294
+      "trendingScore": 1282
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
       "slug": null,
-      "title": "Three killed in mass shooting in Nyanga, Western Cape",
-      "summary": "The circumstances surrounding the mass shooting are being investigated",
+      "title": "Billions spent, murders unsolved: ‘We’re not winning war on crime, and 2027 must be year of action’",
+      "summary": "While Saps struggles to solve murders, violent crime continues to devastate communities across the country.",
       "paragraphs": [
-        "The circumstances surrounding the mass shooting are being investigated"
+        "While Saps struggles to solve murders, violent crime continues to devastate communities across the country."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-27T09:28:41.000Z",
-      "updatedAt": "2026-12-27T09:28:41.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
-      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
+      "publishedAt": "2026-12-29T09:59:00.000Z",
+      "updatedAt": "2026-12-29T09:59:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/11/Gun-violence-2-2.jpg",
+      "imageAlt": "Billions spent, murders unsolved: ‘We’re not winning war on crime, and 2027 must be year of action’",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1292
+      "priority": "high",
+      "trendingScore": 853
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "slug": null,
+      "title": "How SA political parties reacted to US strike on Cuba",
+      "summary": "According to the US, Cuba's military capacity is becoming a threat to surrounding nations.",
+      "paragraphs": [
+        "According to the US, Cuba's military capacity is becoming a threat to surrounding nations."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T09:41:54.000Z",
+      "updatedAt": "2026-12-29T09:41:54.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/CUBA-1.webp",
+      "imageAlt": "How SA political parties reacted to US strike on Cuba",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 853
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
+      "summary": "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia.",
+      "paragraphs": [
+        "Student and Gen Z organisers toppled a government in Nepal, forced a cabinet resignation in India and won a national election in Serbia."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T09:39:05.000Z",
+      "updatedAt": "2026-12-29T09:39:05.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/KyvvaQhSgYFo6jcpaTkkjaBPF3Y=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Youth-Movements-2_122374.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Movement of the Year runners-up: Youth protest movements",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 852
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Gerard Bester",
+      "summary": "As head of Windybrow Arts Centre, Gerard Bester creates opportunities for young people through arts education, literacy support and youth theatre.",
+      "paragraphs": [
+        "As head of Windybrow Arts Centre, Gerard Bester creates opportunities for young people through arts education, literacy support and youth theatre."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T09:28:57.000Z",
+      "updatedAt": "2026-12-29T09:28:57.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/OLRGQDIAcRv9w58QloM2BDXzpbY=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-gerard-Bester_849025.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Gerard Bester",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 852
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -608,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 835
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-goodbye-microbeads-unpacking-the-latest-push-to-cut-down-on-plastic/",
@@ -629,49 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 843
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "slug": null,
-      "title": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
-      "summary": "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…",
-      "paragraphs": [
-        "Nine arrests have followed investigations into the deaths of 13 women in Gauteng, but the police say DNA links remain absent. Efforts to improve women’s safety continue. In its response to gender-based violence and femi…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-police-probe-killings-of-13-ekurhuleni-women-but-dna-link-absent/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T17:48:23.000Z",
-      "updatedAt": "2026-12-28T17:48:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/W1o3eodcK9fbQYZCssuayeWD-NE=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-IMC-Ekurhuleni01_902368.jpg",
-      "imageAlt": "Gender-based violence and femicide: Police probe killings of 13 Ekurhuleni women, but DNA link absent",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 841
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
-      "summary": "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride.",
-      "paragraphs": [
-        "On the KwaZulu-Natal South Coast, Tidy Towns volunteers unite residents and businesses to clean communities, restore public spaces and strengthen local pride."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-28-community-champion-of-the-year-runner-up-tidy-towns/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T16:44:23.000Z",
-      "updatedAt": "2026-12-28T16:44:23.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/P1-2oERTp7fNjxzb3Usmegr4QzU=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Tidy-Towns_665745.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Community Champion of the Year runner-up: Tidy Towns",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 839
+      "trendingScore": 831
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -692,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 835
+      "trendingScore": 823
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -713,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 828
+      "trendingScore": 816
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -734,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 826
+      "trendingScore": 814
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -755,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 823
+      "trendingScore": 811
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -776,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 797
+      "trendingScore": 785
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -797,7 +797,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 793
+      "trendingScore": 781
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "slug": null,
+      "title": "Three killed in mass shooting in Nyanga, Western Cape",
+      "summary": "The circumstances surrounding the mass shooting are being investigated",
+      "paragraphs": [
+        "The circumstances surrounding the mass shooting are being investigated"
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-27T09:28:41.000Z",
+      "updatedAt": "2026-12-27T09:28:41.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Shooting.jpg",
+      "imageAlt": "Three killed in mass shooting in Nyanga, Western Cape",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1280
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/elderly-limpopo-man-arrested-allegedly-stabbing-girlfriends-ex-death/",
@@ -818,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 780
+      "trendingScore": 768
     },
     {
       "id": "businesstech-sa:https://businesstech.co.za/news/government/867380/the-south-african-who-went-to-harvard-and-runs-the-countrys-finances/",
@@ -839,31 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "BusinessTech Wire",
       "priority": "high",
-      "trendingScore": 763
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "slug": null,
-      "title": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "summary": "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba.",
-      "paragraphs": [
-        "US President Donald Trump warned that he would decide within the 'next couple of weeks' whether to launch military operations against Cuba."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/sa-warns-trump-against-military-action-cuba-braces-possible-us-attack/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-26T10:25:03.000Z",
-      "updatedAt": "2026-12-26T10:25:03.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-and-US.jpg",
-      "imageAlt": "SA warns Trump against military action as Cuba braces for possible US attack",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 758
+      "trendingScore": 751
     }
   ],
-  "lastAttemptedAt": "2026-12-30T02:41:31.319Z",
+  "lastAttemptedAt": "2026-12-30T10:39:08.905Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -926,12 +926,12 @@
     {
       "id": "citizen-south-africa",
       "status": "available",
-      "eligible": 40
+      "eligible": 37
     },
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 22
+      "eligible": 21
     },
     {
       "id": "businesstech-sa",
