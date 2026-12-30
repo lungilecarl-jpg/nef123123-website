@@ -1199,6 +1199,9 @@ Disallow: /api/
 
 Sitemap: ${OFFICIAL_ORIGIN}/sitemap.xml
 Sitemap: ${OFFICIAL_ORIGIN}/news-sitemap.xml
+Sitemap: ${OFFICIAL_ORIGIN}/jobs-sitemap.xml
+Sitemap: ${OFFICIAL_ORIGIN}/funding-sitemap.xml
+Sitemap: ${OFFICIAL_ORIGIN}/guides-sitemap.xml
 `;
 }
 

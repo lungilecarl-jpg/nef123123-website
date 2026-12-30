@@ -13,3 +13,6 @@ Disallow: /api/
 
 Sitemap: https://www.nef123123.co.za/sitemap.xml
 Sitemap: https://www.nef123123.co.za/news-sitemap.xml
+Sitemap: https://www.nef123123.co.za/jobs-sitemap.xml
+Sitemap: https://www.nef123123.co.za/funding-sitemap.xml
+Sitemap: https://www.nef123123.co.za/guides-sitemap.xml

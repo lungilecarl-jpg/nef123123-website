@@ -207,6 +207,13 @@
         gaConfigured = true;
         gtag('js', new Date());
         gtag('config', GA_ID);
+        // Only classify known referrals after analytics consent. Send no referrer path or query.
+        try {
+          const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+          const providers = ['chatgpt.com','chat.openai.com','perplexity.ai','claude.ai','gemini.google.com','copilot.microsoft.com','grok.com'];
+          const provider = providers.find(domain => host === domain || host.endsWith('.' + domain));
+          if (provider) gtag('event', 'ai_referral', { send_to: GA_ID, ai_source: provider });
+        } catch { /* A missing referrer should not affect consent controls. */ }
       }
     } else {
       window[`ga-disable-${GA_ID}`] = true;
