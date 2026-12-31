@@ -145,16 +145,24 @@ function words(s){
 const pieces=s=>words(s).split(' ').map(w=>/^(burs|bursa|bursar|bursari|bursarie|scholar|scholars|scholarsh|scholarshi)$/.test(w)?'funding':w).filter(w=>w&&!['job','jobs','in','near','the','for','at','a','and'].includes(w));
 const filterKeys=['province','field','level'];
 let visible=[],choices=[],active=-1,other=[],frame=0;
+// Reuse normalised text for common employers, job titles and repeated notices.
+const phrases=new Map();
+function normalise(s){
+ if(phrases.has(s))return phrases.get(s);
+ const result=words(s);
+ if(phrases.size<32000)phrases.set(s,result);
+ return result;
+}
 function buildIndex(c){
  const d=c.dataset;
  const {title,place}=c;
- const key=s=>' '+words(s);
- for(const w of words(title+' '+d.company+' '+d.region+' '+place).split(' '))if(/^[a-z]{4,20}$/.test(w))lexicon.add(w);
+ const key=s=>' '+normalise(s);
+ for(const w of [title,d.company,d.region,place].flatMap(v=>normalise(v).split(' ')))if(/^[a-z]{4,20}$/.test(w))lexicon.add(w);
  index.set(c,{title,place,student:d.mode==='funding',kind:d.mode,level:d.level,
  region:d.region,regions:(d.otherRegions||'').split('|'),sector:d.sector,
  name:key(title),org:key(d.company),where:key([place,d.region,d.otherRegions].join(' ')),
  tags:key([d.sector,d.level,d.mode,d.mode==='funding'?'student':'',c.ref].join(' ')),
- get body(){return this.cached??=key(c.description+' '+c.notes)}});
+ get body(){return this.cached??=key(c.description)+key(c.notes)}});
 }
 function rank(x,tokens,phrase){
  let score=0;
@@ -279,6 +287,18 @@ function correction(raw){
 
 
 for(const c of cards)buildIndex(c);
+// Prepare description searches between interactions, in short idle slices.
+if(typeof requestIdleCallback==='function'){
+ let position=0;
+ requestIdleCallback(function warm(deadline){
+  const stop=performance.now()+5;
+  while(position<cards.length && deadline.timeRemaining()>1 && performance.now()<stop){
+   const item=index.get(cards[position++]);
+   if(!item.expired)void item.body;
+  }
+  if(position<cards.length)requestIdleCallback(warm);
+ });
+}
 function draw(reset=true,pin=null){
  if(frame){cancelAnimationFrame(frame);frame=0}
  if(Date.now()>=nextExpiry)updateDates();
