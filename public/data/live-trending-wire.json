@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-31",
-  "updatedAt": "2026-12-31T02:41:24.423Z",
+  "updatedAt": "2026-12-31T03:54:03.809Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -41,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 881
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
@@ -62,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 883
+      "trendingScore": 881
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
@@ -83,49 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 868
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
-      "slug": null,
-      "title": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
-      "summary": "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people.",
-      "paragraphs": [
-        "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T21:42:41.000Z",
-      "updatedAt": "2026-12-30T21:42:41.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/kan4OHN9CK_C-qvCkWDnXOhcbIc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Sechaba-Cubaprotest1_673086.jpeg",
-      "imageAlt": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 883
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
-      "slug": null,
-      "title": "US strike on Havana: Will Africa unite behind Cuba?",
-      "summary": "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'.",
-      "paragraphs": [
-        "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T09:35:12.000Z",
-      "updatedAt": "2026-12-30T09:35:12.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-1.jpg",
-      "imageAlt": "US strike on Havana: Will Africa unite behind Cuba?",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 864
+      "trendingScore": 866
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
@@ -146,7 +104,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1366
+      "trendingScore": 1364
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
+      "slug": null,
+      "title": "US strike on Havana: Will Africa unite behind Cuba?",
+      "summary": "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'.",
+      "paragraphs": [
+        "The African Union noted the 'remarkable contribution of the Cuban people to Africa's liberation struggles'."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T09:35:12.000Z",
+      "updatedAt": "2026-12-30T09:35:12.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Cuba-1.jpg",
+      "imageAlt": "US strike on Havana: Will Africa unite behind Cuba?",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 863
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "slug": null,
+      "title": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
+      "summary": "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people.",
+      "paragraphs": [
+        "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T21:42:41.000Z",
+      "updatedAt": "2026-12-30T21:42:41.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/kan4OHN9CK_C-qvCkWDnXOhcbIc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Sechaba-Cubaprotest1_673086.jpeg",
+      "imageAlt": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 881
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -167,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 860
+      "trendingScore": 858
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -188,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 836
+      "trendingScore": 834
     },
     {
       "id": "bbc-africa:https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
@@ -209,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 831
+      "trendingScore": 829
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -230,7 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 815
+      "trendingScore": 813
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
@@ -251,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1346
+      "trendingScore": 1344
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1338
+      "trendingScore": 1337
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -293,7 +293,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1331
+      "trendingScore": 1329
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -314,7 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1296
+      "trendingScore": 1294
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -335,7 +335,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 845
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -356,7 +356,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 831
+      "trendingScore": 829
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
@@ -377,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1343
+      "trendingScore": 1341
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-villain-of-the-year-runner-up-vusimuzi-cat-matlala/",
@@ -398,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1310
+      "trendingScore": 1308
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -419,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 845
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -440,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 845
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -461,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -482,7 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -503,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -524,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 841
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -545,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 839
+      "trendingScore": 837
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -566,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 833
+      "trendingScore": 831
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -587,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 827
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -608,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 827
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-movement-of-the-year-runners-up-youth-protest-movements/",
@@ -629,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 828
+      "trendingScore": 827
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-community-champion-of-the-year-runner-up-gerard-bester/",
@@ -650,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 828
+      "trendingScore": 826
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-28-cuba-rejects-us-claims-of-weapons-threat-after-strikes/",
@@ -671,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 811
+      "trendingScore": 809
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -692,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 799
+      "trendingScore": 797
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -713,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 792
+      "trendingScore": 790
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
@@ -734,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 790
+      "trendingScore": 789
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
@@ -755,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 787
+      "trendingScore": 785
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-28-december-2026/",
@@ -776,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1264
+      "trendingScore": 1262
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/teacher-arm-injury-kzn-education-mec-negligence/",
@@ -797,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 761
+      "trendingScore": 759
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/armed-gang-storms-tshwane-substation-plunges-laudium-darkness/",
@@ -818,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1258
+      "trendingScore": 1256
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/mandelas-name-will-not-be-enough-to-save-the-anc-in-2027-and-beyond-says-expert/",
@@ -839,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 757
+      "trendingScore": 755
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/three-killed-mass-shooting-nyanga-western-cape/",
@@ -860,10 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1256
+      "trendingScore": 1254
     }
   ],
-  "lastAttemptedAt": "2026-12-31T02:41:24.423Z",
+  "lastAttemptedAt": "2026-12-31T03:54:03.809Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
