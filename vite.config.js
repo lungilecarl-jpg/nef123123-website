@@ -75,7 +75,9 @@ export default defineConfig({
       enforce: 'pre',
       transform(code,id) {
         if (!id.endsWith('/styles.css')) return;
-        return code.replace(/^@import url\('https:\/\/fonts\.googleapis\.com[^']+'\);/, '');
+        const lean=code.replaceAll('/assets/eff-assistance-logo.png','/assets/nef-fast-eff.webp');
+        const stable='\n#nefConsentBanner, #nefConsentBanner * { font-family:system-ui,Arial,sans-serif; }';
+        return lean.replace(/^@import url\('https:\/\/fonts\.googleapis\.com[^']+'\);/, '') + stable;
       },
       transformIndexHtml: {
         order: 'post',
@@ -93,7 +95,8 @@ export default defineConfig({
         order: 'pre',
         handler(html) {
           return renderTimedPortrait(html).replace(/<img\b[^>]*>/g, tag=>tag
-            .replace('./src/assets/images/regenerated_image_1794535449785.jpg','/assets/nef-fast-brand.webp')
+            .replace(/src="(?:\.\.?\/)?src\/assets\/images\/regenerated_image_(?:1794535449785|1794535451736|1794535452918|1794535454253)\.jpg"/,'src="/assets/nef-fast-brand.webp"')
+            .replace('src="/assets/nef-fast-brand.webp" alt="NEF123123 Emblem Logo"','src="/assets/nef-fast-brand.webp" width="90" height="90" alt="NEF123123 Emblem Logo"')
             .replace('/assets/eff-assistance-logo.png','/assets/nef-fast-eff.webp')
             .replace('/assets/malema-x-portrait.jpg','/assets/nef-fast-portrait.webp')
             .replace('src="/nef123123-social-card.png"','src="/assets/nef-fast-news.webp"'));
