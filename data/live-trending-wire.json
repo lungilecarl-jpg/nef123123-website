@@ -3,7 +3,7 @@
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
   "dayKey": "2026-12-31",
-  "updatedAt": "2026-12-31T12:00:23.674Z",
+  "updatedAt": "2026-12-31T17:54:14.048Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -23,25 +23,46 @@
   },
   "items": [
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
       "slug": null,
-      "title": "SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges",
-      "summary": "With national blood supplies down to just three days — and parts of the Eastern Cape and North West at a critical two — the South African National Blood Service is urging donors to step forward.",
+      "title": "SUSTAINABLE FASHION: Dunusa’s thrift culture survives evictions, but traders struggle to adapt",
+      "summary": "Johannesburg’s infamous ‘Dunusa’ market has taken on a different form more than a year after traders were evicted and the street market closed, raising questions about its resilience.&nbsp;",
       "paragraphs": [
-        "With national blood supplies down to just three days — and parts of the Eastern Cape and North West at a critical two — the South African National Blood Service is urging donors to step forward."
+        "Johannesburg’s infamous ‘Dunusa’ market has taken on a different form more than a year after traders were evicted and the street market closed, raising questions about its resilience.&nbsp;"
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-31T11:25:53.000Z",
-      "updatedAt": "2026-12-31T11:25:53.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/V68EKq2V0jCOKeyZJAibTdtFKXQ=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/MC-Plasma-Spotlight_1.jpg",
-      "imageAlt": "SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges",
+      "publishedAt": "2026-12-31T12:31:35.000Z",
+      "updatedAt": "2026-12-31T12:31:35.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/VH1sN7-S-CL1PI5BIVPirxanZcM=/800x0/smart/filters:strip_exif()/file/attachments/orphans/TheEvolutionofDunusa1_435355.jpg",
+      "imageAlt": "SUSTAINABLE FASHION: Dunusa’s thrift culture survives evictions, but traders struggle to adapt",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1389
+      "priority": "high",
+      "trendingScore": 882
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
+      "slug": null,
+      "title": "FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure",
+      "summary": "With one match left in their three-match series and the score level at one all, England and South Africa take their exciting Test tussle to Cape Town. Victory for the Proteas would strengthen their position at the summi…",
+      "paragraphs": [
+        "With one match left in their three-match series and the score level at one all, England and South Africa take their exciting Test tussle to Cape Town. Victory for the Proteas would strengthen their position at the summi…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T12:02:38.000Z",
+      "updatedAt": "2026-12-31T12:02:38.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/YeMJS-qLQRRF1ziWBMhHhVlKDV0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/CricketFansback6_398595.jpg",
+      "imageAlt": "FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 881
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/christian-group-condemns-terror-attack-on-mozambiquan-catholic-church/",
@@ -62,154 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1386
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
-      "slug": null,
-      "title": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
-      "summary": "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit.",
-      "paragraphs": [
-        "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T07:52:32.000Z",
-      "updatedAt": "2026-12-31T07:52:32.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Traffic-Police-.jpg",
-      "imageAlt": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1384
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
-      "slug": null,
-      "title": "RESTAURANT REVIEW: 1947: A hidden gem in Soweto that comes with a side order of history",
-      "summary": "The restaurant 1947 on Vilakazi Street stands in testimony to the owner’s father, Eric Molobi, who lived a life of honour and humility, rooted in his community",
-      "paragraphs": [
-        "The restaurant 1947 on Vilakazi Street stands in testimony to the owner’s father, Eric Molobi, who lived a life of honour and humility, rooted in his community"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T11:31:28.000Z",
-      "updatedAt": "2026-12-31T11:31:28.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/fA9eM6cAnUEyjAIpIyamut50gpc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/1947onVilakaziStreet_786090.jpg",
-      "imageAlt": "RESTAURANT REVIEW: 1947: A hidden gem in Soweto that comes with a side order of history",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 889
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
-      "slug": null,
-      "title": "OPEN-WATER SWIMMING: War on one side, wildlife on the other",
-      "summary": "Lewis Pugh is an endurance swimmer who has spent his life campaigning for the oceans through swims in the world’s harshest waters. Two months ago, he swam the dangerous Strait of Hormuz.",
-      "paragraphs": [
-        "Lewis Pugh is an endurance swimmer who has spent his life campaigning for the oceans through swims in the world’s harshest waters. Two months ago, he swam the dangerous Strait of Hormuz."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T11:29:04.000Z",
-      "updatedAt": "2026-12-31T11:29:04.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/ts6C-zm5ToLZ5qM28R_LZMYSxog=/800x0/smart/filters:strip_exif()/file/attachments/3001/Craig-Lewis-Pugh-12_559083.jpg",
-      "imageAlt": "OPEN-WATER SWIMMING: War on one side, wildlife on the other",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 889
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
-      "slug": null,
-      "title": "Gauteng schools face festive season theft and vandalism threat",
-      "summary": "The Gauteng MEC for Education Maile, has called on communities to take collective responsibility for safeguarding school infrastructure and property.",
-      "paragraphs": [
-        "The Gauteng MEC for Education Maile, has called on communities to take collective responsibility for safeguarding school infrastructure and property."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T08:28:17.000Z",
-      "updatedAt": "2026-12-31T08:28:17.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/school-vandalism-copy.jpg",
-      "imageAlt": "Gauteng schools face festive season theft and vandalism threat",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 885
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
-      "slug": null,
-      "title": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
-      "summary": "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour.",
-      "paragraphs": [
-        "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T09:20:27.000Z",
-      "updatedAt": "2026-12-31T09:20:27.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/BMW.jpg",
-      "imageAlt": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 886
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Readers Wildcard runner-up: People of Gaza",
-      "summary": "Despite war, displacement and devastation, Gaza’s children return to classrooms while families rebuild farms, celebrate weddings and hold on to everyday life.",
-      "paragraphs": [
-        "Despite war, displacement and devastation, Gaza’s children return to classrooms while families rebuild farms, celebrate weddings and hold on to everyday life."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T11:34:44.000Z",
-      "updatedAt": "2026-12-31T11:34:44.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/3Mvxfs1EGm7OYve-ZdkqBdPXkcY=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Gaza-2_900743.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Readers Wildcard runner-up: People of Gaza",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 889
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Readers’ Wildcard Winner: IEC",
-      "summary": "South Africa’s election officials delivered a largely smooth, peaceful vote across thousands of stations, despite long hours, difficult conditions and problems voters rarely saw.",
-      "paragraphs": [
-        "South Africa’s election officials delivered a largely smooth, peaceful vote across thousands of stations, despite long hours, difficult conditions and problems voters rarely saw."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T11:33:28.000Z",
-      "updatedAt": "2026-12-31T11:33:28.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/F-dcGmr-m8sFS30g10cemsMYhh0=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-IEC_914940.jpg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Readers’ Wildcard Winner: IEC",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 1377
     },
     {
       "id": "france24-world:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
@@ -230,7 +104,91 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 860
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
+      "slug": null,
+      "title": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
+      "summary": "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit.",
+      "paragraphs": [
+        "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T07:52:32.000Z",
+      "updatedAt": "2026-12-31T07:52:32.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Traffic-Police-.jpg",
+      "imageAlt": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1375
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
+      "slug": null,
+      "title": "RESTAURANT REVIEW: 1947: A hidden gem in Soweto that comes with a side order of history",
+      "summary": "The restaurant 1947 on Vilakazi Street stands in testimony to the owner’s father, Eric Molobi, who lived a life of honour and humility, rooted in his community",
+      "paragraphs": [
+        "The restaurant 1947 on Vilakazi Street stands in testimony to the owner’s father, Eric Molobi, who lived a life of honour and humility, rooted in his community"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T11:31:28.000Z",
+      "updatedAt": "2026-12-31T11:31:28.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/fA9eM6cAnUEyjAIpIyamut50gpc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/1947onVilakaziStreet_786090.jpg",
+      "imageAlt": "RESTAURANT REVIEW: 1947: A hidden gem in Soweto that comes with a side order of history",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 880
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
+      "slug": null,
+      "title": "Gauteng schools face festive season theft and vandalism threat",
+      "summary": "The Gauteng MEC for Education Maile, has called on communities to take collective responsibility for safeguarding school infrastructure and property.",
+      "paragraphs": [
+        "The Gauteng MEC for Education Maile, has called on communities to take collective responsibility for safeguarding school infrastructure and property."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T08:28:17.000Z",
+      "updatedAt": "2026-12-31T08:28:17.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/school-vandalism-copy.jpg",
+      "imageAlt": "Gauteng schools face festive season theft and vandalism threat",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 876
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
+      "slug": null,
+      "title": "SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges",
+      "summary": "With national blood supplies down to just three days — and parts of the Eastern Cape and North West at a critical two — the South African National Blood Service is urging donors to step forward.",
+      "paragraphs": [
+        "With national blood supplies down to just three days — and parts of the Eastern Cape and North West at a critical two — the South African National Blood Service is urging donors to step forward."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T11:25:53.000Z",
+      "updatedAt": "2026-12-31T11:25:53.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/V68EKq2V0jCOKeyZJAibTdtFKXQ=/800x0/smart/filters:strip_exif()/file/dailymaverick/wp-content/uploads/MC-Plasma-Spotlight_1.jpg",
+      "imageAlt": "SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1380
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
@@ -251,7 +209,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1380
+      "trendingScore": 1371
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
+      "slug": null,
+      "title": "OPEN-WATER SWIMMING: War on one side, wildlife on the other",
+      "summary": "Lewis Pugh is an endurance swimmer who has spent his life campaigning for the oceans through swims in the world’s harshest waters. Two months ago, he swam the dangerous Strait of Hormuz.",
+      "paragraphs": [
+        "Lewis Pugh is an endurance swimmer who has spent his life campaigning for the oceans through swims in the world’s harshest waters. Two months ago, he swam the dangerous Strait of Hormuz."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T11:29:04.000Z",
+      "updatedAt": "2026-12-31T11:29:04.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/ts6C-zm5ToLZ5qM28R_LZMYSxog=/800x0/smart/filters:strip_exif()/file/attachments/3001/Craig-Lewis-Pugh-12_559083.jpg",
+      "imageAlt": "OPEN-WATER SWIMMING: War on one side, wildlife on the other",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 880
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
+      "slug": null,
+      "title": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
+      "summary": "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour.",
+      "paragraphs": [
+        "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T09:20:27.000Z",
+      "updatedAt": "2026-12-31T09:20:27.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/BMW.jpg",
+      "imageAlt": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 877
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
@@ -272,7 +272,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 860
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
@@ -293,7 +293,49 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 869
+      "trendingScore": 860
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Readers Wildcard runner-up: People of Gaza",
+      "summary": "Despite war, displacement and devastation, Gaza’s children return to classrooms while families rebuild farms, celebrate weddings and hold on to everyday life.",
+      "paragraphs": [
+        "Despite war, displacement and devastation, Gaza’s children return to classrooms while families rebuild farms, celebrate weddings and hold on to everyday life."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T11:34:44.000Z",
+      "updatedAt": "2026-12-31T11:34:44.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/3Mvxfs1EGm7OYve-ZdkqBdPXkcY=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-Gaza-2_900743.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Readers Wildcard runner-up: People of Gaza",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 881
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Readers’ Wildcard Winner: IEC",
+      "summary": "South Africa’s election officials delivered a largely smooth, peaceful vote across thousands of stations, despite long hours, difficult conditions and problems voters rarely saw.",
+      "paragraphs": [
+        "South Africa’s election officials delivered a largely smooth, peaceful vote across thousands of stations, despite long hours, difficult conditions and problems voters rarely saw."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T11:33:28.000Z",
+      "updatedAt": "2026-12-31T11:33:28.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/F-dcGmr-m8sFS30g10cemsMYhh0=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-IEC_914940.jpg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Readers’ Wildcard Winner: IEC",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 880
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -314,7 +356,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 822
+      "trendingScore": 813
     },
     {
       "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
@@ -335,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "France 24",
       "priority": "high",
-      "trendingScore": 801
+      "trendingScore": 792
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
@@ -356,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1325
+      "trendingScore": 1316
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
@@ -377,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1352
+      "trendingScore": 1343
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
@@ -398,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1332
+      "trendingScore": 1323
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
@@ -419,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1329
+      "trendingScore": 1320
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -440,28 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1317
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
-      "slug": null,
-      "title": "Watch – After years of load shedding, Eskom has spare power for data centres",
-      "summary": "Live dispatch from Daily Maverick Wire.",
-      "paragraphs": [
-        "Live dispatch from Daily Maverick Wire."
-      ],
-      "url": "https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
-      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T12:12:35.000Z",
-      "updatedAt": "2026-12-28T12:12:35.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/zRblITkTSA4q1cx3gmqw_ToQmHA=/800x0/smart/filters:strip_exif()/file/attachments/3002/Thumbnaildata1_658225.png",
-      "imageAlt": "Watch – After years of load shedding, Eskom has spare power for data centres",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1282
+      "trendingScore": 1308
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
@@ -482,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 854
+      "trendingScore": 845
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
@@ -503,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 850
+      "trendingScore": 842
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -524,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 837
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -545,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 833
+      "trendingScore": 824
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -566,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 833
+      "trendingScore": 824
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -587,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 833
+      "trendingScore": 824
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -608,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 820
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -629,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 820
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -650,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 820
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -671,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 829
+      "trendingScore": 820
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -692,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 825
+      "trendingScore": 816
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -713,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 819
+      "trendingScore": 810
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -734,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 817
+      "trendingScore": 808
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -755,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 815
+      "trendingScore": 806
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -776,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 815
+      "trendingScore": 806
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -797,7 +818,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 785
+      "trendingScore": 776
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
+      "slug": null,
+      "title": "Watch – After years of load shedding, Eskom has spare power for data centres",
+      "summary": "Live dispatch from Daily Maverick Wire.",
+      "paragraphs": [
+        "Live dispatch from Daily Maverick Wire."
+      ],
+      "url": "https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
+      "externalUrl": "https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-28T12:12:35.000Z",
+      "updatedAt": "2026-12-28T12:12:35.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/zRblITkTSA4q1cx3gmqw_ToQmHA=/800x0/smart/filters:strip_exif()/file/attachments/3002/Thumbnaildata1_658225.png",
+      "imageAlt": "Watch – After years of load shedding, Eskom has spare power for data centres",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1273
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -818,52 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 778
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
-      "slug": null,
-      "title": "‘World fails to confront’ Trump as US strikes Havana",
-      "summary": "The United States and its President Donald Trump have been accused of operating with impunity.",
-      "paragraphs": [
-        "The United States and its President Donald Trump have been accused of operating with impunity."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/world-fails-to-confront-trump-as-us-strikes-havana/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T08:17:27.000Z",
-      "updatedAt": "2026-12-28T08:17:27.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Donald-.jpg",
-      "imageAlt": "‘World fails to confront’ Trump as US strikes Havana",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 776
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
-      "slug": null,
-      "title": "Your face is your password: Sars rolls out biometric checks",
-      "summary": "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts",
-      "paragraphs": [
-        "The revenue service said the additional security measure was intended to prevent criminals from accessing taxpayer accounts"
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/your-face-is-your-password-sars-rolls-out-biometric-checks/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-28T06:10:08.000Z",
-      "updatedAt": "2026-12-28T06:10:08.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/face-biometric.jpg",
-      "imageAlt": "Your face is your password: Sars rolls out biometric checks",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 773
+      "trendingScore": 769
     }
   ],
-  "lastAttemptedAt": "2026-12-31T12:00:23.674Z",
+  "lastAttemptedAt": "2026-12-31T17:54:14.048Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -920,8 +920,8 @@
     },
     {
       "id": "france24-world",
-      "status": "available",
-      "eligible": 1
+      "status": "no-eligible-reports",
+      "eligible": 0
     },
     {
       "id": "citizen-south-africa",
@@ -931,7 +931,7 @@
     {
       "id": "dailymaverick-sa",
       "status": "available",
-      "eligible": 23
+      "eligible": 25
     },
     {
       "id": "businesstech-sa",
