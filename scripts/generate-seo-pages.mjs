@@ -1180,7 +1180,15 @@ export function buildStaticNewsSitemapXml(articles = ARTICLES, options = {}) {
 }
 
 function buildNewsSitemapXml(nowMs = Date.now()) {
-  return buildStaticNewsSitemapXml(ARTICLES, { nowMs });
+  const news = buildStaticNewsSitemapXml(ARTICLES, { nowMs });
+  // Google permits older articles as ordinary URLs without news metadata.
+  // Keep the file useful between original publications without changing dates.
+  if (news.includes('<url>')) return news;
+  const archive = getEligibleStaticFeedArticles(ARTICLES)
+    .filter(article => Date.parse(article.publishedDateIso) <= nowMs)
+    .map(article => '  <url><loc>' + escapeXml(OFFICIAL_ORIGIN + '/news/' + article.slug) + '</loc></url>');
+  if (!archive.length) archive.push('  <url><loc>' + OFFICIAL_ORIGIN + '/news/</loc></url>');
+  return news.replace('</urlset>', () => archive.join('\n') + '\n</urlset>');
 }
 
 function buildRobotsTxt() {

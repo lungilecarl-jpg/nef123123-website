@@ -9,7 +9,7 @@ import { LATEST_NEWS_PAGE_SIZE, africaEdition, compareNewsReports, propertyFromW
 const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
 const faoSchwarzImg = new URL('./src/assets/images/fao-schwarz-store-b0d0vnini.jpg', import.meta.url).href;
 const malemaBombshellNamesImg = new URL('./src/assets/images/malema-bombshell-names.jpg', import.meta.url).href;
-const partnerDeskImg = new URL('./src/assets/images/regenerated_image_1794535449785.jpg', import.meta.url).href;
+const partnerDeskImg = '/assets/nef-fast-brand.webp';
 const coalitionFallbackImg = new URL('./src/assets/images/assets/aistudio/image_e921a8c9.png', import.meta.url).href;
 
 initReadingList();
@@ -5106,7 +5106,7 @@ document.addEventListener('keydown', (event) => {
 
   const INTELLIGENCE_DESK = 'NEF123123 Intelligence Desk';
   const BREAKING_WIRE = 'Breaking News Wire';
-  const FALLBACK_NEWS_IMAGE = '/nef123123-social-card.png';
+  const FALLBACK_NEWS_IMAGE = '/assets/nef-fast-news.webp';
 
   const CRITICAL_SIGNAL_RE =
     /\b(breaking|urgent|alert|critical|state of disaster|constitutional court|supreme court|impeachment|motion of no confidence|reserve bank|sarb|repo rate|sovereign debt|national grid|loadshedding|load shedding|blackout|water crisis|cholera|hospitalis|outbreak|emergency|presidential address|state security|espionage|spying|declassified|treason|bombshell|commission of inquiry|madlanga|matlanga|corruption|assassination)\b/i;
@@ -5129,7 +5129,7 @@ document.addEventListener('keydown', (event) => {
 
   function resolveNewsImageSrc(candidate) {
     const trimmed = String(candidate || '').trim();
-    if (!isVerifiedWirePhoto(trimmed)) return FALLBACK_NEWS_IMAGE;
+    if (trimmed === '/nef123123-social-card.png' || trimmed === OFFICIAL_SITE_ORIGIN+'/nef123123-social-card.png' || !isVerifiedWirePhoto(trimmed)) return FALLBACK_NEWS_IMAGE;
     if (trimmed.startsWith(`${OFFICIAL_SITE_ORIGIN}/`)) {
       return trimmed.slice(OFFICIAL_SITE_ORIGIN.length);
     }
@@ -5923,7 +5923,7 @@ document.addEventListener('keydown', (event) => {
   const photo=card.querySelector('.malema-x-photo');
   if(!photo)return;
   // Vite fingerprints the source image. The other three are public files.
-  const pictures=MALEMA_PORTRAITS.map(path=>path.startsWith('/src/') ? regeneratedImg : path);
+  const pictures=MALEMA_PORTRAITS.map(path=>path.startsWith('/src/') ? regeneratedImg : path==='/assets/malema-x-portrait.jpg' ? '/assets/nef-fast-portrait.webp' : path);
   const initial=photo.getAttribute('src');
   let base=Number(photo.dataset.portraitBase ?? MALEMA_PORTRAITS.indexOf(initial));
   if(!Number.isInteger(base)||!pictures[base])base=0;

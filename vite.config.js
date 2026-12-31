@@ -71,10 +71,33 @@ export default defineConfig({
   },
   plugins: [
     {
+      name: 'nef-reader-assets',
+      enforce: 'pre',
+      transform(code,id) {
+        if (!id.endsWith('/styles.css')) return;
+        return code.replace(/^@import url\('https:\/\/fonts\.googleapis\.com[^']+'\);/, '');
+      },
+      transformIndexHtml: {
+        order: 'post',
+        handler(html) {
+          if (!html.includes('/assets/styles-')) return html;
+          // Display system fallbacks immediately while the typefaces download.
+          const fontUrl='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap';
+          return html.replace('</head>', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+fontUrl+'" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="'+fontUrl+'"></noscript></head>');
+        }
+      }
+    },
+    {
       name: 'nef123123-clean-news-urls',
       transformIndexHtml: {
         order: 'pre',
-        handler(html) { return renderTimedPortrait(html); },
+        handler(html) {
+          return renderTimedPortrait(html).replace(/<img\b[^>]*>/g, tag=>tag
+            .replace('./src/assets/images/regenerated_image_1794535449785.jpg','/assets/nef-fast-brand.webp')
+            .replace('/assets/eff-assistance-logo.png','/assets/nef-fast-eff.webp')
+            .replace('/assets/malema-x-portrait.jpg','/assets/nef-fast-portrait.webp')
+            .replace('src="/nef123123-social-card.png"','src="/assets/nef-fast-news.webp"'));
+        },
       },
       generateBundle(){
         const activity=activitySnapshot(fs.readFileSync(path.join(__dirname,'index.html'),'utf8'));
