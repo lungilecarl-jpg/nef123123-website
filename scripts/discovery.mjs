@@ -20,7 +20,7 @@ function add(row){
 for(const [,attr,body] of source.matchAll(/<article hidden ([^>]+)>([\s\S]*?)<\/article>/g)){
  const get=k=>plain(attr.match(new RegExp('(?:^| )'+k+'="([^"]*)"'))[1]);
  const field=re=>plain(body.match(re)?.[1]||'');
- add({id:get('id'),company:get('data-company'),end:Date.parse(get('data-end')),fund:get('data-mode')==='funding',
+ add({mode:get('data-mode'),level:get('data-level'),sector:get('data-sector'),day:get('data-day'),labels:Array.from(body.matchAll(/<button [^>]*data-route=[^>]*>([^<]*)/g),m=>plain(m[1])),id:get('id'),company:get('data-company'),end:Date.parse(get('data-end')),fund:get('data-mode')==='funding',
  title:field(/<h2>(.*?)<\/h2>/s),place:field(/<p class="place">(.*?)<\/p>/s),region:get('data-region'),
  desc:field(/<p class="place">.*?<\/p>\s*<p>(.*?)<\/p>/s),notes:field(/<\/summary>\s*<p>(.*?)<\/p>/s),
  ref:field(/<small>(.*?)<\/small>/s),deadline:field(/<p class="deadline[^"]*"><b>(.*?)<\/b>/s)});
@@ -73,7 +73,7 @@ for(const kind of ['jobs','funding']){
 
 const browse='<b>Browse by deadline</b><p><a href="/job-centre/jobs/">All job adverts</a> · <a href="/job-centre/funding/">Bursaries and student funding</a></p>';
 assert(source.includes('<div class="foot">'));
-write('job-centre/index.html',source.replace('<div class="foot">','<div class="foot">'+browse));
+
 const home=read('index.html');
 const shops=[...home.matchAll(/<a class="market-deals" href="([^"]+)"/g)].map(m=>plain(m[1]));
 const stores=[['UK','GBP','www.amazon.co.uk'],['US','USD','link.amazon'],['Germany','EUR','www.amazon.de']];
@@ -87,7 +87,15 @@ page('/shopping/','How to compare Amazon deals from South Africa','Compare US, U
 maps.guides.push('/shopping/');
 const disclosure='As an Amazon Associate, NEF123123 earns from qualifying purchases.';
 assert(home.includes(disclosure));
-write('index.html',home.replace(disclosure,disclosure+' <a href="/shopping/">Compare delivery and costs</a>'));
+// Hint the actual lead image selected for this build, never an unrelated stock host.
+let front=home.replace('<link rel="preconnect" href="https://images.unsplash.com">','');
+const image=front.match(/<img[^>]*id="heroSlideImg"[^>]*src="([^"]+)"/)?.[1];
+if(image && /^https:\/\//.test(image)){
+ const host=new URL(plain(image)).origin;
+ front=front.replace('</head>',()=>'<link rel="preconnect" href="'+esc(host)+'"><link rel="preload" as="image" fetchpriority="high" referrerpolicy="no-referrer" href="'+esc(plain(image))+'"></head>');
+}
+front=front.replace('class="malema-x-kicker">Posts on X','class="malema-x-kicker">Selected posts · X archive');
+write('index.html',front.replace(disclosure,disclosure+' <a href="/shopping/">Compare delivery and costs</a>'));
 const recall='/brief/eff-arya-enalapril-recall/';
 if(fs.existsSync(path.join(root,recall,'index.html'))){
  const html=read(recall+'index.html');
@@ -105,3 +113,52 @@ for(const [name,urls] of Object.entries(maps)){
  write(name+'-sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'<url><loc>'+origin+url+'</loc></url>').join('\n')+'\n</urlset>\n');
 }
 console.log('Published',records.length,'opportunities across',ids.size,'reviewed listings');
+
+// Compile the searchable page from the same active set as the public directories.
+import {createHash} from 'node:crypto';
+const client=fs.readFileSync(new URL('./job-client.js',import.meta.url),'utf8');
+const routes=JSON.parse(source.match(/const routes=(\{.*\});\r?\n/)[1]);
+const batch=new Map(reviewed.map(row=>[row[0],row]));
+const featured=[],original=[],more=[];
+for(const r of records){
+ const row=batch.get(r.id);
+ const until=new Date(r.end).toISOString();
+ if(row){
+  const copy=row.slice(0,13);
+  copy[13]=until;
+  if(r.id.startsWith('jc12-pol'))copy[6]=[row[6],'https://www.polokwane.gov.za/wp-content/uploads/notice.1pdf.pdf#page=1','https://apply.polokwane.gov.za/'];
+  (r.fund||/^jc\d+-/.test(r.id)?featured:more).push(copy);
+ }else{
+  const links=routes[r.id];
+  assert(links?.length&&links.length===r.labels.length,r.id);
+  const suffix=' · '+r.sector;
+  const place=!r.fund&&r.place.endsWith(suffix)?r.place.slice(0,-suffix.length):r.place;
+  original.push([r.id,r.title,place,r.ref.replace(/^(PROGRAMME|REFERENCE)\s*/i,''),r.company,r.day==='0'?'':r.day,links,r.desc,r.notes,r.region,r.level,r.sector,[],until,r.mode,r.labels,r.deadline]);
+ }
+}
+const rows=[...featured,...original,...more];
+assert.equal(rows.length,records.length);
+const freq=new Map(), keys=new Map();
+for(const row of rows)for(const v of row){
+ if(typeof v==='string'&&v.length>3)freq.set(v,(freq.get(v)||0)+1);
+}
+for(const [k,n] of freq)if(n>=3)keys.set(k,keys.size);
+const packed=rows.map(row=>row.map(v=>keys.get(v)??v));
+const payload=JSON.stringify([[...keys.keys()],packed]).replaceAll('<','\\u003c');
+const clientJS=client.replace('/*INSERT_LISTINGS*/[[],[]]',()=>payload);
+assert(clientJS.includes(payload));
+const digest=createHash('sha256').update(clientJS).digest('base64');
+const template='<template id="job-template"><article><div class="line"><span class="tag"></span><button class="save" aria-pressed="false">☆ Save</button></div><span class="level"></span><h2></h2><b></b><p class="place"></p><p></p><p class="deadline"><b></b></p><details><summary>Details &amp; official source</summary><p></p><small></small><p></p><button type="button" class="go" data-route="0"></button></details></article></template>';
+const reviewSoon=rows.filter(row=>!row[5]&&Date.parse(row[13])<=now+7*86400000);
+console.log('Undated listings due for review within 7 days:',reviewSoon.length);
+for(const row of reviewSoon)console.log('Review before',row[13],row[0]);
+const compact=source.replace('<div class="foot">','<div class="foot">'+browse).replace(/<article hidden [\s\S]*?<\/article>/g,'')
+ .replace('<div id="grid">',template+'<div id="grid">')
+ .replace(/<noscript>.*?<\/noscript>/,'<noscript><a href="/job-centre/jobs/">Browse jobs</a> · <a href="/job-centre/funding/">Browse funding</a></noscript>')
+ .replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+clientJS+'</script>')
+ .replace(/script-src 'sha256-[^']+'/, "script-src 'sha256-"+digest+"'");
+assert(compact.includes(template)&&compact.includes(clientJS)&&compact.includes(digest));
+write('job-centre/index.html',compact);
+console.log('Job Centre HTML bytes:',Buffer.byteLength(source),'→',Buffer.byteLength(compact));
+
+await import('./performance-check.mjs');

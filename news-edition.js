@@ -32,9 +32,11 @@ export function publisherKey(item) {
     return newsPublishers[host]||host;
   } catch {return item.publisherName||item.sourceName;}
 }
-export function orderEdition(sorted, now) {
+export function orderEdition(sorted, now = Date.now()) {
   const seen=new Set(), pool=[];
   for(const item of sorted) {
+    // Reject future-dated reports before duplicate matching (allow small clock drift).
+    if (Date.parse(item.publishedAt) > now + 5*60000) continue;
     const title=item.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     const keys=[linkKey(item.externalUrl||item.url),title].filter(Boolean);
     if(keys.some(k=>seen.has(k))) continue;
@@ -51,10 +53,13 @@ export function orderEdition(sorted, now) {
   const recent=pool.filter(i=>now-Date.parse(i.publishedAt)<72*3600000);
   const retrospective=i=>/people of the year|year in review/i.test(i.title);
   recent.sort((a,b)=>Number(retrospective(a))-Number(retrospective(b)));
-  add(recent[0]);
+  // Reserve the lead for a breaking SA report from the last six hours.
+  const breaking=recent.find(i=>i.priority==='critical' && now-Date.parse(i.publishedAt)<6*3600000 &&
+    !retrospective(i) && (saFocus.test(i.title+' '+(i.summary||'')) || /south africa|national/i.test(i.category||'')));
+  add(breaking || recent[0]);
   const targets={national:4,parliament:4,africa:3,world:3,community:2};
   // Prefer today's reports. Relax quotas only when a beat has too little coverage.
-  for(const hours of [24,72]) {
+  for(const hours of [6,24,72]) {
     const eligible=recent.filter(i=>now-Date.parse(i.publishedAt)<hours*3600000);
     for(const cap of [1,2,3,4]) {
       for(const item of eligible) {
@@ -68,7 +73,9 @@ export function orderEdition(sorted, now) {
   }
   for(let cap=5;cap<=16;cap++) for(const item of recent)
     if((counts.get(publisherKey(item))||0)<cap) add(item);
-  return [...chosen,...pool.filter(item=>!chosen.has(item))];
+  // Don't let publisher caps place yesterday's stories ahead of fresh ones.
+  const band=i=>{const h=(now-Date.parse(i.publishedAt))/3600000;return h<6?0:h<24?1:h<72?2:3};
+  return [...chosen,...pool.filter(item=>!chosen.has(item))].sort((a,b)=>band(a)-band(b));
 }
 
 export function matchesNewsTopic(item, topic) {

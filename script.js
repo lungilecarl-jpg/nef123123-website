@@ -3576,8 +3576,8 @@ document.addEventListener('keydown', (event) => {
     refreshHeadlines(true).catch(()=>{});
   });
   const sportSection=document.getElementById('sport');
-  startVisibleRefresh(refreshScores,60000,{target:sportSection});
-  startVisibleRefresh(refreshHeadlines,5*60*1000,{target:sportSection});
+  startVisibleRefresh(refreshScores,60000,{target:sportSection,margin:navigator.connection?.saveData?300:1250});
+  startVisibleRefresh(refreshHeadlines,5*60*1000,{target:sportSection,margin:navigator.connection?.saveData?300:1250});
 })();
 
 // Global Live Markets, FX Strip, Property Value Converter & Real-Estate News
@@ -4256,7 +4256,7 @@ document.addEventListener('keydown', (event) => {
 
   async function fetchSingleFeed(feedMeta, containerEl, retryFn) {
     try {
-      const data = await getFeedJson(feedMeta.url);
+      const data = await getFeedJson(feedMeta.url,{timeout:5000,cache:'no-cache'});
       if(!Array.isArray(data?.items)||!data.items.length)throw Error('Feed unavailable');
       renderRssNewsList(containerEl, data.items, feedMeta, retryFn);
     } catch {
@@ -4421,9 +4421,9 @@ document.addEventListener('keydown', (event) => {
   });
 
   const marketSection=document.getElementById('markets');
-  startVisibleRefresh(refreshMarkets,5*60*1000,{target:marketSection});
+  startVisibleRefresh(refreshMarkets,5*60*1000,{target:marketSection,margin:navigator.connection?.saveData?300:1250});
   const refreshMarketNews=createRefreshGate(loadNewsFeedsSequentially,{intervalMs:15*60*1000});
-  startVisibleRefresh(refreshMarketNews,15*60*1000,{target:marketSection});
+  startVisibleRefresh(refreshMarketNews,15*60*1000,{target:marketSection,margin:navigator.connection?.saveData?300:1250});
 })();
 
 // Latest South Africa News Slides (#saNewsSlidesCard) & Advertising Slide Board (#adSlideBoardCard)
@@ -5544,7 +5544,7 @@ document.addEventListener('keydown', (event) => {
       const dateTag = document.createElement('time');
       dateTag.className = 'live-wire-date-tag';
       dateTag.dateTime = item.publishedAt || '';
-      dateTag.textContent = formatDisplayDate(item.publishedAt);
+      dateTag.textContent = (Date.now()-Date.parse(item.publishedAt)>72*3600000?'Archive · ':'') + formatDisplayDate(item.publishedAt);
 
       actionsRow.append(readLink, dateTag);
 
@@ -5742,7 +5742,7 @@ document.addEventListener('keydown', (event) => {
         : wireItemsRaw;
 
     let mergedUnique = [...deskItems, ...wireItemsDeduped];
-    const editionTime = snapshotTime || Date.now();
+    const editionTime = Date.now();
     mergedUnique.sort((a, b) => compareNewsReports(a, b, editionTime));
 
     mergedUnique = placeRecallBrief(orderEdition(mergedUnique, editionTime), LATEST_NEWS_PAGE_SIZE);
@@ -5775,7 +5775,8 @@ document.addEventListener('keydown', (event) => {
       : snapshot?.partialRefresh ? ' · Partial source refresh' : '';
     const critCount = allItems.filter((i) => i.priority === 'critical').length;
     const highCount = allItems.filter((i) => i.priority === 'high').length;
-    lastWireLabel = `${label}${sourceStatus} · ${critCount} Critical · ${highCount} High`;
+    const ageNotice = snapshotTime && Date.now()-snapshotTime>6*3600000 ? ' · Over 6 hours old' : '';
+    lastWireLabel = `${label}${sourceStatus}${ageNotice} · ${critCount} Critical · ${highCount} High`;
     if (badgeEl && badgeEl.textContent !== lastWireLabel) badgeEl.textContent = lastWireLabel;
 
     if (!changed) return;

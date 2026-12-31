@@ -268,7 +268,18 @@ export function startVisibleRefresh(refresh, intervalMs=5*60*1000, {target=null,
   };
   window.setInterval(tick,intervalMs);
   document.addEventListener('visibilitychange',tick);
-  window.addEventListener('online',tick);
+  // Retry immediately when a visible section regains connectivity.
+  window.addEventListener('online',()=>{
+    if(!document.hidden&&(!target||isElementInViewport(target,margin)))refresh(true).catch(()=>{});
+  });
+  if(target?.id && document.querySelectorAll){
+    const warm=()=>{
+      if(!document.hidden && navigator.onLine!==false)refresh().catch(()=>{});
+    };
+    for(const link of document.querySelectorAll('a[href="#'+target.id+'"]')){
+      for(const event of ['pointerdown','focus','click'])link.addEventListener(event,warm,{passive:true});
+    }
+  }
   if(target&&typeof IntersectionObserver==='function'){
     const observer=new IntersectionObserver(entries=>{
       if(entries.some(entry=>entry.isIntersecting))tick();
