@@ -2,8 +2,8 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2026-12-31",
-  "updatedAt": "2026-12-31T19:47:18.868Z",
+  "dayKey": "2027-01-01",
+  "updatedAt": "2027-01-01T00:59:15.085Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -41,7 +41,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1377
+      "trendingScore": 1370
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/christian-group-condemns-terror-attack-on-mozambiquan-catholic-church/",
@@ -62,28 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1374
-    },
-    {
-      "id": "france24-world:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
-      "slug": null,
-      "title": "South Africans voice solidarity after US strikes on Cuba",
-      "summary": "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…",
-      "paragraphs": [
-        "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…"
-      ],
-      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
-      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T21:57:56.000Z",
-      "updatedAt": "2026-12-30T21:57:56.000Z",
-      "imageUrl": "https://s.france24.com/media/display/6c0c03c2-04fb-11f2-a5b5-59ec80bf33d0/w:1024/p:16x9/capture-e0b5de9b.jpg",
-      "imageAlt": "South Africans voice solidarity after US strikes on Cuba",
-      "category": "BREAKING NEWS WIRE | WORLD",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24",
-      "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 1366
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
@@ -104,7 +83,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1372
+      "trendingScore": 1364
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
@@ -125,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 879
+      "trendingScore": 871
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
@@ -146,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 870
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
@@ -167,7 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 873
+      "trendingScore": 865
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
@@ -188,7 +167,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1369
+      "trendingScore": 1361
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
@@ -209,7 +188,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 871
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
@@ -230,7 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 870
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
@@ -251,49 +230,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 874
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
-      "slug": null,
-      "title": "FUTURE HISTORY: From water crises to AI threats: the 10 forces recasting South Africa’s fate",
-      "summary": "Looking back at a year marked by crisis and threat, 10 experts unpack the defining events of 2026 whose true consequences may only be felt in 10 years.",
-      "paragraphs": [
-        "Looking back at a year marked by crisis and threat, 10 experts unpack the defining events of 2026 whose true consequences may only be felt in 10 years."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T21:56:47.000Z",
-      "updatedAt": "2026-12-30T21:56:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/vXhr_fBnCe1mTxqHbMhWIJfLOJY=/800x0/smart/filters:strip_exif()/file/attachments/3001/Lerato-Iman-10Experts_240129.jpg",
-      "imageAlt": "FUTURE HISTORY: From water crises to AI threats: the 10 forces recasting South Africa’s fate",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 857
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
-      "slug": null,
-      "title": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
-      "summary": "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people.",
-      "paragraphs": [
-        "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T21:42:41.000Z",
-      "updatedAt": "2026-12-30T21:42:41.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/kan4OHN9CK_C-qvCkWDnXOhcbIc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Sechaba-Cubaprotest1_673086.jpeg",
-      "imageAlt": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 857
+      "trendingScore": 867
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
@@ -314,7 +251,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 870
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
@@ -335,7 +272,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 878
+      "trendingScore": 870
+    },
+    {
+      "id": "france24-world:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "slug": null,
+      "title": "South Africans voice solidarity after US strikes on Cuba",
+      "summary": "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…",
+      "paragraphs": [
+        "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T21:57:56.000Z",
+      "updatedAt": "2026-12-30T21:57:56.000Z",
+      "imageUrl": "https://s.france24.com/media/display/6c0c03c2-04fb-11f2-a5b5-59ec80bf33d0/w:1024/p:16x9/capture-e0b5de9b.jpg",
+      "imageAlt": "South Africans voice solidarity after US strikes on Cuba",
+      "category": "BREAKING NEWS WIRE | WORLD",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "high",
+      "trendingScore": 849
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -356,49 +314,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 810
-    },
-    {
-      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "slug": null,
-      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
-      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…",
-      "paragraphs": [
-        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…"
-      ],
-      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T00:38:49.000Z",
-      "updatedAt": "2026-12-29T00:38:49.000Z",
-      "imageUrl": "https://s.france24.com/media/display/a57c9710-0367-11f2-80b0-dda51d11c6f2/w:1024/p:16x9/capture-8ab09c48.jpg",
-      "imageAlt": "Sudan hits out at Ethiopia over RSF cross-border attacks",
-      "category": "BREAKING NEWS WIRE | AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24",
-      "priority": "high",
-      "trendingScore": 789
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
-      "slug": null,
-      "title": "Weather alert: Heatwave in EC and thundershowers in most provinces",
-      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026.",
-      "paragraphs": [
-        "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T16:20:25.000Z",
-      "updatedAt": "2026-12-29T16:20:25.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-4.png",
-      "imageAlt": "Weather alert: Heatwave in EC and thundershowers in most provinces",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1313
+      "trendingScore": 803
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
@@ -419,7 +335,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1340
+      "trendingScore": 1332
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "slug": null,
+      "title": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "summary": "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026.",
+      "paragraphs": [
+        "Find out what the latest weather forecast from the SA Weather Service means for your region on 30 December 2026."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T16:20:25.000Z",
+      "updatedAt": "2026-12-29T16:20:25.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Weather-4.png",
+      "imageAlt": "Weather alert: Heatwave in EC and thundershowers in most provinces",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1305
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
@@ -440,28 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1320
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
-      "paragraphs": [
-        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:26:47.000Z",
-      "updatedAt": "2026-12-29T19:26:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1317
+      "trendingScore": 1313
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -482,7 +398,70 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1306
+      "trendingScore": 1298
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
+      "paragraphs": [
+        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:26:47.000Z",
+      "updatedAt": "2026-12-29T19:26:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1310
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
+      "slug": null,
+      "title": "FUTURE HISTORY: From water crises to AI threats: the 10 forces recasting South Africa’s fate",
+      "summary": "Looking back at a year marked by crisis and threat, 10 experts unpack the defining events of 2026 whose true consequences may only be felt in 10 years.",
+      "paragraphs": [
+        "Looking back at a year marked by crisis and threat, 10 experts unpack the defining events of 2026 whose true consequences may only be felt in 10 years."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T21:56:47.000Z",
+      "updatedAt": "2026-12-30T21:56:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/vXhr_fBnCe1mTxqHbMhWIJfLOJY=/800x0/smart/filters:strip_exif()/file/attachments/3001/Lerato-Iman-10Experts_240129.jpg",
+      "imageAlt": "FUTURE HISTORY: From water crises to AI threats: the 10 forces recasting South Africa’s fate",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 849
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "slug": null,
+      "title": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
+      "summary": "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people.",
+      "paragraphs": [
+        "Protesters in Sandton urge Pretoria to oppose Washington’s military action and help protect Cuba’s sovereignty and people."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T21:42:41.000Z",
+      "updatedAt": "2026-12-30T21:42:41.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/kan4OHN9CK_C-qvCkWDnXOhcbIc=/800x0/smart/filters:strip_exif()/file/attachments/orphans/Lunga-Sechaba-Cubaprotest1_673086.jpeg",
+      "imageAlt": "HANDS OFF: ‘Let Cuba live’: South Africans demand action after US strikes",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 849
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
@@ -503,7 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 834
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
@@ -524,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 839
+      "trendingScore": 831
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -545,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 834
+      "trendingScore": 826
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -566,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 821
+      "trendingScore": 814
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -587,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 821
+      "trendingScore": 813
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -608,7 +587,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 821
+      "trendingScore": 813
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -629,7 +608,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 818
+      "trendingScore": 810
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -650,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 818
+      "trendingScore": 810
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -671,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 818
+      "trendingScore": 810
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -692,7 +671,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 817
+      "trendingScore": 810
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -713,7 +692,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 813
+      "trendingScore": 805
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -734,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 807
+      "trendingScore": 800
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -755,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 805
+      "trendingScore": 797
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -776,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 803
+      "trendingScore": 795
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
@@ -797,7 +776,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 803
+      "trendingScore": 795
+    },
+    {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "slug": null,
+      "title": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "summary": "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…",
+      "paragraphs": [
+        "The UN expresses concern over reports that RSF fighters, who are battling the military in Sudan's war, crossed over from neighbouring Ethiopia to launch attacks. Khartoum has declared Addis Ababa an aggressor state and…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T00:38:49.000Z",
+      "updatedAt": "2026-12-29T00:38:49.000Z",
+      "imageUrl": "https://s.france24.com/media/display/a57c9710-0367-11f2-80b0-dda51d11c6f2/w:1024/p:16x9/capture-8ab09c48.jpg",
+      "imageAlt": "Sudan hits out at Ethiopia over RSF cross-border attacks",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "high",
+      "trendingScore": 781
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/educations-unfinished-business-what-south-african-schools-still-need-to-fix-in-2027/",
@@ -818,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 773
+      "trendingScore": 766
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/video/2026-12-28-watch-after-years-of-load-shedding-eskom-has-spare-power-for-data-centres/",
@@ -839,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1271
+      "trendingScore": 1263
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/planning-fireworks-display-tshwane-rules/",
@@ -860,10 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 766
+      "trendingScore": 759
     }
   ],
-  "lastAttemptedAt": "2026-12-31T19:47:18.868Z",
+  "lastAttemptedAt": "2027-01-01T00:59:15.085Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
