@@ -2,8 +2,8 @@
   "title": "NEF123123 Live & Trending News",
   "updateCadence": "5 minutes",
   "timezone": "Africa/Johannesburg",
-  "dayKey": "2027-01-01",
-  "updatedAt": "2027-01-01T16:39:44.681Z",
+  "dayKey": "2027-01-02",
+  "updatedAt": "2027-01-01T22:28:45.778Z",
   "allowedPriorities": [
     "critical",
     "high"
@@ -23,6 +23,27 @@
   },
   "items": [
     {
+      "id": "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20270101-dr-congo-and-rebel-alliance-agree-to-month-long-ceasefire",
+      "slug": null,
+      "title": "DR Congo and rebel alliance agree to month-long ceasefire",
+      "summary": "In eastern DR Congo, the government and Rwanda-backed rebels agree to a month-long humanitarian truce aimed at allowing aid to reach civilians caught in the conflict. Meanwhile, in Mauritania, rising costs are fuelling…",
+      "paragraphs": [
+        "In eastern DR Congo, the government and Rwanda-backed rebels agree to a month-long humanitarian truce aimed at allowing aid to reach civilians caught in the conflict. Meanwhile, in Mauritania, rising costs are fuelling…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20270101-dr-congo-and-rebel-alliance-agree-to-month-long-ceasefire",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20270101-dr-congo-and-rebel-alliance-agree-to-month-long-ceasefire",
+      "isInternalArticle": false,
+      "publishedAt": "2027-01-01T21:31:53.000Z",
+      "updatedAt": "2027-01-01T21:31:53.000Z",
+      "imageUrl": "https://s.france24.com/media/display/1fb73188-062a-11f2-afdf-b345180e84f4/w:1024/p:16x9/capture-f8da1e0f.jpg",
+      "imageAlt": "DR Congo and rebel alliance agree to month-long ceasefire",
+      "category": "BREAKING NEWS WIRE | AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "high",
+      "trendingScore": 889
+    },
+    {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/more-than-400-suspects-arrested-in-gauteng-new-year-crackdown/",
       "slug": null,
       "title": "More than 400 suspects arrested in Gauteng New Year crackdown",
@@ -41,7 +62,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 889
+      "trendingScore": 881
     },
     {
       "id": "desk:eff-2027-sizofundangenkani",
@@ -62,7 +83,7 @@
       "desk": "NEF123123 Intelligence Desk",
       "publisherName": "NEF123123 News Desk",
       "priority": "high",
-      "trendingScore": 897
+      "trendingScore": 888
     },
     {
       "id": "bbc-world:https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&at_campaign=rss",
@@ -83,7 +104,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "BBC News",
       "priority": "high",
-      "trendingScore": 866
+      "trendingScore": 857
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/johannesburg-2027-what-mashaba-administration-get-right-next-year/",
@@ -104,7 +125,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 874
+      "trendingScore": 865
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-worse-than-crisis-point-hospitals-face-january-blood-shortages-as-festive-trauma-surges/",
@@ -125,28 +146,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1346
-    },
-    {
-      "id": "france24-world:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
-      "slug": null,
-      "title": "South Africans voice solidarity after US strikes on Cuba",
-      "summary": "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…",
-      "paragraphs": [
-        "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…"
-      ],
-      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
-      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-30T21:57:56.000Z",
-      "updatedAt": "2026-12-30T21:57:56.000Z",
-      "imageUrl": "https://s.france24.com/media/display/6c0c03c2-04fb-11f2-a5b5-59ec80bf33d0/w:1024/p:16x9/capture-e0b5de9b.jpg",
-      "imageAlt": "South Africans voice solidarity after US strikes on Cuba",
-      "category": "BREAKING NEWS WIRE | WORLD",
-      "desk": "Breaking News Wire",
-      "publisherName": "France 24",
-      "priority": "high",
-      "trendingScore": 826
+      "trendingScore": 1337
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-nersa-weighs-confidential-eskom-deals-as-hundreds-of-jobs-hang-in-balance/",
@@ -167,7 +167,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "critical",
-      "trendingScore": 1309
+      "trendingScore": 1300
+    },
+    {
+      "id": "france24-world:https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "slug": null,
+      "title": "South Africans voice solidarity after US strikes on Cuba",
+      "summary": "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…",
+      "paragraphs": [
+        "South Africans turn out again in support of Cuba to voice their anger over the Trump administration's air strikes on the Caribbean country. A top figure from the ANC says speaking up may further strain Pretoria's relati…"
+      ],
+      "url": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "externalUrl": "https://www.france24.com/en/tv-shows/eye-on-africa/20261230-south-africans-voice-solidarity-after-us-strikes-on-cuba",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-30T21:57:56.000Z",
+      "updatedAt": "2026-12-30T21:57:56.000Z",
+      "imageUrl": "https://s.france24.com/media/display/6c0c03c2-04fb-11f2-a5b5-59ec80bf33d0/w:1024/p:16x9/capture-e0b5de9b.jpg",
+      "imageAlt": "South Africans voice solidarity after US strikes on Cuba",
+      "category": "BREAKING NEWS WIRE | WORLD",
+      "desk": "Breaking News Wire",
+      "publisherName": "France 24",
+      "priority": "high",
+      "trendingScore": 817
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/christian-group-condemns-terror-attack-on-mozambiquan-catholic-church/",
@@ -188,112 +209,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1343
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
-      "slug": null,
-      "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
-      "summary": "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…",
-      "paragraphs": [
-        "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T21:22:32.000Z",
-      "updatedAt": "2026-12-29T21:22:32.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/yC9-uD1kQAF2XvDSXJxC9QM8FjY=/800x0/smart/filters:strip_exif()/file/attachments/orphans/eldos-ambos-gangviolencecopy_824461.jpg",
-      "imageAlt": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1289
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
-      "slug": null,
-      "title": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
-      "summary": "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit.",
-      "paragraphs": [
-        "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T07:52:32.000Z",
-      "updatedAt": "2026-12-31T07:52:32.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Traffic-Police-.jpg",
-      "imageAlt": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1341
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
-      "slug": null,
-      "title": "SUSTAINABLE FASHION: Dunusa’s thrift culture survives evictions, but traders struggle to adapt",
-      "summary": "Johannesburg’s infamous ‘Dunusa’ market has taken on a different form more than a year after traders were evicted and the street market closed, raising questions about its resilience.&nbsp;",
-      "paragraphs": [
-        "Johannesburg’s infamous ‘Dunusa’ market has taken on a different form more than a year after traders were evicted and the street market closed, raising questions about its resilience.&nbsp;"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T12:31:35.000Z",
-      "updatedAt": "2026-12-31T12:31:35.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/VH1sN7-S-CL1PI5BIVPirxanZcM=/800x0/smart/filters:strip_exif()/file/attachments/orphans/TheEvolutionofDunusa1_435355.jpg",
-      "imageAlt": "SUSTAINABLE FASHION: Dunusa’s thrift culture survives evictions, but traders struggle to adapt",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 848
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
-      "slug": null,
-      "title": "What SA needs to do to win fight against violent crime",
-      "summary": "Experts say corruption, overstretched detectives and weak investigations are allowing organised criminal syndicates to remain operational.",
-      "paragraphs": [
-        "Experts say corruption, overstretched detectives and weak investigations are allowing organised criminal syndicates to remain operational."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T05:30:00.000Z",
-      "updatedAt": "2026-12-31T05:30:00.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/crime-scene-1200x800-1.jpg",
-      "imageAlt": "What SA needs to do to win fight against violent crime",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "critical",
-      "trendingScore": 1337
-    },
-    {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
-      "slug": null,
-      "title": "FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure",
-      "summary": "With one match left in their three-match series and the score level at one all, England and South Africa take their exciting Test tussle to Cape Town. Victory for the Proteas would strengthen their position at the summi…",
-      "paragraphs": [
-        "With one match left in their three-match series and the score level at one all, England and South Africa take their exciting Test tussle to Cape Town. Victory for the Proteas would strengthen their position at the summi…"
-      ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-31T12:02:38.000Z",
-      "updatedAt": "2026-12-31T12:02:38.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/YeMJS-qLQRRF1ziWBMhHhVlKDV0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/CricketFansback6_398595.jpg",
-      "imageAlt": "FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "high",
-      "trendingScore": 847
+      "trendingScore": 1334
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-1947-a-hidden-gem-in-soweto-that-comes-with-a-side-order-of-history/",
@@ -314,28 +230,91 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 838
     },
     {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
       "slug": null,
-      "title": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
-      "summary": "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour.",
+      "title": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
+      "summary": "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit.",
       "paragraphs": [
-        "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour."
+        "Members of the public are encouraged to report traffic officer bribery and corruption to RTMC's anti-corruption unit."
       ],
-      "url": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/limpopo-traffic-cops-extort-motorist-stranded-roadside-3am/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-31T09:20:27.000Z",
-      "updatedAt": "2026-12-31T09:20:27.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/BMW.jpg",
-      "imageAlt": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
+      "publishedAt": "2026-12-31T07:52:32.000Z",
+      "updatedAt": "2026-12-31T07:52:32.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/Traffic-Police-.jpg",
+      "imageAlt": "Limpopo traffic cops ‘extort’ motorist then leave him stranded on roadside at 3am",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1332
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
+      "slug": null,
+      "title": "SUSTAINABLE FASHION: Dunusa’s thrift culture survives evictions, but traders struggle to adapt",
+      "summary": "Johannesburg’s infamous ‘Dunusa’ market has taken on a different form more than a year after traders were evicted and the street market closed, raising questions about its resilience.&nbsp;",
+      "paragraphs": [
+        "Johannesburg’s infamous ‘Dunusa’ market has taken on a different form more than a year after traders were evicted and the street market closed, raising questions about its resilience.&nbsp;"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-dunusas-thrift-culture-survives-evictions-but-traders-struggle-to-adapt/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T12:31:35.000Z",
+      "updatedAt": "2026-12-31T12:31:35.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/VH1sN7-S-CL1PI5BIVPirxanZcM=/800x0/smart/filters:strip_exif()/file/attachments/orphans/TheEvolutionofDunusa1_435355.jpg",
+      "imageAlt": "SUSTAINABLE FASHION: Dunusa’s thrift culture survives evictions, but traders struggle to adapt",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 843
+      "trendingScore": 839
+    },
+    {
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
+      "slug": null,
+      "title": "What SA needs to do to win fight against violent crime",
+      "summary": "Experts say corruption, overstretched detectives and weak investigations are allowing organised criminal syndicates to remain operational.",
+      "paragraphs": [
+        "Experts say corruption, overstretched detectives and weak investigations are allowing organised criminal syndicates to remain operational."
+      ],
+      "url": "https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/what-sa-needs-to-do-to-win-fight-against-violent-crime/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T05:30:00.000Z",
+      "updatedAt": "2026-12-31T05:30:00.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/crime-scene-1200x800-1.jpg",
+      "imageAlt": "What SA needs to do to win fight against violent crime",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "The Citizen Wire",
+      "priority": "critical",
+      "trendingScore": 1329
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
+      "slug": null,
+      "title": "FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure",
+      "summary": "With one match left in their three-match series and the score level at one all, England and South Africa take their exciting Test tussle to Cape Town. Victory for the Proteas would strengthen their position at the summi…",
+      "paragraphs": [
+        "With one match left in their three-match series and the score level at one all, England and South Africa take their exciting Test tussle to Cape Town. Victory for the Proteas would strengthen their position at the summi…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-31-proteas-carry-hard-won-confidence-into-next-test-after-showing-character-under-pressure/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-31T12:02:38.000Z",
+      "updatedAt": "2026-12-31T12:02:38.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/YeMJS-qLQRRF1ziWBMhHhVlKDV0=/800x0/smart/filters:strip_exif()/file/attachments/orphans/CricketFansback6_398595.jpg",
+      "imageAlt": "FIGHTING SPIRIT: Proteas carry hard-won confidence into next Test after showing character under pressure",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "high",
+      "trendingScore": 838
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-war-on-one-side-wildlife-on-the-other/",
@@ -356,28 +335,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 838
     },
     {
-      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
       "slug": null,
-      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
-      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
+      "title": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
+      "summary": "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour.",
       "paragraphs": [
-        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
+        "Transport minister Barbara Creecy had earlier in the week warned that 87% of road fatalities were due to driver behaviour."
       ],
-      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
-      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "url": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
+      "externalUrl": "https://www.citizen.co.za/news/south-africa/crime/man-clocks-240km-speed-bela-bela-police-only-catching-gauteng/",
       "isInternalArticle": false,
-      "publishedAt": "2026-12-29T19:26:47.000Z",
-      "updatedAt": "2026-12-29T19:26:47.000Z",
-      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
-      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "publishedAt": "2026-12-31T09:20:27.000Z",
+      "updatedAt": "2026-12-31T09:20:27.000Z",
+      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/BMW.jpg",
+      "imageAlt": "Man clocks 240km/h near Bela-Bela, police only intercept him in Gauteng",
       "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
       "desk": "Breaking News Wire",
-      "publisherName": "Daily Maverick Wire",
-      "priority": "critical",
-      "trendingScore": 1286
+      "publisherName": "The Citizen Wire",
+      "priority": "high",
+      "trendingScore": 834
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-runner-up-people-of-gaza/",
@@ -398,7 +377,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 838
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-31-readers-wildcard-winner-iec/",
@@ -419,7 +398,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 846
+      "trendingScore": 838
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/gauteng-schools-face-festive-season-theft-and-vandalism-threat/",
@@ -440,7 +419,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 842
+      "trendingScore": 833
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-from-water-crises-to-ai-threats-10-forces-recasting-south-africas-future/",
@@ -461,7 +440,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 826
+      "trendingScore": 817
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-30-let-cuba-live-south-africans-demand-action-after-us-strikes/",
@@ -482,7 +461,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 826
+      "trendingScore": 817
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/why-sassa-now-pays-out-fewer-child-grants/",
@@ -503,7 +482,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 811
+      "trendingScore": 802
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/us-strike-on-havana-will-africa-unite-behind-cuba/",
@@ -524,7 +503,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 807
+      "trendingScore": 799
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/education/r12-8bn-funding-scramble-manamela-promises-nsfas-money-for-2027/",
@@ -545,7 +524,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 803
+      "trendingScore": 794
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
@@ -566,7 +545,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 790
+      "trendingScore": 781
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-the-rise-fall-and-resurrection-of-the-frozen-yoghurt-franchise/",
@@ -587,7 +566,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 790
+      "trendingScore": 781
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eastern-capes-christmas-miracle-how-saps-hero-saves-lost-toddler/",
@@ -608,7 +587,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 790
+      "trendingScore": 781
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "slug": null,
+      "title": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "summary": "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…",
+      "paragraphs": [
+        "Faced with persistent ambulance shortages and little prospect of a lasting solution, the Eldorado Park community is considering taking emergency medical services into its own hands by establishing its own ambulance serv…"
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-eldos-wants-to-stop-waiting-for-ambulances-as-gang-violence-claims-lives/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T21:22:32.000Z",
+      "updatedAt": "2026-12-29T21:22:32.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/yC9-uD1kQAF2XvDSXJxC9QM8FjY=/800x0/smart/filters:strip_exif()/file/attachments/orphans/eldos-ambos-gangviolencecopy_824461.jpg",
+      "imageAlt": "Chronic shortage: Eldos wants to stop waiting for ambulances as gang violence claims lives",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1280
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-pete-hegseth/",
@@ -629,7 +629,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 786
+      "trendingScore": 778
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-hot-air-in-the-republic-of-we-will/",
@@ -650,7 +650,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 786
+      "trendingScore": 778
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-a-little-summer-advice-for-our-visiting-british-friends/",
@@ -671,7 +671,28 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 786
+      "trendingScore": 778
+    },
+    {
+      "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "slug": null,
+      "title": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "summary": "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people.",
+      "paragraphs": [
+        "Andrea Johnson’s fall from anti-corruption hero to Madlanga mess villain exposes how credulous media coverage can elevate the wrong people."
+      ],
+      "url": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "externalUrl": "https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-runner-up-andrea-johnson/",
+      "isInternalArticle": false,
+      "publishedAt": "2026-12-29T19:26:47.000Z",
+      "updatedAt": "2026-12-29T19:26:47.000Z",
+      "imageUrl": "https://cdn.dailymaverick.co.za/i/1oFXOxhQBLwuv5wK1s31CRAH4q4=/800x0/smart/filters:strip_exif()/file/attachments/3001/People-of-the-year-andrea-johnson_127487.jpeg",
+      "imageAlt": "PEOPLE OF THE YEAR 2026: Moegoe of the Year runner-up: Andrea Johnson",
+      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
+      "desk": "Breaking News Wire",
+      "publisherName": "Daily Maverick Wire",
+      "priority": "critical",
+      "trendingScore": 1277
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-moegoe-of-the-year-winner-fikile-mbalula/",
@@ -692,7 +713,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 786
+      "trendingScore": 777
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-durbans-fight-for-flights-the-campaign-to-make-king-shaka-more-international/",
@@ -713,7 +734,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 782
+      "trendingScore": 773
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/weather-forecast-30-december-2026/",
@@ -734,7 +755,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1282
+      "trendingScore": 1273
     },
     {
       "id": "aj-world:https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
@@ -755,7 +776,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Al Jazeera",
       "priority": "high",
-      "trendingScore": 779
+      "trendingScore": 770
     },
     {
       "id": "dailymaverick-sa:https://www.dailymaverick.co.za/article/2026-12-29-few-new-officials-for-gautengs-metros-have-portfolio-relevant-qualifications/",
@@ -776,7 +797,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "Daily Maverick Wire",
       "priority": "high",
-      "trendingScore": 776
+      "trendingScore": 767
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/weather/raining-into-2027-what-weather-to-expect-on-new-years-eve/",
@@ -797,7 +818,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "critical",
-      "trendingScore": 1274
+      "trendingScore": 1266
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/a-change-in-driver-attitude-needed-to-address-sa-road-carnage-as-festive-season-death-toll-so-far-released/",
@@ -818,7 +839,7 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 774
+      "trendingScore": 765
     },
     {
       "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/crime/billions-spent-murders-unsolved-were-not-winning-war-on-crime-and-2027-must-be-year-of-action/",
@@ -839,31 +860,10 @@
       "desk": "Breaking News Wire",
       "publisherName": "The Citizen Wire",
       "priority": "high",
-      "trendingScore": 772
-    },
-    {
-      "id": "citizen-south-africa:https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
-      "slug": null,
-      "title": "How SA political parties reacted to US strike on Cuba",
-      "summary": "According to the US, Cuba's military capacity is becoming a threat to surrounding nations.",
-      "paragraphs": [
-        "According to the US, Cuba's military capacity is becoming a threat to surrounding nations."
-      ],
-      "url": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
-      "externalUrl": "https://www.citizen.co.za/news/south-africa/politics/how-sa-political-parties-reacted-to-us-strike-on-cuba/",
-      "isInternalArticle": false,
-      "publishedAt": "2026-12-29T09:41:54.000Z",
-      "updatedAt": "2026-12-29T09:41:54.000Z",
-      "imageUrl": "https://media.citizen.co.za/wp-content/uploads/2026/12/CUBA-1.webp",
-      "imageAlt": "How SA political parties reacted to US strike on Cuba",
-      "category": "BREAKING NEWS WIRE | SOUTH AFRICA",
-      "desk": "Breaking News Wire",
-      "publisherName": "The Citizen Wire",
-      "priority": "high",
-      "trendingScore": 772
+      "trendingScore": 763
     }
   ],
-  "lastAttemptedAt": "2027-01-01T16:39:44.681Z",
+  "lastAttemptedAt": "2027-01-01T22:28:45.778Z",
   "liveFetched": true,
   "staleFallback": false,
   "partialRefresh": true,
@@ -901,7 +901,7 @@
     {
       "id": "bbc-africa",
       "status": "available",
-      "eligible": 3
+      "eligible": 2
     },
     {
       "id": "france24-africa",
