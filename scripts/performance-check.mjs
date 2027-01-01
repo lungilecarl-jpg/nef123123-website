@@ -33,3 +33,14 @@ for(const row of data){
  }
 }
 console.log('Verified news order, refresh gate, CSP and',ids.size,'distinct opportunity IDs with HTTPS destinations');
+
+const seller = 'google.com, pub-7782426836472981, DIRECT, f08c47fec0942fa0';
+const published = readFileSync('dist/ads.txt','utf8');
+assert.equal(published,readFileSync('ads.txt','utf8'));
+assert(published.split(/\r?\n/).includes(seller));
+const homepage = readFileSync('dist/index.html','utf8');
+assert(homepage.includes('ca-pub-7782426836472981'));
+assert(homepage.includes("base-uri 'none'") && homepage.includes("form-action 'self'"));
+for (const line of readFileSync('dist/robots.txt','utf8').split(/\r?\n/)) {
+ if (line.startsWith('Sitemap: ')) assert(readFileSync('dist'+new URL(line.slice(9)).pathname,'utf8').includes('<urlset'));
+}

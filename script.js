@@ -1,4 +1,3 @@
-import './news-topics.css';
 import { placeRecallBrief, matchesNewsTopic, orderEdition } from './news-edition.js';
 import './news-alerts.js';
 import { MALEMA_PORTRAITS, malemaPortraitAt, affiliateStyleSlides, storePreviews, affiliateGrid, affiliateEdition, affiliateSlot, nextAffiliateChange } from './live-feed-resilience.js';
@@ -6,6 +5,17 @@ import { initReadingList } from './saved-stories.js';
 import { storyShareHtml, reportShareHtml, enableSharing } from './story-sharing.js';
 import { bindSwipeNavigation, bindCardDepth } from './portal-motion.js';
 import { LATEST_NEWS_PAGE_SIZE, africaEdition, compareNewsReports, propertyFromWp, normalizePropertySnapshot, choosePropertySnapshot, propertySnapshotStatus, normalizePropertyItems, PROPERTY_SNAPSHOT_PATH, PROPERTY_CACHE_KEY, selectSaWireSlides, selectNewsSlides, rankNewsSlides, newsCaption, wpDate, validDate, httpsUrl, createJsonFeedClient, loadPublishedSnapshot, createLatestRequestGuard, selectSouthAfricaFixtures, createRefreshGate, startVisibleRefresh, createBoundedHeroDeck, createTimedFeedReader, mergeMarketFeedState, selectMarketQuoteRates, isUsableWeather, isElementInViewport, normalizeAffiliateProducts, affiliateSnapshotLabel, affiliateOfferDisplay, mergeAffiliateOffers } from './live-feed-resilience.js';
+// Feed data may contain links from third parties. Preserve local routes and HTTPS only.
+function safeStoryLink(value, fallback = '#top-stories') {
+  if (typeof value !== 'string' || !value.trim() || /[\u0000-\u001f\u007f\\]/.test(value)) return fallback;
+  try {
+    const url = new URL(value, window.location.href);
+    if (url.username || url.password) return fallback;
+    if (url.protocol === 'https:' || (url.protocol === 'http:' && url.origin === window.location.origin)) return value;
+  } catch {}
+  return fallback;
+}
+
 const regeneratedImg = new URL('./src/assets/images/regenerated_image_1794523988514.jpg', import.meta.url).href;
 const faoSchwarzImg = new URL('./src/assets/images/fao-schwarz-store-b0d0vnini.jpg', import.meta.url).href;
 const malemaBombshellNamesImg = new URL('./src/assets/images/malema-bombshell-names.jpg', import.meta.url).href;
@@ -478,7 +488,7 @@ function renderSlide(index, options = {}) {
   }
   currentSlide = nextIdx;
   const slide = heroSlides[currentSlide];
-  heroLink?.setAttribute('href', slide.href || '#top-stories');
+  heroLink?.setAttribute('href', safeStoryLink(slide.href));
   if (slide.external) {
     heroLink?.setAttribute('target', '_blank');
     heroLink?.setAttribute('rel', slide.externalRel || 'noopener noreferrer sponsored');
@@ -1546,7 +1556,7 @@ function openArticleReader(articleOrId, triggerEl, options = {}) {
     if (article.externalUrl && /^https:\/\//i.test(article.externalUrl)) {
       const extLink = document.createElement('a');
       extLink.className = 'article-modal-ext-link';
-      extLink.href = article.externalUrl;
+      extLink.href = safeStoryLink(article.externalUrl, '/news/');
       extLink.target = '_blank';
       extLink.rel = 'noopener noreferrer';
       extLink.textContent = article.externalLabel || 'Read full report →';
@@ -4817,7 +4827,7 @@ document.addEventListener('keydown', (event) => {
 
     function applyLinkAttrs(anchorEl, slide) {
       if (!anchorEl) return;
-      anchorEl.setAttribute('href', slide.href);
+      anchorEl.setAttribute('href', safeStoryLink(slide.href));
       if (slide.external) {
         anchorEl.setAttribute('target', '_blank');
         anchorEl.setAttribute('rel', 'noopener noreferrer sponsored');
@@ -5426,7 +5436,7 @@ document.addEventListener('keydown', (event) => {
 
   function createWireCard(item, section = 'liveTrendingCard') {
       const isInternal = Boolean(item.isInternalArticle && item.slug);
-      const href = isInternal ? `/news/${item.slug}` : item.url;
+      const href = isInternal ? '/news/' + encodeURIComponent(item.slug) : safeStoryLink(item.url, '/news/');
       const prioLabel = item.priority.toUpperCase();
       const deskLabel = item.desk || INTELLIGENCE_DESK;
 

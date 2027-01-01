@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'; script-src-attr 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d6bb0">
   <meta name="description" content="NEF123123 — Navigant Economic Freedom. Navigating the path to African liberation, wealth sovereignty and economic justice. Unity, Land, and Freedom.">
@@ -35,6 +37,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="./news-topics.css">
   <script type="application/ld+json" id="structuredData">
   {
     "@context": "https://schema.org",
@@ -146,6 +149,7 @@
         <a href="#sport">Sport</a>
         <a href="#weather">Weather</a>
         <a href="#economy">Movement</a>
+        <a href="#reader-guides">Guides</a>
         <a href="/about">About Us</a>
         <a href="/contact">Contact</a>
       </div>
@@ -1159,6 +1163,25 @@
       </div>
     </section>
 
+    <section class="wrap" id="reader-guides" aria-labelledby="reader-guides-title" style="margin-block:24px;scroll-margin-top:160px">
+      <h2 id="reader-guides-title" style="font-size:1.4rem;margin-bottom:12px">NEF123123 reader guides</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:16px">
+        <article>
+          <h3><a href="/news/stokvels-and-savings-circles">How to check a stokvel payout</a></h3>
+          <p>If 12 members put in R500 each month, the pot is R6,000. If one payment is late, only R5,500 is available. Before the first payout, agree who records missed payments and whether the recipient waits or receives the balance later.</p>
+        </article>
+        <article>
+          <h3><a href="/news/african-owned-supply-chains">What does a local supplier keep?</a></h3>
+          <p>Compare two R100 orders. A reseller paying R85 for an imported item has R15 left before other costs. A workshop importing R40 of materials has R60 left for labour, rent, transport and profit. Ask where the work happens as well as who owns the business.</p>
+        </article>
+        <article>
+          <h3><a href="/job-centre/">Before you send a job application</a></h3>
+          <p>Match the reference, location and closing time with the employer’s own advert. If a link opens a list of jobs, search by reference. If the advert has disappeared, contact the employer through its official website before sending documents.</p>
+        </article>
+      </div>
+      <p style="margin-top:16px"><a href="/news/">Browse all reports</a> · <a href="/editorial-policy">Editorial policy</a> · <a href="mailto:info@nef123123.co.za?subject=Correction%20request">Report an error</a> with the page link and supporting source.</p>
+    </section>
+
     <section class="wrap portal-section nef-unified-section" id="economy">
       <div class="nef-unified-shell">
         <div class="nef-unified-top">
@@ -1460,6 +1483,6 @@
     </div>
   </div>
 
-  <script type="module" src="./script.js"></script>
+  <script type="module" src="./script.js?v=20270101"></script>
 </body>
 </html>

@@ -85,7 +85,7 @@ export default defineConfig({
           if (!html.includes('/assets/styles-')) return html;
           // Display system fallbacks immediately while the typefaces download.
           const fontUrl='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap';
-          return html.replace('</head>', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+fontUrl+'" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="'+fontUrl+'"></noscript></head>');
+          return html.replace('</head>', '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="'+fontUrl+'"></head>');
         }
       }
     },

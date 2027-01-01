@@ -566,6 +566,8 @@ function buildArticleHtml(article) {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'; script-src-attr 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d6bb0">
   <meta name="description" content="${escapeHtml(article.metaDescription)}">
@@ -843,6 +845,8 @@ function buildNewsArchiveHtml() {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'self'; script-src-attr 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d6bb0">
   <meta name="description" content="Complete NEF123123 News Archive — South African politics, parliamentary oversight, Africa in Focus, and Navigant Economic Freedom analyses.">
@@ -1531,13 +1535,18 @@ if (isDirectExecution) {
   writeFileIfChanged(path.join(rootDir, '.nojekyll'), '');
   writeFileIfChanged(path.join(publicDir, '.nojekyll'), '');
 
-  const publicAdsTxtPath = path.join(publicDir, 'ads.txt');
-  const rootAdsTxtPath = path.join(rootDir, 'ads.txt');
-  if (fs.existsSync(publicAdsTxtPath)) {
-    writeFileIfChanged(rootAdsTxtPath, fs.readFileSync(publicAdsTxtPath, 'utf8'));
-  } else if (fs.existsSync(rootAdsTxtPath)) {
-    writeFileIfChanged(publicAdsTxtPath, fs.readFileSync(rootAdsTxtPath, 'utf8'));
+  // Keep the static root and Vite's public directory aligned with the verified account.
+  const account = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8')
+    .match(/<meta name="google-adsense-account" content="ca-(pub-[0-9]{16})">/)?.[1];
+  if (account !== 'pub-7782426836472981') throw new Error('Check AdSense account before deployment');
+  const publicAds = path.join(publicDir, 'ads.txt');
+  const rootAds = path.join(rootDir, 'ads.txt');
+  const ads = fs.readFileSync(fs.existsSync(publicAds) ? publicAds : rootAds, 'utf8');
+  if (!ads.split(/\r?\n/).includes('google.com, ' + account + ', DIRECT, f08c47fec0942fa0')) {
+    throw new Error('Missing Google seller record in ads.txt');
   }
+  writeFileIfChanged(rootAds, ads);
+  writeFileIfChanged(publicAds, ads);
 
   const publicConsentPath = path.join(publicDir, 'consent-manager.js');
   const rootConsentPath = path.join(rootDir, 'consent-manager.js');
