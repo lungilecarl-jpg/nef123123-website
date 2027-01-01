@@ -9,12 +9,22 @@
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <description>South African politics, accountability, municipal governance, and national dispatches from NEF123123.</description>
     <language>en-za</language>
-    <lastBuildDate>Fri, 01 Jan 2027 02:44:25 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:34:53 GMT</lastBuildDate>
     <image>
       <url>https://www.nef123123.co.za/favicon.png</url>
       <title>NEF123123 — South Africa News</title>
       <link>https://www.nef123123.co.za/</link>
     </image>
+    <item>
+      <title>EFF puts #SizofundaNgenkani at the centre of its 2027 New Year message</title>
+      <link>https://www.nef123123.co.za/news/eff-2027-sizofundangenkani</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/eff-2027-sizofundangenkani</guid>
+      <pubDate>Fri, 01 Jan 2027 11:16:20 GMT</pubDate>
+      <category>SOUTH AFRICA · EDUCATION</category>
+      <description>The EFF calls for school shoes, uniforms and stationery for learners and pledges support for students facing NSFAS delays and unpaid fees.</description>
+      <enclosure url="https://www.nef123123.co.za/assets/news/eff-2027-sizofundangenkani.webp" type="image/webp" />
+      <media:content url="https://www.nef123123.co.za/assets/news/eff-2027-sizofundangenkani.webp" medium="image" type="image/webp" />
+    </item>
     <item>
       <title>Emails Prove DA—Not Julius Malema or the EFF—Recommended Shadrack Sibiya’s Appointment Under Herman Mashaba</title>
       <link>https://www.nef123123.co.za/news/malema-fires-back-at-helen-zille-mashaba-affidavit-da-emails</link>

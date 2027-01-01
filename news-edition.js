@@ -90,10 +90,11 @@ export function matchesNewsTopic(item, topic) {
   }
 }
 
-// The recall now occupies the fixed NEF123123 Facebook feature.
+// Keep the featured New Year report and the retired recall out of the wire.
 // Avoid inserting a second copy when the live feed or static page refreshes.
 export function placeRecallBrief(items) {
-  return (items || []).filter(item => item.id !== 'desk:eff-arya-enalapril-recall' &&
+  return (items || []).filter(item => item.slug !== 'eff-2027-sizofundangenkani' && !item.url?.includes('/news/eff-2027-sizofundangenkani') &&
+    item.id !== 'desk:eff-arya-enalapril-recall' &&
     !item.url?.includes('/brief/eff-arya-enalapril-recall/') &&
     !(/\bEFF\b/i.test(item.title) && /enalapril/i.test(item.title)));
 }

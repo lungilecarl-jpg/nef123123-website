@@ -545,7 +545,10 @@ function buildArticleHtml(article) {
         .join('\n')
     : '';
 
-  const bodyHtml = [leadParagraphsHtml, sectionsHtml].filter(Boolean).join('\n');
+  const referenceLinks = (article.references || []).filter(ref => /^https:\/\//i.test(ref.href)).map(ref =>
+    '<li><a href="' + escapeHtml(ref.href) + '" rel="noopener noreferrer">' + escapeHtml(ref.label) + '</a></li>');
+  const sourcesHtml = referenceLinks.length ? '<h2>Further reading</h2><ul>' + referenceLinks.join('') + '</ul>' : '';
+  const bodyHtml = [leadParagraphsHtml, sectionsHtml, sourcesHtml].filter(Boolean).filter(Boolean).join('\n');
 
   const externalButtonHtml = article.externalUrl
     ? `\n          <a class="news-article-btn" href="${escapeHtml(article.externalUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.externalLabel || 'Read original source →')}</a>`

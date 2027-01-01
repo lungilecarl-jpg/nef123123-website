@@ -1,5 +1,99 @@
 [
   {
+    "id": "nef-2027-sizofundangenkani",
+    "slug": "eff-2027-sizofundangenkani",
+    "seoTitle": "EFF’s 2027 school campaign and court battles | NEF123123",
+    "metaDescription": "The EFF calls for school shoes, uniforms and stationery for learners and pledges support for students facing NSFAS delays and unpaid fees.",
+    "publishedDate": "2027-01-01T13:16:20+02:00",
+    "updatedDate": "2027-01-01T13:16:20+02:00",
+    "contentType": "News Report",
+    "category": "SOUTH AFRICA · EDUCATION",
+    "sourceAttribution": "NEF123123 News Desk · EFF New Year’s Day statement, 1 January 2027",
+    "placements": [
+      "archive"
+    ],
+    "topics": [
+      "south-africa",
+      "parliament",
+      "eff"
+    ],
+    "keywords": [
+      "EFF",
+      "SizofundaNgenkani",
+      "NSFAS",
+      "school placements",
+      "Phala Phala"
+    ],
+    "title": "EFF puts #SizofundaNgenkani at the centre of its 2027 New Year message",
+    "img": "/assets/news/eff-2027-sizofundangenkani.webp",
+    "ogImage": "/assets/news/eff-2027-sizofundangenkani.webp",
+    "alt": "Editorial montage of Julius Malema and Cyril Ramaphosa with student protesters, the Phala Phala sign and the NSFAS and ICASA logos.",
+    "source": "NEF123123 News Desk",
+    "paragraphs": [
+      "JOHANNESBURG, 1 January 2027 — The Economic Freedom Fighters (EFF) has asked South Africans to help families cover the cost of sending children back to school. A pair of shoes, a uniform, a school bag or stationery could help a learner start the year, the party said in its New Year’s Day message.",
+      "The EFF said it would step up its #SizofundaNgenkani campaign as families try to secure school places, complete registration and arrange transport. It urged its branches and supporters to help households facing those costs, including through financial contributions."
+    ],
+    "sections": [
+      {
+        "heading": "From school placements to university registration",
+        "paragraphs": [
+          "For students entering universities and colleges, the party identified a different set of obstacles. A student can have a place to study and still struggle to register because of outstanding fees, uncertainty about National Student Financial Aid Scheme (NSFAS) funding or the cost of accommodation.",
+          "The EFF said its Youth Command would challenge the exclusion of students from poor and working-class families. It renewed its call for “free, quality and decolonised higher education”."
+        ]
+      },
+      {
+        "heading": "What the EFF says it achieved in 2026",
+        "paragraphs": [
+          "Under the banner “The Year of Victory or Death”, the EFF highlighted its work in Parliament and the courts. It singled out the Constitutional Court’s 8 May 2026 judgment concerning the National Assembly’s handling of the independent panel report on Phala Phala.",
+          "The ruling addressed the parliamentary procedure for considering the Section 89 report. It did not decide whether President Cyril Ramaphosa was guilty of misconduct. “No individual, regardless of the office they occupy, is placed above the law,” the EFF said.",
+          "The party also credited parliamentary pressure with helping to secure better protections for prepaid customers. ICASA’s rules provide for automatic rollover of qualifying unused bundles with a validity period longer than seven days, subject to conditions. The EFF said it would continue to press for lower data costs.",
+          "The EFF said its challenges to appointments at Sector Education and Training Authorities helped overturn decisions it regarded as irregular. It also welcomed the High Court ruling setting aside the award of the National Lottery licence to Sizekhaya Holdings.",
+          "On the national antiretroviral tender, the EFF cited its parliamentary oversight. The Department of Health said the Pretoria High Court upheld a challenge by Cipla on 20 October, setting aside awards for two items, 13 and 23, and ordering a fresh evaluation within 120 days. The order concerned those items only."
+        ]
+      },
+      {
+        "heading": "A promise to voters",
+        "paragraphs": [
+          "The EFF thanked voters who backed it in the 2026 municipal elections. It pledged to remain active in the communities that elected its representatives and to build what it calls “People’s Municipalities”.",
+          "“Political representation is not an entitlement but a responsibility to serve the people,” the party said."
+        ]
+      },
+      {
+        "heading": "Solidarity beyond South Africa",
+        "paragraphs": [
+          "The statement condemned US policy towards Cuba and recalled Cuba’s role in southern Africa’s liberation struggles, including the Battle of Cuito Cuanavale.",
+          "On Palestine, the EFF called for an end to the occupation, protection for civilians, unrestricted humanitarian access to Gaza and accountability for violations of international law. It reaffirmed support for Palestinian self-determination.",
+          "The party also expressed solidarity with people in Sudan, the Democratic Republic of Congo and Western Sahara. It linked those struggles to its argument that African communities should benefit from their own resources.",
+          "The EFF closed by wishing people in South Africa and beyond a “happy, safe, prosperous and revolutionary New Year”."
+        ]
+      },
+      {
+        "heading": "EFF media enquiries",
+        "paragraphs": [
+          "Election spokespeople Thembi Msane (061 467 8169) and Sixolise Gcilishe (083 414 2691). Parliamentary media liaison Andiswa Madikazi (069 516 4924). Media enquiries Thato Lebyane (078 563 1581). Email communications@effonline.org or follow @EFFSouthAfrica."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "href": "https://www.parliament.gov.za/press-releases/speaker-determines-process-be-followed-national-assembly-following-constitutional-court-judgment",
+        "label": "Parliament on the Section 89 process"
+      },
+      {
+        "href": "https://www.health.gov.za/wp-content/uploads/2026/10/Health-Department-notes-High-Court-judgment-on-antiretroviral-tender-and-assures-patients-of-uninterrupted-supply.pdf#page=1",
+        "label": "Health Department on the ARV tender"
+      },
+      {
+        "href": "https://mg.co.za/news/south-africa/2026-11-03-court-sets-aside-sizekhaya-s-national-lottery-licence/",
+        "label": "Mail & Guardian on the lottery ruling"
+      },
+      {
+        "href": "https://www.icasa.org.za/uploads/files/End-user-and-subscriber-Service-Charter-Amendment-Regulations-2025.pdf#page=35",
+        "label": "ICASA’s bundle rollover rules"
+      }
+    ]
+  },
+  {
     "id": "nef-2026-african-owned-supply-chains",
     "slug": "african-owned-supply-chains",
     "seoTitle": "African-Owned Supply Chains & Continental Trade | NEF123123",
