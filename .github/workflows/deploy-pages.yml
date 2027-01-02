@@ -59,6 +59,9 @@ jobs:
           grep -q '<feed xmlns="http://www.w3.org/2005/Atom"' atom.xml
           grep -q '"https://jsonfeed.org/version/1.1"' feed.json
 
+      - name: Check Job Centre integrity before build
+        run: node scripts/check-job-centre.mjs
+
       - name: Build SEO pages, sitemaps, feeds, and production dist bundle
         run: npm run build
 
@@ -122,6 +125,14 @@ jobs:
           AMAZON_CREATORS_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_CLIENT_SECRET }}
           AMAZON_CREATORS_CREDENTIAL_VERSION: ${{ vars.AMAZON_CREATORS_CREDENTIAL_VERSION }}
         run: node scripts/amazon-creator-offers.mjs
+
+      - name: Test production Job Centre in desktop and mobile browsers
+        run: |
+          cmp job-centre/index.html dist/job-centre/index.html
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4173 --directory dist >/tmp/nef-http.log 2>&1 &
+          node scripts/check-job-centre-browser.mjs
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
