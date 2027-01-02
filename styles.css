@@ -7577,7 +7577,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   line-height: 1.14; margin: 0; overflow-wrap: anywhere;
 }
 
-/* Keep three quarters of the photo clear. Captions can grow with larger user fonts. */
+/* Compact captions retain the source, headline and excerpt. Allow larger text to grow. */
 :root {
   --preview-navy: #07111c;
   --preview-line: #34424f;
@@ -7608,13 +7608,13 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   }
   & :is(.msn-card-media,.sport-news-thumb,.sport-spotlight-media)::after { display:none; }
   & :is(.msn-card-media,.sport-news-thumb,.sport-spotlight-media) img {
-    position:absolute; inset:0 0 auto; width:100%; height:80%;
+    position:absolute; inset:0 0 auto; width:100%; height:calc(100% - 64px);
     object-fit:cover; object-position:center 25%;
   }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) {
     position:relative; inset:auto; z-index:2; width:100%;
     display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center;
-    flex:0 0 auto; min-height:88px; margin:0; padding:7px 12px; gap:3px 8px;
+    flex:0 0 auto; min-height:66px; margin:0; padding:2px 9px; gap:1px 5px;
     background:var(--preview-shade); color:#fff; text-align:left;
     pointer-events:none; overflow-wrap:anywhere;
   }
@@ -7622,17 +7622,17 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   & :is(.msn-meta,.msn-meta .category,.sport-news-meta,.sport-spotlight-tag,.live-wire-date-tag) {
     display:block; padding:0; margin:0; border:0; background:none;
     min-width:0; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
-    font-size:11px; line-height:1.2; font-weight:750;
-    letter-spacing:.025em; color:var(--preview-accent);
+    font-size:11px; line-height:1.1; font-weight:750;
+    letter-spacing:.015em; color:var(--preview-accent);
   }
   & :is(.sport-news-meta,.sport-spotlight-tag) { grid-column:1/-1; }
   & .story-card-actions {
     grid-area:1/2; display:block; margin:0; min-height:0; padding:0; border:0; background:none;
   }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) :is(h3,h4) {
-    grid-column:1/-1; position:relative; display:block; margin:0; padding:0 34px 0 0;
+    grid-column:1/-1; position:relative; display:block; margin:0; padding:0 29px 0 0;
     overflow:visible; -webkit-line-clamp:unset;
-    font-size:clamp(16px,1.2vw,17px); font-weight:800; line-height:1.17;
+    font-size:15px; font-weight:800; line-height:1.1;
     color:white; text-shadow:0 1px 6px #000; overflow-wrap:anywhere;
   }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) :is(h3 a,h3:not(:has(a)),h4) {
@@ -7652,7 +7652,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
     grid-column:1/-1; display:block; margin:0; padding:0; border:0;
     min-width:0; min-height:0; max-height:none; overflow:hidden;
     white-space:nowrap; text-overflow:ellipsis;
-    font-size:13px; line-height:1.2; font-weight:400; color:#f0f5fa; text-shadow:none;
+    font-size:13px; line-height:1.1; font-weight:400; color:#f0f5fa; text-shadow:none;
   }
   & :is(.story-body,.sport-news-copy,.sport-spotlight-copy) > p:empty { display:none; }
   & :is(.msn-card-media-link,.msn-card-media-btn,.story-article-link):focus-visible {
@@ -7687,15 +7687,17 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #latest-news .hero-side-stack > #adSlideBoardCard {
   & .msn-mini-slider-media::after { display:none; }
   & .msn-mini-slider-media img {
-    height:75%; padding:24px 5px 32px; object-fit:contain; object-position:center;
+    height:100%; padding:24px 5px 32px; object-fit:contain; object-position:center;
   }
-  & .msn-mini-nav-btn { top:38%; }
-  & .msn-mini-dots { bottom:calc(25% + 4px); width:max-content; }
+  display:flex; flex-direction:column;
+  & .msn-mini-slider-media { position:relative; inset:auto; height:auto; flex:1; }
+  & .msn-mini-nav-btn { top:50%; }
+  & .msn-mini-dots { bottom:4px; width:max-content; }
   & .story-body {
-    padding:6px 11px; min-height:25%; gap:3px;
+    position:relative; inset:auto; flex:none; padding:3px 9px; min-height:18.75%; gap:1px;
     justify-content:center; background:var(--preview-navy);
   }
-  & .story-body h3 { font-size:16px; line-height:1.14; }
+  & .story-body h3 { font-size:15px; line-height:1.1; }
   & .story-body h3 a {
     display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
   }
@@ -7732,8 +7734,8 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   object-fit:contain; object-position:center; padding:26px 4px 4px;
 }
 #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy {
-  position:static; width:100%; min-height:88px; margin:0; flex:none;
-  justify-content:center; padding:7px 11px; gap:4px; background:var(--preview-navy);
+  position:static; width:100%; min-height:66px; margin:0; flex:none;
+  justify-content:center; padding:4px 10px; gap:2px; background:var(--preview-navy);
 }
 #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-brand-badge {
   position:absolute; z-index:2; top:8px; left:7px; margin:0; padding:3px 6px;
@@ -7742,7 +7744,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 #news-ads .affiliate-ad-grid > .affiliate-ad-card h4,
 #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child h4 {
-  color:#fff; font-size:16px; line-height:1.17; margin:0; overflow-wrap:anywhere;
+  color:#fff; font-size:15px; line-height:1.13; margin:0; overflow-wrap:anywhere;
   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
 }
 #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy p,
@@ -7770,7 +7772,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #news-ads .affiliate-ad-grid > .affiliate-ad-card,
   #news-ads .affiliate-ad-grid > .affiliate-ad-card:first-child,
   #news-ads .affiliate-ad-grid > .affiliate-ad-card:last-child:nth-child(odd) { height:auto; min-height:315px; }
-  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy { min-height:78px; padding:6px 8px; }
+  #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-copy { min-height:59px; padding:3px 8px; }
   #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-offer-price { font-size:12px; text-wrap:balance; }
   #news-ads .affiliate-ad-grid > .affiliate-ad-card .ad-brand-badge { font-size:9px; padding:4px; }
   #news-ads .affiliate-ad-grid > .affiliate-ad-card h4 { font-size:14px; }
@@ -7862,13 +7864,13 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #latest-news #weatherCompactTrigger .hero-weather-region-chip { padding:8px 6px; }
 #latest-news #weatherCompactTrigger .hero-side-copy,
 #markets #marketsCompactTrigger .markets-compact-copy {
-  width:100%; flex:none; padding:13px; background:var(--preview-navy);
+  width:100%; flex:none; padding:9px 11px; background:var(--preview-navy);
 }
 :is(#latest-news #weatherCompactTrigger,#markets #marketsCompactTrigger) :is(.hero-side-news-cat,.markets-compact-cat,.ad-cta) {
   color:var(--preview-accent); background:none; padding:0; font-weight:750;
 }
 :is(#latest-news #weatherCompactTrigger,#markets #marketsCompactTrigger) .ad-cta {
-  border-top:1px solid var(--preview-line); padding-top:9px; margin-top:7px;
+  border-top:1px solid var(--preview-line); padding-top:5px; margin-top:4px;
 }
 :is(#latest-news #weatherCompactTrigger,#markets #marketsCompactTrigger) h3 {
   color:white; font-size:18px; font-weight:800; line-height:1.2;
@@ -7891,18 +7893,18 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 #latest-news #saNewsSlidesCard .msn-source-dot { display:none; }
 #top-stories .msn-hero-card .image-shade {
-  background:linear-gradient(transparent 66%,rgba(5,13,20,.85) 75%,var(--preview-navy));
+  background:linear-gradient(transparent min(74.5%,100% - 92px),rgba(5,13,20,.88) min(82%,100% - 69px),var(--preview-navy));
 }
 #latest-news .hero-side-stack > #saNewsSlidesCard {
   & .msn-mini-slider-media::after { display:none; }
   & .msn-mini-dots { top:7px; bottom:auto; width:max-content; max-width:calc(100% - 96px); }
   & .story-body {
-    padding:7px 12px; min-height:25%; justify-content:center; gap:3px;
+    padding:3px 9px; min-height:18.75%; justify-content:center; gap:1px;
     background:var(--preview-shade);
   }
   & .story-body h3 {
     display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-    line-height:1.16; overflow:hidden;
+    font-size:15px; line-height:1.1; overflow:hidden;
   }
 }
 #latest-news .hero-side-stack > .msn-mini-slider-card .story-body {
@@ -7933,11 +7935,11 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 .malema-x-photo[src*="bombshell-names"] { object-position:89% center; }
 .malema-x-photo[src*="1794523988514"] { object-position:45% center; }
 .malema-x-caption {
-  position:absolute; inset:auto 0 0; z-index:1; padding:4px 42px 2px 12px;
+  position:absolute; inset:auto 0 0; z-index:1; padding:2px 35px 2px 8px;
   background:var(--preview-shade); line-height:13px;
 }
 .malema-x-caption h3 {
-  margin:0; color:#fff; font-size:16px; line-height:19px; font-weight:800;
+  margin:0; color:#fff; font-size:15px; line-height:17px; font-weight:800;
 }
 .malema-x-kicker, .malema-x-handle {
   color:var(--preview-accent); font-size:11px; font-weight:650; vertical-align:top;
@@ -7977,7 +7979,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 .malema-posts { display:grid; grid-template-columns:minmax(0,1fr); background:var(--preview-navy); }
 .malema-post {
   display:grid; grid-template-columns:72px minmax(0,1fr) 15px; gap:5px; align-items:center;
-  min-height:26px; padding:3px 12px; border-top:1px solid var(--preview-line);
+  min-height:24px; padding:1px 8px; border-top:1px solid var(--preview-line);
   font-size:13px; line-height:1.25; text-decoration:none; color:#fff;
 }
 .malema-post time { color:var(--preview-accent); font-size:11px; font-weight:700; }
@@ -8290,7 +8292,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 #latest-news #weather { margin-top:12px; min-height:0; height:auto; border-radius:10px; overflow:hidden; }
 #latest-news #weatherCompactTrigger { height:auto; min-height:0; width:100%; }
 @media(min-width:800px) {
-  #latest-news #weatherCompactTrigger { display:grid; grid-template-columns:2fr 1fr; align-items:stretch; }
+  #latest-news #weatherCompactTrigger { display:grid; grid-template-columns:3fr 1fr; align-items:stretch; }
   #latest-news #weatherCompactTrigger .hero-side-weather-thumb { min-height:0; height:auto; display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:16px; }
   #latest-news #weatherCompactTrigger .hero-side-copy { display:flex; flex-direction:column; justify-content:center; text-align:left; }
   #latest-news #weatherCompactTrigger .hero-weather-visual-top { height:auto; }
@@ -8363,4 +8365,13 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #africa .msn-feed-grid.bento-lead-right:has(> :nth-child(5)) > .msn-card {
     flex-basis:calc((100% - 20px) / 3);
   }
+}
+
+
+/* Keep the assistance links comfortably tappable on touch screens. */
+@media (hover:hover) and (pointer:fine) {
+  .eff-assistance-copy { min-height:68px; padding-block:1px; gap:1px; }
+  .eff-assistance-heading a, .eff-assistance-contact { line-height:18px; }
+  #top-stories #effAssistanceCard h3 { font-size:15px; }
+  .eff-assistance-links a { min-height:26px; padding-block:2px; }
 }
