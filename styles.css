@@ -6228,7 +6228,7 @@ footer {
 
   #top-stories .msn-hero-card {
     grid-column: 1 / -1;
-    height: 310px;
+    height: 233px;
   }
 
   #latest-news .hero-side-stack {
@@ -6270,7 +6270,7 @@ footer {
   }
 
   #top-stories .msn-hero-card {
-    height: 300px;
+    height: 225px;
   }
 
   :is(#top-stories, #latest-news) .hero-side-card,
@@ -7469,7 +7469,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 .eff-assistance-identity {
   display:flex; align-items:center; justify-content:center;
-  flex:1 0 265px; position:relative; isolation:isolate; overflow:hidden;
+  flex:1 0 165px; position:relative; isolation:isolate; overflow:hidden;
   perspective:750px;
   background:
     radial-gradient(ellipse 75% 72% at 50% 48%,#fff 8%,#fafafa 43%,transparent 100%),
@@ -7477,7 +7477,7 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 }
 .eff-emblem {
   position:relative; display:block; pointer-events:none;
-  width:min(97%,390px); aspect-ratio:600/270; bottom:16px;
+  width:min(97%,300px); aspect-ratio:600/270; bottom:10px;
   /* Blend the PNG's white margins into the studio without changing the artwork. */
   mix-blend-mode:multiply;
 }
@@ -8301,9 +8301,6 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 /* Continue the opening cards into the headline grid at the same row spacing. */
 #top-stories { margin-bottom:12px; }
 #latest-news > .wire-refresh-row { margin-top:16px; }
-@media (min-width:1081px) {
-  #top-stories .msn-bento-hero > .msn-hero-card { height:auto; min-height:359px; align-self:stretch; }
-}
 
 @media(max-width:920px){
   .sponsor-panel { grid-template-columns:minmax(0,1fr); }
@@ -8335,12 +8332,22 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .archive-card-body { padding:8px 10px; }
   #markets #realEstateNewsList .sport-news-item { grid-column:auto; }
 }
+/* Shorter opening row. Allow the row to grow when contact details are open. */
+#top-stories #effAssistanceCard, #top-stories #jobCentreCard { min-height:269px; }
+#top-stories #jobCentreCard { padding:8px 12px; gap:4px; }
+#jobCentreCard img { width:48px; height:48px; }
+#jobCentreTitle { font-size:26px; }
+#jobCentreTitle::after { margin-top:4px; height:3px; }
+#jobCentreCard p { line-height:1.22; }
 @media (min-width:1081px) {
   #top-stories .msn-bento-hero > .msn-hero-card {
-    height:clamp(360px,36vw,464px); align-self:center;
+    height:clamp(270px,27vw,348px); align-self:center;
   }
-  #jobCentreCard { padding:12px; gap:6px; }
-  #jobCentreCard img { width:70px; height:70px; }
+  #jobCentreCard img { width:clamp(50px,4.6vw,64px); height:auto; aspect-ratio:1; }
+  #jobCentreTitle { font-size:clamp(26px,2.25vw,34px); }
+}
+@media(max-width:680px) {
+  #top-stories #effAssistanceCard { min-height:266px; }
 }
 
 /* Let incomplete rows share the remaining width when a feed or filter is short. */
