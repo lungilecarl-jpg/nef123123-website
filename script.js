@@ -3890,9 +3890,7 @@ document.addEventListener('keydown', (event) => {
 
     const ethCard = cards[5];
     if (compactMetaEl && ethCard) {
-      compactMetaEl.textContent = isZar
-        ? `ETH ${ethCard.price} · FX reference rates, PAXG & crypto.`
-        : `ETH ${ethCard.price} USD · FX reference rates, PAXG & crypto.`;
+      compactMetaEl.textContent = `ETH ${ethCard.price} · ${quoteCurrency.toUpperCase()} quotes`;
     }
   }
 
@@ -4032,7 +4030,9 @@ document.addEventListener('keydown', (event) => {
       url: item?.link || '',
     }));
 
-    uniqueItems.slice(0, 6).forEach((item) => {
+    // The quote tile occupies the first spot in the markets grid.
+    const limit = containerEl === globalNewsEl ? 9 : 10;
+    uniqueItems.slice(0, limit).forEach((item) => {
       const cleanTitle = stripHtml(item.title);
       const cleanDesc = stripHtml(item.description || item.content || '');
       if (!cleanTitle) return;
@@ -4200,7 +4200,8 @@ document.addEventListener('keydown', (event) => {
     const nextMarket = mergeMarketFeedState(marketSnapshot, {latestFx,prevFx,liveRates,crypto,referenceDate,rateDate});
     if (!nextMarket.anyFresh) {
       if (updatedTextEl) updatedTextEl.textContent = marketSnapshot ? 'REFRESH UNAVAILABLE · LAST DISPLAYED VALUES' : 'FEEDS TEMPORARILY UNAVAILABLE';
-      if (compactUpdatedEl) compactUpdatedEl.textContent = marketSnapshot ? 'LAST KNOWN VALUES' : 'FEEDS OFFLINE';
+      if (compactUpdatedEl) compactUpdatedEl.textContent = marketSnapshot ? 'SAVED' : 'OFFLINE';
+      if (!marketSnapshot && compactMetaEl) compactMetaEl.textContent = 'Quotes unavailable · open to retry';
       if (marketSnapshot) { marketSnapshot = nextMarket; return; }
       quoteGridEl.textContent = '';
       const box = document.createElement('div');

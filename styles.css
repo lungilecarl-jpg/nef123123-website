@@ -8346,18 +8346,13 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
 /* Let incomplete rows share the remaining width when a feed or filter is short. */
 @media (min-width:681px) {
   #news-ads #liveTrendingAdsGrid, #africa .msn-feed-grid.bento-lead-right,
-  #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList,
-  #markets #realEstateNewsList, #markets .markets-panel-grid #globalMarketsNewsList {
+  #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList {
     display:flex;
     flex-flow:row wrap;
     gap:10px;
     align-content:flex-start;
     & > * { flex:1 1 100%; min-width:0; }
     & > :is(.affiliate-ad-card,.msn-card,.sport-news-item) { flex:1 1 228px; }
-  }
-  #markets #realEstateNewsList > .sport-news-item,
-  #markets .markets-panel-grid #globalMarketsNewsList > .sport-news-item {
-    flex-basis:calc(50% - 5px);
   }
 }
 /* Balance five reports as three plus two on narrower screens. */
@@ -8374,4 +8369,66 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   .eff-assistance-heading a, .eff-assistance-contact { line-height:18px; }
   #top-stories #effAssistanceCard h3 { font-size:15px; }
   .eff-assistance-links a { min-height:26px; padding-block:2px; }
+}
+
+/* Quotes share a row with the stories. Never nest a second grid in one card slot. */
+#markets .markets-news-layout { grid-template-columns:minmax(0,1fr); gap:20px; }
+#markets .news-dispatch-panel { padding:0; border:0; box-shadow:none; background:none; }
+#markets .market-section-title { font-size:20px; line-height:1.25; margin:0 0 10px; color:var(--ink); }
+#markets .markets-panel-grid, #markets #realEstateNewsList {
+  display:flex; flex-flow:row wrap; gap:10px; align-items:stretch;
+}
+#markets .markets-panel-grid > #globalMarketsNewsList { display:contents; }
+#markets .markets-panel-grid #globalMarketsNewsList > .sport-news-item,
+#markets #realEstateNewsList > .sport-news-item, #markets #marketsCompactTrigger {
+  flex:1 1 228px; min-width:0; width:auto; box-sizing:border-box;
+  min-height:var(--tile-height,355px); border-radius:10px;
+}
+#markets :is(.sport-state-box,.sport-loading) { flex:1 1 65%; min-width:0; }
+#markets #marketsCompactTrigger .markets-compact-visual {
+  flex:1 1 auto; min-height:170px; height:auto; padding:14px 12px;
+  justify-content:space-evenly; gap:10px;
+  background:radial-gradient(ellipse at top right,#166ca4,transparent 78%),linear-gradient(145deg,#0c385b,#091e35);
+}
+#markets .markets-visual-top { flex-wrap:wrap; align-items:center; }
+#markets .markets-visual-sym { font-size:11px; }
+#markets .markets-visual-pill { padding:3px 5px; font-size:10px; }
+#markets .markets-visual-chip { flex-direction:column; align-items:flex-start; gap:2px; padding:5px 8px; }
+#markets .mv-chip-sym { font-size:11px; line-height:1.1; }
+#markets .mv-chip-val { font-size:13px; line-height:1.15; }
+#markets #marketsCompactTrigger .markets-compact-copy {
+  min-height:66px; padding:5px 9px; gap:2px; justify-content:center;
+}
+#markets #marketsCompactTrigger .markets-compact-cat { display:none; }
+#markets #marketsCompactTrigger h3 { font-size:15px; line-height:1.1; }
+#markets #marketsCompactTrigger p { font-size:13px; line-height:1.15; }
+#markets #marketsCompactTrigger .ad-cta { font-size:12px; line-height:1.2; padding:0; margin:0; border:0; }
+@media(max-width:680px){
+  #markets .markets-panel-grid, #markets #realEstateNewsList { display:grid; grid-template-columns:minmax(0,1fr); }
+  #markets #realEstateNewsList .sport-news-item:first-child { grid-column:auto; }
+}
+
+/* Use a neutral illustration when the publisher supplies no usable photograph. */
+#markets .sport-news-thumb-fallback {
+  font-size:0;
+  background:linear-gradient(155deg,#0d3651,#13788a);
+  height:calc(100% - 64px);
+}
+#markets .sport-news-thumb-fallback::before {
+  content:""; width:54%; height:68%;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' fill='none' stroke='%23c7eef8' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M8 34 60 9l52 25H8Zm7 8h90M9 86h102M4 94h112M19 42v36h10V42m14 0v36h10V42m14 0v36h10V42m14 0v36h10V42'/%3E%3C/svg%3E");
+}
+#markets #realEstateNewsList .sport-news-thumb-fallback {
+  background:linear-gradient(155deg,#163559,#32739a);
+}
+#markets #realEstateNewsList .sport-news-thumb-fallback::before {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' fill='none' stroke='%23c7eef8' stroke-linejoin='round' stroke-width='3'%3E%3Cpath d='M4 89h112M13 89V41h31v48m0-57V13l35-7v42M22 52h12m-12 11h12M55 24h14M55 35h14M51 64l30-25 30 25M58 59v30h46V59M75 89V69h12v20'/%3E%3C/svg%3E");
+}
+@media (min-width:681px) and (max-width:973px) {
+  #markets #realEstateNewsList .sport-news-item:first-child { grid-column:auto; }
+  #markets .markets-panel-grid, #markets #realEstateNewsList {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #markets #globalMarketsNewsList > :last-child:nth-child(even),
+  #markets #realEstateNewsList > :last-child:nth-child(odd) { grid-column:1/-1; }
 }

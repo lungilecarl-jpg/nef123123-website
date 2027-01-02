@@ -1028,7 +1028,8 @@
       </div>
     </section>
 
-    <section class="wrap portal-section" id="markets" data-searchable>
+    <section class="wrap portal-section" id="markets" aria-labelledby="marketsHeading" data-searchable>
+      <h2 id="marketsHeading" class="market-section-title">Live Markets</h2>
       <div class="markets-news-layout">
         <div class="news-dispatch-panel markets-news-panel">
           <div class="markets-panel-grid">
@@ -1059,7 +1060,7 @@
                     <strong class="mv-chip-val">--</strong>
                   </span>
                   <span class="markets-visual-chip">
-                    <span class="mv-chip-sym">XAU / OZ</span>
+                    <span class="mv-chip-sym">PAXG</span>
                     <strong class="mv-chip-val">--</strong>
                   </span>
                   <span class="markets-visual-chip">
@@ -1069,10 +1070,10 @@
                 </span>
               </span>
               <span class="markets-compact-copy">
-                <span class="markets-compact-cat">LIVE MARKETS · USD ($) &amp; ASSETS</span>
-                <h3>Dollar, Gold &amp; Global FX</h3>
-                <p id="marketsCompactMeta">USD reference rates, PAX Gold token, Bitcoin, Ethereum &amp; African FX cross rates.</p>
-                <span class="ad-cta">All Quotes in USD &amp; FX <b>→</b></span>
+                <span class="markets-compact-cat">MARKET SNAPSHOT</span>
+                <h3>Currencies &amp; digital assets</h3>
+                <p id="marketsCompactMeta">USD · FX, PAX Gold &amp; crypto</p>
+                <span class="ad-cta">View rates &amp; switch currency <b>→</b></span>
               </span>
             </button>
 
@@ -1083,6 +1084,7 @@
         </div>
 
         <div class="news-dispatch-panel markets-realestate-panel">
+          <h2 class="market-section-title">South African Property</h2>
           <div class="sa-re-tabs" id="saPropertyTabs" role="group" aria-label="South Africa property regions">
             <button type="button" class="sa-re-tab active" aria-controls="realEstateNewsList" aria-pressed="true" data-sa-filter="all">All SA Property</button>
             <button type="button" class="sa-re-tab" aria-controls="realEstateNewsList" aria-pressed="false" data-sa-filter="cape">Cape Town &amp; WC</button>
