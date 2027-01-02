@@ -3113,7 +3113,7 @@ document.addEventListener('keydown', (event) => {
       const rugby = saOtherSportBuckets.rugby;
       const cricket = saOtherSportBuckets.cricket;
       const other = saOtherSportBuckets.other;
-      // Blend Football/PSL, Springboks Rugby, Proteas Cricket, and Golf/F1/MMA evenly across the 8-card live grid
+      // Blend Football/PSL, Springboks Rugby, Proteas Cricket, and Golf/F1/MMA evenly across the 10-card live grid
       const maxLen = Math.max(football.length, rugby.length, cricket.length, other.length);
       for (let i = 0; i < maxLen; i += 1) {
         if (football[i]) items.push(football[i]);
@@ -3144,7 +3144,7 @@ document.addEventListener('keydown', (event) => {
       return;
     }
 
-    uniqueItems.slice(0, 8).forEach((entry) => {
+    uniqueItems.slice(0, 10).forEach((entry) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'sport-news-item sa-other-sport-card';
@@ -4032,7 +4032,7 @@ document.addEventListener('keydown', (event) => {
       url: item?.link || '',
     }));
 
-    uniqueItems.slice(0, 5).forEach((item) => {
+    uniqueItems.slice(0, 6).forEach((item) => {
       const cleanTitle = stripHtml(item.title);
       const cleanDesc = stripHtml(item.description || item.content || '');
       if (!cleanTitle) return;

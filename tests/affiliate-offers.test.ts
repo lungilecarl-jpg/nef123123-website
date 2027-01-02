@@ -70,7 +70,7 @@ test('Creator API integration is opt-in and uses fixed endpoints without storing
 import {affiliateEdition, affiliateGrid, nextAffiliateChange} from '../live-feed-resilience.js';
 import {selectProductScene} from '../scripts/amazon-creator-offers.mjs';
 
-test('Eight products change every six hours on SAST boundaries, even with the same saved feed',()=>{
+test('Ten products change every six hours on SAST boundaries, even with the same saved feed',()=>{
   const products=Array.from({length:12},(_,i)=>{
     const asin='B0TEST'+String(i).padStart(4,'0');
     return {...item,asin,url:'https://www.amazon.com/dp/'+asin+'?tag=nef123123-20'};
@@ -80,7 +80,7 @@ test('Eight products change every six hours on SAST boundaries, even with the sa
   const ids=(t:number)=>affiliateEdition(products,t).map(p=>p.asin);
   for(let t=start;t<start+4*step;t+=step){
     const current=ids(t);
-    assert.equal(new Set(current).size,8);
+    assert.equal(new Set(current).size,10);
     assert.deepEqual(ids(t+step-1),current);
     assert.equal(nextAffiliateChange(t),t+step);
     assert.ok(ids(t+step).every(id=>!current.includes(id)));
@@ -100,7 +100,7 @@ test('Only same-product, fresh Amazon alternate photos are displayed',()=>{
   assert.equal(mergeAffiliateOffers([item],snapshot,now+86400000)[0].sceneUrl,'');
 });
 
-test('All three stores share eight cards equally over three six-hour editions',()=>{
+test('All three stores share ten cards equally over three six-hour editions',()=>{
   const stores = {
     us: ['www.amazon.com','nef123123-20'],
     uk: ['www.amazon.co.uk','nef123123-21'],
@@ -114,7 +114,7 @@ test('All three stores share eight cards equally over three six-hour editions',(
   for(let i=0;i<3;i++){
     const counts={us:0,uk:0,de:0};
     const grid=affiliateGrid(products,now+i*6*3600000);
-    assert.equal(grid.length,8);
+    assert.equal(grid.length,10);
     for(const card of grid){
       const key=card.market as keyof typeof stores;
       const [host,tag]=stores[key];
@@ -132,8 +132,8 @@ test('All three stores share eight cards equally over three six-hour editions',(
       counts[key]++;
       totals[key]++;
     }
-    assert.deepEqual(Object.values(counts).sort(),[2,3,3]);
+    assert.deepEqual(Object.values(counts).sort(),[3,3,4]);
   }
-  assert.deepEqual(totals,{us:8,uk:8,de:8});
+  assert.deepEqual(totals,{us:10,uk:10,de:10});
   assert.deepEqual(affiliateGrid([{...item,url:item.url+'&tag=wrong'}],now),[]);
 });

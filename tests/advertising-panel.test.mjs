@@ -19,7 +19,7 @@ test('regional previews and the grid stay distinct across rotations',()=>{
     const previews=storePreviews(now);
     assert.deepEqual(previews.map(x=>x.market),['uk','us','de']);
     const all=[...previews,...affiliateGrid(affiliateEdition(items,now),now)];
-    for(const field of ['asin','title','imageUrl','url'])assert.equal(new Set(all.map(x=>x[field])).size,11);
+    for(const field of ['asin','title','imageUrl','url'])assert.equal(new Set(all.map(x=>x[field])).size,13);
     assert.equal(all.filter(x=>x.title.startsWith('Hair shampoo')).length,1);
     all.forEach((x,i)=>{
       const url=new URL(x.url);
@@ -42,7 +42,7 @@ test('scheduled refresh preserves the enquiry and store links',()=>{
       assert.ok(panel.includes('data-sponsor-email href="mailto:info@nef123123.co.za?'));
       assert.equal(panel.match(/class="market-deals"/g).length,3);
       assert.equal(panel.match(/class="market-product"/g).length,3);
-      assert.equal(html.match(/data-live-ad-asin=/g).length,8);
+      assert.equal(html.match(/data-live-ad-asin=/g).length,10);
       for(const item of storePreviews(now))assert.ok(panel.includes(item.url.replaceAll('&','&amp;')));
     }
   }finally{fs.rmSync(dir,{recursive:true,force:true});}

@@ -594,7 +594,7 @@ export function africaEdition(items, now, history = null) {
 
   // Keep the freshest lead visible. With a small pool, vary the rest
   // within the same age band without changing stories during a slot.
-  if (candidates.length > 4 && candidates.length < 16) {
+  if (candidates.length > 4 && candidates.length < 20) {
     for (let first = 1; first < candidates.length;) {
       let end = first+1;
       while (end < candidates.length && rank(candidates[end]) === rank(candidates[first])) end++;
@@ -606,12 +606,12 @@ export function africaEdition(items, now, history = null) {
       first = end;
     }
   }
-  const lead = candidates.slice(0,4);
-  const focus = candidates.slice(4,8);
+  const lead = candidates.slice(0,5);
+  const focus = candidates.slice(5,10);
   // Keep the local budget report in the Africa edition for two days.
   const oldReport = lead.findIndex(report => report.id === "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks");
   const budgetIndex = oldReport >= 0 ? oldReport : lead.length - 1;
-  if (lead.length === 4 && items.some(report => report.id?.startsWith('france24-africa:')) &&
+  if (lead.length >= 4 && items.some(report => report.id?.startsWith('france24-africa:')) &&
       ![...lead, ...focus].some(report => /djibouti/i.test(report.title) && /budget/i.test(report.title)) &&
       now >= Date.parse('2027-01-02T10:48:00+02:00') && now < Date.parse('2027-01-04T10:48:00+02:00')) {
     lead[budgetIndex] = {
@@ -640,7 +640,7 @@ export function nextAffiliateChange(now=Date.now()){
   return (affiliateSlot(now)+1)*AD_PERIOD_MS-SAST_OFFSET_MS;
 }
 
-export const AFFILIATE_CARD_LIMIT=8;
+export const AFFILIATE_CARD_LIMIT=10;
 const affiliateMarkets=[
   {market:'us',name:'US'},
   {market:'uk',name:'UK',host:'www.amazon.co.uk',tag:'nef123123-21',currency:'GBP'},
@@ -734,7 +734,8 @@ export function storePreviews(now=Date.now()){
 export function affiliateEdition(items,now=Date.now()){
   const pool=normalizeAffiliateProducts(items,24,now);
   if(pool.length<7)return [];
-  const picks=familyPicks(now);
+  // Two different kitchen and electronics picks complement the three store previews.
+  const picks=[...familyPicks(now), ...familyPicks(now + AD_PERIOD_MS).slice(1,3)];
   const used=new Set(picks.map(p=>p.asin));
   const imageKey=p=>p.imageUrl.split('/').pop().split('.')[0];
   const images=new Set(picks.map(imageKey));

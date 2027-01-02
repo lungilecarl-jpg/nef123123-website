@@ -159,7 +159,7 @@ test('Live Trending Amazon Ads parser, SSRF guard, live HTTP endpoint & dist HTM
   assert.ok(distHtml.includes('id="partnerAffiliatesCard"'));
   assert.ok(distHtml.includes('id="adSlideBoardCard"'));
   const liveAdCardCount = (distHtml.match(/class="affiliate-ad-card"/g) || []).length;
-  assert.equal(liveAdCardCount, 8, 'Expected 8 advertising blocks inside #news-ads');
+  assert.equal(liveAdCardCount, 10, 'Expected 10 advertising blocks inside #news-ads');
 
   // /data/live-trending-ads.json HTTP route serves 200
   const staticRes = await fetch(`${baseUrl}/data/live-trending-ads.json`);

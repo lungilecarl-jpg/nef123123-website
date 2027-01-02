@@ -10,7 +10,7 @@ import {
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const AFRICA_FEEDS = [
-  { id: 'bbc-africa', publisherName: 'BBC News Africa', url: 'https://feeds.bbci.co.uk/news/world/africa/rss.xml' },
+  { id: 'bbc-africa', host: 'bbc.co.uk', publisherName: 'BBC News Africa', url: 'https://feeds.bbci.co.uk/news/world/africa/rss.xml' },
   { id: 'france24-africa', publisherName: 'France 24 Africa', url: 'https://www.france24.com/en/africa/rss' },
 ].map(feed => ({ ...feed, format: 'rss', category: 'BREAKING NEWS WIRE | AFRICA', requireImage: true }));
 
@@ -35,7 +35,7 @@ export function syncAfrica(html, snapshot) {
     const end = `<!-- AFRICA_${section}_END -->`;
     const from = html.indexOf(start), to = html.indexOf(end);
     if (from < 0 || to <= from) throw new Error('Missing Africa ' + section + ' markers');
-    const cards = renderLiveTrendingMsnCardsHtml({items}, 4)
+    const cards = renderLiveTrendingMsnCardsHtml({items}, 5)
       .replaceAll('data-live-trending-card="true"', `data-africa-${attribute}="true"`);
     html = html.slice(0, from + start.length) + '\n' + cards + '\n        ' + html.slice(to);
   }

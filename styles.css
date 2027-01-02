@@ -8340,3 +8340,27 @@ html[data-portal-motion="paused"] :is(.msn-hero-card, #latest-news .msn-card, #a
   #jobCentreCard { padding:12px; gap:6px; }
   #jobCentreCard img { width:70px; height:70px; }
 }
+
+/* Let incomplete rows share the remaining width when a feed or filter is short. */
+@media (min-width:681px) {
+  #news-ads #liveTrendingAdsGrid, #africa .msn-feed-grid.bento-lead-right,
+  #sport .sport-unified-shell #sportNewsList, #sport #saOtherSportsList,
+  #markets #realEstateNewsList, #markets .markets-panel-grid #globalMarketsNewsList {
+    display:flex;
+    flex-flow:row wrap;
+    gap:10px;
+    align-content:flex-start;
+    & > * { flex:1 1 100%; min-width:0; }
+    & > :is(.affiliate-ad-card,.msn-card,.sport-news-item) { flex:1 1 228px; }
+  }
+  #markets #realEstateNewsList > .sport-news-item,
+  #markets .markets-panel-grid #globalMarketsNewsList > .sport-news-item {
+    flex-basis:calc(50% - 5px);
+  }
+}
+/* Balance five reports as three plus two on narrower screens. */
+@media (min-width:681px) and (max-width:1211px) {
+  #africa .msn-feed-grid.bento-lead-right:has(> :nth-child(5)) > .msn-card {
+    flex-basis:calc((100% - 20px) / 3);
+  }
+}
