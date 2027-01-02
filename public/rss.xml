@@ -9,12 +9,22 @@
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <description>Reporting, teaching and building. Captaining our own journey to total African liberation, wealth sovereignty and economic justice.</description>
     <language>en-za</language>
-    <lastBuildDate>Fri, 01 Jan 2027 12:34:53 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:49:22 GMT</lastBuildDate>
     <image>
       <url>https://www.nef123123.co.za/favicon.png</url>
       <title>NEF123123 — Navigant Economic Freedom News</title>
       <link>https://www.nef123123.co.za/</link>
     </image>
+    <item>
+      <title>Djibouti approves 2027 budget and strengthens parliamentary oversight of public money</title>
+      <link>https://www.nef123123.co.za/news/djibouti-approves-2027-national-budget</link>
+      <guid isPermaLink="true">https://www.nef123123.co.za/news/djibouti-approves-2027-national-budget</guid>
+      <pubDate>Sat, 02 Jan 2027 08:48:00 GMT</pubDate>
+      <category>AFRICA · ECONOMY</category>
+      <description>Djibouti’s MPs have voted to link public spending to specific programmes. The prime minister singled out education and jobs as priorities.</description>
+      <enclosure url="https://www.nef123123.co.za/assets/news/djibouti-approves-2027-national-budget.webp" type="image/webp" />
+      <media:content url="https://www.nef123123.co.za/assets/news/djibouti-approves-2027-national-budget.webp" medium="image" type="image/webp" />
+    </item>
     <item>
       <title>EFF puts #SizofundaNgenkani at the centre of its 2027 New Year message</title>
       <link>https://www.nef123123.co.za/news/eff-2027-sizofundangenkani</link>

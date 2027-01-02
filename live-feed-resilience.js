@@ -608,6 +608,26 @@ export function africaEdition(items, now, history = null) {
   }
   const lead = candidates.slice(0,4);
   const focus = candidates.slice(4,8);
+  // Keep the local budget report in the Africa edition for two days.
+  const oldReport = lead.findIndex(report => report.id === "france24-africa:https://www.france24.com/en/tv-shows/eye-on-africa/20261229-sudan-clashes-with-ethiopia-over-rsf-cross-border-attacks");
+  const budgetIndex = oldReport >= 0 ? oldReport : lead.length - 1;
+  if (lead.length === 4 && items.some(report => report.id?.startsWith('france24-africa:')) &&
+      ![...lead, ...focus].some(report => /djibouti/i.test(report.title) && /budget/i.test(report.title)) &&
+      now >= Date.parse('2027-01-02T10:48:00+02:00') && now < Date.parse('2027-01-04T10:48:00+02:00')) {
+    lead[budgetIndex] = {
+      "id": "nef-djibouti-approves-2027-national-budget",
+      "title": "Djibouti approves 2027 budget and strengthens oversight of public spending",
+      "url": "https://www.nef123123.co.za/news/djibouti-approves-2027-national-budget",
+      "imageUrl": "/assets/news/djibouti-approves-2027-national-budget.webp",
+      "imageAlt": "Djibouti flag graphic announcing parliamentary approval of the 2027 budget",
+      "summary": "Djibouti’s MPs have voted to link public spending to specific programmes. The prime minister singled out education and jobs as priorities.",
+      "publisherName": "NEF123123",
+      "priority": "high",
+      "desk": "Africa",
+      "directBrief": true,
+      "publishedAt": "2027-01-02T10:48:00+02:00"
+    };
+  }
   return {lead, focus, nextChange, history:{
     slot, leads:lead.map(item=>item.id), ids:focus.map(item=>item.id), previous:recent
   }};

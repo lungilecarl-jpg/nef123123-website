@@ -1,5 +1,85 @@
 [
   {
+    "id": "nef-djibouti-approves-2027-national-budget",
+    "slug": "djibouti-approves-2027-national-budget",
+    "seoTitle": "Djibouti approves 2027 budget and expands oversight | NEF123123",
+    "metaDescription": "Djibouti’s MPs have voted to link public spending to specific programmes. The prime minister singled out education and jobs as priorities.",
+    "publishedDate": "2027-01-02T10:48:00+02:00",
+    "updatedDate": "2027-01-02T10:48:00+02:00",
+    "contentType": "News Report",
+    "category": "AFRICA · ECONOMY",
+    "sourceAttribution": "NEF123123 News Desk · Agence Djiboutienne d’Information, La Nation and the Presidency of Djibouti",
+    "placements": [
+      "archive"
+    ],
+    "topics": [
+      "africa",
+      "economy"
+    ],
+    "keywords": [
+      "Djibouti",
+      "2027 budget",
+      "public spending",
+      "parliamentary oversight",
+      "East Africa"
+    ],
+    "title": "Djibouti approves 2027 budget and strengthens parliamentary oversight of public money",
+    "img": "/assets/news/djibouti-approves-2027-national-budget.webp",
+    "ogImage": "/assets/news/djibouti-approves-2027-national-budget.webp",
+    "alt": "Djibouti flag graphic announcing parliamentary approval of the 2027 budget",
+    "source": "NEF123123 News Desk",
+    "paragraphs": [
+      "DJIBOUTI CITY — Djibouti’s National Assembly approved the country’s 2027 budget on Wednesday, 30 December 2026. In a separate vote at the same sitting, MPs backed a reform giving Parliament greater powers to scrutinise how the government spends public money.",
+      "Speaker Dileita Mohamed Dileita chaired the sitting. All ten bills on the agenda passed by a majority, according to Djibouti’s state news agency ADI. Neither ADI nor local newspaper La Nation gave a breakdown of the votes."
+    ],
+    "sections": [
+      {
+        "heading": "How MPs will track public spending",
+        "paragraphs": [
+          "The reform introduces programme-based budgeting. Under this approach, the government links allocations to specific programmes so MPs can see what each sum is meant to achieve.",
+          "During the debate, MPs questioned ministers about expected revenue, how the government divided funds among ministries and whether those allocations matched national priorities.",
+          "Prime Minister Abdoulkader Kamil Mohamed told MPs that the budget addressed public expectations, particularly in education and employment. He also noted that Djibouti will mark 50 years of independence in 2027."
+        ]
+      },
+      {
+        "heading": "What the government proposed in November",
+        "paragraphs": [
+          "The reports on the vote did not specify the final budget total. The proposal that Djibouti’s Council of Ministers presented on 25 November put the figure at 188.02 billion Djiboutian francs, equivalent to about US$1.06 billion at the central bank’s fixed exchange rate.",
+          "The draft projected current revenue of 163.21 billion francs, up 5.2% from the revised 2026 budget. That included 95.71 billion francs in tax revenue. The government proposed spending about 40.27 billion francs on investment.",
+          "The proposal also included plans to raise 10 billion francs by issuing sukuk, a form of Islamic investment certificate."
+        ]
+      },
+      {
+        "heading": "Public institutions under scrutiny",
+        "paragraphs": [
+          "MPs also approved changes to the statute governing Djibouti’s geothermal energy development agency, ODDEG. They reviewed the accuracy of several public institutions’ financial statements and questioned how the institutions were run before approving their accounts."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "ADI’s report on the parliamentary vote",
+        "href": "https://www.adi.dj/article/139258"
+      },
+      {
+        "label": "La Nation’s account of the debate",
+        "href": "https://www.lanation.dj/lassemblee-nationale-adopte-les-textes-budgetaires-et-financiers-pour-2027/"
+      },
+      {
+        "label": "Presidency of Djibouti — 25 November budget proposal",
+        "href": "https://www.presidence.dj/conseil-des-ministres/2026-11-25"
+      },
+      {
+        "label": "Central Bank of Djibouti — exchange rate",
+        "href": "https://banque-centrale.dj/"
+      },
+      {
+        "label": "Dawan Africa — original coverage",
+        "href": "https://www.dawan.africa/news/djibouti-parliament-approves-2027-state-budget"
+      }
+    ]
+  },
+  {
     "id": "nef-2027-sizofundangenkani",
     "slug": "eff-2027-sizofundangenkani",
     "seoTitle": "EFF’s 2027 school campaign and court battles | NEF123123",

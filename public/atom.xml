@@ -8,10 +8,24 @@
   <link href="https://www.nef123123.co.za/" rel="alternate" type="text/html" />
   <link href="https://www.nef123123.co.za/atom.xml" rel="self" type="application/atom+xml" />
   <link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-  <updated>2027-01-01T13:16:20+02:00</updated>
+  <updated>2027-01-02T10:48:00+02:00</updated>
   <icon>https://www.nef123123.co.za/favicon.png</icon>
   <logo>https://www.nef123123.co.za/favicon.png</logo>
   <rights>© NEF123123 — Navigant Economic Freedom</rights>
+  <entry>
+    <id>https://www.nef123123.co.za/news/djibouti-approves-2027-national-budget</id>
+    <title>Djibouti approves 2027 budget and strengthens parliamentary oversight of public money</title>
+    <link href="https://www.nef123123.co.za/news/djibouti-approves-2027-national-budget" rel="alternate" type="text/html" />
+    <published>2027-01-02T10:48:00+02:00</published>
+    <updated>2027-01-02T10:48:00+02:00</updated>
+    <category term="AFRICA · ECONOMY" />
+    <author>
+      <name>NEF123123 Editorial Desk</name>
+      <uri>https://www.nef123123.co.za/</uri>
+    </author>
+    <summary type="text">Djibouti’s MPs have voted to link public spending to specific programmes. The prime minister singled out education and jobs as priorities.</summary>
+    <media:content url="https://www.nef123123.co.za/assets/news/djibouti-approves-2027-national-budget.webp" medium="image" type="image/webp" />
+  </entry>
   <entry>
     <id>https://www.nef123123.co.za/news/eff-2027-sizofundangenkani</id>
     <title>EFF puts #SizofundaNgenkani at the centre of its 2027 New Year message</title>
