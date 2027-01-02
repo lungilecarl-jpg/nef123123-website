@@ -3,6 +3,22 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://www.nef123123.co.za/news/djibouti-approves-2027-national-budget</loc>
+    <lastmod>2027-01-02T10:48:00+02:00</lastmod>
+    <news:news>
+      <news:publication>
+        <news:name>NEF123123</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T10:48:00+02:00</news:publication_date>
+      <news:title>Djibouti approves 2027 budget and strengthens parliamentary oversight of public money</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://www.nef123123.co.za/assets/news/djibouti-approves-2027-national-budget.webp</image:loc>
+      <image:title>Djibouti approves 2027 budget and strengthens parliamentary oversight of public money</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.nef123123.co.za/news/eff-2027-sizofundangenkani</loc>
     <lastmod>2027-01-01T13:16:20+02:00</lastmod>
     <news:news>
