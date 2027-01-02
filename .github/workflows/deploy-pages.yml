@@ -128,10 +128,13 @@ jobs:
 
       - name: Test production Job Centre in desktop and mobile browsers
         run: |
-          cmp job-centre/index.html dist/job-centre/index.html
+          test -s dist/job-centre/index.html
+          # Build intentionally compacts HTML and recalculates CSP; test the actual artifact.
+          node --input-type=module -e 'import fs from "node:fs"; import crypto from "node:crypto"; const h=fs.readFileSync("dist/job-centre/index.html","utf8"); const s=h.match(/<script>([\s\S]*?)<\/script>/)[1]; if(!h.includes("sha256-"+crypto.createHash("sha256").update(s).digest("base64"))) process.exit(1)'
           npm install --no-save --package-lock=false playwright@1.51.1
           npx playwright install --with-deps chromium
           python3 -m http.server 4173 --directory dist >/tmp/nef-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/job-centre/ -o /dev/null && break; sleep 1; done
           node scripts/check-job-centre-browser.mjs
 
       - name: Configure GitHub Pages
